@@ -68,6 +68,5 @@ If Blender MCP is not connected, say so and use headless Blender scripts.
 
 ## Deployment
 
-- Today: Pages publishes the root of `master` directly, so **a push to `master` changes the live site**.
-- `.github/workflows/deploy.yml` tests, builds and deploys `dist/`. Before it first reaches `master`, the Pages source must be switched to "GitHub Actions".
-- Keep the root `index.html` until that switch. Don't commit `dist/`.
+- **A push to `master` changes the live site.** `.github/workflows/deploy.yml` builds, tests and type-checks, then deploys `dist/` to GitHub Pages. A failure keeps the previous version live.
+- Work on a branch and merge when it is ready to publish. Don't commit `dist/`.
