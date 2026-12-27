@@ -1,0 +1,529 @@
+:root {
+  --mint: #66cdaa;
+  --ink: #06251d;
+  --size: min(4.7vw, 8.4dvh);
+  --edge-x: 40px;
+  --edge-top: 20px;
+  --edge-bottom: clamp(12px, 3.1dvh, 28px);
+  --gap: 12px;
+  --tile: 48px;
+  --left: max(var(--edge-x), env(safe-area-inset-left));
+  --right: max(var(--edge-x), env(safe-area-inset-right));
+  --radius: 0.2em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--mint);
+}
+
+body {
+  color: var(--ink);
+  font: 500 17px/1.3 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The room fills the page; everything else floats over it and lets touches through. */
+.stage {
+  position: fixed;
+  inset: 0;
+}
+.ui,
+.brand {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Top edge */
+.brand {
+  position: fixed;
+  z-index: 1;
+  top: max(var(--edge-top), env(safe-area-inset-top));
+  left: var(--left);
+}
+.brand h1 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.brand p {
+  font-size: 16px;
+}
+
+.progress {
+  position: fixed;
+  z-index: 2;
+  top: max(var(--edge-top), env(safe-area-inset-top));
+  right: var(--right);
+  display: flex;
+  gap: 8px;
+}
+.step {
+  min-width: 64px;
+  height: 44px;
+  padding: 0 4px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+.step[aria-current] {
+  font-weight: 800;
+}
+.bar {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(6 37 29 / 0.22);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 250ms ease-out;
+}
+
+/* Bottom edge */
+.panel {
+  position: fixed;
+  z-index: 2;
+  left: var(--left);
+  right: var(--right);
+  bottom: max(var(--edge-bottom), env(safe-area-inset-bottom));
+  display: grid;
+  /* The tray takes what it needs; the translation wraps in the rest. */
+  grid-template-columns: minmax(0, auto) minmax(240px, 1fr);
+  gap: var(--gap) 24px;
+  align-items: center;
+}
+.note-row {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.note {
+  font-size: 19px;
+  text-wrap: pretty;
+  outline: none;
+}
+.en {
+  font-weight: 750;
+}
+.part {
+  display: inline-block;
+}
+
+/* The sentence: each noun wears the colour of its object in the room. */
+.sentence {
+  grid-column: 1 / -1;
+  min-height: 1.4em;
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.word {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.22em 0.04em;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: inherit;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+span.word:not(.word--blank) {
+  animation: settle 140ms ease-out;
+}
+@keyframes settle {
+  from {
+    transform: translateY(-0.08em);
+    opacity: 0.5;
+  }
+}
+.word--blank {
+  min-width: 2.3em;
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px rgb(6 37 29 / 0.6);
+}
+.word--blank::after {
+  content: '\200b';
+}
+button.word {
+  min-height: 44px;
+}
+/* The slot being filled: a double ring, visible on every tile colour. */
+button.word[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 3px var(--ink),
+    inset 0 0 0 5px var(--mint);
+}
+button.word--blank[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.keep {
+  white-space: nowrap;
+}
+.sentence--word {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.gloss {
+  font-size: 0.6em;
+  font-weight: 500;
+}
+
+/* Word tiles to act with */
+.tray {
+  min-width: 0;
+  min-height: var(--tile);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tile {
+  flex: none;
+  min-width: 56px;
+  height: var(--tile);
+  padding: 0 16px;
+  display: grid;
+  place-content: center;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.tile--blank {
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 2px rgb(6 37 29 / 0.6);
+}
+.tile--spot {
+  padding: 0 12px;
+  font-size: 16px;
+}
+.found {
+  display: flex;
+  gap: 8px;
+}
+
+/* The button path for dragging: in the tab order, drawn once it is used. */
+.mover {
+  display: flex;
+  gap: 8px;
+}
+.mover:not(:focus-within, [data-open]) {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.mover:not(:focus-within, [data-open]) button {
+  pointer-events: none;
+}
+.tray:has(.mover:focus-within, .mover[data-open]) .found {
+  display: none;
+}
+.mover:focus-within,
+.mover[data-open] {
+  min-width: 0;
+  /* Room for the focus ring inside the scrolling strip. */
+  margin: -7px;
+  padding: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+
+.action {
+  flex: none;
+  height: var(--tile);
+  padding: 0 26px;
+  /* Round means "press"; words are square tiles. */
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+}
+.quiet {
+  flex: none;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.quiet[aria-pressed='true'] {
+  font-weight: 750;
+  text-decoration-thickness: 3px;
+}
+
+.tools {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  /* Optical edge: line the glyphs up, not their touch areas. */
+  margin-right: -10px;
+}
+.translation {
+  text-wrap: balance;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.translation:not(:empty) {
+  padding-right: 12px;
+}
+.icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.icon:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.noscript {
+  position: fixed;
+  left: var(--left);
+  right: var(--right);
+  bottom: max(var(--edge-bottom), env(safe-area-inset-bottom));
+  max-width: 32em;
+  font-size: 19px;
+}
+
+@media (hover: hover) {
+  .action:hover,
+  .step:hover,
+  .quiet:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --edge-x: 24px;
+  }
+}
+
+/* Upright tablets are narrow for one line, but have height to spare. */
+@media (min-width: 640px) and (orientation: portrait) {
+  :root {
+    --size: 6.3vw;
+    --gap: 16px;
+  }
+  .sentence--word {
+    font-size: 9vw;
+  }
+}
+
+/* Upright phones: the sentence takes two lines, tools get their own row. */
+@media (max-width: 639px) and (orientation: portrait) {
+  :root {
+    --size: 8.4vw;
+    --edge-x: 16px;
+    --edge-top: 8px;
+    --edge-bottom: clamp(4px, 3dvh - 14px, 16px);
+    --gap: clamp(4px, 3.6dvh - 20px, 12px);
+    --tile: 44px;
+  }
+  .brand h1 {
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1.1;
+  }
+  .brand p {
+    font-size: 14px;
+    line-height: 1.1;
+  }
+  .progress {
+    gap: 0;
+  }
+  .step {
+    min-width: 44px;
+    font-size: 14px;
+  }
+  .step .bar {
+    width: calc(100% + 4px);
+  }
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note-row {
+    min-height: 44px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .note {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .sentence {
+    line-height: 1.52;
+    min-height: 3.04em;
+    align-content: end;
+  }
+  .sentence--word {
+    font-size: 13vw;
+    min-height: 1.81em;
+  }
+  .tray,
+  .found {
+    gap: 5px;
+  }
+  .tray > .tile {
+    flex: 1 0 auto;
+  }
+  .tile {
+    min-width: 44px;
+    padding: 0 7px;
+    font-size: 17px;
+  }
+  .tile--blank {
+    font-size: 14px;
+  }
+  .tile--spot {
+    padding: 0 12px;
+  }
+  .say {
+    width: 100%;
+  }
+  .tools {
+    justify-content: flex-start;
+    margin-left: -4px;
+  }
+  .translation {
+    flex: 1;
+    font-size: 14px;
+  }
+  .quiet {
+    padding: 0 4px;
+    font-size: 15px;
+  }
+}
+
+/* Phones on their side */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --size: min(4.5vw, 9dvh);
+    --edge-top: 2px;
+    --edge-bottom: 6px;
+    --gap: 4px;
+    --tile: 44px;
+  }
+  .brand {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand h1 {
+    font-size: 18px;
+  }
+  .brand p {
+    font-size: 15px;
+  }
+  .step {
+    min-width: 52px;
+    font-size: 15px;
+  }
+  .note-row {
+    min-height: 44px;
+  }
+  .note {
+    font-size: 17px;
+  }
+  .tile {
+    font-size: 17px;
+    padding: 0 12px;
+  }
+  .translation {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 820px) and (max-height: 500px) and (orientation: landscape) {
+  .brand p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

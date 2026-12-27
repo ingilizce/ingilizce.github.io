@@ -5,9 +5,9 @@ export type Vec3 = [number, number, number];
 
 /** Origins of the furniture. Every model's origin is at the centre of its base. */
 export const ANCHOR_POSITION: Record<Anchor, Vec3> = {
-  box: [-1.15, 0, 0.5],
-  table: [0, 0, -0.7],
-  chair: [1.15, 0, 0.45],
+  box: [-0.85, 0, 0.75],
+  table: [0, 0, -0.85],
+  chair: [0.92, 0, 0.7],
 };
 
 /** Overall model sizes: width (x), height (y), depth (z). */
@@ -22,7 +22,7 @@ export const SIZE = {
 export const CHAIR_SEAT_HEIGHT = 0.5;
 export const BOX_FLOOR = 0.03;
 
-const HOME: Record<Movable, Vec3> = { cat: [-0.4, 0, 1.15], ball: [0, 0, 1.2], cup: [0.4, 0, 1.15] };
+const HOME: Record<Movable, Vec3> = { cat: [-0.27, 0, 1.55], ball: [0.07, 0, 1.6], cup: [0.41, 0, 1.55] };
 
 /** Centre of a spot and the direction its three slots spread in. */
 function spotBase({ prep, anchor }: Spot): { center: Vec3; axis: 'x' | 'z'; gap: number } {
@@ -44,6 +44,8 @@ export const spotCenter = (spot: Spot): Vec3 => spotBase(spot).center;
 export function placePosition(movable: Movable, spot: Spot | null): Vec3 {
   if (!spot) return HOME[movable];
   const { center, axis, gap } = spotBase(spot);
-  const offset = ([0, 1, -1][MOVABLES.indexOf(movable)] ?? 0) * gap;
+  // Front to back, the tall cat stands behind the ball and cup so it hides neither.
+  const order = axis === 'x' ? [0, 1, -1] : [-1, 0, 1];
+  const offset = (order[MOVABLES.indexOf(movable)] ?? 0) * gap;
   return axis === 'x' ? [center[0] + offset, center[1], center[2]] : [center[0], center[1], center[2] + offset];
 }

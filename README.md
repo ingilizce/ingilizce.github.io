@@ -4,7 +4,7 @@ Source of [ingilizce.github.io](https://ingilizce.github.io/), an interactive 3D
 
 **Herkes için İngilizce** (English for everyone).
 
-> **Status:** early setup. The stack is decided, but the app is not scaffolded yet and the content is still to be defined. The live site is a placeholder `index.html`.
+The first lesson is a small 3D room that obeys English. It teaches six words (cat, ball, cup, box, table, chair) and four concepts (in, on, under, next to): touch things to hear their names, move them and read what happened, follow instructions, then build sentences the room carries out.
 
 ## Stack
 
@@ -20,6 +20,20 @@ Models are made in Blender, exported as `.glb`, and rendered in the browser by R
 
 ## Development
 
-Setup commands will be added here once the Astro project is scaffolded.
+Needs Node 22.23.4 or later and [pnpm](https://pnpm.io/).
+
+```sh
+pnpm install
+pnpm dev       # local server
+pnpm test      # lesson logic
+pnpm check     # types
+pnpm build     # static site in dist/
+```
+
+Rebuild the 3D models with Blender 5.2:
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_models.py
+```
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
