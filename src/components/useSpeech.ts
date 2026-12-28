@@ -1,83 +1,90 @@
 import { useEffect, useState } from 'react';
-import { useLesson } from '../stores/lesson';
+import { useGame } from '../stores/game';
 import { useSaved } from './useSaved';
 
-const RATE = 0.85;
-/** A blocked utterance is only worth retrying while it is still relevant. */
-const RETRY_WINDOW = 4000;
+type Part = { text: string; voice: string };
+type Seat = 'left' | 'middle' | 'right';
 
-/** macOS lists joke voices among the en-US ones, so good voices are preferred by name. */
-const GOOD = /samantha|ava|allison|aria|jenny|zira|daniel|kate|serena|karen/i;
+const YOU = 'you';
+const RATE = 0.92;
 
-const score = (v: SpeechSynthesisVoice) =>
-  (/^en[-_]US/i.test(v.lang) ? 2 : /^en[-_]GB/i.test(v.lang) ? 1 : 0) +
-  (v.localService ? 8 : 0) +
-  (GOOD.test(v.name) ? 4 : 0) +
-  (v.default ? 4 : 0);
-
-/** undefined: the list has not loaded yet. null: loaded, but it has no English voice. */
-const englishVoice = (): SpeechSynthesisVoice | null | undefined => {
-  const all = speechSynthesis.getVoices();
-  if (!all.length) return undefined;
-  return all.filter((v) => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a))[0] ?? null;
+/** Voice names that fit the people on the set, best first, in the lists of macOS, iOS, Windows, Edge and Chrome. */
+const CASTING: Record<Seat | typeof YOU, { names: RegExp[]; pitch: number }> = {
+  left: { names: [/samantha/i, /\bava\b/i, /jenny/i, /aria/i, /zira/i, /google us english/i], pitch: 1.06 },
+  middle: {
+    names: [/daniel/i, /\bguy\b/i, /\balex\b/i, /\btom\b/i, /george/i, /david/i, /english male/i, /arthur/i],
+    pitch: 0.82,
+  },
+  right: {
+    names: [/karen/i, /serena/i, /sonia/i, /libby/i, /hazel/i, /english female/i, /moira/i, /tessa/i],
+    pitch: 0.92,
+  },
+  you: { names: [/evan/i, /aaron/i, /\bryan\b/i, /\bmark\b/i, /rishi/i, /allison/i], pitch: 1 },
 };
 
-/** Speaks every store utterance. The same text is always on screen, so silence is harmless. */
+const isEnglish = (voice: SpeechSynthesisVoice) => /^en/i.test(voice.lang);
+
+function voiceFor(role: keyof typeof CASTING, all: SpeechSynthesisVoice[]) {
+  const english = all.filter(isEnglish);
+  for (const name of CASTING[role].names) {
+    const found = english.find((voice) => name.test(voice.name));
+    if (found) return found;
+  }
+  return english.find((voice) => voice.default) ?? english.find((voice) => /US/.test(voice.lang)) ?? english[0];
+}
+
+/** Speaks what the store says. The same words are always on screen, so silence is harmless. */
 export function useSpeech() {
-  const [muted, setMuted] = useSaved<boolean>('ingilizce:muted', false);
-  const [available, setAvailable] = useState(() => 'speechSynthesis' in window);
+  const [muted, setMuted] = useSaved('ingilizce.muted');
+  const [available, setAvailable] = useState(false);
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
-    const synth = window.speechSynthesis;
-    // Voices often load late; reading them once also starts the loading.
-    const onVoices = () => setAvailable(englishVoice() !== null);
-    onVoices();
-    synth.addEventListener?.('voiceschanged', onVoices);
-    return () => synth.removeEventListener?.('voiceschanged', onVoices);
+    // Voices often load late, and an empty list may only mean "not yet".
+    const check = () => {
+      const all = speechSynthesis.getVoices();
+      setAvailable(all.length === 0 || all.some(isEnglish));
+    };
+    check();
+    speechSynthesis.addEventListener?.('voiceschanged', check);
+    return () => speechSynthesis.removeEventListener?.('voiceschanged', check);
   }, []);
 
   useEffect(() => {
     if (!available || muted) return;
-    const synth = window.speechSynthesis;
-    let waiting: { text: string; at: number } | null = null;
-    // Held here so the browser cannot collect it before its events fire.
-    let current: SpeechSynthesisUtterance | null = null;
+    // Held here so the browser cannot collect them before they are spoken.
+    let queue: SpeechSynthesisUtterance[] = [];
 
-    const speak = (text: string, at = Date.now()) => {
-      const voice = englishVoice();
-      if (voice === null) return;
-      if (synth.speaking || synth.pending) synth.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      if (voice) u.voice = voice;
-      u.lang = voice?.lang.replace('_', '-') ?? 'en-US';
-      u.rate = RATE;
-      u.onstart = () => {
-        if (current === u) waiting = null;
-      };
-      waiting = { text, at };
-      current = u;
-      synth.speak(u);
+    const speak = (parts: Part[]) => {
+      speechSynthesis.cancel();
+      const all = speechSynthesis.getVoices();
+      const cast = useGame.getState().situation?.cast ?? [];
+      queue = parts.map(({ text, voice }) => {
+        const role = cast.find((member) => member.id === voice)?.seat ?? YOU;
+        const chosen = voiceFor(role, all);
+        const line = new SpeechSynthesisUtterance(text);
+        if (chosen) line.voice = chosen;
+        line.lang = chosen?.lang.replace('_', '-') ?? 'en-US';
+        line.pitch = CASTING[role].pitch;
+        line.rate = RATE;
+        return line;
+      });
+      queue.forEach((line) => speechSynthesis.speak(line));
     };
 
-    // Browsers may refuse speech until a gesture has finished: try again then.
-    const retry = () => {
-      if (!waiting || synth.speaking || synth.pending) return;
-      const { text, at } = waiting;
-      waiting = null;
-      if (Date.now() - at < RETRY_WINDOW) speak(text, at);
-    };
-    const unsubscribe = useLesson.subscribe((s, before) => {
-      if (s.utterance && s.utterance !== before.utterance) speak(s.utterance.text);
+    const unsubscribe = useGame.subscribe((now, before) => {
+      if (now.utterance?.id === before.utterance?.id) return;
+      const { utterance, feedback } = now;
+      if (!utterance) return speechSynthesis.cancel();
+      const reaction = feedback !== before.feedback && feedback?.reaction;
+      if (!reaction) return speak([utterance]);
+      const reply = { text: reaction.line.en, voice: reaction.speaker };
+      // After a miss, `utterance` is the phrase you needed, so it comes last.
+      speak(feedback.correct ? [utterance, reply] : [reply, utterance]);
     });
-    window.addEventListener('pointerup', retry);
-    window.addEventListener('keyup', retry);
     return () => {
       unsubscribe();
-      window.removeEventListener('pointerup', retry);
-      window.removeEventListener('keyup', retry);
-      waiting = null;
-      synth.cancel();
+      speechSynthesis.cancel();
     };
   }, [available, muted]);
 

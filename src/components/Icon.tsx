@@ -1,0 +1,17 @@
+const SPEAKER = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z';
+const PATHS = {
+  repeat: 'M5 12a7 7 0 1 0 2.2-5.1M5 4.5v4h4',
+  sound: `${SPEAKER}M15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6`,
+  muted: `${SPEAKER}M16 9.5l5 5M21 9.5l-5 5`,
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  right: 'M4.5 12.5l5 5 10-11',
+  wrong: 'M6 6l12 12M18 6L6 18',
+};
+
+export default function Icon({ name }: { name: keyof typeof PATHS }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

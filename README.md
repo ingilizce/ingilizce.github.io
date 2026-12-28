@@ -2,9 +2,9 @@
 
 Source of [ingilizce.github.io](https://ingilizce.github.io/), an interactive 3D website.
 
-**Herkes için İngilizce** (English for everyone).
+**Herkes için İngilizce**: pragmatic English for Turkish-speaking adults who learned the basics at school and want to use it at work.
 
-The first lesson is a small 3D room that obeys English. It teaches six words (cat, ball, cup, box, table, chair) and four concepts (in, on, under, next to): touch things to hear their names, move them and read what happened, follow instructions, then build sentences the room carries out.
+You sit in a meeting with three colleagues and have to disagree without losing them. Work out what people really mean, build your sentence, choose your reply, and see how they take it. The content is static JSON, progress stays in your browser, and phrases you miss come back.
 
 ## Stack
 
@@ -26,7 +26,7 @@ Needs Node 22.23.4 or later and [pnpm](https://pnpm.io/).
 ```sh
 pnpm install
 pnpm dev       # local server
-pnpm test      # lesson logic
+pnpm test      # game rules and content
 pnpm check     # types
 pnpm build     # static site in dist/
 ```
@@ -34,7 +34,7 @@ pnpm build     # static site in dist/
 Rebuild the 3D models with Blender 5.2:
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_models.py
+blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_meeting.py
 ```
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).

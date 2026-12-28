@@ -1,22 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-/** State remembered in localStorage, or only for this visit if storage is blocked. */
-export function useSaved<T extends boolean | null>(key: string, initial: T) {
-  const [value, setValue] = useState<T | boolean>(() => {
+/** A yes/no choice remembered in localStorage, or only for this visit if storage is blocked. */
+export function useSaved(key: string) {
+  const [value, setValue] = useState(false);
+
+  // Read after mounting: the prerendered page knows nothing about this visitor.
+  useEffect(() => {
     try {
-      const saved = localStorage.getItem(key);
-      return saved === 'true' ? true : saved === 'false' ? false : initial;
-    } catch {
-      return initial;
-    }
-  });
+      setValue(localStorage.getItem(key) === 'true');
+    } catch {}
+  }, [key]);
+
   const save = (next: boolean) => {
     setValue(next);
     try {
       localStorage.setItem(key, String(next));
-    } catch {
-      // Private mode or blocked storage: the choice still holds for this visit.
-    }
+    } catch {}
   };
   return [value, save] as const;
 }

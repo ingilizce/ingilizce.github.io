@@ -2,13 +2,16 @@
 
 Interactive 3D website for the `ingilizce` GitHub organization, served at https://ingilizce.github.io/.
 
-**Goal: "Herkes için İngilizce"** (English for everyone). The site is for a general audience. The earlier "Yazılımcılar için İngilizce" (English for software developers) focus is retired; don't assume visitors are technical.
+**Goal: pragmatic English for adults.** The learner speaks Turkish, had English at school (about intermediate) and wants to do well at work, and later to follow films comfortably. The motto stays "Herkes için İngilizce". It is not for children or beginners, and not only for software people.
 
 ## Current state
 
-- One lesson exists: a room that obeys English, teaching six nouns and four prepositions through five phases (meet, move, listen, say, free).
-- Teaching approach: pragmatic. The learner acts, and English describes or causes what happens. No grammar lectures; interface text is short Turkish, taught content is English.
-- Ask before adding lessons or changing the visual direction.
+- One situation is playable: "Disagree politely in a meeting", 12 phrases, about 4 per meeting. The other stops on the roadmap are placeholders.
+- Each phrase is met three ways: **decode** (what do they really mean?), **build** (put the pieces in order) and **reply** (choose a line and live with the consequence).
+- Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
+- The look is a film set: a steady camera, dialogue as subtitles, a "shooting schedule" as roadmap. Colour belongs to the people.
+- Next, in this order unless the owner decides otherwise: more work situations, longer branching scenes, the movie track with recorded audio, a small in-browser model that judges free answers (it would replace the inside of `src/game/judge.ts`).
+- Ask before adding situations or changing the visual direction.
 - Update this file and `README.md` when a decision here changes.
 
 ## Stack
@@ -28,14 +31,25 @@ GitHub Pages serves files and runs no server code.
 ## Layout
 
 ```
-src/lesson/         vocabulary, sentences, tasks and positions (no React)
-assets/blender/     .blend source files (not served)
-public/models/      exported .glb files
+src/content/        static JSON: roadmap.json and situations/<id>.json
+src/game/           content schema, round building, judging, progress (no React)
+src/stores/game.ts  the rules of a meeting; the only link between scene and interface
+src/components/     React interface
+src/scenes/         React Three Fiber scene
 src/pages/          Astro routes
-src/components/     Astro and React UI
-src/scenes/         React Three Fiber scenes and models
-src/stores/         Zustand stores
+assets/blender/     .blend source files and the script that makes them (not served)
+public/models/      exported .glb files
 ```
+
+## Content
+
+- `src/game/schema.ts` defines the shape and `content.test.ts` checks every file. zod runs in tests only; the site imports its types.
+- **A phrase id is permanent.** Saved progress refers to it.
+- Rounds are drawn in random order, so every line must make sense alone, and the phrase must be the clearly best reply to each of its cues.
+- Traps are real mistakes of Turkish speakers. If a competent speaker could defend one, it is not a trap. Say "sounds rude here" when that is the truth, not "wrong".
+- Only one order of `chunks` may be correct, decoys included.
+- English explanations use simple words. Turkish is written, not translated, and uses "sen".
+- Have new content reviewed by a fluent speaker of both languages before it goes live.
 
 ## Commands
 
@@ -43,10 +57,10 @@ src/stores/         Zustand stores
 
 ## Web conventions
 
-- Scene and interface never talk directly: both read and call `src/stores/lesson.ts`. Rules belong there or in `src/lesson/`, with tests.
-- A dragged toy stays exactly under the pointer. Never snap it to a target mid-drag: show a marker and a faint copy there, and move the toy on release.
-- Every toy reacts to being dragged in every phase. Where moving is not the exercise, it springs back.
-- `COLORS` links each word to its object. Models and word tiles must use the same value.
+- Scene and interface never talk directly: both read and call `src/stores/game.ts`. Rules belong there or in `src/game/`, with tests.
+- The game must stay fully playable without the 3D scene and without sound.
+- A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
+- Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration. Call `hydrate()` after mount; the prerendered page has no progress.
 - Default to `.astro` components; use React only where there is interactivity.
 - Mount the R3F `<Canvas>` with `client:only="react"`. WebGL cannot render at build time.
 - React context does not cross Astro islands. Share state between islands through a Zustand store.
@@ -56,7 +70,7 @@ src/stores/         Zustand stores
 
 ## 3D asset workflow
 
-The current models are generated by `assets/blender/build_models.py` with headless Blender. Change the script and rebuild, or a rebuild will overwrite your edits. Sizes must match `SIZE` in `src/lesson/layout.ts`. For models made by hand:
+The current models are generated by `assets/blender/build_meeting.py` with headless Blender. Change the script and rebuild, or a rebuild will overwrite your edits. For models made by hand:
 
 1. Model in Blender through Blender MCP. Inspect the open scene before changing it, and save before destructive operations.
 2. Work in metres, apply rotation and scale, and give objects, materials and animations meaningful names; code refers to them.

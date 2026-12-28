@@ -1,32 +1,36 @@
-/** Per-frame state shared by the pointer code and the meshes. Mutated outside React on purpose. */
 import { Vector3 } from 'three';
-import { placePosition } from '../lesson/layout';
-import type { Anchor, Movable, Noun } from '../lesson/words';
+import { planBeats, type Seat } from './director';
 
-const at = (m: Movable) => new Vector3(...placePosition(m, null));
-
-export const live = {
-  /** Where each movable is drawn right now. */
-  position: { cat: at('cat'), ball: at('ball'), cup: at('cup') } as Record<Movable, Vector3>,
-  /**
-   * Object under the pointer. Often also `held` in the store, but not always: `held` may come from the
-   * keyboard, and where moving is not part of the exercise a toy can only be tugged, and springs back.
-   */
-  dragging: null as Movable | null,
-  tug: false,
-  /** Where on the canvas (CSS px) the centre of the dragged object belongs. */
-  pointer: { x: 0, y: 0, lift: 0 },
-  /** Seconds since the last tap of each noun; Infinity when at rest. */
-  sinceTap: {} as Partial<Record<Noun, number>>,
-  /** Current hop of the furniture, so that whatever stands on it goes along. */
-  furniture: {
-    box: { lift: 0, stretch: 1 },
-    table: { lift: 0, stretch: 1 },
-    chair: { lift: 0, stretch: 1 },
-  } as Record<Anchor, { lift: number; stretch: number }>,
-  /** Where the right answer just landed; consumed by the ripple. */
-  landed: null as Vector3 | null,
+/** What the scene shares between components from frame to frame, outside React. */
+export type Live = {
+  /** Seconds. */
+  now: number;
+  /** Draw at full rate until then; after that people only breathe and blink. */
+  awakeUntil: number;
+  /** Set by anyone whose eyes were moving in the last frame. */
+  blinking: boolean;
+  beats: ReturnType<typeof planBeats>;
+  talking: Seat | 'you' | null;
+  /** The visitor prefers no movement: poses change at once. */
+  still: boolean;
+  heads: Record<Seat, Vector3>;
+  /** Where you are: the camera. */
+  eye: Vector3;
 };
 
-const query = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-export const reducedMotion = () => query?.matches ?? false;
+export const newLive = (): Live => ({
+  now: 0,
+  awakeUntil: 0,
+  blinking: false,
+  beats: [],
+  talking: null,
+  still: false,
+  heads: { left: new Vector3(-0.63, 1.2, -0.92), middle: new Vector3(0, 1.2, -1), right: new Vector3(0.63, 1.2, -0.92) },
+  eye: new Vector3(0, 1.4, 1.6),
+});
+
+export const seconds = () => performance.now() / 1000;
+
+export function wake(live: Live, spell = 2) {
+  live.awakeUntil = Math.max(live.awakeUntil, live.now + spell);
+}

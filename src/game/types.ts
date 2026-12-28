@@ -1,0 +1,103 @@
+/** The contract between engine, interface and 3D scene. All three meet only in src/stores/game.ts. */
+import type { Bilingual, Situation, TrapKind } from './schema';
+
+export type Screen = 'map' | 'briefing' | 'meeting' | 'result';
+
+export type Option = {
+  id: string;
+  text: string;
+  correct: boolean;
+  trap: TrapKind | null;
+  /** Why it works or fails. */
+  why: Bilingual;
+  /** What the other person says back; null where nobody answers. */
+  reaction: Bilingual | null;
+};
+export type Tile = { id: string; text: string };
+
+type Base = {
+  id: string;
+  phraseId: string;
+  /** Cast member talking to you. */
+  speaker: string;
+  /** What they say. */
+  line: Bilingual;
+  /** True when this phrase was missed earlier and has come back. */
+  isReturn: boolean;
+};
+export type Round =
+  /** They use the phrase. What do they really mean? */
+  | (Base & { kind: 'decode'; options: Option[] })
+  /** You know what you want to say (`intent`). Put the pieces in order. */
+  | (Base & { kind: 'build'; intent: Bilingual; tiles: Tile[]; reaction: Bilingual })
+  /** Answer them. Every choice has a consequence. */
+  | (Base & { kind: 'reply'; options: Option[] });
+
+export type Feedback = {
+  correct: boolean;
+  /** What you answered. */
+  answer: string;
+  /** The phrase worth remembering. */
+  phraseId: string;
+  why: Bilingual;
+  reaction: { speaker: string; line: Bilingual } | null;
+};
+
+/** -2 has had enough, 0 neutral, 2 on your side. */
+export type Mood = -2 | -1 | 0 | 1 | 2;
+export type Ending = 'great' | 'okay' | 'bad';
+
+/** `voice` is a cast id, or 'you'. `id` changes even if the text repeats. */
+export type Utterance = { text: string; voice: string; id: number };
+
+export type PhraseProgress = {
+  /** 0 = just missed, 5 = known well. */
+  box: number;
+  seen: number;
+  missed: number;
+  /** When its rest began, in epoch milliseconds: the last miss or climb. */
+  lastSeen: number;
+};
+export type Progress = {
+  version: 1;
+  phrases: Record<string, PhraseProgress>;
+  situations: Record<string, { played: number; best: Ending }>;
+};
+
+export type GameState = {
+  screen: Screen;
+  situation: Situation | null;
+  rounds: Round[];
+  index: number;
+  /** Mood per cast id. */
+  moods: Record<string, Mood>;
+  /** Tile ids placed so far in a build round, in order. */
+  built: string[];
+  /** Set once the round is answered. */
+  feedback: Feedback | null;
+  /** Phrase ids missed in this meeting. */
+  missed: string[];
+  ending: Ending | null;
+  utterance: Utterance | null;
+  progress: Progress;
+
+  /** Load saved progress. Call after the page mounts and when another tab saves; the store never reads storage by itself. */
+  hydrate: () => void;
+  openMap: () => void;
+  openBriefing: (situationId: string) => void;
+  start: () => void;
+  /** Answer a decode or reply round. */
+  choose: (optionId: string) => void;
+  /** Put a tile at `at` (end by default). Also moves a tile that is already placed. */
+  placeTile: (tileId: string, at?: number) => void;
+  removeTile: (tileId: string) => void;
+  /** Answer a build round with the tiles placed so far. */
+  say: () => void;
+  next: () => void;
+  /** Speak the latest line again. */
+  repeat: () => void;
+  exportProgress: () => string;
+  /** False if the text is not valid progress; the saved progress is then untouched. */
+  importProgress: (text: string) => boolean;
+  resetProgress: () => void;
+};

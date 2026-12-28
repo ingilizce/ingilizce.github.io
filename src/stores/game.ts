@@ -1,0 +1,184 @@
+import { create } from 'zustand';
+import { findSituation } from '../game/content';
+import { matches } from '../game/judge';
+import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordMeeting, saveProgress } from '../game/progress';
+import type { Bilingual } from '../game/schema';
+import { planMeeting, scheduleReturn } from '../game/session';
+import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
+
+type BuildRound = Extract<Round, { kind: 'build' }>;
+
+let lastUtterance = 0;
+const speak = (text: string, voice: string): Utterance => ({ text, voice, id: ++lastUtterance });
+
+/** What people say when your sentence makes no sense to them. */
+const PUZZLED: Bilingual[] = [
+  { en: 'Sorry, I don’t follow.', tr: 'Pardon, anlayamadım.' },
+  { en: 'Sorry, what do you mean?', tr: 'Pardon, ne demek istiyorsun?' },
+  { en: 'Hmm, can you say that again?', tr: 'Hmm, bir daha söyler misin?' },
+];
+
+function endingFor(moods: Record<string, Mood>): Ending {
+  const all = Object.values(moods);
+  const sum = all.reduce((total: number, mood) => total + mood, 0);
+  if (sum >= 4 && all.every((mood) => mood >= 0)) return 'great';
+  return sum < 0 ? 'bad' : 'okay';
+}
+
+/** The first thing that went wrong with a sentence built from pieces. */
+function explainBuild(answer: string[], chunks: string[]): Bilingual {
+  const extra = answer.find((text) => !chunks.includes(text));
+  if (extra) return { en: `“${extra}” does not belong in this sentence.`, tr: `“${extra}” bu cümleye uymuyor.` };
+  if (answer.length < chunks.length) return { en: 'Something is missing from this sentence.', tr: 'Bu cümlede eksik var.' };
+  return { en: 'The pieces are right, but the order is not.', tr: 'Parçalar doğru ama sıraları yanlış.' };
+}
+
+export const useGame = create<GameState>((set, get) => {
+  const keep = (progress: Progress) => {
+    saveProgress(progress);
+    set({ progress });
+  };
+
+  /** The round waiting for an answer, if there is one. */
+  const openRound = (): Round | null => {
+    const { screen, rounds, index, feedback } = get();
+    return screen === 'meeting' && !feedback ? rounds[index] : null;
+  };
+  const openBuild = (): BuildRound | null => {
+    const round = openRound();
+    return round?.kind === 'build' ? round : null;
+  };
+
+  const phraseOf = (round: Round) => get().situation!.phrases.find((p) => p.id === round.phraseId)!;
+
+  const answer = (round: Round, result: Omit<Feedback, 'phraseId'>) => {
+    const { situation, rounds, index, moods, missed, progress, utterance } = get();
+    const { correct } = result;
+    const isSpoken = round.kind !== 'decode';
+    const mood = Math.max(-2, Math.min(2, moods[round.speaker] + (correct ? 1 : -1))) as Mood;
+    keep(recordAnswer(progress, round.phraseId, correct, Date.now()));
+    set({
+      feedback: { ...result, phraseId: round.phraseId },
+      missed: correct || missed.includes(round.phraseId) ? missed : [...missed, round.phraseId],
+      rounds: correct ? rounds : scheduleReturn(rounds, index, situation!, Math.random),
+      // In a decode round you only listen: nobody hears your answer.
+      moods: isSpoken ? { ...moods, [round.speaker]: mood } : moods,
+      utterance: isSpoken ? speak(phraseOf(round).text, 'you') : utterance,
+    });
+  };
+
+  return {
+    screen: 'map',
+    situation: null,
+    rounds: [],
+    index: 0,
+    moods: {},
+    built: [],
+    feedback: null,
+    missed: [],
+    ending: null,
+    utterance: null,
+    progress: emptyProgress(),
+
+    hydrate: () => {
+      const progress = loadProgress();
+      if (progress) set({ progress });
+    },
+
+    openMap: () => set({ screen: 'map', utterance: null }),
+
+    openBriefing: (situationId) => {
+      const situation = findSituation(situationId);
+      if (!situation || get().screen === 'meeting') return;
+      set({ screen: 'briefing', situation, utterance: null });
+    },
+
+    start: () => {
+      const { screen, situation, progress } = get();
+      if (!situation || (screen !== 'briefing' && screen !== 'result')) return;
+      const rounds = planMeeting(situation, progress, Date.now(), Math.random);
+      set({
+        screen: 'meeting',
+        rounds,
+        index: 0,
+        moods: Object.fromEntries(situation.cast.map((c) => [c.id, 0 as Mood])),
+        built: [],
+        feedback: null,
+        missed: [],
+        ending: null,
+        utterance: speak(rounds[0].line.en, rounds[0].speaker),
+      });
+    },
+
+    choose: (optionId) => {
+      const round = openRound();
+      if (!round || round.kind === 'build') return;
+      const option = round.options.find((o) => o.id === optionId);
+      if (!option) return;
+      answer(round, {
+        correct: option.correct,
+        answer: option.text,
+        why: option.why,
+        reaction: option.reaction === null ? null : { speaker: round.speaker, line: option.reaction },
+      });
+    },
+
+    placeTile: (tileId, at) => {
+      if (!openBuild()?.tiles.some((t) => t.id === tileId)) return;
+      const others = get().built.filter((id) => id !== tileId);
+      set({ built: others.toSpliced(at ?? others.length, 0, tileId) });
+    },
+
+    removeTile: (tileId) => {
+      if (openBuild()) set({ built: get().built.filter((id) => id !== tileId) });
+    },
+
+    say: () => {
+      const round = openBuild();
+      const { built, index } = get();
+      if (!round || built.length === 0) return;
+      const phrase = phraseOf(round);
+      const pieces = built.map((id) => round.tiles.find((t) => t.id === id)!.text);
+      const text = pieces.join(' ');
+      const correct = matches(text, phrase.text);
+      const trap = phrase.traps.find((t) => matches(text, t.text));
+      answer(round, {
+        correct,
+        answer: text,
+        why: correct ? phrase.use : (trap?.why ?? explainBuild(pieces, phrase.chunks)),
+        reaction: {
+          speaker: round.speaker,
+          line: correct ? round.reaction : (trap?.reaction ?? PUZZLED[index % PUZZLED.length]),
+        },
+      });
+    },
+
+    next: () => {
+      const { screen, situation, rounds, index, moods, feedback, progress } = get();
+      if (screen !== 'meeting' || !feedback) return;
+      const round = rounds[index + 1];
+      if (round) {
+        set({ index: index + 1, built: [], feedback: null, utterance: speak(round.line.en, round.speaker) });
+        return;
+      }
+      const ending = endingFor(moods);
+      keep(recordMeeting(progress, situation!.id, ending));
+      set({ screen: 'result', ending, utterance: null });
+    },
+
+    repeat: () => {
+      const { utterance } = get();
+      if (utterance) set({ utterance: speak(utterance.text, utterance.voice) });
+    },
+
+    exportProgress: () => JSON.stringify(get().progress),
+
+    importProgress: (text) => {
+      const progress = parseProgress(text);
+      if (progress) keep(progress);
+      return progress !== null;
+    },
+
+    resetProgress: () => keep(emptyProgress()),
+  };
+});

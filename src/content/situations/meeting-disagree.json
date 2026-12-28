@@ -1,0 +1,1254 @@
+{
+  "id": "meeting-disagree",
+  "title": { "en": "Disagree politely in a meeting", "tr": "Toplantıda kibarca karşı çık" },
+  "brief": {
+    "en": "Your team is building a new travel app. The launch is planned for May, but Maya wants it sooner and bigger, Helen wants it cheaper, and Victor, who runs the company, wants a decision before lunch.",
+    "tr": "Ekibin yeni bir seyahat uygulaması geliştiriyor. Lansman mayısta ama Maya daha erken ve daha büyük bir lansman istiyor, Helen masrafları kısmak istiyor, şirketin başındaki Victor ise öğleden önce karar çıksın diyor."
+  },
+  "goal": {
+    "en": "Push back on their ideas and keep them on your side. Too hard, and they get angry. Too soft, and they decide without you.",
+    "tr": "Fikirlerine karşı çık ama onları küstürme. Fazla sert olursan kızarlar, fazla yumuşak kalırsan sensiz karar verirler."
+  },
+  "cast": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": { "en": "Head of Marketing", "tr": "Pazarlama Müdürü" },
+      "seat": "left"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "role": { "en": "Managing Director", "tr": "Genel Müdür" },
+      "seat": "middle"
+    },
+    {
+      "id": "helen",
+      "name": "Helen",
+      "role": { "en": "Finance Manager", "tr": "Finans Müdürü" },
+      "seat": "right"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "not-sure-i-agree",
+      "text": "I'm not sure I agree with that.",
+      "tr": "Buna pek katıldığımı söyleyemem.",
+      "tone": "soft",
+      "use": {
+        "en": "A safe first step with anyone. It says 'I disagree' but keeps the conversation open.",
+        "tr": "Herkese söyleyebileceğin güvenli bir başlangıç. 'Katılmıyorum' der ama konuşmanın önünü kesmez."
+      },
+      "chunks": ["I'm not sure", "I agree", "with that."],
+      "decoys": ["I'm agree"],
+      "meaning": {
+        "text": "I disagree, but we can talk about it.",
+        "wrong": [
+          {
+            "text": "I have no opinion about that. You decide.",
+            "why": {
+              "en": "'I'm not sure' looks like 'I don't know', but 'I'm not sure I agree' is a polite way to disagree. The speaker has an opinion.",
+              "tr": "'I'm not sure' 'bilmiyorum' gibi duruyor ama 'I'm not sure I agree' kibarca karşı çıkmanın yolu. Konuşanın bir fikri var."
+            }
+          },
+          {
+            "text": "I didn't understand what you said.",
+            "why": {
+              "en": "This is about opinion, not understanding. If you are lost, say 'Sorry, I didn't follow that.'",
+              "tr": "Konu anlamak değil, aynı fikirde olmak. Anlamadıysan 'Sorry, I didn't follow that' dersin."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Nobody tests for four weeks anymore. One week is enough!",
+            "tr": "Artık kimse dört hafta test yapmıyor. Bir hafta yeter!"
+          },
+          "reaction": {
+            "en": "Okay, so how long do you really need?",
+            "tr": "Peki, gerçekten ne kadar süre lazım?"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "A few small bugs are fine. Users won't even notice.",
+            "tr": "Birkaç ufak hatadan bir şey olmaz. Kullanıcılar fark etmez bile."
+          },
+          "reaction": {
+            "en": "All right. Tell me what I'm missing.",
+            "tr": "Tamam. Neyi atladığımı söyle."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Let's launch now. We can fix any problems later.",
+            "tr": "Hemen çıkalım. Sorun olursa sonra düzeltiriz."
+          },
+          "reaction": { "en": "Go on, then. I'm listening.", "tr": "Anlat o zaman. Dinliyorum." }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I'm not agree with you.",
+          "kind": "grammar",
+          "why": {
+            "en": "'Agree' is a verb, so it doesn't need 'am'. Say 'I don't agree' or, softer, 'I'm not sure I agree'.",
+            "tr": "'Agree' zaten fiil, yanına 'am' gelmez. 'I don't agree' de; daha yumuşağı 'I'm not sure I agree'."
+          },
+          "reaction": {
+            "en": "Not agree? So you're against it?",
+            "tr": "Katılmıyor musun? Yani karşı mısın?"
+          }
+        },
+        {
+          "text": "No, you're wrong about that.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "The grammar is fine, but it sounds rude here. 'You're wrong' hits the person, not the idea.",
+            "tr": "Dil bilgisi doğru ama burada kaba kaçıyor. 'You're wrong' fikri değil, kişiyi hedef alıyor."
+          },
+          "reaction": { "en": "Wow. Good morning to you too.", "tr": "Vay. Sana da günaydın." }
+        },
+        {
+          "text": "I don't join this idea.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "You 'join' a group or a meeting. With an idea, you 'agree': 'I don't agree with that.'",
+            "tr": "'Join' bir gruba ya da toplantıya katılmaktır. Bir fikre katılmıyorsan 'agree with' kullan: 'I don't agree with that.'"
+          },
+          "reaction": {
+            "en": "Join? Is there a group I don't know about?",
+            "tr": "Katılmak mı? Haberim olmayan bir grup mu var?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "see-your-point",
+      "text": "I see your point, but I'm worried about the timing.",
+      "tr": "Ne demek istediğini anlıyorum ama zamanlama beni düşündürüyor.",
+      "tone": "soft",
+      "use": {
+        "en": "Show that you listened, then name one clear worry. You can change 'timing' to 'cost' or 'quality'.",
+        "tr": "Önce dinlediğini göster, sonra tek bir endişeni açıkça söyle. 'Timing' yerine 'cost' ya da 'quality' de diyebilirsin."
+      },
+      "chunks": ["I see", "your point,", "but I'm worried", "about the timing."],
+      "decoys": ["but I'm worry", "from the timing."],
+      "meaning": {
+        "text": "Your reason makes sense, but the date is a problem.",
+        "wrong": [
+          {
+            "text": "I agree with you. I'm just a little nervous today.",
+            "why": {
+              "en": "'I see your point' means 'I understand', not 'I agree'. The real message comes after 'but'.",
+              "tr": "'I see your point' 'anlıyorum' demek, 'katılıyorum' değil. Asıl mesaj 'but'tan sonra geliyor."
+            }
+          },
+          {
+            "text": "I found a mistake in the dates you wrote.",
+            "why": {
+              "en": "'Worried' is about a risk, not a mistake. The speaker thinks this is a bad moment.",
+              "tr": "'Worried' bir hatayı değil, bir riski anlatıyor. Konuşan kişi zamanın uygun olmadığını düşünüyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "The big travel fair is in April. Let's launch there!",
+            "tr": "Büyük turizm fuarı nisanda. Lansmanı orada yapalım!"
+          },
+          "reaction": {
+            "en": "Okay. Which date feels safe to you?",
+            "tr": "Peki. Sence hangi tarih güvenli?"
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Our competitors launch in April. I want us to be first.",
+            "tr": "Rakiplerimiz nisanda çıkıyor. İlk biz olalım istiyorum."
+          },
+          "reaction": { "en": "Go on. What could go wrong?", "tr": "Devam et. Ne ters gidebilir?" }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Launching in April saves us a whole month of costs.",
+            "tr": "Nisanda çıkarsak bir aylık masraftan kurtuluruz."
+          },
+          "reaction": {
+            "en": "Okay. What would a later date cost us?",
+            "tr": "Peki. Daha geç bir tarih bize kaça mal olur?"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I understand you, but the timing is not enough.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Timing' is about the right moment, not how much time you have. Say 'there isn't enough time'.",
+            "tr": "'Timing' doğru an demek, sürenin miktarı değil. 'Zaman yetmiyor' için 'there isn't enough time' de."
+          },
+          "reaction": { "en": "Not enough what, exactly?", "tr": "Yetmeyen ne, tam olarak?" }
+        },
+        {
+          "text": "That makes no sense. We don't have time.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'That makes no sense' sounds rude here, like 'you're talking nonsense'. First show that you understand, then give your worry.",
+            "tr": "'That makes no sense' burada 'saçmalıyorsun' demek gibi, kaba kaçıyor. Önce onu anladığını göster, sonra endişeni söyle."
+          },
+          "reaction": {
+            "en": "It makes perfect sense to me.",
+            "tr": "Bana gayet mantıklı geliyor."
+          }
+        },
+        {
+          "text": "Sorry, sorry, maybe I'm wrong, but April is maybe a little bit early?",
+          "kind": "too-weak",
+          "why": {
+            "en": "Two sorries and two maybes hide your message. You did nothing wrong, so just name the worry.",
+            "tr": "İki 'sorry', iki 'maybe' derken asıl mesajın kayboluyor. Ortada özür dilenecek bir şey yok, endişeni söyle yeter."
+          },
+          "reaction": {
+            "en": "Only maybe? Then April it is.",
+            "tr": "Sadece 'belki' mi? Nisanda çıkıyoruz o zaman."
+          }
+        }
+      ]
+    },
+    {
+      "id": "up-to-a-point",
+      "text": "I agree with that, but only up to a point.",
+      "tr": "Buna katılıyorum ama bir yere kadar.",
+      "tone": "neutral",
+      "use": {
+        "en": "For when part of the idea is good. People will ask 'which part?', so have your answer ready.",
+        "tr": "Fikrin bir kısmı doğruysa kullan. Hemen 'hangi kısmı?' diye sorarlar, cevabın hazır olsun."
+      },
+      "chunks": ["I agree with that,", "but only", "up to", "a point."],
+      "decoys": ["until", "a place."],
+      "meaning": {
+        "text": "Some of that is right, but not all of it.",
+        "wrong": [
+          {
+            "text": "I agree now, but I may change my mind later.",
+            "why": {
+              "en": "'Up to a point' is about how much you agree, not how long.",
+              "tr": "'Up to a point' ne zamana kadar değil, ne kadar katıldığını anlatır."
+            }
+          },
+          {
+            "text": "I agree with your most important point.",
+            "why": {
+              "en": "Here 'a point' is a limit, not an idea. The speaker agrees with one part, but not with the rest.",
+              "tr": "Buradaki 'point' fikir değil, sınır demek. Konuşan bir kısmına katılıyor, gerisine katılmıyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Being fast matters more than being perfect.",
+            "tr": "Hızlı olmak, kusursuz olmaktan daha önemli."
+          },
+          "reaction": {
+            "en": "Fair. So where is your limit?",
+            "tr": "Haklısın. Peki sence sınır nerede?"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Ads are a waste of money. A good app sells itself.",
+            "tr": "Reklam, parayı sokağa atmaktır. İyi uygulama kendini satar."
+          },
+          "reaction": {
+            "en": "Okay, which part don't you believe?",
+            "tr": "Peki, hangi kısmına inanmıyorsun?"
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "People buy a story. They don't care about features!",
+            "tr": "İnsanlar hikâye satın alır. Özellikler kimsenin umurunda değil!"
+          },
+          "reaction": {
+            "en": "Ha, okay. Which features do they care about?",
+            "tr": "Ha, peki. Hangi özellikler umurlarında?"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I'm agree with you until a point.",
+          "kind": "grammar",
+          "why": {
+            "en": "Say 'I agree', without 'am'. And 'until' is for time; for a limit like this, say 'up to a point'.",
+            "tr": "'Am' olmadan 'I agree' de. 'Until' zaman içindir; böyle bir sınır için 'up to a point' denir."
+          },
+          "reaction": {
+            "en": "Until when? Does something change later?",
+            "tr": "Ne zamana kadar? Sonra bir şey mi değişecek?"
+          }
+        },
+        {
+          "text": "That's only half true, and you know it.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'And you know it' sounds rude here. It says the other person is not being honest.",
+            "tr": "'And you know it' burada kaba kaçıyor. Karşındakine 'bile bile yanlış söylüyorsun' demiş oluyorsun."
+          },
+          "reaction": {
+            "en": "Excuse me? Are you calling me a liar?",
+            "tr": "Pardon? Bana yalancı mı diyorsun?"
+          }
+        },
+        {
+          "text": "Yes, yes, you're completely right. I just had a very small comment.",
+          "kind": "too-weak",
+          "why": {
+            "en": "After 'completely right', nobody waits for your comment. Say clearly that you only agree in part.",
+            "tr": "'Completely right' dedikten sonra kimse yorumunu beklemez. Sadece bir kısmına katıldığını açıkça söyle."
+          },
+          "reaction": {
+            "en": "Great, so we all agree. Next topic.",
+            "tr": "Harika, demek hepimiz hemfikiriz. Sıradaki konu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-if-we-started",
+      "text": "What if we started with a small group of users?",
+      "tr": "Önce küçük bir kullanıcı grubuyla başlasak nasıl olur?",
+      "tone": "soft",
+      "use": {
+        "en": "Offer another way instead of only saying no. 'What if we started' sounds like an idea, not an order.",
+        "tr": "Sadece 'hayır' demek yerine başka bir yol öner. 'What if we started' kulağa emir gibi değil, öneri gibi gelir."
+      },
+      "chunks": ["What if", "we started", "with a small group", "of users?"],
+      "decoys": ["we will start", "from users?"],
+      "meaning": {
+        "text": "I don't want to open it to everyone yet. Let's try it with a few people first.",
+        "wrong": [
+          {
+            "text": "We started with a few users, and that was a mistake.",
+            "why": {
+              "en": "'Started' looks like the past, but here, after 'what if', it is an idea for the future.",
+              "tr": "'Started' geçmiş zaman gibi duruyor ama burada, 'what if'ten sonra, geleceğe dair bir öneri."
+            }
+          },
+          {
+            "text": "I think only a few people will want this app.",
+            "why": {
+              "en": "The speaker is talking about the first step, not about how popular the app will be.",
+              "tr": "Konuşan ilk adımdan söz ediyor, uygulamanın ne kadar tutacağından değil."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Let's open the app to the whole world on day one!",
+            "tr": "Uygulamayı ilk günden bütün dünyaya açalım!"
+          },
+          "reaction": {
+            "en": "Ooh, 'invite-only'. I can sell that.",
+            "tr": "Ooo, 'sadece davetle'. Bunu satarım ben."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I want a hundred thousand people on the app in week one.",
+            "tr": "İlk hafta uygulamada yüz bin kişi görmek istiyorum."
+          },
+          "reaction": {
+            "en": "How small? And for how long?",
+            "tr": "Ne kadar küçük? Peki ne kadar süreyle?"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Let's open it to everyone at once. One launch is cheaper than two.",
+            "tr": "Herkese aynı anda açalım. Tek lansman iki lansmandan ucuz."
+          },
+          "reaction": {
+            "en": "Hmm. A small group means cheaper mistakes. I like it.",
+            "tr": "Hmm. Küçük grup, ucuz hata demek. Sevdim bunu."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "What if we will start with a small group?",
+          "kind": "grammar",
+          "why": {
+            "en": "Don't use 'will' in a 'what if' suggestion. Say 'What if we start...' or, softer, 'What if we started...'.",
+            "tr": "'What if' ile öneri yaparken 'will' kullanılmaz. 'What if we start...' ya da daha yumuşağı 'What if we started...' de."
+          },
+          "reaction": {
+            "en": "Sorry, is that a question or the plan?",
+            "tr": "Pardon, bu bir soru mu, yoksa plan bu mu?"
+          }
+        },
+        {
+          "text": "That's impossible. You have to start with a small group.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'You have to' sounds like an order here. 'What if we...?' offers the same idea and lets people say yes.",
+            "tr": "'You have to' burada emir gibi kaçıyor. 'What if we...?' aynı fikri sunar ama karşındakine söz hakkı bırakır."
+          },
+          "reaction": {
+            "en": "I have to? Who decided that?",
+            "tr": "Mecbur muyum? Kim karar verdi buna?"
+          }
+        },
+        {
+          "text": "A small group is also possible, I guess, but never mind.",
+          "kind": "too-weak",
+          "why": {
+            "en": "'Never mind' tells people to forget your idea. If you believe in it, ask 'What if we...?' and stop there.",
+            "tr": "'Never mind' 'boş ver, unut' demek. Fikrine güveniyorsan 'What if we...?' diye sor ve orada bırak."
+          },
+          "reaction": {
+            "en": "Okay, never mind, then. Moving on.",
+            "tr": "Peki, boş verelim o zaman. Devam edelim."
+          }
+        }
+      ]
+    },
+    {
+      "id": "take-another-look",
+      "text": "Could we take another look at the date?",
+      "tr": "Tarihi bir daha gözden geçirebilir miyiz?",
+      "tone": "soft",
+      "use": {
+        "en": "Reopen a decision without saying it was a bad one. It also works with 'the price' or 'the plan'.",
+        "tr": "Verilmiş bir kararı, 'yanlıştı' demeden yeniden gündeme getir. 'The price' ya da 'the plan' ile de kullanabilirsin."
+      },
+      "chunks": ["Could we", "take", "another look", "at the date?"],
+      "decoys": ["make", "to the date?"],
+      "meaning": {
+        "text": "I'm not happy with the date. I'd like to change it.",
+        "wrong": [
+          {
+            "text": "I've forgotten the date. Can you show it to me again?",
+            "why": {
+              "en": "Here 'take another look' means 'think about it again'. The speaker knows the date very well.",
+              "tr": "Burada 'take another look' 'yeniden düşünelim' demek. Konuşan, tarihi gayet iyi biliyor."
+            }
+          },
+          {
+            "text": "The date is fine. Let's quickly check it and move on.",
+            "why": {
+              "en": "When a date is already decided, asking to look again is a gentle way to say 'I don't like it'.",
+              "tr": "Karar verilmişken 'bir daha bakalım' demek, 'bu tarih içime sinmiyor' demenin kibar yoludur."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "So it's decided. We launch in April.",
+            "tr": "O zaman karar verildi. Nisanda çıkıyoruz."
+          },
+          "reaction": {
+            "en": "If you have a good reason, yes.",
+            "tr": "İyi bir sebebin varsa, olur."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I've already told the press we launch on the tenth of April!",
+            "tr": "Basına 10 Nisan'da çıkacağımızı söyledim bile!"
+          },
+          "reaction": {
+            "en": "Ugh. Okay, but I need to know today.",
+            "tr": "Of ya. Tamam ama bugün netleşmesi lazım."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I've put April in the budget, so the date is fixed.",
+            "tr": "Bütçeye nisanı yazdım, yani tarih kesinleşti."
+          },
+          "reaction": {
+            "en": "Budgets can change. Not often, but they can.",
+            "tr": "Bütçe değişebilir. Sık olmaz ama olur."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Could we look to the date again?",
+          "kind": "grammar",
+          "why": {
+            "en": "In English you look 'at' a date, not 'to' it. Say 'Could we look at the date again?'",
+            "tr": "Türkçede 'tarihe' bakarız ama İngilizcede 'look at' denir: 'Could we look at the date again?'"
+          },
+          "reaction": { "en": "Sorry, do what with the date?", "tr": "Pardon, tarihi ne yapalım?" }
+        },
+        {
+          "text": "You must change the date. It's wrong.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'You must' sounds like a boss giving orders. 'Could we...?' asks for the same thing and keeps the peace.",
+            "tr": "'You must' patrondan gelen bir emir gibi. 'Could we...?' ile aynı şeyi kimseyi germeden istersin."
+          },
+          "reaction": {
+            "en": "I must? Since when do you give the orders?",
+            "tr": "Öyle mi? Ne zamandan beri emirleri sen veriyorsun?"
+          }
+        },
+        {
+          "text": "April is a bit early, but OK, no problem. We will do our best.",
+          "kind": "too-weak",
+          "why": {
+            "en": "After 'OK, no problem', nobody remembers 'a bit early'. If the date worries you, ask for a change now.",
+            "tr": "'OK, no problem' dedikten sonra 'a bit early' kimsenin aklında kalmaz. Tarih içine sinmiyorsa değişmesini şimdi iste."
+          },
+          "reaction": { "en": "Perfect. April it is.", "tr": "Harika. Nisanda çıkıyoruz o zaman." }
+        }
+      ]
+    },
+    {
+      "id": "enough-time-for-testing",
+      "text": "That doesn't leave us enough time for testing.",
+      "tr": "O zaman test için yeterince vaktimiz kalmıyor.",
+      "tone": "neutral",
+      "use": {
+        "en": "Push back on a deadline with a fact. You are not refusing; you are showing what the date costs.",
+        "tr": "Sıkışık bir tarihe somut bir gerekçeyle karşı çık. 'Yapmam' demiyorsun, bu tarihin bedelini gösteriyorsun."
+      },
+      "chunks": ["That doesn't", "leave us", "enough time", "for testing."],
+      "decoys": ["remain us", "for to test."],
+      "meaning": {
+        "text": "That's too little time. It's risky.",
+        "wrong": [
+          {
+            "text": "We don't really want to do any testing.",
+            "why": {
+              "en": "It's the opposite. The speaker wants to test, but there are too few days for it.",
+              "tr": "Tam tersi. Konuşan test yapmak istiyor ama gün sayısı buna yetmiyor."
+            }
+          },
+          {
+            "text": "The people who do the testing are too slow.",
+            "why": {
+              "en": "Nobody is blamed here. The problem is the plan, not the people.",
+              "tr": "Burada kimse suçlanmıyor. Sorun insanlarda değil, planda."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Let's bring the launch forward by three weeks.",
+            "tr": "Lansmanı üç hafta öne çekelim."
+          },
+          "reaction": {
+            "en": "How many weeks do you need, then?",
+            "tr": "Kaç haftaya ihtiyacınız var peki?"
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "You finish building on Friday, and we go live on Monday!",
+            "tr": "Siz cuma günü bitirin, pazartesi yayına girelim!"
+          },
+          "reaction": {
+            "en": "Okay, Monday was a bit crazy. When, then?",
+            "tr": "Tamam, pazartesi biraz çılgıncaydı. Ne zaman peki?"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Testing is expensive. Let's cut it to three days.",
+            "tr": "Test pahalı iş. Üç güne indirelim."
+          },
+          "reaction": {
+            "en": "And bugs are expensive too. Fine, I get it.",
+            "tr": "Hatalar da pahalıya patlar tabii. Tamam, anladım."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "The time doesn't stay for the test.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "Time doesn't 'stay' in English. Say 'there's no time left' or 'that doesn't leave us enough time'.",
+            "tr": "'Vakit kalmıyor' İngilizceye 'stay' ile çevrilmez. 'There's no time left' ya da 'that doesn't leave us enough time' de."
+          },
+          "reaction": {
+            "en": "The time doesn't stay? Where does it go?",
+            "tr": "Zaman durmuyor mu? Nereye gidiyor?"
+          }
+        },
+        {
+          "text": "You have no idea how long testing takes.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It may be true, but it sounds rude here. Talk about the calendar, not about what people don't know.",
+            "tr": "Doğru olabilir ama burada kaba kaçıyor. Karşındakinin neyi bilmediğini değil, takvimi konuş."
+          },
+          "reaction": {
+            "en": "Then maybe you should explain it. Nicely.",
+            "tr": "O zaman belki bir anlatırsın. Kibarca."
+          }
+        },
+        {
+          "text": "OK. Maybe we can test after the launch.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You just gave away your testing time. Say how much time you need, and why.",
+            "tr": "Test süreni kendi elinle vermiş oldun. Ne kadar zamana ihtiyacın olduğunu ve nedenini söyle."
+          },
+          "reaction": {
+            "en": "Lovely. Test it after the launch, then.",
+            "tr": "Güzel. Testi lansmandan sonra yaparsınız o zaman."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mind-if-i-push-back",
+      "text": "Do you mind if I push back on that?",
+      "tr": "Buna itiraz etsem olur mu?",
+      "tone": "neutral",
+      "use": {
+        "en": "Common in offices today, and safe with your boss. It tells people kindly that you are about to disagree.",
+        "tr": "Bugün ofislerde sık duyulur, patronuna da rahatça söyleyebilirsin. Karşı çıkacağını kibarca haber verir."
+      },
+      "chunks": ["Do you mind", "if I", "push back", "on that?"],
+      "decoys": ["to push back", "to that?"],
+      "meaning": {
+        "text": "I disagree, and I'd like to tell you why.",
+        "wrong": [
+          {
+            "text": "I'd like to move that to a later date.",
+            "why": {
+              "en": "To 'push a date back' is to make it later. To 'push back on' an idea is to disagree with it.",
+              "tr": "'Push a date back' bir tarihi ertelemektir. 'Push back on' ise bir fikre itiraz etmektir."
+            }
+          },
+          {
+            "text": "I don't know if I'm allowed to speak here.",
+            "why": {
+              "en": "It looks like asking for permission, but it is just good manners. The speaker is sure and ready to disagree.",
+              "tr": "İzin istiyor gibi duruyor ama bu sadece nezaket. Konuşan kendinden emin ve itiraz etmeye hazır."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "The app is good enough. I see no reason to wait.",
+            "tr": "Uygulama yeterince iyi. Beklemek için bir sebep göremiyorum."
+          },
+          "reaction": {
+            "en": "Not at all. That's why you're here.",
+            "tr": "Tabii olur. Zaten bunun için buradasın."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Nobody reads help pages. Let's cut them and save money.",
+            "tr": "Yardım sayfalarını kimse okumuyor. Çıkaralım, tasarruf ederiz."
+          },
+          "reaction": { "en": "Go ahead. Change my mind.", "tr": "Buyur. İkna et beni." }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Let's hide the price until people sign up!",
+            "tr": "Fiyatı, insanlar üye olana kadar gizleyelim!"
+          },
+          "reaction": {
+            "en": "Okay, okay. Tell me why not.",
+            "tr": "Peki, peki. Neden olmazmış, anlat."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "With all due respect, you are wrong about this.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'With all due respect' often sounds cold, like a warning. With 'you are wrong' after it, it sounds rude here.",
+            "tr": "'With all due respect' çoğu zaman soğuk kaçar, birazdan sert bir laf geleceğini belli eder. Arkasından 'you are wrong' gelince burada iyice kaba oluyor."
+          },
+          "reaction": {
+            "en": "That didn't sound very respectful.",
+            "tr": "Bu pek de saygılı olmadı."
+          }
+        },
+        {
+          "text": "Can I object you on this?",
+          "kind": "grammar",
+          "why": {
+            "en": "'Object' needs 'to', and you object to the idea, not the person: 'object to that'. It is also quite formal; 'push back on that' is more usual.",
+            "tr": "'Object' fiili 'to' ile kullanılır ve kişiye değil, fikre itiraz edersin: 'object to that'. Ayrıca epey resmî; 'push back on that' daha yaygın."
+          },
+          "reaction": { "en": "Object me? Are we in court?", "tr": "İtiraz mı? Mahkemede miyiz?" }
+        },
+        {
+          "text": "I'm so sorry, I know I shouldn't speak, but can I say one small thing?",
+          "kind": "too-weak",
+          "why": {
+            "en": "You make your idea sound unimportant before anyone hears it. You are in this meeting to speak.",
+            "tr": "Fikrini daha söylemeden önemsiz gösteriyorsun. Bu toplantıda konuşmak için varsın."
+          },
+          "reaction": {
+            "en": "Can it wait? We're short on time.",
+            "tr": "Sonraya kalsa olur mu? Vaktimiz dar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rather-not-commit",
+      "text": "I'd rather not commit to that just yet.",
+      "tr": "Şimdiden bunun sözünü vermek istemem.",
+      "tone": "neutral",
+      "use": {
+        "en": "Buy time when someone wants a quick yes. It helps to add when you will know more.",
+        "tr": "Senden hemen 'evet' bekliyorlarsa zaman kazan. Ne zaman netleşeceğini de eklersen daha iyi olur."
+      },
+      "chunks": ["I'd", "rather not", "commit to", "that just yet."],
+      "decoys": ["rather don't", "to commit to"],
+      "meaning": {
+        "text": "I can't promise that now. Maybe later.",
+        "wrong": [
+          {
+            "text": "I don't like this idea, so the answer is no.",
+            "why": {
+              "en": "'Just yet' keeps the door open. It means 'not now', not 'never'.",
+              "tr": "'Just yet' kapıyı açık bırakır. 'Asla' değil, 'şimdilik değil' demek."
+            }
+          },
+          {
+            "text": "Yes, I'll do it, but I'll start a little later.",
+            "why": {
+              "en": "There is no yes here. The speaker is waiting to decide, not waiting to start.",
+              "tr": "Ortada bir 'evet' yok. Konuşan işe başlamayı değil, karar vermeyi erteliyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Can you promise me the app will be ready in April?",
+            "tr": "Uygulamanın nisanda hazır olacağına söz verebilir misin?"
+          },
+          "reaction": {
+            "en": "Honest answer. When will you know?",
+            "tr": "Dürüst bir cevap. Ne zaman belli olur?"
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Can I tell the press you'll add ten new features?",
+            "tr": "Basına on yeni özellik ekleyeceğinizi söyleyebilir miyim?"
+          },
+          "reaction": {
+            "en": "Okay, I'll keep the press waiting a bit.",
+            "tr": "Tamam, basını biraz bekletirim."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Can you do this launch with half the budget?",
+            "tr": "Bu lansmanı bütçenin yarısıyla yapabilir misin?"
+          },
+          "reaction": {
+            "en": "Fair enough. Send me your numbers first.",
+            "tr": "Haklısın. Önce bana rakamlarını gönder."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I can't give a word about this now.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Give a word' doesn't mean 'promise'. ('I give you my word' does, but it is very strong.) Say 'I can't promise that now'.",
+            "tr": "'Söz vermek' İngilizcede 'give a word' değildir. ('I give you my word' vardır ama 'şerefim üzerine söz' gibi ağırdır.) 'I can't promise that now' de."
+          },
+          "reaction": {
+            "en": "A word? I was hoping for a whole sentence.",
+            "tr": "Bir kelime mi? Ben koca bir cümle bekliyordum."
+          }
+        },
+        {
+          "text": "How should I know? Don't ask me that now.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'How should I know?' sounds rude here, as if the question were stupid. Say calmly that it is too early to promise.",
+            "tr": "'How should I know?' burada 'ne bileyim ben!' diye terslemek gibi, kaba kaçıyor. Söz vermek için erken olduğunu sakince söyle."
+          },
+          "reaction": {
+            "en": "I'm asking because it's your team.",
+            "tr": "Senin ekibin olduğu için soruyorum."
+          }
+        },
+        {
+          "text": "Yes, yes, hopefully. We will try, no problem.",
+          "kind": "too-weak",
+          "why": {
+            "en": "People hear 'yes' and 'no problem', not 'hopefully'. If you can't promise it, say so now.",
+            "tr": "Karşındaki 'hopefully'yi değil, 'yes' ile 'no problem'i duyar. Söz veremiyorsan bunu şimdi söyle."
+          },
+          "reaction": {
+            "en": "Great, I'll write that down as a yes.",
+            "tr": "Harika, bunu 'evet' diye not ediyorum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "thought-about-what-could-go-wrong",
+      "text": "Have we thought about what could go wrong?",
+      "tr": "Neler ters gidebilir, hiç düşündük mü?",
+      "tone": "soft",
+      "use": {
+        "en": "Point to a risk that nobody mentions. 'We' shares the problem, so nobody feels blamed.",
+        "tr": "Kimsenin dile getirmediği bir riske dikkat çek. 'We' dediğin için kimse suçlanmış hissetmez."
+      },
+      "chunks": ["Have we", "thought about", "what could", "go wrong?"],
+      "decoys": ["to go wrong?", "think about"],
+      "meaning": {
+        "text": "I see a risk here, and nobody is talking about it.",
+        "wrong": [
+          {
+            "text": "I missed the last meeting. Did you discuss this?",
+            "why": {
+              "en": "It looks like a simple yes/no question, but it is a gentle warning.",
+              "tr": "Basit bir evet-hayır sorusu gibi duruyor ama aslında nazik bir uyarı."
+            }
+          },
+          {
+            "text": "This plan is bad, and I'm sure it will fail.",
+            "why": {
+              "en": "'Could' means it is possible, not certain. The speaker wants to prepare, not to stop everything.",
+              "tr": "'Could' kesinlik değil, olasılık anlatır. Konuşan her şeyi durdurmak değil, hazırlıklı olmak istiyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Let's go live during the football final. Millions will see us!",
+            "tr": "Futbol finali sırasında yayına girelim. Bizi milyonlar görür!"
+          },
+          "reaction": {
+            "en": "Oh. Like the app crashing on live TV. Right.",
+            "tr": "Hmm. Mesela uygulama canlı yayında çökebilir. Doğru."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Let's cancel the backup servers. We've never needed them.",
+            "tr": "Yedek sunucuları iptal edelim. Şimdiye kadar hiç lazım olmadı."
+          },
+          "reaction": {
+            "en": "Hmm. 'Never needed' isn't really a plan, is it?",
+            "tr": "Hmm. 'Hiç lazım olmadı' demek plan sayılmaz, değil mi?"
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Let's switch off the old app on launch day. Clean and simple.",
+            "tr": "Lansman günü eski uygulamayı kapatalım. Net ve basit."
+          },
+          "reaction": {
+            "en": "Good question. Make me a list.",
+            "tr": "Güzel soru. Bana bir liste çıkar."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Did we thought about the wrong things?",
+          "kind": "grammar",
+          "why": {
+            "en": "After 'did', use 'think', not 'thought'. And 'the wrong things' are bad choices, not risks. For risks, say 'what could go wrong'.",
+            "tr": "'Did'den sonra 'thought' değil 'think' gelir. Ayrıca 'the wrong things' 'yanlış şeyler' demek. Riskleri kastediyorsan 'what could go wrong' de."
+          },
+          "reaction": {
+            "en": "The wrong things? You mean my ideas?",
+            "tr": "Yanlış şeyler mi? Benim fikirlerimi mi kastediyorsun?"
+          }
+        },
+        {
+          "text": "You didn't think about this at all, did you?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'You didn't think' blames one person. With 'Have we...?' it becomes everybody's problem to solve.",
+            "tr": "'You didn't think' tek bir kişiyi suçluyor. 'Have we...?' deyince konu hepinizin meselesi oluyor."
+          },
+          "reaction": {
+            "en": "I did, actually. For three weeks.",
+            "tr": "Düşündüm aslında. Hem de üç hafta."
+          }
+        },
+        {
+          "text": "If a problem comes out, what will we do?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "Problems 'come up' in English. 'Come out' is for things like films, books and secrets.",
+            "tr": "'Sorun çıkmak' İngilizcede 'come up' ile söylenir. 'Come out' film, kitap ya da sırların ortaya çıkması içindir."
+          },
+          "reaction": { "en": "Comes out? Out of where?", "tr": "Çıkarsa mı? Nereden çıkarsa?" }
+        }
+      ]
+    },
+    {
+      "id": "i-hear-you-but",
+      "text": "I hear you, but I still think we should wait.",
+      "tr": "Seni anlıyorum ama bence yine de beklemeliyiz.",
+      "tone": "firm",
+      "use": {
+        "en": "Hold your position when people push. Say it once, calmly, and don't add new excuses.",
+        "tr": "Üstüne geldiklerinde geri adım atma. Bir kere, sakince söyle; yeni bahaneler ekleme."
+      },
+      "chunks": ["I hear you,", "but I still think", "we should", "wait."],
+      "decoys": ["I listen you,", "we should to"],
+      "meaning": {
+        "text": "I understand, but I haven't changed my mind.",
+        "wrong": [
+          {
+            "text": "You are starting to change my mind.",
+            "why": {
+              "en": "'I hear you' is only 'I understand'. The word 'still' shows that the opinion is the same as before.",
+              "tr": "'I hear you' yalnızca 'anlıyorum' demek. 'Still' ise fikrinin hâlâ aynı olduğunu gösteriyor."
+            }
+          },
+          {
+            "text": "I can hear you, so please wait until I finish.",
+            "why": {
+              "en": "This is not about sound or about who speaks first. The speaker wants the launch to wait.",
+              "tr": "Konu ses ya da konuşma sırası değil. Konuşan, lansmanın beklemesini istiyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "If we launch later, people will forget about us!",
+            "tr": "Lansmanı geciktirirsek insanlar bizi unutur!"
+          },
+          "reaction": {
+            "en": "You're not going to move on this, are you?",
+            "tr": "Bu konuda geri adım atmayacaksın, değil mi?"
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I know you want more time, but the market won't wait.",
+            "tr": "Daha fazla zaman istediğini biliyorum ama piyasa beklemez."
+          },
+          "reaction": {
+            "en": "All right. You clearly mean it.",
+            "tr": "Peki. Ciddi olduğun belli."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Every extra week before launch costs us eight thousand euros.",
+            "tr": "Lansmandan önceki her ek hafta bize sekiz bin avroya patlıyor."
+          },
+          "reaction": {
+            "en": "Then I'll find the money. Somehow.",
+            "tr": "O zaman parayı bulurum. Bir şekilde."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I listen you, but we must to wait.",
+          "kind": "grammar",
+          "why": {
+            "en": "'Listen' needs 'to', but 'must' doesn't: 'listen to you', 'we must wait'. For 'I understand you', say 'I hear you'.",
+            "tr": "'Listen'dan sonra 'to' gelir, 'must'tan sonra gelmez: 'listen to you', 'we must wait'. 'Seni anlıyorum' için 'I hear you' de."
+          },
+          "reaction": { "en": "Sorry, who must do what?", "tr": "Pardon, kim ne yapacak?" }
+        },
+        {
+          "text": "I already told you. We are not ready.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, like a tired parent talking to a child. Show that you understand, then repeat your opinion calmly.",
+            "tr": "Burada kaba kaçıyor; yorgun bir anne babanın çocuğuna çıkışması gibi. Önce anladığını göster, sonra fikrini sakince tekrarla."
+          },
+          "reaction": {
+            "en": "Don't talk to me like that, please.",
+            "tr": "Benimle böyle konuşma lütfen."
+          }
+        },
+        {
+          "text": "OK, you know better than me. As you wish.",
+          "kind": "too-weak",
+          "why": {
+            "en": "'Siz daha iyi bilirsiniz' is polite in Turkish. Here it means you have given up.",
+            "tr": "'Siz daha iyi bilirsiniz' Türkçede nezaket sayılır. Burada ise pes ettiğin anlamına gelir."
+          },
+          "reaction": {
+            "en": "Good. Then we don't wait. Next topic.",
+            "tr": "Güzel. O zaman beklemiyoruz. Sıradaki konu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "afraid-that-wont-work",
+      "text": "I'm afraid that won't work for my team.",
+      "tr": "Maalesef bu benim ekibim için mümkün değil.",
+      "tone": "firm",
+      "use": {
+        "en": "A clear no that still sounds kind. Give a short reason or another option right after it.",
+        "tr": "Net ama kırıcı olmayan bir 'hayır'. Hemen ardından kısa bir sebep ya da başka bir seçenek sun."
+      },
+      "chunks": ["I'm afraid that", "won't work", "for my team."],
+      "decoys": ["won't works", "to my team."],
+      "meaning": {
+        "text": "No. We can't do that.",
+        "wrong": [
+          {
+            "text": "I'm scared of how my team will react.",
+            "why": {
+              "en": "Nobody is scared. Here 'I'm afraid' means 'I'm sorry, but...'.",
+              "tr": "Korkan kimse yok. Burada 'I'm afraid' 'maalesef' demek."
+            }
+          },
+          {
+            "text": "It will be hard, but we'll find a way.",
+            "why": {
+              "en": "The words are soft, but the answer is no. Don't wait for this team to do it.",
+              "tr": "Sözler yumuşak ama cevap 'hayır'. Bu ekibin o işi yapmasını bekleme."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I'd like your team to work every weekend until launch.",
+            "tr": "Lansmana kadar ekibinin her hafta sonu çalışmasını istiyorum."
+          },
+          "reaction": {
+            "en": "Understood. What would work, then?",
+            "tr": "Anlaşıldı. Peki size ne uyar?"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Your developers could answer the support calls too. It's cheaper.",
+            "tr": "Destek telefonlarına da senin yazılımcılar bakabilir. Daha ucuz olur."
+          },
+          "reaction": {
+            "en": "It was worth a try. I'll find another way.",
+            "tr": "Denemeye değerdi. Başka bir yol bulurum."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I'm taking two of your developers for my launch video!",
+            "tr": "Lansman videom için yazılımcılarından ikisini alıyorum!"
+          },
+          "reaction": {
+            "en": "Fine, I'll hire actors. They smile more anyway.",
+            "tr": "İyi, oyuncu tutarım. Hem onlar daha çok gülümser."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "It doesn't fit to my team.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Bize uymaz' is not 'fit to' in English. 'Fit' is mostly about size, and it takes no 'to' here. Say 'that won't work for us'.",
+            "tr": "'Bize uymaz' İngilizceye 'fit to' diye çevrilmez. 'Fit' daha çok beden ve ölçü için kullanılır, burada 'to' da almaz. 'That won't work for us' de."
+          },
+          "reaction": { "en": "Fit? Like a T-shirt?", "tr": "Uymuyor mu? Tişört gibi mi?" }
+        },
+        {
+          "text": "No way. That's not our problem.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'Not our problem' sounds rude here, as if you don't care about the others. Say no to the request, but stay on their side.",
+            "tr": "'Not our problem' burada kaba kaçıyor, ötekiler umurunda değilmiş gibi. İsteğe hayır de ama onların yanında olduğunu hissettir."
+          },
+          "reaction": {
+            "en": "It's everyone's problem. We're one company.",
+            "tr": "Bu hepimizin sorunu. Aynı şirketteyiz."
+          }
+        },
+        {
+          "text": "Hmm, it's a little bit difficult, but OK, don't worry.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You wanted to say no, but 'OK, don't worry' is a yes. Your team will pay for it.",
+            "tr": "'Hayır' demek istiyordun ama 'OK, don't worry' 'evet' demek. Faturası ekibine çıkar."
+          },
+          "reaction": {
+            "en": "Perfect, thank you! That's settled, then.",
+            "tr": "Harika, sağ ol! Bu iş tamam o zaman."
+          }
+        }
+      ]
+    },
+    {
+      "id": "differently-but-your-call",
+      "text": "I'd do it differently, but it's your call.",
+      "tr": "Ben olsam farklı yapardım ama karar senin.",
+      "tone": "neutral",
+      "use": {
+        "en": "For when the other person has the last word. You give your honest opinion once, then let them decide.",
+        "tr": "Son söz karşındakindeyse kullan. Fikrini bir kez dürüstçe söyler, kararı ona bırakırsın."
+      },
+      "chunks": ["I'd do it", "differently,", "but it's", "your call."],
+      "decoys": ["depend on you.", "your choose."],
+      "meaning": {
+        "text": "I don't agree, but you decide, and I accept that.",
+        "wrong": [
+          {
+            "text": "I don't care. Do what you like.",
+            "why": {
+              "en": "The first half shows that the speaker does care. Someone with no opinion says 'I don't mind'.",
+              "tr": "Cümlenin ilk yarısı, konuşanın bunu önemsediğini gösteriyor. Fikri olmayan biri 'I don't mind' derdi."
+            }
+          },
+          {
+            "text": "You should call someone and ask how to do it.",
+            "why": {
+              "en": "'Your call' means 'your decision'. It has nothing to do with the phone.",
+              "tr": "'Your call' 'karar senin' demek. Telefonla ilgisi yok."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I've decided. There will be no free version at launch.",
+            "tr": "Kararımı verdim. Lansmanda ücretsiz sürüm olmayacak."
+          },
+          "reaction": {
+            "en": "It is. But I'm glad you told me.",
+            "tr": "Öyle. Ama söylediğine sevindim."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I'm making the whole launch page bright orange. I love it!",
+            "tr": "Lansman sayfasını baştan aşağı parlak turuncu yapıyorum. Bayıldım!"
+          },
+          "reaction": {
+            "en": "Ha! Thanks for being honest. Orange stays.",
+            "tr": "Ha! Dürüstlüğün için sağ ol. Turuncu kalıyor."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I've cut the launch party down to pizza and water.",
+            "tr": "Lansman partisini pizza ve suya indirdim."
+          },
+          "reaction": {
+            "en": "It is. But you can choose the pizza.",
+            "tr": "Öyle. Ama pizzayı sen seçebilirsin."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I don't like it, but it's depend on you.",
+          "kind": "grammar",
+          "why": {
+            "en": "'Depend' is a verb: 'it depends', never 'it's depend'. When someone else decides, say 'it's up to you' or 'it's your call'.",
+            "tr": "'Depend' fiildir: 'it depends' denir, 'it's depend' denmez. 'Sana kalmış' için 'it's up to you' ya da 'it's your call' de."
+          },
+          "reaction": { "en": "Depend on me? For what?", "tr": "Bana mı bağlı? Hangi konuda?" }
+        },
+        {
+          "text": "Do whatever you want. You'll see.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "'You'll see' sounds like a threat here, as if you hope it fails. Give your opinion, then really let go.",
+            "tr": "'You'll see' burada 'görürsün sen' der gibi, tehdit havası veriyor. Fikrini söyle, sonra gerçekten ona bırak."
+          },
+          "reaction": { "en": "Is that a threat?", "tr": "Bu bir tehdit mi?" }
+        },
+        {
+          "text": "You know it, but I would do another thing.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Sen bilirsin' is not 'you know it' in English. Say 'it's up to you' or 'it's your call'.",
+            "tr": "'Sen bilirsin' İngilizceye 'you know it' diye çevrilmez. 'It's up to you' ya da 'it's your call' de."
+          },
+          "reaction": { "en": "I know what?", "tr": "Neyi biliyorum?" }
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "great": {
+      "en": "The launch stays in May, and nobody is angry. On the way out, Victor asks you to join the next big meeting too.",
+      "tr": "Lansman mayısta kalıyor, üstelik kimse kırgın değil. Çıkarken Victor seni bir sonraki önemli toplantıya da çağırıyor."
+    },
+    "okay": {
+      "en": "The launch moves two weeks earlier, not a whole month. They listened to you, but not every time.",
+      "tr": "Lansman bir ay değil, iki hafta öne çekildi. Seni dinlediler ama her seferinde değil."
+    },
+    "bad": {
+      "en": "The launch moves to April, and the room goes quiet when you speak. Tomorrow you can try again.",
+      "tr": "Lansman nisana çekildi, sen konuşunca da odaya bir sessizlik çöküyor. Neyse ki yarın yeniden deneyebilirsin."
+    }
+  }
+}

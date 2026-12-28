@@ -1,0 +1,26 @@
+import { useEffect, useRef } from 'react';
+import { useGame } from '../stores/game';
+import { Flip, T } from './text';
+
+export default function Briefing() {
+  const { brief, goal } = useGame((s) => s.situation!);
+  const start = useGame((s) => s.start);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => button.current?.focus({ preventScroll: true }), []);
+  return (
+    <div className="briefing">
+      <Flip text={brief} />
+      <div className="goal">
+        <h2>
+          <T en="Your part" tr="Senin rolün" />
+        </h2>
+        <Flip text={goal} />
+      </div>
+      <div className="actions">
+        <button ref={button} type="button" className="primary" onClick={start}>
+          <T en="Start the meeting" tr="Toplantıyı başlat" />
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,71 @@
+{
+  "tracks": [
+    {
+      "id": "work",
+      "title": { "en": "At work", "tr": "İş hayatı" },
+      "stops": [
+        {
+          "id": "meeting-disagree",
+          "title": { "en": "Disagree politely in a meeting", "tr": "Toplantıda kibarca karşı çık" },
+          "situation": "meeting-disagree"
+        },
+        {
+          "id": "small-talk",
+          "title": { "en": "Make small talk", "tr": "Ayaküstü sohbet et" },
+          "situation": null
+        },
+        {
+          "id": "ask-for-help",
+          "title": { "en": "Ask for help", "tr": "Yardım iste" },
+          "situation": null
+        },
+        {
+          "id": "write-emails",
+          "title": { "en": "Write emails people answer", "tr": "Cevap alan e-postalar yaz" },
+          "situation": null
+        },
+        {
+          "id": "give-bad-news",
+          "title": { "en": "Give bad news", "tr": "Kötü haber ver" },
+          "situation": null
+        },
+        {
+          "id": "negotiate",
+          "title": { "en": "Negotiate a better deal", "tr": "Daha iyi bir anlaşma için pazarlık et" },
+          "situation": null
+        },
+        {
+          "id": "job-interview",
+          "title": { "en": "Do well in a job interview", "tr": "İş görüşmesinde kendini göster" },
+          "situation": null
+        }
+      ]
+    },
+    {
+      "id": "movies",
+      "title": { "en": "Watching films", "tr": "Film izlerken" },
+      "stops": [
+        {
+          "id": "fast-speech",
+          "title": { "en": "Catch fast speech", "tr": "Hızlı konuşmaları yakala" },
+          "situation": null
+        },
+        {
+          "id": "sarcasm",
+          "title": { "en": "Notice when people don't mean it", "tr": "Kinayeyi fark et" },
+          "situation": null
+        },
+        {
+          "id": "arguments",
+          "title": { "en": "Follow a heated argument", "tr": "Hararetli bir tartışmayı takip et" },
+          "situation": null
+        },
+        {
+          "id": "slang",
+          "title": { "en": "Understand everyday slang", "tr": "Günlük argoyu anla" },
+          "situation": null
+        }
+      ]
+    }
+  ]
+}

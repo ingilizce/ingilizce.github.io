@@ -1,0 +1,130 @@
+import { useEffect, useLayoutEffect } from 'react';
+import { useGame } from '../stores/game';
+import Briefing from './Briefing';
+import Cast from './Cast';
+import Icon from './Icon';
+import Map from './Map';
+import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
+import Result, { HEADLINE } from './Result';
+import Stage from './Stage';
+import { T, Turkish } from './text';
+import { useSaved } from './useSaved';
+import { useSpeech } from './useSpeech';
+
+/** The browser's Back button leaves the meeting, not the site. */
+function useBackButton(isAway: boolean) {
+  const openMap = useGame((s) => s.openMap);
+  useEffect(() => {
+    if (isAway && !history.state?.isAway) history.pushState({ isAway: true }, '');
+    if (!isAway && history.state?.isAway) history.back();
+  }, [isAway]);
+  useEffect(() => {
+    window.addEventListener('popstate', openMap);
+    return () => window.removeEventListener('popstate', openMap);
+  }, [openMap]);
+}
+
+export default function Game() {
+  const screen = useGame((s) => s.screen);
+  const situation = useGame((s) => s.situation);
+  const round = useGame((s) => (s.screen === 'meeting' ? s.rounds[s.index] : undefined));
+  const index = useGame((s) => s.index);
+  const count = useGame((s) => s.rounds.length);
+  const ending = useGame((s) => s.ending);
+  const { hydrate, openMap, repeat } = useGame.getState();
+  const speech = useSpeech();
+  const [turkish, setTurkish] = useSaved('ingilizce.turkish');
+
+  useEffect(() => {
+    hydrate();
+    // Another tab has saved: carry on from there, or the next answer here would undo it.
+    window.addEventListener('storage', hydrate);
+    return () => window.removeEventListener('storage', hydrate);
+  }, [hydrate]);
+  useBackButton(screen !== 'map');
+  // A new shot starts at the top. (scrollTo returns a promise in new browsers, so no short arrow here.)
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [screen, round?.id]);
+
+  const isMap = screen === 'map' || !situation;
+  const shot = round?.id ?? screen;
+
+  return (
+    <Turkish value={turkish}>
+      <div className={isMap ? 'page' : 'page page--set'}>
+        <header className="bar">
+          {isMap ? (
+            <p className="brand" lang="tr">
+              Herkes için İngilizce
+            </p>
+          ) : (
+            <button type="button" className="tool" onClick={openMap}>
+              <Icon name="back" />
+              {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Schedule" tr="Program" />}
+            </button>
+          )}
+          {round && (
+            <div className="rounds">
+              <span className="sr-only">
+                Round {index + 1} of {count}
+              </span>
+              {Array.from({ length: count }, (_, i) => (
+                <span key={i} className="tick" data-state={i < index ? 'done' : i === index ? 'now' : undefined} />
+              ))}
+            </div>
+          )}
+          <div className="tools">
+            <button type="button" className="tool" aria-pressed={turkish} onClick={() => setTurkish(!turkish)}>
+              <span lang="tr">Türkçe</span>
+            </button>
+            {speech.available && (
+              <button
+                type="button"
+                className="tool"
+                aria-label="Sound"
+                aria-pressed={!speech.muted}
+                onClick={() => speech.setMuted(!speech.muted)}
+              >
+                <Icon name={speech.muted ? 'muted' : 'sound'} />
+              </button>
+            )}
+          </div>
+        </header>
+
+        {isMap ? (
+          <Map />
+        ) : (
+          <main className="set">
+            <Stage>
+              {/* Rounds change like shots: the frame opens from black. */}
+              <div key={shot} className="cut" aria-hidden="true" />
+              {round ? (
+                <>
+                  {speech.available && !speech.muted && (
+                    <button type="button" className="replay" aria-label="Play the line again" onClick={repeat}>
+                      <Icon name="repeat" />
+                    </button>
+                  )}
+                  <Goal />
+                  <Subtitles key={shot} round={round} />
+                </>
+              ) : (
+                <h1 className="subtitles subtitles--title">
+                  <span className="line">
+                    <T {...(screen === 'result' && ending ? HEADLINE[ending] : situation.title)} />
+                  </span>
+                </h1>
+              )}
+            </Stage>
+            <Cast show={screen === 'briefing' ? 'role' : 'mood'} />
+            <div key={shot} className="panel">
+              {round ? <Meeting round={round} /> : screen === 'briefing' ? <Briefing /> : <Result />}
+            </div>
+            <Announcer />
+          </main>
+        )}
+      </div>
+    </Turkish>
+  );
+}
