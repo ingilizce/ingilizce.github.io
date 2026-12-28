@@ -1,11 +1,11 @@
 /** Tap and drag, resolved in screen space so that small toys stay easy to grab on a phone. */
 import { useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
-import { Box3, Plane, Raycaster, Vector2, Vector3 } from 'three';
+import { Box3, Vector3 } from 'three';
 import { ANCHOR_POSITION, SIZE } from '../lesson/layout';
 import { ANCHORS, MOVABLES, type Movable, type Noun } from '../lesson/words';
 import { isTaskDone, useLesson } from '../stores/lesson';
-import { nearestSpot, pixelsPerMetre, toScreen } from './framing';
+import { nearestSpot, pixelsPerMetre, rayThrough, toScreen } from './framing';
 import { live } from './live';
 
 type Press = {
@@ -14,6 +14,9 @@ type Press = {
   y: number;
   noun: Noun | null;
   grab: Movable | null;
+  /** From the pointer to the centre of the grabbed object, so that it does not jump into the hand. */
+  dx: number;
+  dy: number;
   moved: boolean;
 };
 
@@ -22,11 +25,11 @@ const HITBOX = ANCHORS.map((noun) => {
   const [w, h, d] = SIZE[noun];
   return { noun, box: new Box3(new Vector3(x - w / 2, y, z - d / 2), new Vector3(x + w / 2, y + h, z + d / 2)) };
 });
-const FLOOR = new Plane(new Vector3(0, 1, 0), 0);
-/** A held object travels on a plane facing the camera, in front of all furniture. */
-const FRONT = new Vector3(0, 0.3, 1.32);
+/** A fingertip hides what it touches: hold the toy this many px above it. */
+const FINGER = 30;
 
-const canDrag = () => {
+/** Whether dragging moves things for good. Otherwise a toy can be tugged, but springs back. */
+const canMove = () => {
   const s = useLesson.getState();
   return s.phase !== 'meet' && s.phase !== 'say' && !isTaskDone(s);
 };
@@ -38,19 +41,16 @@ export function usePointer() {
 
   useEffect(() => {
     let press: Press | null = null;
-    const raycaster = new Raycaster();
-    const ndc = new Vector2();
     const point = new Vector3();
-    const front = new Plane();
 
     const local = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     };
-    const aim = (x: number, y: number) => {
+    const centreOf = (m: Movable) => {
       const { camera, size } = get();
-      raycaster.setFromCamera(ndc.set((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
-      return raycaster.ray;
+      point.copy(live.position[m]).y += SIZE[m][1] / 2;
+      return toScreen(point, camera, size);
     };
 
     /** Closest movable whose outline, widened by `slack` px (at least `min` px in all), contains the point. */
@@ -59,8 +59,7 @@ export function usePointer() {
       let best: Movable | null = null;
       let bestDistance = Infinity;
       for (const m of MOVABLES) {
-        point.copy(live.position[m]).y += SIZE[m][1] / 2;
-        const p = toScreen(point, camera, size);
+        const p = centreOf(m);
         const radius = Math.max(min, (Math.max(...SIZE[m]) / 2) * pixelsPerMetre(point, camera, size) + slack);
         const d = Math.hypot(p.x - x, p.y - y);
         if (d < radius && d < bestDistance) [best, bestDistance] = [m, d];
@@ -68,7 +67,8 @@ export function usePointer() {
       return best;
     };
     const furnitureAt = (x: number, y: number): Noun | null => {
-      const ray = aim(x, y);
+      const { camera, size } = get();
+      const ray = rayThrough(x, y, camera, size);
       let best: Noun | null = null;
       let bestDistance = Infinity;
       for (const { noun, box } of HITBOX) {
@@ -80,20 +80,17 @@ export function usePointer() {
     };
     const nounAt = (x: number, y: number) => movableAt(x, y, 4, 0) ?? furnitureAt(x, y) ?? movableAt(x, y, 14, 30);
 
-    const follow = (x: number, y: number, touch: boolean) => {
-      const { camera } = get();
-      // Keep the toy visible above a fingertip; centre it on a mouse pointer.
-      const ray = aim(x, touch ? y - 26 : y);
-      front.setFromNormalAndCoplanarPoint(camera.getWorldDirection(point), FRONT);
-      if (!ray.intersectPlane(front, live.dragPoint)) return;
-      live.dragPoint.y -= 0.12;
-      if (live.dragPoint.y < 0) ray.intersectPlane(FLOOR, live.dragPoint);
-    };
-
-    const spotAt = (x: number, y: number) => {
+    const spotAt = (m: Movable, x: number, y: number) => {
       const { camera, size } = get();
-      return nearestSpot(x, y, camera, size, useLesson.getState().hover);
+      return nearestSpot(m, x, y, camera, size, useLesson.getState().hover);
     };
+    /** The toy follows the pointer exactly; the place is judged by where the toy is seen, not the finger. */
+    const follow = (p: Press, x: number, y: number, touch: boolean) => {
+      live.pointer.x = x + p.dx;
+      live.pointer.y = y + p.dy;
+      live.pointer.lift = touch ? FINGER : 0;
+    };
+    const spotUnderToy = (m: Movable) => spotAt(m, live.pointer.x, live.pointer.y - live.pointer.lift);
 
     const stopDragging = () => {
       live.dragging = null;
@@ -104,7 +101,11 @@ export function usePointer() {
     const down = (e: PointerEvent) => {
       if (press || e.button !== 0) return; // a second finger never interferes
       const { x, y } = local(e);
-      press = { id: e.pointerId, x, y, noun: nounAt(x, y), grab: movableAt(x, y, 12, 32), moved: false };
+      const grab = movableAt(x, y, 12, 32);
+      const centre = grab && centreOf(grab);
+      const dx = centre ? centre.x - x : 0;
+      const dy = centre ? centre.y - y : 0;
+      press = { id: e.pointerId, x, y, noun: nounAt(x, y), grab, dx, dy, moved: false };
       canvas.setPointerCapture(e.pointerId);
     };
 
@@ -112,7 +113,7 @@ export function usePointer() {
       const { x, y } = local(e);
       if (!press) {
         if (e.pointerType === 'mouse' && e.target === canvas) {
-          canvas.style.cursor = canDrag() && movableAt(x, y, 12, 32) ? 'grab' : nounAt(x, y) ? 'pointer' : '';
+          canvas.style.cursor = movableAt(x, y, 12, 32) ? 'grab' : nounAt(x, y) ? 'pointer' : '';
         }
         return;
       }
@@ -120,36 +121,40 @@ export function usePointer() {
       const touch = e.pointerType !== 'mouse';
       if (!press.moved && Math.hypot(x - press.x, y - press.y) > (touch ? 9 : 5)) {
         press.moved = true;
-        if (press.grab && canDrag()) {
-          follow(x, y, touch);
-          useLesson.getState().pick(press.grab);
+        if (press.grab) {
+          if (canMove()) useLesson.getState().pick(press.grab);
+          else useLesson.getState().drop(null);
+          live.tug = !canMove();
           live.dragging = press.grab;
           canvas.style.cursor = 'grabbing';
         }
       }
       if (!live.dragging) return;
-      if (useLesson.getState().held !== live.dragging) return stopDragging(); // the lesson moved on
-      follow(x, y, touch);
-      useLesson.getState().setHover(spotAt(x, y));
+      if (!live.tug && useLesson.getState().held !== live.dragging) return stopDragging(); // the lesson moved on
+      follow(press, x, y, touch);
+      if (!live.tug) useLesson.getState().setHover(spotUnderToy(live.dragging));
       invalidate();
     };
 
     const up = (e: PointerEvent) => {
       if (!press || e.pointerId !== press.id) return;
-      const { noun, moved, x: x0, y: y0 } = press;
+      const from = press;
+      const { noun, moved, x: x0, y: y0 } = from;
       press = null;
       const { x, y } = local(e);
       const s = useLesson.getState();
       if (live.dragging) {
-        const mine = s.held === live.dragging;
-        const spot = spotAt(x, y);
+        const toy = live.dragging;
+        const mine = s.held === toy;
+        follow(from, x, y, e.pointerType !== 'mouse');
+        const spot = spotUnderToy(toy);
         stopDragging();
         if (mine) s.drop(spot);
+        else if (live.tug) s.tap(toy);
         return;
       }
-      // Where dragging is off, a clumsy tap is still a tap.
-      if (moved && (canDrag() || Math.hypot(x - x0, y - y0) > 40)) return;
-      const spot = s.held ? spotAt(x, y) : null;
+      if (moved && Math.hypot(x - x0, y - y0) > 40) return; // a swipe; anything shorter is a clumsy tap
+      const spot = s.held ? spotAt(s.held, x, y) : null;
       if (spot) s.drop(spot);
       else if (noun) s.tap(noun);
     };

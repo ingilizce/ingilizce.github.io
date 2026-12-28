@@ -38,7 +38,6 @@ function spotBase({ prep, anchor }: Spot): { center: Vec3; axis: 'x' | 'z'; gap:
   return { center: [x + side * (w / 2 + 0.22), 0, z + 0.05], axis: 'z', gap: 0.3 };
 }
 
-export const spotCenter = (spot: Spot): Vec3 => spotBase(spot).center;
 
 /** Each movable owns one of three slots per spot, so objects never overlap. */
 export function placePosition(movable: Movable, spot: Spot | null): Vec3 {

@@ -13,6 +13,7 @@ The first lesson is a small 3D room that obeys English. It teaches six words (ca
 | 3D modelling | [Blender](https://www.blender.org/), driven through Blender MCP |
 | Site | [Astro](https://astro.build/) (static output) with [React](https://react.dev/) |
 | 3D on the web | [React Three Fiber](https://r3f.docs.pmnd.rs/) |
+| Motion | [Motion](https://motion.dev/) |
 | State | [Zustand](https://zustand.docs.pmnd.rs/) |
 | Hosting | [GitHub Pages](https://docs.github.com/pages) |
 

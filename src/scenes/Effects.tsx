@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Mesh, MeshBasicMaterial, RingGeometry } from 'three';
-import { placePosition, spotCenter } from '../lesson/layout';
+import { placePosition } from '../lesson/layout';
 import { SPOTS, sameSpot, type Spot } from '../lesson/words';
 import { useLesson } from '../stores/lesson';
 import { live } from './live';
@@ -15,8 +15,9 @@ export function Markers() {
 function Marker({ spot }: { spot: Spot }) {
   const hovered = useLesson((s) => sameSpot(s.hover, spot));
   const held = useLesson((s) => s.held);
-  // The chosen marker moves to the exact slot the held object will land in.
-  const [x, floor, z] = hovered && held ? placePosition(held, spot) : spotCenter(spot);
+  if (!held) return null;
+  // Each marker is the exact slot the held object would land in: where you aim is where it goes.
+  const [x, floor, z] = placePosition(held, spot);
   // The box floor hides behind the front wall; its ring floats in the opening instead.
   const y = spot.prep === 'in' && !hovered ? 0.24 : floor;
   return (

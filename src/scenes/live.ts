@@ -8,9 +8,14 @@ const at = (m: Movable) => new Vector3(...placePosition(m, null));
 export const live = {
   /** Where each movable is drawn right now. */
   position: { cat: at('cat'), ball: at('ball'), cup: at('cup') } as Record<Movable, Vector3>,
-  /** Object under the pointer; the store's `held` may also come from the keyboard. */
+  /**
+   * Object under the pointer. Often also `held` in the store, but not always: `held` may come from the
+   * keyboard, and where moving is not part of the exercise a toy can only be tugged, and springs back.
+   */
   dragging: null as Movable | null,
-  dragPoint: new Vector3(),
+  tug: false,
+  /** Where on the canvas (CSS px) the centre of the dragged object belongs. */
+  pointer: { x: 0, y: 0, lift: 0 },
   /** Seconds since the last tap of each noun; Infinity when at rest. */
   sinceTap: {} as Partial<Record<Noun, number>>,
   /** Current hop of the furniture, so that whatever stands on it goes along. */

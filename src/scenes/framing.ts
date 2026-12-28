@@ -1,6 +1,6 @@
 /** Pure screen and path maths for the room: no React, no store. */
-import { CatmullRomCurve3, MathUtils, PerspectiveCamera, Vector3, type Camera } from 'three';
-import { ANCHOR_POSITION, SIZE, placePosition, spotCenter, type Vec3 } from '../lesson/layout';
+import { CatmullRomCurve3, MathUtils, PerspectiveCamera, Plane, Raycaster, Vector2, Vector3, type Camera } from 'three';
+import { ANCHOR_POSITION, SIZE, placePosition, type Vec3 } from '../lesson/layout';
 import { ANCHORS, MOVABLES, SPOTS, sameSpot, type Movable, type Spot } from '../lesson/words';
 
 export type Size = { width: number; height: number };
@@ -78,14 +78,65 @@ export function pixelsPerMetre(at: Vector3, camera: Camera, size: Size) {
   return Math.hypot(p.x - q.x, p.y - q.y);
 }
 
+const raycaster = new Raycaster();
+const ndc = new Vector2();
+/** The ray from the camera through a canvas point. */
+export function rayThrough(x: number, y: number, camera: Camera, size: Size) {
+  raycaster.setFromCamera(ndc.set((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
+  return raycaster.ray;
+}
+
+const plane = new Plane();
+const facing = new Vector3();
+/** A held object travels on a plane facing the camera, in front of all furniture. */
+const FRONT = new Vector3(0, 0.3, 1.32);
+const deep = new Vector3();
+
+/**
+ * Base position of a dragged object whose centre must appear at a canvas point. `from` is where it was
+ * grabbed; `lift` (0..1) brings it forward along the line of sight, so on screen it never slips.
+ */
+export function dragPosition(
+  out: Vector3,
+  movable: Movable,
+  { x, y }: { x: number; y: number },
+  from: Vector3,
+  lift: number,
+  camera: Camera,
+  size: Size,
+) {
+  const half = SIZE[movable][1] / 2;
+  const ray = rayThrough(x, y, camera, size);
+  camera.getWorldDirection(facing);
+  const at = (through: Vector3, target: Vector3) => {
+    const hit = ray.intersectPlane(plane.setFromNormalAndCoplanarPoint(facing, through), target);
+    // Low on the screen the floor comes first.
+    if (!hit || hit.y < half) ray.intersectPlane(plane.set(UP, -half), target);
+  };
+  at(FRONT, out);
+  if (lift < 1) {
+    at(a.copy(from).setY(from.y + half), deep);
+    out.lerpVectors(deep, out, lift);
+  }
+  out.y -= half;
+}
+const UP = new Vector3(0, 1, 0);
+
 const spotPoint = new Vector3();
-/** The spot nearest to a pointer in screen space, or null. The current one is a little sticky. */
-export function nearestSpot(x: number, y: number, camera: Camera, size: Size, current: Spot | null): Spot | null {
+/** The spot whose slot for this object is nearest to a canvas point, or null. The current one is a little sticky. */
+export function nearestSpot(
+  movable: Movable,
+  x: number,
+  y: number,
+  camera: Camera,
+  size: Size,
+  current: Spot | null,
+): Spot | null {
   let best: Spot | null = null;
   let bestDistance = 1;
   for (const spot of SPOTS) {
-    // Aim at the middle of an object standing there, not at the floor beneath it.
-    spotPoint.set(...spotCenter(spot)).y += 0.13;
+    // Aim at the middle of the object standing there, not at the floor beneath it.
+    spotPoint.set(...placePosition(movable, spot)).y += SIZE[movable][1] / 2;
     const p = toScreen(spotPoint, camera, size);
     const radius = Math.max(44, 0.46 * pixelsPerMetre(spotPoint, camera, size));
     const d = (Math.hypot(p.x - x, p.y - y) / radius) * (sameSpot(spot, current) ? 0.8 : 1);

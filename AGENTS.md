@@ -13,7 +13,7 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 
 ## Stack
 
-- **Astro + React** for the site, **React Three Fiber** for 3D, **Zustand** for state, **Blender MCP** for modelling.
+- **Astro + React** for the site, **React Three Fiber** for 3D, **Zustand** for state, **Motion** for springs, **Blender MCP** for modelling.
 - Ask before adding another framework, state library or 3D engine.
 - Check React Three Fiber's `react` peer range before upgrading React; it can lag behind the latest release.
 
@@ -44,6 +44,8 @@ src/stores/         Zustand stores
 ## Web conventions
 
 - Scene and interface never talk directly: both read and call `src/stores/lesson.ts`. Rules belong there or in `src/lesson/`, with tests.
+- A dragged toy stays exactly under the pointer. Never snap it to a target mid-drag: show a marker and a faint copy there, and move the toy on release.
+- Every toy reacts to being dragged in every phase. Where moving is not the exercise, it springs back.
 - `COLORS` links each word to its object. Models and word tiles must use the same value.
 - Default to `.astro` components; use React only where there is interactivity.
 - Mount the R3F `<Canvas>` with `client:only="react"`. WebGL cannot render at build time.
