@@ -13,6 +13,7 @@ You are a rabbit in a tie, and your colleagues are animals too. Walk through the
 | 3D modelling | [Blender](https://www.blender.org/), driven through Blender MCP |
 | Site | [Astro](https://astro.build/) (static output) with [React](https://react.dev/) |
 | 3D on the web | [React Three Fiber](https://r3f.docs.pmnd.rs/) |
+| Voices | [Kitten TTS 2 Nano](https://github.com/KittenML/KittenTTS) in the browser, on WebAssembly with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) |
 | Motion | [Motion](https://motion.dev/) |
 | State | [Zustand](https://zustand.docs.pmnd.rs/) |
 | Hosting | [GitHub Pages](https://docs.github.com/pages) |
@@ -36,5 +37,13 @@ Rebuild the 3D models with Blender 5.2. Name models after `--` to build only tho
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_forest.py -- rabbit forest
 ```
+
+Prepare the voices after changing what people say, with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv run assets/voice/build_voice.py
+```
+
+The voice model in `src/voice/` is by KittenML, under the [Apache License 2.0](src/voice/LICENSE.txt).
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).

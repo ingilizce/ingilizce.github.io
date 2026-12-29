@@ -1,4 +1,5 @@
 import { Vector3 } from 'three';
+import { syllableAt } from './body';
 import { planBeats, type Seat } from './director';
 import forest from './forest.json';
 import { heightAt, type Point } from './walk';
@@ -13,6 +14,8 @@ export type Live = {
   awakeUntil: number;
   beats: ReturnType<typeof planBeats>;
   talking: Seat | 'you' | null;
+  /** The voice being heard: whose it is and how far it opens the mouth. Null when only the text tells who talks. */
+  sound: { id: string | null; open: number } | null;
   /** The visitor prefers no movement: poses change at once. */
   still: boolean;
   heads: Record<Seat, Vector3>;
@@ -38,6 +41,7 @@ export const newLive = (): Live => ({
   awakeUntil: 0,
   beats: [],
   talking: null,
+  sound: null,
   still: false,
   heads: { left: new Vector3(), middle: new Vector3(), right: new Vector3() },
   eye: new Vector3(),
@@ -57,6 +61,9 @@ export function wake(live: Live, spell = 2) {
 /** Moves towards a goal at a rate that does not depend on the frame rate. */
 export const ease = (value: number, goal: number, rate: number, live: Live) =>
   live.still ? goal : goal + (value - goal) * Math.exp(-rate * live.delta);
+
+/** How far a talking mouth is open, from 0 to 1: from the real sound, or made up. */
+export const mouthNow = (live: Live, t: number) => (live.sound ? live.sound.open : syllableAt(t));
 
 export type Glide = { at: number; speed: number };
 export const glide = (at = 0): Glide => ({ at, speed: 0 });

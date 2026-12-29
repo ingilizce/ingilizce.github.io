@@ -85,6 +85,9 @@ export type Face = {
 };
 const MOUTHS = ['smile', 'grin', 'flat', 'frown', 'open'] as const;
 
+/** The open mouth waits inside the head and only comes out near the end of its shape, so talking plays around that end. */
+const showOpen = (open: number) => MathUtils.smoothstep(open, 0, 0.12) * MathUtils.lerp(0.92, 1.2, Math.min(1, open));
+
 export function setFace(rig: Rig, face: Face) {
   const { parts } = rig;
   for (const side of [1, -1] as const) {
@@ -99,6 +102,7 @@ export function setFace(rig: Rig, face: Face) {
   }
   const index = rig.mouth.morphTargetDictionary!;
   for (const name of MOUTHS) rig.mouth.morphTargetInfluences![index[name]] = face.mouth[name] ?? 0;
+  rig.mouth.morphTargetInfluences![index.open] = showOpen(face.mouth.open ?? 0);
 }
 
 /** Ears: `back` 1 lies flat, below 0 stands tall; `sway` moves them one after the other. */

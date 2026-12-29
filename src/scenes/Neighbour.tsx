@@ -4,9 +4,9 @@ import { useMemo, useState } from 'react';
 import { Vector3 } from 'three';
 import type { Folk } from '../game/schema';
 import { useWorld } from '../stores/world';
-import { ANKLE, BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs, syllableAt } from './body';
+import { ANKLE, BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
-import { ease, turnTo, wake, type Live } from './live';
+import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { aimHand, reach } from './rig';
 import { heightAt } from './walk';
 
@@ -69,7 +69,8 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
     me.yaw = ease(me.yaw, isClose ? clampTurn(turnTo(me.heading, towards), 1) : Math.sin(t * 0.3) * 0.4, 6, live);
     me.pitch = ease(me.pitch, isClose ? 0 : 0.06, 5, live);
     me.wave = ease(me.wave, now < me.greetUntil && !still ? 1 : 0, 9, live);
-    me.talk = ease(me.talk, now < me.talkUntil && !still ? 1 : 0, 12, live);
+    const talks = live.sound ? live.sound.id === one.id : now < me.talkUntil;
+    me.talk = ease(me.talk, talks && !still ? 1 : 0, 12, live);
     const stress = me.talk * Math.sin(t * 4.1);
 
     const hipY = (seat === undefined ? rig.hip.y : seat / scale + 0.035) + breath * 0.002;
@@ -83,7 +84,7 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
       lid: Math.max(blinkNow(me, now, still), 0.05),
       slant: -0.08,
       lift: me.wave * 0.01 + Math.max(0, stress) * 0.008,
-      mouth: { smile: isClose ? 0.9 : 0.3, open: me.talk * syllableAt(t) + me.wave * 0.3 },
+      mouth: { smile: isClose ? 0.9 : 0.3, open: me.talk * mouthNow(live, t) + me.wave * 0.3 },
     });
     if (seat === undefined) for (const side of [1, -1] as const) setLeg(rig, side, rig.leg.x * 1.05, ANKLE, side * 0.012);
     else sitLegs(rig, hipY);

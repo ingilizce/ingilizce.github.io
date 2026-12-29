@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import puzzled from '../content/puzzled.json';
 import { findSituation } from '../game/content';
 import { matches } from '../game/judge';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordMeeting, saveProgress } from '../game/progress';
@@ -12,11 +13,7 @@ let lastUtterance = 0;
 const speak = (text: string, voice: string): Utterance => ({ text, voice, id: ++lastUtterance });
 
 /** What people say when your sentence makes no sense to them. */
-const PUZZLED: Bilingual[] = [
-  { en: 'Sorry, I don’t follow.', tr: 'Pardon, anlayamadım.' },
-  { en: 'Sorry, what do you mean?', tr: 'Pardon, ne demek istiyorsun?' },
-  { en: 'Hmm, can you say that again?', tr: 'Hmm, bir daha söyler misin?' },
-];
+const PUZZLED: Bilingual[] = puzzled;
 
 function endingFor(moods: Record<string, Mood>): Ending {
   const all = Object.values(moods);

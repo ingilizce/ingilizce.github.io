@@ -40,8 +40,11 @@ src/stores/world.ts the walk between meetings: who is near, who is talking
 src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
+src/voice/          Kitten TTS in a web worker, and the browser's own voices as a fallback
+src/stores/voice.ts what is being heard right now, for the mouths
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
+assets/voice/       the script that prepares pronunciations and voices (not served)
 public/models/      exported .glb files
 ```
 
@@ -73,6 +76,16 @@ public/models/      exported .glb files
 - Read stores with narrow selectors (`useStore((s) => s.field)`).
 - Never set React state every frame. In `useFrame`, mutate refs and read stores with `getState()`.
 - Keep essential content in HTML, not only in the canvas. Provide loading and no-WebGL fallbacks, and respect `prefers-reduced-motion`.
+
+## Voices
+
+People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts-2-nano) (English, int4 weights, Apache 2.0), which runs in the visitor's browser on WebAssembly through ONNX Runtime Web.
+
+- **After changing any spoken English line or a `voice`, run `uv run assets/voice/build_voice.py`** and commit `src/voice/`. A test fails if you forget. The script works out every pronunciation, because Kitten's text front end needs Python; the browser only makes the sound. Text that is not known in advance cannot be spoken by Kitten yet.
+- Each cast member and neighbour has a `voice` in the content; yours is in the script.
+- The download is about 13 MB compressed (24 MB as files), so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
+- GitHub Pages cannot send the headers WebAssembly threads need, so there is one thread. `src/voice/upcoming.ts` lists what may be said next, and those lines are made while the visitor thinks.
+- Mouths follow the real sound (`live.sound`). With the browser's own voices or no sound, `planBeats` estimates from the text.
 
 ## 3D asset workflow
 

@@ -1,0 +1,3 @@
+allowBuilds:
+  # Only prints a version warning, and nothing we ship uses it.
+  protobufjs: false

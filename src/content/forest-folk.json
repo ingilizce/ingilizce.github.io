@@ -2,6 +2,7 @@
   {
     "id": "greta",
     "animal": "badger",
+    "voice": "serena",
     "name": "Greta",
     "role": { "en": "People and Burrows (HR)", "tr": "İnsan Kaynakları, yani Yuva Kaynakları" },
     "lines": [
@@ -22,6 +23,7 @@
   {
     "id": "pip",
     "animal": "hedgehog",
+    "voice": "max",
     "name": "Pip",
     "role": { "en": "Mail", "tr": "Posta" },
     "lines": [
@@ -38,6 +40,7 @@
   {
     "id": "otto",
     "animal": "frog",
+    "voice": "vincent",
     "name": "Otto",
     "role": { "en": "On his lunch break since March", "tr": "Marttan beri öğle molasında" },
     "lines": [

@@ -14,6 +14,7 @@
       "id": "maya",
       "name": "Maya",
       "animal": "fox",
+      "voice": "grace",
       "role": { "en": "Head of Marketing", "tr": "Pazarlama Müdürü" },
       "seat": "left"
     },
@@ -21,6 +22,7 @@
       "id": "victor",
       "name": "Victor",
       "animal": "bear",
+      "voice": "otis",
       "role": { "en": "Managing Director", "tr": "Genel Müdür" },
       "seat": "middle"
     },
@@ -28,6 +30,7 @@
       "id": "helen",
       "name": "Helen",
       "animal": "squirrel",
+      "voice": "martha",
       "role": { "en": "Finance Manager", "tr": "Finans Müdürü" },
       "seat": "right"
     }

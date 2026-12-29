@@ -20,6 +20,7 @@
     "@react-three/fiber": "^9.8.2",
     "astro": "^7.5.3",
     "motion": "^15.0.3",
+    "onnxruntime-web": "1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0",

@@ -6,10 +6,10 @@ import { MathUtils, Quaternion, Vector3 } from 'three';
 import type { Animal } from '../game/schema';
 import type { Feedback } from '../game/types';
 import { useGame } from '../stores/game';
-import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs, syllableAt } from './body';
+import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs } from './body';
 import { moodOf, partner, type Seat } from './director';
 import forest from './forest.json';
-import { wake, type Live } from './live';
+import { mouthNow, wake, type Live } from './live';
 import { aimHand, mouthAt, newPose, poseAt, reach } from './rig';
 
 /** Which way each one leans and which hand talks: 1 is their own left. */
@@ -106,7 +106,7 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
     // Small life
     const t = now * habit.pace;
     const breath = still ? 0 : Math.sin(t * 1.5 + habit.side + habit.pace * 7);
-    const syllable = talk * syllableAt(t);
+    const syllable = talk * mouthNow(live, t);
     const stress = talk * Math.sin(t * 4.1) * (0.6 + 0.4 * Math.sin(t * 1.7));
     const drift = still ? 0 : Math.sin(t * 0.37 + habit.pace * 9) * 0.02;
 

@@ -5,10 +5,10 @@ import { MathUtils, Vector2, Vector3 } from 'three';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { MEETING, stick, useWorld } from '../stores/world';
-import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs, syllableAt } from './body';
+import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
 import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
-import { ease, turnTo, wake, type Live } from './live';
+import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
 import { findPath, heightAt, move, rayToGround } from './walk';
@@ -317,7 +317,7 @@ export function Player({ live }: { live: Live }) {
     const flick = idle * Math.max(0, Math.sin(now * 0.9)) ** 60 * Math.sin(now * 26) * 0.3;
     rig.earTips.forEach((one, i) => one?.rotation.set(-tip * 0.9 - (i ? flick : 0), 0, (i ? -1 : 1) * 0.1 * run));
     rig.tail?.rotation.set(wag, Math.sin(now * 9) * (still ? 0 : 0.1 * Math.max(0, mood)), 0);
-    const talks = live.talking === 'you' && !still ? syllableAt(now) : 0;
+    const talks = live.talking === 'you' && !still ? mouthNow(live, now) : 0;
     setFace(rig, { lid: blinkNow(me, now, still), slant: mood < 0 ? -0.35 : 0, lift: run * 0.004, mouth: { smile: mood < 0 ? 0 : 0.55, frown: mood < 0 ? 0.8 : 0, open: talks } });
 
     // Legs and arms

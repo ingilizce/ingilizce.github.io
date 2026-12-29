@@ -1,3 +1,4 @@
+import { heardAt, type Heard } from '../stores/voice';
 import type { GameState } from '../game/types';
 
 export type Seat = 'left' | 'middle' | 'right';
@@ -6,7 +7,7 @@ export const SEATS: Seat[] = ['left', 'middle', 'right'];
 type Voice = Seat | 'you';
 type Beat = { voice: Voice; from: number; to: number };
 
-/** Speech gives no reliable end signal and may be muted, so the length comes from the text. */
+/** The browser's own voices give no reliable end signal, and sound may be off, so the length comes from the text. */
 const secondsFor = (text: string) => 0.5 + text.length * 0.064;
 
 const seatOf = (s: GameState, id: string): Voice => s.situation?.cast.find((c) => c.id === id)?.seat ?? 'you';
@@ -30,6 +31,13 @@ export function planBeats(s: GameState, before: GameState | null, now: number): 
 }
 
 export const talkingAt = (beats: Beat[], now: number) => beats.find((b) => now >= b.from && now < b.to)?.voice ?? null;
+
+/** Who is heard in the meeting right now. The neighbours in the forest have no seat. */
+export function seatHeard(s: GameState, heard: Heard | null, now: number): Voice | null {
+  const id = heardAt(heard, now)?.voice;
+  if (id === 'you') return id;
+  return s.situation?.cast.find((c) => c.id === id)?.seat ?? null;
+}
 
 /** The person this round is about. */
 export function partner(s: GameState): Seat | null {

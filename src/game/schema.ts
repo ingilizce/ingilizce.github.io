@@ -12,10 +12,14 @@ const bilingual = z.strictObject({ en: text, tr: text });
 /** Everyone here is an animal; each has a model in public/models/. */
 const animal = z.enum(['rabbit', 'fox', 'bear', 'squirrel', 'badger', 'frog', 'hedgehog']);
 
+/** The voices we use from Kitten TTS 2 Nano. A new one also needs a run of assets/voice/build_voice.py. */
+const voice = z.enum(['eleanor', 'martha', 'serena', 'iris', 'grace', 'edith', 'otis', 'vincent', 'max', 'danny']);
+
 export const castMemberSchema = z.strictObject({
   id,
   name: text,
   animal,
+  voice,
   role: bilingual,
   seat: z.enum(['left', 'middle', 'right']),
 });
@@ -81,7 +85,7 @@ export const roadmapSchema = z.strictObject({
 
 /** Animals who only say hello. Their places are in src/scenes/forest.json, by animal. */
 export const folkSchema = z.array(
-  z.strictObject({ id, animal, name: text, role: bilingual, lines: z.array(bilingual).min(1).max(3) }),
+  z.strictObject({ id, animal, voice, name: text, role: bilingual, lines: z.array(bilingual).min(1).max(3) }),
 );
 
 export type Animal = z.infer<typeof animal>;

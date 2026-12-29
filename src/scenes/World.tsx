@@ -4,15 +4,16 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { MeshBasicMaterial, NoToneMapping, Vector3, type Mesh } from 'three';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
+import { heardAt, levelAt, useVoice } from '../stores/voice';
 import { MEETING, tableSituation, useWorld } from '../stores/world';
 import { modelUrl } from './body';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
-import { planBeats, talkingAt } from './director';
+import { planBeats, seatHeard, talkingAt } from './director';
 import forest from './forest.json';
 import { Glow } from './Glow';
 import { Daylight, Land, Rope } from './Land';
-import { newLive, seconds, wake, type Live } from './live';
+import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
 import { Player } from './Player';
 import { blendSky, time } from './shaders/light';
@@ -54,12 +55,14 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
       start();
     });
     const unsubscribeWorld = useWorld.subscribe(start);
+    const unsubscribeVoice = useVoice.subscribe(start);
     return () => {
       motion.removeEventListener('change', start);
       window.removeEventListener('pointermove', stir);
       window.removeEventListener('keydown', stir);
       unsubscribe();
       unsubscribeWorld();
+      unsubscribeVoice();
       clearTimeout(loop.timer);
     };
   }, [live, loop, invalidate]);
@@ -70,8 +73,11 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
     live.delta = Math.min(passed, 0.1);
     live.now = now;
     if (!live.still) time.value = now;
-    live.talking = talkingAt(live.beats, now);
-    if (live.talking && !live.still) wake(live, 1.5);
+    const { isLive, heard } = useVoice.getState();
+    const open = isLive ? ease(live.sound?.open ?? 0, levelAt(heard, now), 28, live) : 0;
+    live.sound = isLive ? { id: heardAt(heard, now)?.voice ?? null, open } : null;
+    live.talking = isLive ? seatHeard(useGame.getState(), heard, now) : talkingAt(live.beats, now);
+    if ((live.talking || live.sound?.id) && !live.still) wake(live, 1.5);
 
     // The sky remembers how the last meeting went.
     const { ending, screen } = useGame.getState();
