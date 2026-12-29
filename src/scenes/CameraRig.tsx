@@ -6,7 +6,7 @@ import { useGame } from '../stores/game';
 import { useWorld } from '../stores/world';
 import { partner } from './director';
 import forest from './forest.json';
-import { ease, turnTo, wake, type Live } from './live';
+import { ease, glide, glideTo, turnTo, wake, type Live } from './live';
 import { heightAt } from './walk';
 
 const FOCUS = { left: -1, middle: 0, right: 1 };
@@ -16,14 +16,32 @@ const GLIDE = { type: 'spring', stiffness: 9, damping: 6.2 } as const;
 const [tableX, tableZ] = forest.clearing;
 const TABLE = new Vector3(tableX, forest.floor, tableZ);
 
-/** What the camera must not fly into: tree crowns and roofs, as x, z, radius and the height where they begin. */
-const CROWNS = [
-  ...forest.plants.flame.map(([x, z, y, , scale]) => [x, z, 1.25 * scale, y + 0.9 * scale]),
-  ...forest.plants.cloud.map(([x, z, y, , scale]) => [x, z, 1.85 * scale, y + 1.6 * scale]),
-  ...forest.blocks.filter(([, , r]) => r > 1.2).map(([x, z, r]) => [x, z, r + 0.35, -1]),
+type Solid = { x: number; z: number; r: number; from: number; to: number };
+/** What hides the rabbit when it is in between: tree crowns and roofs. */
+const CROWNS: Solid[] = [
+  ...forest.plants.flame.map(([x, z, y, , scale]) => ({ x, z, r: 1.25 * scale, from: y + 0.9 * scale, to: y + 5.9 * scale })),
+  ...forest.plants.cloud.map(([x, z, y, , scale]) => ({ x, z, r: 1.85 * scale, from: y + 1.6 * scale, to: y + 6.6 * scale })),
+  ...forest.blocks.filter(([, , r]) => r > 1.2).map(([x, z, r]) => ({ x, z, r: r + 0.35, from: -1, to: 4 })),
 ];
-const isHidden = (p: Vector3) =>
-  p.y < heightAt(p.x, p.z) + 0.25 || CROWNS.some(([x, z, r, from]) => p.y > from && p.y < from + 5 && Math.hypot(p.x - x, p.z - z) < r);
+/** Trunks and posts may pass through the picture; the camera only has to go around them. */
+const POSTS: Solid[] = forest.blocks.filter(([, , r]) => r <= 0.5).map(([x, z, r]) => ({ x, z, r: r + 0.12, from: -1, to: heightAt(x, z) + 3 }));
+const isHidden = (p: Vector3) => p.y < heightAt(p.x, p.z) + 0.2 || CROWNS.some(({ x, z, r, from, to }) => p.y > from && p.y < to && (p.x - x) ** 2 + (p.z - z) ** 2 < r * r);
+
+const NEAREST = 1.4;
+const STEP = 0.12;
+/** How far around a trunk the camera begins to make room. */
+const SLIP = 0.7;
+const DODGES = [0, -0.12, -0.24, 0.18, 0.36, 0.55];
+/** How far back the camera can go from `at` before something comes in between. */
+function roomBehind(at: Vector3, yaw: number, pitch: number, full: number) {
+  let free = NEAREST;
+  for (let boom = NEAREST; boom < full + STEP; boom += STEP) {
+    place(probe, at, yaw, pitch, boom + 0.35);
+    if (isHidden(probe)) break;
+    free = boom;
+  }
+  return Math.min(free, full);
+}
 
 type Shot = { from: Vector3; at: Vector3; fov: number };
 const newShot = (): Shot => ({ from: new Vector3(), at: new Vector3(), fov: 40 });
@@ -36,6 +54,8 @@ const blend = (a: Shot, b: Shot, t: number) => {
 const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(tall / 2 / shot.from.distanceTo(shot.at)));
 
 const probe = new Vector3();
+const ahead = new Vector3();
+const heading = new Vector3();
 const wideFrom = new Vector3(2.7, 2.15, 3.9);
 const wideAt = new Vector3(0, 0.62, 0);
 
@@ -53,9 +73,25 @@ export function CameraRig({ live }: { live: Live }) {
     side: motionValue(0),
     close: motionValue(0),
     goal: '',
-    boom: 3.4,
-    talk: 0,
-    focus: new Vector3().copy(live.you.at),
+    // The walk: every value glides, so that no obstacle, turn or stop shows as a jerk.
+    boom: glide(3.4),
+    zoom: glide(1),
+    talk: glide(0),
+    yaw: glide(live.view.yaw),
+    pitch: glide(live.view.pitch),
+    slope: glide(0),
+    /** Lower under branches, higher over a rise: the pitch that leaves the most room. */
+    dodge: glide(0),
+    dodgeTo: 0,
+    /** How strongly the camera turns by itself to look where you go. */
+    follow: glide(0),
+    turn: glide(0),
+    pace: glide(0),
+    lift: glide(0),
+    slip: { x: glide(0), z: glide(0) },
+    focus: { x: glide(live.you.at.x), y: glide(live.you.at.y), z: glide(live.you.at.z) },
+    lead: { x: glide(0), z: glide(0) },
+    before: new Vector3(),
     shot: newShot(),
     other: newShot(),
   }));
@@ -84,37 +120,83 @@ export function CameraRig({ live }: { live: Live }) {
     const { shot, other } = rig;
 
     // Behind the rabbit
-    const { you, view } = live;
-    if (you.speed > 0.4 && live.now - view.touchedAt > 1.4) {
-      const off = turnTo(view.yaw, you.heading + Math.PI);
-      // Running towards the camera must not spin it around.
-      if (Math.abs(off) < 2.3) view.yaw += off * (1 - Math.exp(-0.9 * live.delta));
+    const { you, view, partner: listener } = live;
+    const isFree = live.now - view.touchedAt > 1.2;
+    const pace = glideTo(rig.pace, Math.min(1, you.speed / 2.5), 0.7, live);
+    const follow = glideTo(rig.follow, isFree && you.speed > 0.4 && !listener ? 1 : 0, 0.8, live);
+    const [aheadX, aheadZ] = [Math.sin(you.heading), Math.cos(you.heading)];
+    const full = ((aspect < 0.8 ? 4.6 : 3.7) + pace * 0.35) * glideTo(rig.zoom, listener ? 1 : view.zoom, 0.25, live);
+
+    const off = turnTo(view.yaw, you.heading + Math.PI);
+    // Running towards the camera must not spin it around.
+    let turn = off * (1 - MathUtils.smoothstep(Math.abs(off), 1.8, 2.5));
+    if (follow > 0.05 && rig.boom.at < full * 0.8) {
+      // Something is in the way: drift to the side with more room.
+      const room = (by: number) => roomBehind(shot.at, view.yaw + by, rig.pitch.at, full);
+      turn += MathUtils.clamp(room(0.5) - room(-0.5), -1, 1) * 0.8;
     }
+    view.yaw += glideTo(rig.turn, MathUtils.clamp(turn * 1.1, -1.5, 1.5) * follow, 0.35, live) * live.delta;
+
     // In a conversation both are in the picture: from the side, on whichever side the camera already is.
-    const { partner: listener } = live;
-    rig.talk = ease(rig.talk, listener ? 1 : 0, 4, live);
+    const talk = glideTo(rig.talk, listener ? 1 : 0, 0.6, live);
     if (listener && live.now - view.touchedAt > 0.6) {
       const behind = Math.atan2(you.at.x - listener.x, you.at.z - listener.z);
-      const off = turnTo(behind, view.yaw);
-      view.yaw += turnTo(view.yaw, behind + (off < 0 ? -1 : 1) * 1.05) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
+      const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
+      view.yaw += turnTo(view.yaw, behind + side * 1.05) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
       view.pitch = ease(view.pitch, 0.16, 3, live);
+    } else if (!listener && follow > 0.05) {
+      // Back up a little after a conversation or a look at the sky; a view you chose in between stays.
+      view.pitch = ease(view.pitch, MathUtils.clamp(view.pitch, 0.24, 0.65), follow, live);
+    }
+
+    // It looks a little ahead of you, and down a slope before you go there.
+    const lead = listener ? 0 : you.speed * 0.2;
+    const [leadX, leadZ] = [glideTo(rig.lead.x, aheadX * lead, 0.8, live), glideTo(rig.lead.z, aheadZ * lead, 0.8, live)];
+    const climb = you.speed > 0.4 ? heightAt(you.at.x + aheadX * 1.5, you.at.z + aheadZ * 1.5) - you.at.y : 0;
+    const slope = glideTo(rig.slope, MathUtils.clamp(climb * -0.22, -0.1, 0.16), 1, live);
+    const yaw = glideTo(rig.yaw, view.yaw, 0.1, live);
+    const level = glideTo(rig.pitch, view.pitch, 0.1, live) + slope + (rig.zoom.at - 1) * 0.12;
+
+    const { focus } = rig;
+    if (Math.hypot(focus.x.at - you.at.x, focus.z.at - you.at.z) > 3) {
+      for (const axis of ['x', 'y', 'z'] as const) focus[axis] = glide(you.at[axis]);
     }
     const mid = listener ? 0.45 : 0;
-    rig.focus.x = ease(rig.focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, listener || rig.talk > 0.05 ? 4 : 12, live);
-    rig.focus.y = ease(rig.focus.y, you.at.y, 6, live);
-    rig.focus.z = ease(rig.focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, listener || rig.talk > 0.05 ? 4 : 12, live);
-    if (rig.focus.distanceTo(you.at) > 3) rig.focus.copy(you.at);
-    shot.at.copy(rig.focus);
-    shot.at.y += 0.85 - rig.talk * 0.12;
-    const full = (aspect < 0.8 ? 4.6 : 3.7) - rig.talk * 0.6;
-    let boom = 0.9;
-    for (; boom < full; boom += 0.2) {
-      place(probe, shot.at, view, boom + 0.35);
-      if (isHidden(probe)) break;
+    const soft = listener || talk > 0.05 ? 0.5 : 0.16;
+    shot.at.set(
+      glideTo(focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, soft, live) + leadX,
+      glideTo(focus.y, you.at.y, 0.35, live) + 0.85 - talk * 0.12,
+      glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ,
+    );
+    // It sees obstacles a moment before you pass them, so there is time to come closer gently.
+    const wanted = full - talk * 0.6;
+    const soon = ahead.copy(shot.at).addScaledVector(heading.set(aheadX, 0, aheadZ), you.speed * 0.45);
+    const roomAt = (tilt: number) => Math.min(roomBehind(shot.at, yaw, level + tilt, wanted), roomBehind(soon, yaw + rig.turn.at * 0.3, level + tilt, wanted));
+    if (roomAt(0) > wanted - 0.05) rig.dodgeTo = 0;
+    else {
+      const worth = (tilt: number) => roomAt(tilt) - Math.abs(tilt) * 1.5;
+      for (const tilt of DODGES) if (level + tilt > 0.02 && level + tilt < 1.1 && worth(tilt) > worth(rig.dodgeTo) + 0.25) rig.dodgeTo = tilt;
     }
-    rig.boom = ease(rig.boom, Math.min(boom, full), boom < rig.boom ? 14 : 2.5, live);
-    place(shot.from, shot.at, view, rig.boom);
-    shot.fov = aspect < 0.8 ? 52 : 44;
+    const pitch = level + glideTo(rig.dodge, rig.dodgeTo, 0.45, live);
+    // The room where the camera is heading, so that it does not first come close and then back off.
+    const room = Math.max(roomAt(rig.dodge.at), Math.abs(rig.dodge.at - rig.dodgeTo) > 0.04 ? roomAt(rig.dodgeTo) * 0.8 : 0);
+    const boom = glideTo(rig.boom, room, room < rig.boom.at ? 0.42 : 1, live);
+    place(shot.from, shot.at, yaw, pitch, boom);
+    // It slips around a trunk rather than through it.
+    let [slipX, slipZ] = [0, 0];
+    for (const { x, z, r, to } of POSTS) {
+      const [dx, dz] = [shot.from.x - x, shot.from.z - z];
+      const distance = Math.max(0.001, Math.hypot(dx, dz));
+      if (distance > r + SLIP || shot.from.y > to) continue;
+      const push = (r * 1.25 * (1 - distance / (r + SLIP))) / distance;
+      slipX += dx * push;
+      slipZ += dz * push;
+    }
+    shot.from.x += glideTo(rig.slip.x, slipX, 0.25, live);
+    shot.from.z += glideTo(rig.slip.z, slipZ, 0.25, live);
+    const low = heightAt(shot.from.x, shot.from.z) + 0.35 - shot.from.y;
+    shot.from.y += Math.max(glideTo(rig.lift, Math.max(0, low), 0.2, live), low - 0.2);
+    shot.fov = (aspect < 0.8 ? 52 : 44) + (live.still ? 0 : pace * 4);
 
     // The postcard: dock, boat and boathouse, seen from the shore
     const p = rig.postcard.get();
@@ -150,6 +232,9 @@ export function CameraRig({ live }: { live: Live }) {
     }
 
     shot.from.y = Math.max(shot.from.y, heightAt(shot.from.x, shot.from.z) + 0.3);
+    // Draw every frame until the walking camera has come to rest.
+    if (isMap && p < 0.001 && !live.still && shot.from.distanceTo(rig.before) > 0.02 * live.delta) wake(live, 0.2);
+    rig.before.copy(shot.from);
     camera.position.copy(shot.from);
     camera.lookAt(shot.at);
     camera.fov = shot.fov;
@@ -159,6 +244,6 @@ export function CameraRig({ live }: { live: Live }) {
   return null;
 }
 
-function place(out: Vector3, at: Vector3, { yaw, pitch }: Live['view'], boom: number) {
+function place(out: Vector3, at: Vector3, yaw: number, pitch: number, boom: number) {
   return out.set(at.x + Math.sin(yaw) * Math.cos(pitch) * boom, at.y + Math.sin(pitch) * boom, at.z + Math.cos(yaw) * Math.cos(pitch) * boom);
 }

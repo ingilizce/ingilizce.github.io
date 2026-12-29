@@ -105,10 +105,10 @@ function Hint() {
   return (
     <p className="walk-hint">
       <span className="for-keys">
-        <T en="Walk with W A S D or the arrow keys, or click where you want to go. Drag to look around." tr="W A S D ya da ok tuşlarıyla yürü veya gitmek istediğin yere tıkla. Etrafa bakmak için sürükle." />
+        <T en="Walk with W A S D or the arrow keys, or click where you want to go. Drag to look around, scroll to zoom." tr="W A S D ya da ok tuşlarıyla yürü veya gitmek istediğin yere tıkla. Etrafa bakmak için sürükle, yakınlaşmak için kaydır." />
       </span>
       <span className="for-thumbs">
-        <T en="Tap where you want to go, or use the stick. Drag to look around." tr="Gitmek istediğin yere dokun ya da çubuğu kullan. Etrafa bakmak için sürükle." />
+        <T en="Tap where you want to go, or use the stick. Drag to look around, pinch to zoom." tr="Gitmek istediğin yere dokun ya da çubuğu kullan. Etrafa bakmak için sürükle, yakınlaşmak için iki parmağını aç." />
       </span>{' '}
       <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
     </p>

@@ -19,11 +19,13 @@ const KEYS: Record<string, [number, number]> = {
   KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],
   KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0],
 };
+const ZOOM = { min: 0.55, max: 1.7 };
+const ZOOM_KEYS: Record<string, number> = { Equal: 0.85, NumpadAdd: 0.85, Minus: 1.18, NumpadSubtract: 1.18 };
 const isTyping = () => !!document.activeElement?.closest('input, textarea, select, dialog[open]');
 const isOnControl = () => !!document.activeElement?.closest('button, a, summary');
 const isWalking = () => useWorld.getState().mode === 'walking' && useGame.getState().screen === 'map';
 
-/** Keys, drags on the picture to look around, and taps to walk somewhere. Returns the keys held down. */
+/** Keys, drags on the picture to look around, wheel or two fingers to come closer, and taps to walk somewhere. Returns the keys held down. */
 function useControls(live: Live) {
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
@@ -36,6 +38,10 @@ function useControls(live: Live) {
       wake(live, spell);
       invalidate();
     };
+    const zoom = (by: number) => {
+      live.view.zoom = MathUtils.clamp(live.view.zoom * by, ZOOM.min, ZOOM.max);
+      stir();
+    };
     const onKey = (e: KeyboardEvent) => {
       if (!isWalking() || isTyping() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (KEYS[e.code]) {
@@ -43,7 +49,8 @@ function useControls(live: Live) {
         live.path = [];
         e.preventDefault();
         stir();
-      } else if (!e.repeat && (e.code === 'KeyE' || (e.code === 'Enter' && !isOnControl()))) {
+      } else if (ZOOM_KEYS[e.code]) zoom(ZOOM_KEYS[e.code]);
+      else if (!e.repeat && (e.code === 'KeyE' || (e.code === 'Enter' && !isOnControl()))) {
         e.preventDefault();
         useWorld.getState().act();
         stir();
@@ -53,12 +60,29 @@ function useControls(live: Live) {
     const letGo = () => held.clear();
 
     let drag: { id: number; x: number; y: number; moved: number } | null = null;
+    let second: { id: number; x: number; y: number } | null = null;
     const onDown = (e: PointerEvent) => {
-      if (!isWalking() || drag) return;
+      if (!isWalking() || second) return;
+      if (drag) {
+        // Two fingers are never a tap.
+        drag.moved = 8;
+        second = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        canvas.setPointerCapture(e.pointerId);
+        return;
+      }
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
       canvas.setPointerCapture(e.pointerId);
     };
     const onMove = (e: PointerEvent) => {
+      if (drag && second) {
+        const finger = [drag, second].find((one) => one.id === e.pointerId);
+        if (!finger) return;
+        const apart = () => Math.max(30, Math.hypot(drag!.x - second!.x, drag!.y - second!.y));
+        const before = apart();
+        [finger.x, finger.y] = [e.clientX, e.clientY];
+        zoom(before / apart());
+        return;
+      }
       if (drag?.id !== e.pointerId) return;
       const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
       drag = { ...drag, x: e.clientX, y: e.clientY, moved: drag.moved + Math.hypot(dx, dy) };
@@ -70,6 +94,12 @@ function useControls(live: Live) {
       stir();
     };
     const onUp = (e: PointerEvent) => {
+      if (second && (second.id === e.pointerId || drag?.id === e.pointerId)) {
+        // The finger that stays goes on looking around.
+        if (drag?.id === e.pointerId) drag = { ...second, moved: 8 };
+        second = null;
+        return;
+      }
       if (drag?.id !== e.pointerId) return;
       const isTap = drag.moved < 8 && e.type === 'pointerup';
       drag = null;
@@ -81,6 +111,12 @@ function useControls(live: Live) {
       if (goal) live.path = findPath({ x: live.you.at.x, z: live.you.at.z }, goal);
       stir();
     };
+    const onWheel = (e: WheelEvent) => {
+      if (!isWalking()) return;
+      e.preventDefault();
+      // Lines instead of pixels in some browsers; a pinch on a trackpad comes as small steps with ctrl.
+      zoom(Math.exp(MathUtils.clamp(e.deltaY * (e.deltaMode ? 16 : 1), -120, 120) * (e.ctrlKey ? 0.01 : 0.0016)));
+    };
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', letGo);
@@ -88,6 +124,7 @@ function useControls(live: Live) {
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerup', onUp);
     canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKeyUp);
@@ -96,6 +133,7 @@ function useControls(live: Live) {
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('wheel', onWheel);
     };
   }, [gl, camera, invalidate, live, held]);
   return held;
