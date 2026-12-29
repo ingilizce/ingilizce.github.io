@@ -32,9 +32,9 @@ export const fixture: Situation = {
   brief: both('Brief'),
   goal: both('Goal'),
   cast: [
-    { id: 'ada', name: 'Ada', role: both('Boss'), seat: 'left' },
-    { id: 'ben', name: 'Ben', role: both('Sales'), seat: 'middle' },
-    { id: 'cem', name: 'Cem', role: both('Design'), seat: 'right' },
+    { id: 'ada', name: 'Ada', animal: 'fox', role: both('Boss'), seat: 'left' },
+    { id: 'ben', name: 'Ben', animal: 'bear', role: both('Sales'), seat: 'middle' },
+    { id: 'cem', name: 'Cem', animal: 'squirrel', role: both('Design'), seat: 'right' },
   ],
   phrases: Array.from({ length: 10 }, (_, i) => phrase(i)),
   endings: { great: both('Great'), okay: both('Okay'), bad: both('Bad') },

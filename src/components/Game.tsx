@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useGame } from '../stores/game';
+import { useWorld } from '../stores/world';
+import Backdrop from './Backdrop';
 import Briefing from './Briefing';
 import Cast from './Cast';
+import Forest from './Forest';
 import Icon from './Icon';
-import Map from './Map';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
-import Stage from './Stage';
 import { T, Turkish } from './text';
 import { useSaved } from './useSaved';
 import { useSpeech } from './useSpeech';
@@ -48,11 +49,16 @@ export default function Game() {
   }, [screen, round?.id]);
 
   const isMap = screen === 'map' || !situation;
+  // After a meeting you are back on your feet, not on the title page.
+  useEffect(() => {
+    if (!isMap) useWorld.getState().enter();
+  }, [isMap]);
   const shot = round?.id ?? screen;
 
   return (
     <Turkish value={turkish}>
-      <div className={isMap ? 'page' : 'page page--set'}>
+      <div className={isMap ? 'page page--forest' : 'page page--set'}>
+        <Backdrop />
         <header className="bar">
           {isMap ? (
             <p className="brand" lang="tr">
@@ -61,7 +67,7 @@ export default function Game() {
           ) : (
             <button type="button" className="tool" onClick={openMap}>
               <Icon name="back" />
-              {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Schedule" tr="Program" />}
+              {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
             </button>
           )}
           {round && (
@@ -93,12 +99,10 @@ export default function Game() {
         </header>
 
         {isMap ? (
-          <Map />
+          <Forest />
         ) : (
           <main className="set">
-            <Stage>
-              {/* Rounds change like shots: the frame opens from black. */}
-              <div key={shot} className="cut" aria-hidden="true" />
+            <div className="stage">
               {round ? (
                 <>
                   {speech.available && !speech.muted && (
@@ -116,7 +120,7 @@ export default function Game() {
                   </span>
                 </h1>
               )}
-            </Stage>
+            </div>
             <Cast show={screen === 'briefing' ? 'role' : 'mood'} />
             <div key={shot} className="panel">
               {round ? <Meeting round={round} /> : screen === 'briefing' ? <Briefing /> : <Result />}

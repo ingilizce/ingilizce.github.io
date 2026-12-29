@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../stores/game';
+import { helloLine, useWorld } from '../stores/world';
 import { useSaved } from './useSaved';
 
 type Part = { text: string; voice: string };
@@ -20,6 +21,13 @@ const CASTING: Record<Seat | typeof YOU, { names: RegExp[]; pitch: number }> = {
     pitch: 0.92,
   },
   you: { names: [/evan/i, /aaron/i, /\bryan\b/i, /\bmark\b/i, /rishi/i, /allison/i], pitch: 1 },
+};
+
+/** Those who only say hello borrow a voice and change its pitch. */
+const HELLO: Record<string, { role: Seat; pitch: number }> = {
+  greta: { role: 'right', pitch: 1.08 },
+  pip: { role: 'left', pitch: 1.35 },
+  otto: { role: 'middle', pitch: 0.6 },
 };
 
 const isEnglish = (voice: SpeechSynthesisVoice) => /^en/i.test(voice.lang);
@@ -55,17 +63,17 @@ export function useSpeech() {
     // Held here so the browser cannot collect them before they are spoken.
     let queue: SpeechSynthesisUtterance[] = [];
 
-    const speak = (parts: Part[]) => {
+    const speak = (parts: Part[], as?: { role: Seat; pitch: number }) => {
       speechSynthesis.cancel();
       const all = speechSynthesis.getVoices();
       const cast = useGame.getState().situation?.cast ?? [];
       queue = parts.map(({ text, voice }) => {
-        const role = cast.find((member) => member.id === voice)?.seat ?? YOU;
+        const role = as?.role ?? cast.find((member) => member.id === voice)?.seat ?? YOU;
         const chosen = voiceFor(role, all);
         const line = new SpeechSynthesisUtterance(text);
         if (chosen) line.voice = chosen;
         line.lang = chosen?.lang.replace('_', '-') ?? 'en-US';
-        line.pitch = CASTING[role].pitch;
+        line.pitch = as?.pitch ?? CASTING[role].pitch;
         line.rate = RATE;
         return line;
       });
@@ -82,8 +90,15 @@ export function useSpeech() {
       // After a miss, `utterance` is the phrase you needed, so it comes last.
       speak(feedback.correct ? [utterance, reply] : [reply, utterance]);
     });
+    const unsubscribeWorld = useWorld.subscribe(({ talk }, before) => {
+      if (talk === before.talk) return;
+      const said = helloLine(talk);
+      if (said) speak([{ text: said.line.en, voice: YOU }], HELLO[talk!.id]);
+      else speechSynthesis.cancel();
+    });
     return () => {
       unsubscribe();
+      unsubscribeWorld();
       speechSynthesis.cancel();
     };
   }, [available, muted]);

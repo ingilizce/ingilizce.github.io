@@ -34,11 +34,11 @@ const FIELDS = [
 
 /** Moods -2 to 2. A mood that is changing passes through the ones between. */
 const POSES: Pose[] = [
-  { lean: -0.17, tilt: 0.03, shoulders: 0.012, headPitch: 0.1, headRoll: 0.04, lidTop: 0.52, lidLow: 0.24, slant: 0.5, brow: -0.0095, doubt: 0, fold: 1, handX: 0.1, handZ: 0.28, fingersIn: 1, offer: 0 },
-  { lean: -0.08, tilt: -0.05, shoulders: 0.004, headPitch: 0.03, headRoll: -0.13, lidTop: 0.42, lidLow: 0.14, slant: 0.12, brow: 0, doubt: 1, fold: 0, handX: 0.14, handZ: 0.29, fingersIn: 0.9, offer: 0 },
-  { lean: 0.02, tilt: 0, shoulders: 0, headPitch: 0, headRoll: 0, lidTop: 0.28, lidLow: 0, slant: 0, brow: 0, doubt: 0, fold: 0, handX: 0.115, handZ: 0.33, fingersIn: 0.85, offer: 0 },
-  { lean: 0.11, tilt: 0.02, shoulders: -0.004, headPitch: -0.03, headRoll: 0.09, lidTop: 0.22, lidLow: 0.22, slant: -0.14, brow: 0.005, doubt: 0, fold: 0, handX: 0.105, handZ: 0.4, fingersIn: 0.95, offer: 0 },
-  { lean: 0.2, tilt: 0.04, shoulders: 0.012, headPitch: -0.07, headRoll: 0.15, lidTop: 0.16, lidLow: 0.44, slant: -0.24, brow: 0.013, doubt: 0, fold: 0, handX: 0.14, handZ: 0.42, fingersIn: 0.3, offer: 1 },
+  { lean: -0.2, tilt: 0.03, shoulders: 0.01, headPitch: 0.1, headRoll: 0.04, lidTop: 0.42, lidLow: 0.2, slant: 0.5, brow: -0.006, doubt: 0, fold: 1, handX: 0.08, handZ: 0.17, fingersIn: 1, offer: 0 },
+  { lean: -0.09, tilt: -0.05, shoulders: 0.003, headPitch: 0.03, headRoll: -0.13, lidTop: 0.32, lidLow: 0.1, slant: 0.16, brow: 0, doubt: 1, fold: 0, handX: 0.1, handZ: 0.18, fingersIn: 0.9, offer: 0 },
+  { lean: 0.04, tilt: 0, shoulders: 0, headPitch: 0, headRoll: 0, lidTop: 0.08, lidLow: 0, slant: 0, brow: 0, doubt: 0, fold: 0, handX: 0.085, handZ: 0.2, fingersIn: 0.75, offer: 0 },
+  { lean: 0.12, tilt: 0.02, shoulders: -0.003, headPitch: -0.03, headRoll: 0.09, lidTop: 0, lidLow: 0.1, slant: -0.14, brow: 0.006, doubt: 0, fold: 0, handX: 0.08, handZ: 0.23, fingersIn: 0.9, offer: 0 },
+  { lean: 0.2, tilt: 0.04, shoulders: 0.008, headPitch: -0.08, headRoll: 0.15, lidTop: 0, lidLow: 0.32, slant: -0.24, brow: 0.014, doubt: 0, fold: 0, handX: 0.1, handZ: 0.25, fingersIn: 0.3, offer: 1 },
 ];
 
 /** Writes the pose for a mood between -2 and 2 into `out`. */

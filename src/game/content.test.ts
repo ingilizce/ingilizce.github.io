@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import folkJson from '../content/forest-folk.json';
 import roadmapJson from '../content/roadmap.json';
-import { roadmapSchema, situationSchema } from './schema';
+import forest from '../scenes/forest.json';
+import { folkSchema, roadmapSchema, situationSchema } from './schema';
 
 const files = import.meta.glob<unknown>('../content/situations/*.json', {
   eager: true,
@@ -73,6 +75,26 @@ describe.each(situations)('situation $file', ({ file, data }) => {
   });
 });
 
+describe('forest folk', () => {
+  const folk = folkSchema.parse(folkJson);
+
+  it('has unique ids, also next to the ids of any cast', () => {
+    const cast = situations.flatMap(({ data }) => situationSchema.parse(data).cast.map((member) => member.id));
+    expectUnique([...folk.map((one) => one.id), ...new Set(cast)]);
+  });
+
+  it('gives everybody a place in the forest', () => {
+    for (const { animal } of folk) expect(forest.folk).toHaveProperty(animal);
+  });
+
+  it('fits in a speech bubble', () => {
+    for (const { en, tr } of folk.flatMap((one) => one.lines)) {
+      expect(en.length).toBeLessThanOrEqual(120);
+      expect(tr.length).toBeLessThanOrEqual(120);
+    }
+  });
+});
+
 describe('roadmap', () => {
   const { tracks } = roadmapSchema.parse(roadmapJson);
   const stops = tracks.flatMap((track) => track.stops);
@@ -85,5 +107,24 @@ describe('roadmap', () => {
   it('only points to situations that exist', () => {
     const known = situations.map(({ file }) => file);
     for (const { situation } of stops) if (situation) expect(known).toContain(situation);
+  });
+});
+
+/** Saved progress counts what you know about these exact words, whatever story is told around them. */
+it('keeps the phrases of the first meeting word for word', () => {
+  const { phrases } = situationSchema.parse(situations.find(({ file }) => file === 'meeting-disagree')!.data);
+  expect(Object.fromEntries(phrases.map(({ id, text }) => [id, text]))).toEqual({
+    'not-sure-i-agree': "I'm not sure I agree with that.",
+    'see-your-point': "I see your point, but I'm worried about the timing.",
+    'up-to-a-point': "I agree with that, but only up to a point.",
+    'what-if-we-started': "What if we started with a small group of users?",
+    'take-another-look': "Could we take another look at the date?",
+    'enough-time-for-testing': "That doesn't leave us enough time for testing.",
+    'mind-if-i-push-back': "Do you mind if I push back on that?",
+    'rather-not-commit': "I'd rather not commit to that just yet.",
+    'thought-about-what-could-go-wrong': "Have we thought about what could go wrong?",
+    'i-hear-you-but': "I hear you, but I still think we should wait.",
+    'afraid-that-wont-work': "I'm afraid that won't work for my team.",
+    'differently-but-your-call': "I'd do it differently, but it's your call.",
   });
 });

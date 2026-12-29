@@ -2,8 +2,8 @@
   "id": "meeting-disagree",
   "title": { "en": "Disagree politely in a meeting", "tr": "Toplantıda kibarca karşı çık" },
   "brief": {
-    "en": "Your team is building a new travel app. The launch is planned for May, but Maya wants it sooner and bigger, Helen wants it cheaper, and Victor, who runs the company, wants a decision before lunch.",
-    "tr": "Ekibin yeni bir seyahat uygulaması geliştiriyor. Lansman mayısta ama Maya daha erken ve daha büyük bir lansman istiyor, Helen masrafları kısmak istiyor, şirketin başındaki Victor ise öğleden önce karar çıksın diyor."
+    "en": "Your team is building the Nut Express, a rope-and-basket delivery line between the trees. The launch is planned for May, but Maya wants it sooner and bigger, Helen wants to spend fewer acorns, and Victor, who runs the company, wants a decision before lunch.",
+    "tr": "Ekibin Fındık Ekspresi'ni kuruyor: ağaçların arasında, ipte giden sepetlerle teslimat. Açılış mayısta ama Maya daha erken ve daha büyük bir açılış istiyor, Helen daha az palamut harcamak istiyor, şirketin başındaki Victor ise öğleden önce karar çıksın diyor."
   },
   "goal": {
     "en": "Push back on their ideas and keep them on your side. Too hard, and they get angry. Too soft, and they decide without you.",
@@ -13,18 +13,21 @@
     {
       "id": "maya",
       "name": "Maya",
+      "animal": "fox",
       "role": { "en": "Head of Marketing", "tr": "Pazarlama Müdürü" },
       "seat": "left"
     },
     {
       "id": "victor",
       "name": "Victor",
+      "animal": "bear",
       "role": { "en": "Managing Director", "tr": "Genel Müdür" },
       "seat": "middle"
     },
     {
       "id": "helen",
       "name": "Helen",
+      "animal": "squirrel",
       "role": { "en": "Finance Manager", "tr": "Finans Müdürü" },
       "seat": "right"
     }
@@ -39,8 +42,8 @@
         "en": "A safe first step with anyone. It says 'I disagree' but keeps the conversation open.",
         "tr": "Herkese söyleyebileceğin güvenli bir başlangıç. 'Katılmıyorum' der ama konuşmanın önünü kesmez."
       },
-      "chunks": ["I'm not sure", "I agree", "with that."],
-      "decoys": ["I'm agree"],
+      "chunks": [ "I'm not sure", "I agree", "with that." ],
+      "decoys": [ "I'm agree" ],
       "meaning": {
         "text": "I disagree, but we can talk about it.",
         "wrong": [
@@ -64,8 +67,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Nobody tests for four weeks anymore. One week is enough!",
-            "tr": "Artık kimse dört hafta test yapmıyor. Bir hafta yeter!"
+            "en": "Four weeks of testing? It's a basket on a rope! One week is enough.",
+            "tr": "Dört hafta test mi? Altı üstü ipte bir sepet! Bir hafta yeter."
           },
           "reaction": {
             "en": "Okay, so how long do you really need?",
@@ -75,8 +78,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "A few small bugs are fine. Users won't even notice.",
-            "tr": "Birkaç ufak hatadan bir şey olmaz. Kullanıcılar fark etmez bile."
+            "en": "A few loose knots are fine. Users won't even notice.",
+            "tr": "Birkaç gevşek düğümden bir şey olmaz. Kullanıcılar fark etmez bile."
           },
           "reaction": {
             "en": "All right. Tell me what I'm missing.",
@@ -87,7 +90,7 @@
           "speaker": "victor",
           "line": {
             "en": "Let's launch now. We can fix any problems later.",
-            "tr": "Hemen çıkalım. Sorun olursa sonra düzeltiriz."
+            "tr": "Hemen açalım. Sorun olursa sonra düzeltiriz."
           },
           "reaction": { "en": "Go on, then. I'm listening.", "tr": "Anlat o zaman. Dinliyorum." }
         }
@@ -137,8 +140,8 @@
         "en": "Show that you listened, then name one clear worry. You can change 'timing' to 'cost' or 'quality'.",
         "tr": "Önce dinlediğini göster, sonra tek bir endişeni açıkça söyle. 'Timing' yerine 'cost' ya da 'quality' de diyebilirsin."
       },
-      "chunks": ["I see", "your point,", "but I'm worried", "about the timing."],
-      "decoys": ["but I'm worry", "from the timing."],
+      "chunks": [ "I see", "your point,", "but I'm worried", "about the timing." ],
+      "decoys": [ "but I'm worry", "from the timing." ],
       "meaning": {
         "text": "Your reason makes sense, but the date is a problem.",
         "wrong": [
@@ -162,8 +165,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "The big travel fair is in April. Let's launch there!",
-            "tr": "Büyük turizm fuarı nisanda. Lansmanı orada yapalım!"
+            "en": "The Blossom Fair is in April. Let's launch there!",
+            "tr": "Çiçek Şenliği nisanda. Açılışı orada yapalım!"
           },
           "reaction": {
             "en": "Okay. Which date feels safe to you?",
@@ -173,8 +176,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Our competitors launch in April. I want us to be first.",
-            "tr": "Rakiplerimiz nisanda çıkıyor. İlk biz olalım istiyorum."
+            "en": "The pigeons start their own service in April. I want us to be first.",
+            "tr": "Güvercinler nisanda kendi servislerini kuruyor. İlk biz olalım istiyorum."
           },
           "reaction": { "en": "Go on. What could go wrong?", "tr": "Devam et. Ne ters gidebilir?" }
         },
@@ -182,11 +185,11 @@
           "speaker": "helen",
           "line": {
             "en": "Launching in April saves us a whole month of costs.",
-            "tr": "Nisanda çıkarsak bir aylık masraftan kurtuluruz."
+            "tr": "Nisanda açarsak bir aylık masraftan kurtuluruz."
           },
           "reaction": {
-            "en": "Okay. What would a later date cost us?",
-            "tr": "Peki. Daha geç bir tarih bize kaça mal olur?"
+            "en": "Okay. How many acorns would a later date cost us?",
+            "tr": "Peki. Daha geç bir tarih bize kaç palamuda mal olur?"
           }
         }
       ],
@@ -221,7 +224,7 @@
           },
           "reaction": {
             "en": "Only maybe? Then April it is.",
-            "tr": "Sadece 'belki' mi? Nisanda çıkıyoruz o zaman."
+            "tr": "Sadece 'belki' mi? Nisanda açıyoruz o zaman."
           }
         }
       ]
@@ -235,8 +238,8 @@
         "en": "For when part of the idea is good. People will ask 'which part?', so have your answer ready.",
         "tr": "Fikrin bir kısmı doğruysa kullan. Hemen 'hangi kısmı?' diye sorarlar, cevabın hazır olsun."
       },
-      "chunks": ["I agree with that,", "but only", "up to", "a point."],
-      "decoys": ["until", "a place."],
+      "chunks": [ "I agree with that,", "but only", "up to", "a point." ],
+      "decoys": [ "until", "a place." ],
       "meaning": {
         "text": "Some of that is right, but not all of it.",
         "wrong": [
@@ -271,8 +274,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Ads are a waste of money. A good app sells itself.",
-            "tr": "Reklam, parayı sokağa atmaktır. İyi uygulama kendini satar."
+            "en": "Posters are a waste of acorns. A good service sells itself.",
+            "tr": "Afiş, palamudu sokağa atmaktır. İyi hizmet kendini satar."
           },
           "reaction": {
             "en": "Okay, which part don't you believe?",
@@ -282,8 +285,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "People buy a story. They don't care about features!",
-            "tr": "İnsanlar hikâye satın alır. Özellikler kimsenin umurunda değil!"
+            "en": "Animals buy a story. They don't care about features!",
+            "tr": "Hayvanlar hikâye satın alır. Özellikler kimsenin umurunda değil!"
           },
           "reaction": {
             "en": "Ha, okay. Which features do they care about?",
@@ -339,8 +342,8 @@
         "en": "Offer another way instead of only saying no. 'What if we started' sounds like an idea, not an order.",
         "tr": "Sadece 'hayır' demek yerine başka bir yol öner. 'What if we started' kulağa emir gibi değil, öneri gibi gelir."
       },
-      "chunks": ["What if", "we started", "with a small group", "of users?"],
-      "decoys": ["we will start", "from users?"],
+      "chunks": [ "What if", "we started", "with a small group", "of users?" ],
+      "decoys": [ "we will start", "from users?" ],
       "meaning": {
         "text": "I don't want to open it to everyone yet. Let's try it with a few people first.",
         "wrong": [
@@ -352,10 +355,10 @@
             }
           },
           {
-            "text": "I think only a few people will want this app.",
+            "text": "I think only a few people will want this service.",
             "why": {
-              "en": "The speaker is talking about the first step, not about how popular the app will be.",
-              "tr": "Konuşan ilk adımdan söz ediyor, uygulamanın ne kadar tutacağından değil."
+              "en": "The speaker is talking about the first step, not about how popular the service will be.",
+              "tr": "Konuşan ilk adımdan söz ediyor, hizmetin ne kadar tutacağından değil."
             }
           }
         ]
@@ -364,8 +367,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Let's open the app to the whole world on day one!",
-            "tr": "Uygulamayı ilk günden bütün dünyaya açalım!"
+            "en": "Let's open the Nut Express to the whole forest on day one!",
+            "tr": "Fındık Ekspresi'ni ilk günden bütün ormana açalım!"
           },
           "reaction": {
             "en": "Ooh, 'invite-only'. I can sell that.",
@@ -375,8 +378,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "I want a hundred thousand people on the app in week one.",
-            "tr": "İlk hafta uygulamada yüz bin kişi görmek istiyorum."
+            "en": "I want the whole forest using the baskets in week one.",
+            "tr": "İlk hafta bütün ormanın sepetleri kullanmasını istiyorum."
           },
           "reaction": {
             "en": "How small? And for how long?",
@@ -387,7 +390,7 @@
           "speaker": "helen",
           "line": {
             "en": "Let's open it to everyone at once. One launch is cheaper than two.",
-            "tr": "Herkese aynı anda açalım. Tek lansman iki lansmandan ucuz."
+            "tr": "Herkese aynı anda açalım. Tek açılış iki açılıştan ucuz."
           },
           "reaction": {
             "en": "Hmm. A small group means cheaper mistakes. I like it.",
@@ -443,8 +446,8 @@
         "en": "Reopen a decision without saying it was a bad one. It also works with 'the price' or 'the plan'.",
         "tr": "Verilmiş bir kararı, 'yanlıştı' demeden yeniden gündeme getir. 'The price' ya da 'the plan' ile de kullanabilirsin."
       },
-      "chunks": ["Could we", "take", "another look", "at the date?"],
-      "decoys": ["make", "to the date?"],
+      "chunks": [ "Could we", "take", "another look", "at the date?" ],
+      "decoys": [ "make", "to the date?" ],
       "meaning": {
         "text": "I'm not happy with the date. I'd like to change it.",
         "wrong": [
@@ -469,7 +472,7 @@
           "speaker": "victor",
           "line": {
             "en": "So it's decided. We launch in April.",
-            "tr": "O zaman karar verildi. Nisanda çıkıyoruz."
+            "tr": "O zaman karar verildi. Nisanda açıyoruz."
           },
           "reaction": {
             "en": "If you have a good reason, yes.",
@@ -479,8 +482,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "I've already told the press we launch on the tenth of April!",
-            "tr": "Basına 10 Nisan'da çıkacağımızı söyledim bile!"
+            "en": "I've already told the woodpeckers we launch on the tenth of April!",
+            "tr": "Ağaçkakanlara 10 Nisan'da açılacağımızı söyledim bile!"
           },
           "reaction": {
             "en": "Ugh. Okay, but I need to know today.",
@@ -528,7 +531,7 @@
             "en": "After 'OK, no problem', nobody remembers 'a bit early'. If the date worries you, ask for a change now.",
             "tr": "'OK, no problem' dedikten sonra 'a bit early' kimsenin aklında kalmaz. Tarih içine sinmiyorsa değişmesini şimdi iste."
           },
-          "reaction": { "en": "Perfect. April it is.", "tr": "Harika. Nisanda çıkıyoruz o zaman." }
+          "reaction": { "en": "Perfect. April it is.", "tr": "Harika. Nisanda açıyoruz o zaman." }
         }
       ]
     },
@@ -541,8 +544,8 @@
         "en": "Push back on a deadline with a fact. You are not refusing; you are showing what the date costs.",
         "tr": "Sıkışık bir tarihe somut bir gerekçeyle karşı çık. 'Yapmam' demiyorsun, bu tarihin bedelini gösteriyorsun."
       },
-      "chunks": ["That doesn't", "leave us", "enough time", "for testing."],
-      "decoys": ["remain us", "for to test."],
+      "chunks": [ "That doesn't", "leave us", "enough time", "for testing." ],
+      "decoys": [ "remain us", "for to test." ],
       "meaning": {
         "text": "That's too little time. It's risky.",
         "wrong": [
@@ -567,7 +570,7 @@
           "speaker": "victor",
           "line": {
             "en": "Let's bring the launch forward by three weeks.",
-            "tr": "Lansmanı üç hafta öne çekelim."
+            "tr": "Açılışı üç hafta öne çekelim."
           },
           "reaction": {
             "en": "How many weeks do you need, then?",
@@ -577,8 +580,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "You finish building on Friday, and we go live on Monday!",
-            "tr": "Siz cuma günü bitirin, pazartesi yayına girelim!"
+            "en": "You finish building on Friday, and we open on Monday!",
+            "tr": "Siz cuma günü bitirin, pazartesi açalım!"
           },
           "reaction": {
             "en": "Okay, Monday was a bit crazy. When, then?",
@@ -592,8 +595,8 @@
             "tr": "Test pahalı iş. Üç güne indirelim."
           },
           "reaction": {
-            "en": "And bugs are expensive too. Fine, I get it.",
-            "tr": "Hatalar da pahalıya patlar tabii. Tamam, anladım."
+            "en": "And broken ropes are expensive too. Fine, I get it.",
+            "tr": "Kopan ip de pahalıya patlar tabii. Tamam, anladım."
           }
         }
       ],
@@ -631,7 +634,7 @@
           },
           "reaction": {
             "en": "Lovely. Test it after the launch, then.",
-            "tr": "Güzel. Testi lansmandan sonra yaparsınız o zaman."
+            "tr": "Güzel. Testi açılıştan sonra yaparsınız o zaman."
           }
         }
       ]
@@ -645,8 +648,8 @@
         "en": "Common in offices today, and safe with your boss. It tells people kindly that you are about to disagree.",
         "tr": "Bugün ofislerde sık duyulur, patronuna da rahatça söyleyebilirsin. Karşı çıkacağını kibarca haber verir."
       },
-      "chunks": ["Do you mind", "if I", "push back", "on that?"],
-      "decoys": ["to push back", "to that?"],
+      "chunks": [ "Do you mind", "if I", "push back", "on that?" ],
+      "decoys": [ "to push back", "to that?" ],
       "meaning": {
         "text": "I disagree, and I'd like to tell you why.",
         "wrong": [
@@ -670,8 +673,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "The app is good enough. I see no reason to wait.",
-            "tr": "Uygulama yeterince iyi. Beklemek için bir sebep göremiyorum."
+            "en": "The rope is strong enough. I see no reason to wait.",
+            "tr": "İp yeterince sağlam. Beklemek için bir sebep göremiyorum."
           },
           "reaction": {
             "en": "Not at all. That's why you're here.",
@@ -681,16 +684,16 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Nobody reads help pages. Let's cut them and save money.",
-            "tr": "Yardım sayfalarını kimse okumuyor. Çıkaralım, tasarruf ederiz."
+            "en": "Nobody reads safety signs. Let's cut them and save acorns.",
+            "tr": "Güvenlik tabelalarını kimse okumuyor. Kaldıralım, palamut artsın."
           },
           "reaction": { "en": "Go ahead. Change my mind.", "tr": "Buyur. İkna et beni." }
         },
         {
           "speaker": "maya",
           "line": {
-            "en": "Let's hide the price until people sign up!",
-            "tr": "Fiyatı, insanlar üye olana kadar gizleyelim!"
+            "en": "Let's hide the price until the basket is in the air!",
+            "tr": "Fiyatı, sepet havalanana kadar gizleyelim!"
           },
           "reaction": {
             "en": "Okay, okay. Tell me why not.",
@@ -743,8 +746,8 @@
         "en": "Buy time when someone wants a quick yes. It helps to add when you will know more.",
         "tr": "Senden hemen 'evet' bekliyorlarsa zaman kazan. Ne zaman netleşeceğini de eklersen daha iyi olur."
       },
-      "chunks": ["I'd", "rather not", "commit to", "that just yet."],
-      "decoys": ["rather don't", "to commit to"],
+      "chunks": [ "I'd", "rather not", "commit to", "that just yet." ],
+      "decoys": [ "rather don't", "to commit to" ],
       "meaning": {
         "text": "I can't promise that now. Maybe later.",
         "wrong": [
@@ -768,8 +771,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Can you promise me the app will be ready in April?",
-            "tr": "Uygulamanın nisanda hazır olacağına söz verebilir misin?"
+            "en": "Can you promise me the line will be ready in April?",
+            "tr": "Hattın nisanda hazır olacağına söz verebilir misin?"
           },
           "reaction": {
             "en": "Honest answer. When will you know?",
@@ -779,19 +782,19 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Can I tell the press you'll add ten new features?",
-            "tr": "Basına on yeni özellik ekleyeceğinizi söyleyebilir miyim?"
+            "en": "Can I tell the woodpeckers you'll add ten new stops?",
+            "tr": "Ağaçkakanlara on yeni durak ekleyeceğinizi söyleyebilir miyim?"
           },
           "reaction": {
-            "en": "Okay, I'll keep the press waiting a bit.",
-            "tr": "Tamam, basını biraz bekletirim."
+            "en": "Okay, I'll keep the woodpeckers waiting a bit.",
+            "tr": "Tamam, ağaçkakanları biraz bekletirim."
           }
         },
         {
           "speaker": "helen",
           "line": {
-            "en": "Can you do this launch with half the budget?",
-            "tr": "Bu lansmanı bütçenin yarısıyla yapabilir misin?"
+            "en": "Can you do this launch with half the acorns?",
+            "tr": "Bu açılışı palamutların yarısıyla yapabilir misin?"
           },
           "reaction": {
             "en": "Fair enough. Send me your numbers first.",
@@ -847,8 +850,8 @@
         "en": "Point to a risk that nobody mentions. 'We' shares the problem, so nobody feels blamed.",
         "tr": "Kimsenin dile getirmediği bir riske dikkat çek. 'We' dediğin için kimse suçlanmış hissetmez."
       },
-      "chunks": ["Have we", "thought about", "what could", "go wrong?"],
-      "decoys": ["to go wrong?", "think about"],
+      "chunks": [ "Have we", "thought about", "what could", "go wrong?" ],
+      "decoys": [ "to go wrong?", "think about" ],
       "meaning": {
         "text": "I see a risk here, and nobody is talking about it.",
         "wrong": [
@@ -872,19 +875,19 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Let's go live during the football final. Millions will see us!",
-            "tr": "Futbol finali sırasında yayına girelim. Bizi milyonlar görür!"
+            "en": "Let's open during the Big Acorn Race. The whole forest will see us!",
+            "tr": "Büyük Palamut Yarışı sırasında açalım. Bizi bütün orman görür!"
           },
           "reaction": {
-            "en": "Oh. Like the app crashing on live TV. Right.",
-            "tr": "Hmm. Mesela uygulama canlı yayında çökebilir. Doğru."
+            "en": "Oh. Like a basket landing on the winner. Right.",
+            "tr": "Hmm. Mesela sepet birincinin kafasına düşebilir. Doğru."
           }
         },
         {
           "speaker": "helen",
           "line": {
-            "en": "Let's cancel the backup servers. We've never needed them.",
-            "tr": "Yedek sunucuları iptal edelim. Şimdiye kadar hiç lazım olmadı."
+            "en": "Let's cancel the safety net. We've never needed it.",
+            "tr": "Güvenlik ağını iptal edelim. Şimdiye kadar hiç lazım olmadı."
           },
           "reaction": {
             "en": "Hmm. 'Never needed' isn't really a plan, is it?",
@@ -894,8 +897,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Let's switch off the old app on launch day. Clean and simple.",
-            "tr": "Lansman günü eski uygulamayı kapatalım. Net ve basit."
+            "en": "Let's close the old path on launch day. Clean and simple.",
+            "tr": "Açılış günü eski patikayı kapatalım. Net ve basit."
           },
           "reaction": {
             "en": "Good question. Make me a list.",
@@ -948,8 +951,8 @@
         "en": "Hold your position when people push. Say it once, calmly, and don't add new excuses.",
         "tr": "Üstüne geldiklerinde geri adım atma. Bir kere, sakince söyle; yeni bahaneler ekleme."
       },
-      "chunks": ["I hear you,", "but I still think", "we should", "wait."],
-      "decoys": ["I listen you,", "we should to"],
+      "chunks": [ "I hear you,", "but I still think", "we should", "wait." ],
+      "decoys": [ "I listen you,", "we should to" ],
       "meaning": {
         "text": "I understand, but I haven't changed my mind.",
         "wrong": [
@@ -964,7 +967,7 @@
             "text": "I can hear you, so please wait until I finish.",
             "why": {
               "en": "This is not about sound or about who speaks first. The speaker wants the launch to wait.",
-              "tr": "Konu ses ya da konuşma sırası değil. Konuşan, lansmanın beklemesini istiyor."
+              "tr": "Konu ses ya da konuşma sırası değil. Konuşan, açılışın beklemesini istiyor."
             }
           }
         ]
@@ -973,8 +976,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "If we launch later, people will forget about us!",
-            "tr": "Lansmanı geciktirirsek insanlar bizi unutur!"
+            "en": "If we launch later, everyone will forget about us!",
+            "tr": "Açılışı geciktirirsek herkes bizi unutur!"
           },
           "reaction": {
             "en": "You're not going to move on this, are you?",
@@ -984,8 +987,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "I know you want more time, but the market won't wait.",
-            "tr": "Daha fazla zaman istediğini biliyorum ama piyasa beklemez."
+            "en": "I know you want more time, but the pigeons won't wait.",
+            "tr": "Daha fazla zaman istediğini biliyorum ama güvercinler beklemez."
           },
           "reaction": {
             "en": "All right. You clearly mean it.",
@@ -995,12 +998,12 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Every extra week before launch costs us eight thousand euros.",
-            "tr": "Lansmandan önceki her ek hafta bize sekiz bin avroya patlıyor."
+            "en": "Every extra week before launch costs us eight hundred acorns.",
+            "tr": "Açılıştan önceki her ek hafta bize sekiz yüz palamuda patlıyor."
           },
           "reaction": {
-            "en": "Then I'll find the money. Somehow.",
-            "tr": "O zaman parayı bulurum. Bir şekilde."
+            "en": "Then I'll find the acorns. Somehow.",
+            "tr": "O zaman palamudu bulurum. Bir şekilde."
           }
         }
       ],
@@ -1049,8 +1052,8 @@
         "en": "A clear no that still sounds kind. Give a short reason or another option right after it.",
         "tr": "Net ama kırıcı olmayan bir 'hayır'. Hemen ardından kısa bir sebep ya da başka bir seçenek sun."
       },
-      "chunks": ["I'm afraid that", "won't work", "for my team."],
-      "decoys": ["won't works", "to my team."],
+      "chunks": [ "I'm afraid that", "won't work", "for my team." ],
+      "decoys": [ "won't works", "to my team." ],
       "meaning": {
         "text": "No. We can't do that.",
         "wrong": [
@@ -1075,7 +1078,7 @@
           "speaker": "victor",
           "line": {
             "en": "I'd like your team to work every weekend until launch.",
-            "tr": "Lansmana kadar ekibinin her hafta sonu çalışmasını istiyorum."
+            "tr": "Açılışa kadar ekibinin her hafta sonu çalışmasını istiyorum."
           },
           "reaction": {
             "en": "Understood. What would work, then?",
@@ -1085,8 +1088,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Your developers could answer the support calls too. It's cheaper.",
-            "tr": "Destek telefonlarına da senin yazılımcılar bakabilir. Daha ucuz olur."
+            "en": "Your builders could deliver the mail too. It's cheaper.",
+            "tr": "Postayı da senin ustalar dağıtabilir. Daha ucuz olur."
           },
           "reaction": {
             "en": "It was worth a try. I'll find another way.",
@@ -1096,12 +1099,12 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "I'm taking two of your developers for my launch video!",
-            "tr": "Lansman videom için yazılımcılarından ikisini alıyorum!"
+            "en": "I'm taking two of your builders for my launch song!",
+            "tr": "Açılış şarkım için ustalarından ikisini alıyorum!"
           },
           "reaction": {
-            "en": "Fine, I'll hire actors. They smile more anyway.",
-            "tr": "İyi, oyuncu tutarım. Hem onlar daha çok gülümser."
+            "en": "Fine, I'll hire crickets. They sing better anyway.",
+            "tr": "İyi, cırcır böceği tutarım. Hem onlar daha güzel söyler."
           }
         }
       ],
@@ -1150,8 +1153,8 @@
         "en": "For when the other person has the last word. You give your honest opinion once, then let them decide.",
         "tr": "Son söz karşındakindeyse kullan. Fikrini bir kez dürüstçe söyler, kararı ona bırakırsın."
       },
-      "chunks": ["I'd do it", "differently,", "but it's", "your call."],
-      "decoys": ["depend on you.", "your choose."],
+      "chunks": [ "I'd do it", "differently,", "but it's", "your call." ],
+      "decoys": [ "depend on you.", "your choose." ],
       "meaning": {
         "text": "I don't agree, but you decide, and I accept that.",
         "wrong": [
@@ -1175,8 +1178,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "I've decided. There will be no free version at launch.",
-            "tr": "Kararımı verdim. Lansmanda ücretsiz sürüm olmayacak."
+            "en": "I've decided. There will be no free rides at launch.",
+            "tr": "Kararımı verdim. Açılışta ücretsiz sefer olmayacak."
           },
           "reaction": {
             "en": "It is. But I'm glad you told me.",
@@ -1186,8 +1189,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "I'm making the whole launch page bright orange. I love it!",
-            "tr": "Lansman sayfasını baştan aşağı parlak turuncu yapıyorum. Bayıldım!"
+            "en": "I'm painting every basket bright orange. I love it!",
+            "tr": "Bütün sepetleri parlak turuncuya boyuyorum. Bayıldım!"
           },
           "reaction": {
             "en": "Ha! Thanks for being honest. Orange stays.",
@@ -1197,12 +1200,12 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "I've cut the launch party down to pizza and water.",
-            "tr": "Lansman partisini pizza ve suya indirdim."
+            "en": "I've cut the launch party down to water and one cake.",
+            "tr": "Açılış partisini su ve tek bir pastaya indirdim."
           },
           "reaction": {
-            "en": "It is. But you can choose the pizza.",
-            "tr": "Öyle. Ama pizzayı sen seçebilirsin."
+            "en": "It is. But you can choose the cake.",
+            "tr": "Öyle. Ama pastayı sen seçebilirsin."
           }
         }
       ],
@@ -1240,15 +1243,15 @@
   "endings": {
     "great": {
       "en": "The launch stays in May, and nobody is angry. On the way out, Victor asks you to join the next big meeting too.",
-      "tr": "Lansman mayısta kalıyor, üstelik kimse kırgın değil. Çıkarken Victor seni bir sonraki önemli toplantıya da çağırıyor."
+      "tr": "Açılış mayısta kalıyor, üstelik kimse kırgın değil. Çıkarken Victor seni bir sonraki önemli toplantıya da çağırıyor."
     },
     "okay": {
       "en": "The launch moves two weeks earlier, not a whole month. They listened to you, but not every time.",
-      "tr": "Lansman bir ay değil, iki hafta öne çekildi. Seni dinlediler ama her seferinde değil."
+      "tr": "Açılış bir ay değil, iki hafta öne çekildi. Seni dinlediler ama her seferinde değil."
     },
     "bad": {
-      "en": "The launch moves to April, and the room goes quiet when you speak. Tomorrow you can try again.",
-      "tr": "Lansman nisana çekildi, sen konuşunca da odaya bir sessizlik çöküyor. Neyse ki yarın yeniden deneyebilirsin."
+      "en": "The launch moves to April, and the table goes quiet when you speak. Tomorrow you can try again.",
+      "tr": "Açılış nisana çekildi, sen konuşunca da masaya bir sessizlik çöküyor. Neyse ki yarın yeniden deneyebilirsin."
     }
   }
 }

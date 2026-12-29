@@ -21,7 +21,7 @@ export default function Cast({ show }: { show: 'role' | 'mood' }) {
   const moods = useGame((s) => s.moods);
   const feedback = useGame((s) => s.feedback);
   return (
-    <ul className="cast" aria-label="People in the room">
+    <ul className="cast" aria-label="Around the table">
       {cast.toSorted(bySeat).map(({ id, name, role, seat }) => {
         const mood = moods[id] ?? 0;
         return (

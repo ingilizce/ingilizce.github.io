@@ -1,32 +1,51 @@
 import { Vector3 } from 'three';
 import { planBeats, type Seat } from './director';
+import forest from './forest.json';
+import { heightAt, type Point } from './walk';
 
 /** What the scene shares between components from frame to frame, outside React. */
 export type Live = {
   /** Seconds. */
   now: number;
-  /** Draw at full rate until then; after that people only breathe and blink. */
+  /** Seconds since the last frame, never more than a tenth. */
+  delta: number;
+  /** Draw at full rate until then; after that the forest only breathes. */
   awakeUntil: number;
-  /** Set by anyone whose eyes were moving in the last frame. */
-  blinking: boolean;
   beats: ReturnType<typeof planBeats>;
   talking: Seat | 'you' | null;
   /** The visitor prefers no movement: poses change at once. */
   still: boolean;
   heads: Record<Seat, Vector3>;
-  /** Where you are: the camera. */
+  /** Where you are in a meeting: the camera. */
   eye: Vector3;
+  /** The rabbit. `heading` 0 looks south, towards +z. */
+  you: { at: Vector3; heading: number; speed: number; head: Vector3 };
+  /** Where the one you are talking to stands. */
+  partner: Point | null;
+  /** Points still to walk through after a tap. */
+  path: Point[];
+  /** The camera on its walk behind the rabbit. */
+  view: { yaw: number; pitch: number; touchedAt: number };
+  /** How far the camera is from the whole table (1) to your chair (0). */
+  wide: number;
 };
+
+const [x, z] = forest.spawn;
 
 export const newLive = (): Live => ({
   now: 0,
+  delta: 0,
   awakeUntil: 0,
-  blinking: false,
   beats: [],
   talking: null,
   still: false,
-  heads: { left: new Vector3(-0.63, 1.2, -0.92), middle: new Vector3(0, 1.2, -1), right: new Vector3(0.63, 1.2, -0.92) },
-  eye: new Vector3(0, 1.4, 1.6),
+  heads: { left: new Vector3(), middle: new Vector3(), right: new Vector3() },
+  eye: new Vector3(),
+  you: { at: new Vector3(x, heightAt(x, z), z), heading: -0.72, speed: 0, head: new Vector3(x, 1, z) },
+  partner: null,
+  path: [],
+  view: { yaw: 1.2, pitch: 0.28, touchedAt: -10 },
+  wide: 1,
 });
 
 export const seconds = () => performance.now() / 1000;
@@ -34,3 +53,10 @@ export const seconds = () => performance.now() / 1000;
 export function wake(live: Live, spell = 2) {
   live.awakeUntil = Math.max(live.awakeUntil, live.now + spell);
 }
+
+/** Moves towards a goal at a rate that does not depend on the frame rate. */
+export const ease = (value: number, goal: number, rate: number, live: Live) =>
+  live.still ? goal : goal + (value - goal) * Math.exp(-rate * live.delta);
+
+/** The short way round from one angle to another. */
+export const turnTo = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));

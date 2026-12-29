@@ -4,7 +4,7 @@ Source of [ingilizce.github.io](https://ingilizce.github.io/), an interactive 3D
 
 **Herkes için İngilizce**: pragmatic English for Turkish-speaking adults who learned the basics at school and want to use it at work.
 
-You sit in a meeting with three colleagues and have to disagree without losing them. Work out what people really mean, build your sentence, choose your reply, and see how they take it. The content is static JSON, progress stays in your browser, and phrases you miss come back.
+You are a rabbit in a tie, and your colleagues are animals too. Walk through the forest, find them around a tree-stump table, and disagree without losing them. Work out what people really mean, build your sentence, choose your reply, and see how they take it. The content is static JSON, progress stays in your browser, and phrases you miss come back.
 
 ## Stack
 
@@ -31,10 +31,10 @@ pnpm check     # types
 pnpm build     # static site in dist/
 ```
 
-Rebuild the 3D models with Blender 5.2:
+Rebuild the 3D models with Blender 5.2. Name models after `--` to build only those:
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_meeting.py
+blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_forest.py -- rabbit forest
 ```
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).

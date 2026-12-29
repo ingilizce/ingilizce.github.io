@@ -9,9 +9,13 @@ const text = z.string().trim().min(1);
 /** English shown first, Turkish one tap away. */
 const bilingual = z.strictObject({ en: text, tr: text });
 
+/** Everyone here is an animal; each has a model in public/models/. */
+const animal = z.enum(['rabbit', 'fox', 'bear', 'squirrel', 'badger', 'frog', 'hedgehog']);
+
 export const castMemberSchema = z.strictObject({
   id,
   name: text,
+  animal,
   role: bilingual,
   seat: z.enum(['left', 'middle', 'right']),
 });
@@ -75,6 +79,13 @@ export const roadmapSchema = z.strictObject({
   ),
 });
 
+/** Animals who only say hello. Their places are in src/scenes/forest.json, by animal. */
+export const folkSchema = z.array(
+  z.strictObject({ id, animal, name: text, role: bilingual, lines: z.array(bilingual).min(1).max(3) }),
+);
+
+export type Animal = z.infer<typeof animal>;
+export type Folk = z.infer<typeof folkSchema>;
 export type CastMember = z.infer<typeof castMemberSchema>;
 export type Phrase = z.infer<typeof phraseSchema>;
 export type Situation = z.infer<typeof situationSchema>;

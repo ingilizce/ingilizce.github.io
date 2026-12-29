@@ -1,10 +1,12 @@
 :root {
-  --stage: #cfd9e3;
-  --ink: #18202e;
-  --quiet: #46536a;
-  --line: rgb(24 32 46 / 0.22);
+  --stage: #f3ead2;
+  --ink: #322b3d;
+  --quiet: #5e5568;
+  --line: rgb(50 43 61 / 0.2);
   --edge: 16px;
-  --radius: 3px;
+  --bar: 48px;
+  --radius: 14px;
+  --lift: 0 2px 0 rgb(50 43 61 / 0.12), 0 6px 18px rgb(50 43 61 / 0.12);
   /* The words come first: the picture takes what the longest round leaves over. */
   --stage-height: clamp(172px, 100svh - 552px, 440px);
   --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -176,7 +178,9 @@ h2:focus-visible,
   padding-right: env(safe-area-inset-right);
 }
 .bar {
-  min-height: 48px;
+  position: relative;
+  z-index: 2;
+  height: var(--bar);
   padding: 0 var(--edge);
   display: flex;
   align-items: center;
@@ -200,7 +204,7 @@ h2:focus-visible,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 50%;
 }
 .subtitles {
   position: absolute;
@@ -224,7 +228,8 @@ h2:focus-visible,
   text-wrap: balance;
 }
 .line {
-  padding: 2px 8px 3px;
+  padding: 2px 10px 3px;
+  border-radius: 8px;
   background: var(--ink);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -262,35 +267,28 @@ h2:focus-visible,
   position: relative;
   overflow: hidden;
 }
-.picture {
+
+/* The forest: all of the window on a walk, a picture above the words in a meeting */
+.page {
+  position: relative;
+}
+.world {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  background: #cfd6d6;
 }
-.cut {
+.page--set .world {
+  inset: var(--bar) 0 auto;
+  height: calc(var(--stage-height) + var(--radius));
+}
+.page--set .set {
+  position: relative;
+}
+.world > .still,
+.world > picture {
   position: absolute;
-  z-index: 1;
   inset: 0;
-  pointer-events: none;
-}
-.cut::before,
-.cut::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 50%;
-  background: var(--ink);
-  transform: scaleY(0);
-  transform-origin: top;
-  animation: open 340ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
-}
-.cut::after {
-  inset: 50% 0 0;
-  transform-origin: bottom;
-}
-@keyframes open {
-  from,
-  25% {
-    transform: scaleY(1.01);
-  }
 }
 .replay {
   position: absolute;
@@ -341,7 +339,8 @@ h2:focus-visible,
 }
 .tick {
   flex: 1;
-  height: 5px;
+  height: 6px;
+  border-radius: 3px;
   background: var(--line);
 }
 .tick[data-state] {
@@ -351,12 +350,13 @@ h2:focus-visible,
   flex-grow: 2.4;
 }
 
-/* The people, each under their own seat */
+/* The three of them, each under their own seat. The sheet of paper begins here. */
 .cast {
+  position: relative;
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 calc(var(--edge) - 8px);
+  padding: 2px max(calc(var(--edge) - 8px), calc(50% - 450px)) 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--stage);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -381,6 +381,7 @@ h2:focus-visible,
   position: relative;
 }
 .gauge {
+  border-radius: 2px;
   position: relative;
   width: 100%;
   max-width: 120px;
@@ -398,13 +399,15 @@ h2:focus-visible,
   bottom: 0;
   width: 12px;
   height: 12px;
+  border-radius: 50%;
   background: var(--person);
   outline: 1.5px solid var(--ink);
   transition: left 420ms 420ms var(--settle);
 }
 .flash {
   position: absolute;
-  inset: 0;
+  inset: 4px;
+  border-radius: 10px;
   background: var(--ink);
   opacity: 0;
   animation: cool 620ms 380ms;
@@ -433,7 +436,7 @@ h2:focus-visible,
     opacity: 0.35;
   }
 }
-.stage:has(+ .cast .flash:not(.flash--good)) .picture {
+.page--set:has(.flash:not(.flash--good)) .world {
   animation: jolt 300ms 380ms;
 }
 @keyframes jolt {
@@ -450,10 +453,10 @@ h2:focus-visible,
 
 /* Your side */
 .panel {
+  position: relative;
   width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 4px var(--edge) 0;
+  padding: 4px max(var(--edge), calc(50% - 548px)) 0;
+  background: var(--stage);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
@@ -491,7 +494,7 @@ h2:focus-visible,
   font-weight: 550;
 }
 
-/* Answers are strips of script */
+/* Answers */
 .choices {
   display: grid;
   gap: 6px;
@@ -506,6 +509,7 @@ h2:focus-visible,
   align-items: baseline;
   border-radius: var(--radius);
   background: #fff;
+  box-shadow: var(--lift);
   font-size: 18px;
   font-weight: 550;
   line-height: 1.3;
@@ -563,7 +567,7 @@ h2:focus-visible,
 .sentence {
   min-height: 106px;
   padding: 3px 0;
-  /* Ruled like a page of script */
+  /* Ruled like a notebook */
   background: repeating-linear-gradient(transparent 0 48.5px, var(--quiet) 48.5px 50px);
 }
 .tray {
@@ -580,7 +584,7 @@ h2:focus-visible,
   padding: 8px 12px 9px;
   border-radius: var(--radius);
   background: #fff;
-  box-shadow: 0 1.5px 0 rgb(24 32 46 / 0.35);
+  box-shadow: 0 1.5px 0 rgb(50 43 61 / 0.35);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.45;
@@ -608,7 +612,7 @@ h2:focus-visible,
 }
 .gap {
   border-radius: var(--radius);
-  background: rgb(24 32 46 / 0.16);
+  background: rgb(50 43 61 / 0.16);
 }
 .tile--flying {
   position: fixed;
@@ -690,43 +694,233 @@ h2:focus-visible,
   font-weight: 600;
 }
 
-/* Opening page */
-.map {
-  max-width: 1360px;
-  margin: 0 auto;
-  display: grid;
-  gap: 28px;
+/* The walk */
+.page--forest {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
-.frame {
+.page--forest .bar {
+  height: auto;
+  padding: 10px var(--edge) 0;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.page--forest .brand,
+.page--forest .tools,
+.places-button {
+  min-height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: 22px;
+  background: rgb(255 253 246 / 0.92);
+  box-shadow: var(--lift);
+  pointer-events: auto;
+}
+.page--forest .tools {
+  margin: 0;
+  padding: 0 8px;
+}
+.forest {
+  flex: 1;
+  min-height: 0;
   position: relative;
-  height: clamp(210px, 38svh, 360px);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
 }
-.frame .subtitles {
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1.34;
-  letter-spacing: -0.015em;
+.forest > * {
+  pointer-events: auto;
 }
-.frame .in-turkish {
+.opening {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 100%;
+  margin-top: auto;
+  padding: 20px var(--edge) max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  background: rgb(255 251 238 / 0.95);
+  box-shadow: var(--lift);
+}
+.opening h1 {
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.opening h1 span {
+  display: block;
+}
+.opening .in-turkish {
+  margin-top: 6px;
+  color: var(--quiet);
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 550;
   letter-spacing: 0;
 }
-.pitch {
-  padding: 16px var(--edge) 0;
+.opening-actions {
   display: grid;
-  gap: 14px;
+  gap: 10px;
+}
+.opening-actions .plain {
+  text-align: center;
+}
+.primary--quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
 }
 .small {
+  color: var(--quiet);
   font-size: 15px;
+}
+.places-button {
+  position: absolute;
+  top: 12px;
+  left: var(--edge);
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.walk {
+  width: 100%;
+  margin-top: auto;
+  padding: 0 var(--edge) max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.forest > .walk {
+  pointer-events: none;
+}
+.walk > *,
+.bubble {
+  pointer-events: auto;
+}
+.speech {
+  width: min(100%, 520px);
+}
+.forest .walk > .speech {
+  pointer-events: none;
+}
+.bubble {
+  padding: 14px 18px 16px;
+  border-radius: 20px;
+  background: #fffdf6;
+  box-shadow: var(--lift);
+  font-size: 19px;
+  font-weight: 550;
+  line-height: 1.35;
+  animation: speak 260ms var(--settle);
+}
+.who {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.who strong {
+  font-weight: 750;
+}
+.who span {
+  color: var(--quiet);
+}
+.act {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 26px;
+  box-shadow: var(--lift);
+}
+.act kbd {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.2);
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+}
+.walk-hint {
+  max-width: 34em;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgb(255 253 246 / 0.92);
+  font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
+}
+.forest .walk > .walk-hint {
+  pointer-events: none;
+}
+.stick {
+  display: none;
+  position: absolute;
+  left: 20px;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.8);
+  border-radius: 50%;
+  background: rgb(255 253 246 / 0.3);
+  touch-action: none;
+}
+.stick span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: var(--lift);
+}
+.for-thumbs {
+  display: none;
+}
+@media (pointer: coarse) {
+  .stick {
+    display: grid;
+  }
+  .for-thumbs {
+    display: inline;
+  }
+  .for-keys,
+  .act kbd {
+    display: none;
+  }
+  /* Speech and buttons stand above the stick */
+  .walk {
+    padding-bottom: calc(152px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Every place as a list */
+.places {
+  width: min(100% - 24px, 620px);
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: inherit;
+  overflow-y: auto;
+}
+.places::backdrop {
+  background: rgb(50 43 61 / 0.45);
+}
+.schedule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--ink);
 }
 .schedule {
   padding: 18px var(--edge) 28px;
   background: #fff;
 }
 .schedule h2 {
-  padding-bottom: 8px;
-  border-bottom: 3px solid var(--ink);
   font-size: 24px;
   font-weight: 750;
   letter-spacing: -0.015em;
@@ -870,14 +1064,13 @@ h2:focus-visible,
 @media (min-width: 820px) {
   :root {
     --edge: 32px;
+    --bar: 56px;
     --stage-height: clamp(240px, 100svh - 424px, 700px);
   }
   body {
     font-size: 18px;
   }
-  .bar {
-    min-height: 56px;
-  }
+  
   .subtitles {
     padding-bottom: 24px;
     font-size: 25px;
@@ -998,44 +1191,36 @@ h2:focus-visible,
   }
 }
 
-/* The opening page side by side: the film frame and the schedule */
-@media (min-width: 1000px) {
-  .page:not(.page--set) .bar {
-    max-width: 1360px;
-    margin: 0 auto;
+/* The title beside the view */
+@media (min-width: 820px) {
+  .page--forest .bar {
+    padding-top: 20px;
   }
-  .map {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: 32px;
-    padding: 0 var(--edge) 32px;
-    align-items: start;
+  .opening {
+    margin: auto 0 32px var(--edge);
+    padding: 28px 32px;
+    gap: 16px;
+    border-radius: 24px;
   }
-  .frame {
-    height: auto;
-    aspect-ratio: 4 / 3;
-    max-height: 66svh;
-    width: 100%;
+  .opening h1 {
+    font-size: 40px;
   }
-  .frame .subtitles {
-    font-size: 38px;
+  .opening .in-turkish {
+    font-size: 20px;
   }
-  .frame .in-turkish {
-    font-size: 22px;
+  .opening-actions {
+    grid-template-columns: 1fr 1fr;
   }
-  .pitch {
-    padding: 24px 0 0;
-    grid-template-columns: 1fr auto;
-    gap: 6px 32px;
-    align-items: center;
+  .opening-actions .primary {
+    min-width: 0;
+    padding: 12px 16px;
   }
-  .pitch p:first-child {
-    font-size: 21px;
-  }
-  .pitch .primary {
-    grid-row: span 2;
+  .opening-actions .plain {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
   .schedule {
-    padding: 20px 24px 20px;
+    padding: 20px 28px;
   }
 }
 
@@ -1043,6 +1228,21 @@ h2:focus-visible,
 @media (max-height: 520px) and (min-width: 640px) {
   :root {
     --stage-height: calc(100svh - 48px - 84px);
+    --bar: 48px;
+  }
+  .page--set .world {
+    right: 50%;
+  }
+  .opening {
+    margin-bottom: 0;
+    padding: 14px var(--edge);
+    gap: 8px;
+  }
+  .opening h1 {
+    font-size: 24px;
+  }
+  .walk {
+    padding-bottom: 16px;
   }
   .set {
     grid-template: var(--stage-height) 1fr / minmax(0, 1fr) minmax(0, 1fr);

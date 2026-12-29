@@ -8,7 +8,7 @@ import { useGuard } from './useGuard';
 export const HEADLINE: Record<Ending, Bilingual> = {
   great: { en: 'They are with you.', tr: 'Senden yanalar.' },
   okay: { en: 'You got through it.', tr: 'İdare ettin.' },
-  bad: { en: 'You lost the room.', tr: 'Onları kaybettin.' },
+  bad: { en: 'You lost them.', tr: 'Onları kaybettin.' },
 };
 
 export default function Result() {

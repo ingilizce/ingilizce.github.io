@@ -1,0 +1,54 @@
+[
+  {
+    "id": "greta",
+    "animal": "badger",
+    "name": "Greta",
+    "role": { "en": "People and Burrows (HR)", "tr": "İnsan Kaynakları, yani Yuva Kaynakları" },
+    "lines": [
+      {
+        "en": "Hi there! I'm Greta from People and Burrows. Nice tie, by the way.",
+        "tr": "Selam! Ben Greta, Yuva Kaynakları'ndan. Bu arada kravatın güzelmiş."
+      },
+      {
+        "en": "I'm not doing interviews just yet, but come and see me soon.",
+        "tr": "Görüşmelere henüz başlamadım ama yakında yine uğra."
+      },
+      {
+        "en": "Maya, Victor and Helen are at the big stump. They're waiting for you!",
+        "tr": "Maya, Victor ve Helen büyük kütüğün başında. Seni bekliyorlar!"
+      }
+    ]
+  },
+  {
+    "id": "pip",
+    "animal": "hedgehog",
+    "name": "Pip",
+    "role": { "en": "Mail", "tr": "Posta" },
+    "lines": [
+      {
+        "en": "Morning! No mail for you today. Well, one leaf. I think it's just a leaf.",
+        "tr": "Günaydın! Bugün sana posta yok. Yani bir yaprak var ama bence sadece yaprak."
+      },
+      {
+        "en": "Is the Nut Express really going to carry parcels? My back would love that.",
+        "tr": "Fındık Ekspresi sahiden paket de taşıyacak mı? Sırtım buna çok sevinir."
+      }
+    ]
+  },
+  {
+    "id": "otto",
+    "animal": "frog",
+    "name": "Otto",
+    "role": { "en": "On his lunch break since March", "tr": "Marttan beri öğle molasında" },
+    "lines": [
+      {
+        "en": "Shh. I'm in a very important meeting. With a fish.",
+        "tr": "Şşt. Çok önemli bir toplantıdayım. Bir balıkla."
+      },
+      {
+        "en": "It's not going well. He won't commit to anything.",
+        "tr": "Pek iyi gitmiyor. Hiçbir konuda söz vermiyor."
+      }
+    ]
+  }
+]
