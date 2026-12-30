@@ -31,10 +31,6 @@
 .repair {
   display: grid;
   gap: 0.625rem;
-  padding-top: 0.75rem;
-  border-top: 1.5px solid var(--ink);
-  /* The buttons stay at the lower edge and must not cover the last way */
-  scroll-margin-bottom: 6rem;
 }
 .mended {
   padding-bottom: 0.75rem;
@@ -63,11 +59,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  /* The words on top, the buttons at the bottom, and this between them */
-  .briefing:has(.listeners),
-  .outcome:has(.repair, .mended) {
-    grid-template-rows: auto 1fr auto;
-  }
   .actions--two {
     grid-template-columns: auto auto;
     justify-content: start;
@@ -80,5 +71,26 @@
   .listeners ul {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
+  }
+}
+
+/* The note about a listener takes the place of what one does not need while reading it, so that nothing gets smaller */
+.task:has(.listener [aria-expanded='true']) > .speak,
+.tune:has(.listener [aria-expanded='true']) .tune-note {
+  display: none;
+}
+.tune-aside:has(.listener [aria-expanded='true']) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 820px) {
+  .listener > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 0;
+  }
+}
+@media (max-width: 639px), (max-height: 520px) {
+  .tune:has(.listener [aria-expanded='true']) > :is(.question, .intent, .tune-result) {
+    display: none;
   }
 }

@@ -4,7 +4,7 @@ import { chosenIn, describeFace, faceFor, modelFor, piecesOf, sentenceOf, type F
 import type { TuneRound } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
-import { Heading, lookUp } from './Ask';
+import { Heading } from './Ask';
 import Icon from './Icon';
 import { Listener } from './Room';
 import { Flip, T } from './text';
@@ -112,14 +112,15 @@ export default function Tune({ round }: { round: TuneRound }) {
         </div>
       </div>
 
-      <p className="tune-note">
-        <T
-          en="The face shows how hard it sounds, not whether every piece fits."
-          tr="Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını değil."
-        />
-      </p>
-
-      <Listener id={round.speaker} />
+      <div className="tune-aside">
+        <p className="tune-note">
+          <T
+            en="The face shows how hard it sounds, not whether every piece fits."
+            tr="Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını değil."
+          />
+        </p>
+        <Listener id={round.speaker} />
+      </div>
 
       <div className="actions">
         <button type="button" className="primary" onClick={() => isReady() && say()}>
@@ -144,7 +145,6 @@ export default function Tune({ round }: { round: TuneRound }) {
 /** Under the verdict, where other rounds show their phrase: your sentence, one that lands well, and what your pieces did. */
 export function Tuned({ round, answer, isGood }: { round: TuneRound; answer: string; isGood: boolean }) {
   const chosen = chosenIn(round, useGame((s) => s.pieces));
-  useEffect(() => void lookUp(), []);
   return (
     <div className="phrase tuned">
       <div>

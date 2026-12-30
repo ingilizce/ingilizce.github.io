@@ -1,0 +1,64 @@
+/* What you read around and after a round (Sheet.tsx): pages, their turner and the buttons */
+.sheet {
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+}
+.sheet > .pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.75rem;
+}
+.sheet > .page-turner {
+  min-height: 2.75rem;
+}
+.sheet > .pages > * {
+  animation: deal 260ms var(--settle) backwards;
+}
+
+@media (min-width: 820px) {
+  .sheet > .pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 3.5rem;
+  }
+  .sheet > .pages > :is(.story, .promise, .listeners, .repair, .mended, .nap-offer, h2) {
+    grid-column: 1 / -1;
+  }
+}
+/* The turner beside the buttons, where there is room */
+@media (min-width: 640px) {
+  .sheet {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+  }
+  .sheet > .pages {
+    grid-column: 1 / -1;
+  }
+  .sheet > .actions {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+  .sheet > .page-turner {
+    grid-area: 2 / 2;
+    z-index: 2;
+    align-self: center;
+  }
+}
+@media (max-height: 520px) and (min-width: 640px) {
+  .sheet > .pages {
+    gap: 0.5rem;
+  }
+}
+
+/* One-line answers need no more height than a finger does, and stand in the middle of it */
+@media (max-width: 819px), (max-height: 520px) {
+  .choice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+  }
+  .choices--short .choice {
+    min-height: 2.75rem;
+    padding-block: 0.5rem 0.5625rem;
+  }
+}

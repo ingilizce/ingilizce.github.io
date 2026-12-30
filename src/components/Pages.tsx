@@ -2,11 +2,23 @@ import '../styles/pages.css';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from './Icon';
 import { T } from './text';
+import { SMALLEST, STEP, shrink } from './useFit';
 
 /** Where each page begins, and the size it was worked out for. */
 function split(box: HTMLElement) {
   const items = [...box.children] as HTMLElement[];
+  const isOver = () => box.scrollHeight > box.clientHeight + 1;
   const show = (from: number, to: number) => items.forEach((item, i) => item.toggleAttribute('data-off-page', i < from || i >= to));
+  /** Something that needs more than a page for itself is made a little smaller. */
+  const turnTo = (from: number, to: number) => {
+    items.forEach((item) => shrink(item, 1));
+    show(from, to);
+    for (let fit = 1; isOver() && fit > SMALLEST; ) {
+      fit = Math.max(SMALLEST, fit - STEP);
+      items.slice(from, to).forEach((item) => shrink(item, fit));
+    }
+  };
+  items.forEach((item) => shrink(item, 1));
   const starts = [0];
   for (;;) {
     const from = starts.at(-1)!;
@@ -14,12 +26,12 @@ function split(box: HTMLElement) {
     show(from, to);
     while (to < items.length) {
       show(from, to + 1);
-      if (box.scrollHeight > box.clientHeight + 1) break;
+      if (isOver()) break;
       to++;
     }
     // A heading goes with what it is about.
     while (to < items.length && to > from + 1 && items[to - 1].matches('h2, h3, [data-heading]')) to--;
-    if (to >= items.length) return { starts, show };
+    if (to >= items.length) return { starts, turnTo };
     starts.push(to);
   }
 }
@@ -39,10 +51,10 @@ export default function Pages({ children, className = '' }: { children: ReactNod
   useLayoutEffect(() => {
     const element = box.current!;
     const lay = () => {
-      const { starts, show } = split(element);
+      const { starts, turnTo } = split(element);
       // Whatever has the focus stays in sight, for example after a list has become longer.
       const now = Math.min(page, starts.length - 1);
-      show(starts[now], starts[now + 1] ?? Infinity);
+      turnTo(starts[now], starts[now + 1] ?? element.children.length);
       setCount(starts.length);
       setPage(now);
     };

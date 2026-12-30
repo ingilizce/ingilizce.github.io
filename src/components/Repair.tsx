@@ -7,9 +7,6 @@ import { isMenuOpen } from '../stores/menu';
 import Icon from './Icon';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
-import { restingScroll } from './useRestingScroll';
-
-const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const VERDICT: Record<RepairOption['kind'], Bilingual> = {
   good: { en: 'You saved it', tr: 'Durumu toparladın' },
@@ -17,7 +14,7 @@ const VERDICT: Record<RepairOption['kind'], Bilingual> = {
   defend: { en: 'You defended yourself', tr: 'Savunmaya geçtin' },
 };
 
-/** Under the explanation, which stays: three ways to save the moment. */
+/** Takes the place of the explanation: three ways to save the moment. */
 export default function Repair({ repair, name }: { repair: Offer; name: string }) {
   const mend = useGame((s) => s.mend);
   const isReady = useGuard();
@@ -25,7 +22,6 @@ export default function Repair({ repair, name }: { repair: Offer; name: string }
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-    heading.current?.parentElement?.scrollIntoView({ block: 'nearest', behavior: isStill() ? 'auto' : 'smooth' });
   }, []);
 
   useEffect(() => {
@@ -59,9 +55,8 @@ export default function Repair({ repair, name }: { repair: Offer; name: string }
   );
 }
 
-/** What came of it. It stands first, and the picture comes back, because there you see it in their face. */
+/** What came of it. It stands first; the rest you see in their face. */
 export function Mended({ chosen }: { chosen: RepairOption }) {
-  useEffect(() => void window.scrollTo({ top: restingScroll(), behavior: isStill() ? 'auto' : 'smooth' }), []);
   return (
     <div id="mended" className="why mended">
       <h2 className="verdict">

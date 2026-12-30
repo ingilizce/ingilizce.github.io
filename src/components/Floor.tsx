@@ -10,6 +10,7 @@ import Icon from './Icon';
 import { Next } from './Meeting';
 import Other from './Other';
 import { Phrases } from './Story';
+import Sheet from './Sheet';
 import { Flip, Say, T } from './text';
 import { useGuard } from './useGuard';
 
@@ -66,7 +67,19 @@ export function FloorBriefing() {
   const isReady = useGuard();
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="briefing">
+    <Sheet
+      className="briefing"
+      actions={
+        <div className="actions">
+          <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Start" tr="Başla" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
+            <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <Flip text={scene.brief} />
       <div className="goal">
         <h2>
@@ -86,15 +99,7 @@ export function FloorBriefing() {
         )}
         <Other to="trade" situationId={scene.situation} />
       </div>
-      <div className="actions">
-        <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Start" tr="Başla" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
-          <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -165,7 +170,14 @@ function Outcome({ floor, feedback }: { floor: State; feedback: Feedback }) {
   const { icon, text } = verdictOn(floor);
   const needed = neededPoint(floor);
   return (
-    <div className="outcome">
+    <Sheet
+      className="outcome"
+      actions={
+        <div className="actions">
+          <Next about="why" />
+        </div>
+      }
+    >
       <div id="why" className="why">
         <h2 className="verdict">
           <Icon name={icon} />
@@ -183,10 +195,7 @@ function Outcome({ floor, feedback }: { floor: State; feedback: Feedback }) {
           </p>
         </div>
       )}
-      <div className="actions">
-        <Next about="why" />
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -227,15 +236,14 @@ const MOMENT: Record<Cue, Bilingual> = {
 function Moments({ floor }: { floor: State }) {
   const cast = useGame((s) => s.situation!.cast);
   return (
-    <section className="moments">
-      <h2>
+    <>
+      <h2 className="moments">
         <T en="Where the turn was free" tr="Sıra nerede boştaydı?" />
       </h2>
-      <ol>
         {momentsOf(floor).map(({ speaker, say, cue, clue, isFree, tried }, i) => {
           const { name, seat } = cast.find((member) => member.id === speaker)!;
           return (
-            <li key={i} data-free={isFree || undefined}>
+            <div key={i} className="moment" data-free={isFree || undefined}>
               <p data-seat={seat}>
                 <strong>{name}:</strong> <Say text={say} turkish={false} />
               </p>
@@ -252,11 +260,10 @@ function Moments({ floor }: { floor: State }) {
                 </p>
               )}
               {(isFree || tried) && <Flip text={clue} />}
-            </li>
+            </div>
           );
         })}
-      </ol>
-    </section>
+    </>
   );
 }
 
@@ -269,21 +276,25 @@ export function FloorResult() {
   const words = useRef<HTMLDivElement>(null);
   useEffect(() => words.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="result">
+    <Sheet
+      className="result"
+      actions={
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Try another moment" tr="Başka bir anı dene" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
+            <T en="Practise the phrases" tr="Kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <div ref={words} tabIndex={-1} className="story">
         <Flip text={tellFloor(floor)} />
       </div>
       <Moments floor={floor} />
       <Phrases title={{ en: 'Practise again', tr: 'Bir daha çalış' }} ids={missed} />
       <Phrases title={{ en: 'You used these well', tr: 'Bunları yerinde kullandın' }} ids={floor.used.filter((id) => !missed.includes(id))} />
-      <div className="actions">
-        <button type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Try another moment" tr="Başka bir anı dene" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
-          <T en="Practise the phrases" tr="Kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

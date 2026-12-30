@@ -1,8 +1,15 @@
 import { useLayoutEffect, type RefObject } from 'react';
 
 /** Smaller than this, words are no longer pleasant to read. */
-const SMALLEST = 0.7;
-const STEP = 0.04;
+export const SMALLEST = 0.7;
+export const STEP = 0.04;
+
+/** Draws an element, words and all, at this share of its size. */
+export function shrink(element: HTMLElement, fit: number) {
+  element.style.zoom = fit === 1 ? '' : String(fit);
+  if (fit === 1) delete element.dataset.fit;
+  else element.dataset.fit = String(fit);
+}
 
 /** How much something in the page is made smaller by `useFit`. Sizes from `getBoundingClientRect` include it, those set in CSS do not. */
 export const fitOf = (element: Element) => Number(element.closest<HTMLElement>('[data-fit]')?.dataset.fit ?? 1);
@@ -15,15 +22,11 @@ export function useFit(box: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const element = box.current;
     if (!element) return;
-    const set = (fit: number) => {
-      element.style.zoom = fit === 1 ? '' : String(fit);
-      element.dataset.fit = String(fit);
-    };
     const isOver = () => element.scrollHeight > element.clientHeight + 1;
     const fit = () => {
       let size = 1;
-      set(size);
-      while (isOver() && size > SMALLEST) set((size = Math.max(SMALLEST, Math.round((size - STEP) * 100) / 100)));
+      shrink(element, size);
+      while (isOver() && size > SMALLEST) shrink(element, (size = Math.max(SMALLEST, Math.round((size - STEP) * 100) / 100)));
       element.toggleAttribute('data-overfull', isOver());
     };
     fit();
