@@ -1,0 +1,51 @@
+/* "Ask first": what you know so far, and the questions worth keeping */
+.notes {
+  display: grid;
+  gap: 5px;
+  padding-left: 10px;
+  border-left: 3px solid var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.notes li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.notes b {
+  color: var(--person-dark);
+  font-weight: 750;
+}
+.notes [data-kind='useful'] .flip {
+  font-weight: 650;
+}
+.notes .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+  align-self: start;
+  margin-top: 3px;
+}
+.notes-price {
+  color: var(--quiet);
+  font-size: 15px;
+}
+.lesson {
+  display: grid;
+  gap: 8px;
+}
+.lesson > div {
+  display: grid;
+  gap: 3px;
+}
+
+@media (min-width: 820px) and (min-height: 521px) {
+  .lesson .phrase-text {
+    font-size: 23px;
+  }
+  /* The first step: four questions side by side */
+  .intent + .choices .choice {
+    font-size: 19px;
+  }
+}

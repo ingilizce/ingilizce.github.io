@@ -3,14 +3,14 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { dream } from '../game/dream';
 import { seeded } from '../game/fixture';
 import { silence } from '../game/recall';
-import type { Progress } from '../game/types';
+import type { PhraseRound, Progress } from '../game/types';
 import { moodOf } from '../scenes/director';
 import { upcoming } from '../voice/upcoming';
 import { useGame } from './game';
 
 const SITUATION = 'meeting-disagree';
 const s = () => useGame.getState();
-const round = () => s().rounds[s().index];
+const round = () => s().rounds[s().index] as PhraseRound;
 const phrase = () => s().situation!.phrases.find((p) => p.id === round().phraseId)!;
 const saved = () => s().progress.phrases[round().phraseId];
 

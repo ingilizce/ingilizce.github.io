@@ -23,7 +23,6 @@ export default function Cast({ show }: { show: 'role' | 'mood' }) {
   const moods = useGame((s) => s.moods);
   const mode = useGame((s) => s.mode);
   const answer = useGame(lastAnswer);
-  const isRepair = useGame((s) => !!s.repair?.chosen);
   return (
     <ul className="cast" aria-label="Around the table">
       {cast.toSorted(bySeat).map(({ id, name, role, seat }) => {
@@ -31,7 +30,7 @@ export default function Cast({ show }: { show: 'role' | 'mood' }) {
         return (
           <li key={id} data-seat={seat}>
             {show === 'mood' && answer?.reaction?.speaker === id && (
-              <span key={isRepair ? 'repair' : 'answer'} className={isPleased(mode, answer.correct) ? 'flash flash--good' : 'flash'} />
+              <span key={answer.reaction.line.en} className={isPleased(mode, answer.correct) ? 'flash flash--good' : 'flash'} />
             )}
             <strong>{name}</strong>
             {show === 'role' ? (

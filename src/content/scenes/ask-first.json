@@ -1,0 +1,388 @@
+{
+  "scenes": [
+    {
+      "id": "numbers-soon",
+      "situation": "meeting-disagree",
+      "speaker": "helen",
+      "line": {
+        "say": { "en": "It would be nice to have the test numbers soon, {name}.", "tr": "Test rakamları yakında elimde olsa iyi olur, {name}." }
+      },
+      "aim": { "en": "The full list isn't ready before Friday. Promise Helen something that really helps.", "tr": "Listenin tamamı cumadan önce hazır olmaz. Helen'a gerçekten işine yarayacak bir söz ver." },
+      "useful": [
+        {
+          "say": "When do you need them by?",
+          "reaction": {
+            "say": { "en": "I see the bank at two today. After that, they're only paper.", "tr": "Bugün ikide bankayla görüşüyorum. Ondan sonrası sadece kâğıt." }
+          },
+          "note": { "en": "Helen needs the numbers before two o'clock today.", "tr": "Rakamlar Helen'a bugün saat ikiden önce lazım." },
+          "why": { "en": "'Soon' can mean an hour or a month. This question turns it into a time, and nobody feels pushed.", "tr": "'Soon' bir saat de olabilir, bir ay da. Bu soru onu net bir zamana çevirir, kimseyi de sıkıştırmaz." }
+        },
+        {
+          "say": "Would a rough total be all right?",
+          "reaction": {
+            "say": { "en": "No. The bank hears 'about' and closes the folder.", "tr": "Olmaz. Banka 'yaklaşık' lafını duyunca dosyayı kapatıyor." }
+          },
+          "note": { "en": "Only exact numbers will do. The bank doesn't accept 'about'.", "tr": "Sadece kesin rakam olur. Banka 'yaklaşık' lafını kabul etmiyor." },
+          "why": { "en": "You offer something, and Helen can simply say yes or no. The answer shows you what really counts.", "tr": "Bir şey öneriyorsun, Helen'a da evet ya da hayır demek kalıyor. Cevabından asıl neyin önemli olduğunu anlarsın." }
+        }
+      ],
+      "trap": {
+        "text": "Until when do you need them?",
+        "reaction": {
+          "say": { "en": "Until when? I'm not going to give them back, {name}.", "tr": "Ne zamana kadar mı? Geri verecek değilim ki, {name}." }
+        },
+        "note": { "en": "'Until when' asks how long Helen will keep them. For a deadline, ask 'When do you need them by?'", "tr": "'Until when', Helen'da ne kadar kalacaklarını sorar. Teslim zamanı için 'When do you need them by?' de." }
+      },
+      "idle": {
+        "say": "Of course. Is there anything else I can do for you?",
+        "reaction": {
+          "say": { "en": "One thing at a time. The numbers first.", "tr": "Teker teker. Önce rakamlar." }
+        },
+        "note": { "en": "Polite, but 'soon' is still only 'soon'.", "tr": "Kibar bir soru ama 'soon' hâlâ sadece 'soon'." }
+      },
+      "best": {
+        "say": "You'll have the exact number of broken ropes by one.",
+        "reaction": {
+          "say": { "en": "One number, on time. The bank will think I made you up.", "tr": "Tek rakam, tam vaktinde. Banka seni uydurduğumu sanacak." }
+        },
+        "why": { "en": "It's only part of the list, but it's exact, and Helen has it before the bank meeting at two.", "tr": "Listenin sadece bir parçası ama kesin bir rakam, üstelik ikideki banka görüşmesinden önce Helen'ın elinde." }
+      },
+      "poor": [
+        {
+          "say": "You'll have every number, checked twice, on Friday.",
+          "reaction": {
+            "say": { "en": "Friday. By then the bank will be gone, and its money too.", "tr": "Cuma. O zamana kadar banka da gider, parası da." }
+          },
+          "why": { "en": "Careful work, but Helen meets the bank at two today. On Friday nobody needs the list.", "tr": "Titiz bir iş ama Helen bankayla bugün ikide görüşüyor. Cuma günü listeye kimsenin ihtiyacı kalmaz." }
+        },
+        {
+          "say": "You'll have a rough total right after this meeting.",
+          "reaction": {
+            "say": { "en": "Rough? The bank will ask me about every single rope.", "tr": "Yaklaşık mı? Banka bana ipleri tek tek sorar." }
+          },
+          "why": { "en": "Fast enough, but the bank only accepts exact numbers. A rough total is worth nothing there.", "tr": "Yeterince hızlı ama banka sadece kesin rakam kabul ediyor. Yaklaşık bir toplam orada işe yaramaz." }
+        }
+      ]
+    },
+    {
+      "id": "make-us-look-good",
+      "situation": "meeting-disagree",
+      "speaker": "victor",
+      "line": {
+        "say": { "en": "Somebody is coming to see the Nut Express on Monday. Make us look good.", "tr": "Pazartesi Fındık Ekspresi'ni görmeye biri geliyor. Yüzümüzü ağart." }
+      },
+      "aim": { "en": "Your team has time to prepare one thing before Monday. Make it the right one.", "tr": "Ekibin pazartesiye kadar tek bir şey hazırlayabilir. O da doğru şey olsun." },
+      "useful": [
+        {
+          "say": "Who's coming?",
+          "reaction": {
+            "say": { "en": "The mayor. Got stuck up there once. Won't get in again.", "tr": "Belediye başkanı. Bir kere yukarıda kaldı. Bir daha binmez." }
+          },
+          "note": { "en": "It's the mayor, who will never get into a basket again.", "tr": "Gelen kişi belediye başkanı ve bir daha asla sepete binmez." },
+          "why": { "en": "Two words, and you know who you are preparing for. Victor likes short questions.", "tr": "İki kelimeyle kimin için hazırlandığını öğrendin. Victor kısa soruları sever." }
+        },
+        {
+          "say": "What do they need to see?",
+          "reaction": {
+            "say": { "en": "That it works. They've seen enough flags and paint.", "tr": "Çalıştığını. Bayrak, boya, bunları çok gördü." }
+          },
+          "note": { "en": "The visitor wants proof that it works. Flags and paint don't count.", "tr": "Misafir, hattın çalıştığını görmek istiyor. Bayrakla boya sayılmaz." },
+          "why": { "en": "Ask what it is for. Once you know that, you can choose the work yourself.", "tr": "İşin amacını sor. Onu bilince ne yapacağını kendin seçebilirsin." }
+        }
+      ],
+      "trap": {
+        "text": "What do you want from me exactly?",
+        "reaction": {
+          "say": { "en": "From you? Right now, a better question.", "tr": "Senden mi? Şu an daha iyi bir soru." }
+        },
+        "note": { "en": "'What do you want from me?' is how an argument starts. Ask about the visit, not about Victor.", "tr": "'What do you want from me?' kavga başlatan bir cümle. Victor'u değil, ziyareti sor." }
+      },
+      "idle": {
+        "say": "How exciting! Are you looking forward to it?",
+        "reaction": {
+          "say": { "en": "I look forward to lunch. This is work.", "tr": "Ben öğle yemeğini iple çekerim. Bu iş." }
+        },
+        "note": { "en": "Friendly, but you know nothing new about the visit.", "tr": "Sıcak bir soru ama ziyaret hakkında yeni bir şey öğrenmedin." }
+      },
+      "best": {
+        "say": "We'll send a load of nuts across and back.",
+        "reaction": {
+          "say": { "en": "Good. Nuts arrive, and nuts don't scream.", "tr": "Güzel. Fındık hem varır hem çığlık atmaz." }
+        },
+        "why": { "en": "Nuts that arrive are proof that it works, and the mayor can watch from the ground.", "tr": "Karşıya varan fındık, hattın çalıştığını gösterir. Başkan da yerden seyreder." }
+      },
+      "poor": [
+        {
+          "say": "We'll take them for a ride over the river.",
+          "reaction": {
+            "say": { "en": "The mayor. Up there. Again. No.", "tr": "Başkan. Yukarıda. Yine. Olmaz." }
+          },
+          "why": { "en": "A ride would prove that it works, but the visitor is the mayor, who won't get into a basket again.", "tr": "Sepete binmek hattın çalıştığını kanıtlardı ama gelen kişi belediye başkanı, o da bir daha sepete binmez." }
+        },
+        {
+          "say": "We'll paint the station and put up some flags.",
+          "reaction": {
+            "say": { "en": "Paint. Last time it was paint, too.", "tr": "Boya. Geçen sefer de boyaydı." }
+          },
+          "why": { "en": "It looks nice, but the visitor wants to see that the line works. Flags don't carry nuts.", "tr": "Güzel durur ama misafir hattın çalıştığını görmek istiyor. Bayrak fındık taşımaz." }
+        }
+      ]
+    },
+    {
+      "id": "newsletter-something-small",
+      "situation": "greetings",
+      "speaker": "maya",
+      "line": {
+        "say": { "en": "I'd love to have you in our newsletter, {name}! Just something small!", "tr": "Seni bültenimizde görmek istiyorum, {name}! Küçücük bir şey olsun!" }
+      },
+      "aim": { "en": "You like the idea. Offer Maya something that can really be printed.", "tr": "Fikir hoşuna gitti. Maya'ya gerçekten basılabilecek bir şey öner." },
+      "useful": [
+        {
+          "say": "Nice idea! When does it go out?",
+          "reaction": {
+            "say": { "en": "In ten minutes! The printer is already warm!", "tr": "On dakika sonra! Yazıcı ısındı bile!" }
+          },
+          "note": { "en": "The newsletter goes out in ten minutes.", "tr": "Bülten on dakika sonra çıkıyor." },
+          "why": { "en": "First a kind word for the idea, then the question. Maya hears that you like it, and you hear the deadline.", "tr": "Önce fikir için güzel bir söz, sonra soru. Maya beğendiğini duyuyor, sen de ne kadar vaktin olduğunu." }
+        },
+        {
+          "say": "Great! Do you want words or a picture?",
+          "reaction": {
+            "say": { "en": "Words! In last month's photo, nobody had a head!", "tr": "Yazı! Geçen ayki fotoğrafta kimsenin kafası çıkmadı!" }
+          },
+          "note": { "en": "Maya wants words. The printer cuts the heads off photos.", "tr": "Maya yazı istiyor. Yazıcı fotoğraflarda kafaları kesiyor." },
+          "why": { "en": "Two clear choices are easy to answer, and now you know what 'something small' is.", "tr": "İki net seçenek sununca cevap vermek kolaylaşır. Artık 'something small' ne demek, biliyorsun." }
+        }
+      ],
+      "trap": {
+        "text": "Great! What I should write?",
+        "reaction": {
+          "say": { "en": "'What I should write'! Is that the title, {name}?", "tr": "'Ne yazmam gerektiği'! Başlık bu mu, {name}?" }
+        },
+        "note": { "en": "In a question, 'should' comes before 'I': 'What should I write?' Maya heard only half a sentence.", "tr": "Soruda 'should', 'I'dan önce gelir: 'What should I write?' Maya yarım bir cümle duydu." }
+      },
+      "idle": {
+        "say": "How nice! Do you make it all by yourself?",
+        "reaction": {
+          "say": { "en": "All of it! Even the crossword! Nobody has ever finished it!", "tr": "Hepsini! Bulmacasını bile! Daha bitiren çıkmadı!" }
+        },
+        "note": { "en": "Maya is happy, but you still don't know what 'something small' is.", "tr": "Maya mutlu oldu ama 'something small' ne demek, hâlâ bilmiyorsun." }
+      },
+      "best": {
+        "say": "I'd love to! Ask me two questions and write down my answers.",
+        "reaction": {
+          "say": { "en": "Perfect! Question one: who ties your tie?", "tr": "Harika! Birinci soru: Kravatını kim bağlıyor?" }
+        },
+        "why": { "en": "It's words, not a photo, and it's done in ten minutes.", "tr": "Fotoğraf değil, yazı. Üstelik on dakikada biter." }
+      },
+      "poor": [
+        {
+          "say": "I'd love to! I'll write half a page about myself tonight.",
+          "reaction": {
+            "say": { "en": "Tonight? Everyone will be reading it by then!", "tr": "Bu akşam mı? O saatte herkes okuyor olacak!" }
+          },
+          "why": { "en": "Words are a good idea, but the newsletter goes out in ten minutes.", "tr": "Yazı iyi fikir ama bülten on dakika sonra çıkıyor." }
+        },
+        {
+          "say": "I'd love to! I have my best photo right here in my bag.",
+          "reaction": {
+            "say": { "en": "Oh, a photo! Lovely tie! Sorry about your head!", "tr": "Ah, fotoğraf! Kravat çok güzel! Kafan için üzgünüm!" }
+          },
+          "why": { "en": "Quick enough, but the printer cuts the heads off photos. Maya needs words.", "tr": "Yeterince hızlı ama yazıcı fotoğraflarda kafaları kesiyor. Maya'ya yazı lazım." }
+        }
+      ]
+    },
+    {
+      "id": "forms-when-you-have-a-moment",
+      "situation": "greetings",
+      "speaker": "helen",
+      "line": {
+        "say": { "en": "There are a few forms on your desk, {name}. When you have a moment.", "tr": "Masanda birkaç form var, {name}. Müsait olunca bakarsın." }
+      },
+      "aim": { "en": "It's your first week. Tell Helen when and how you'll do the forms.", "tr": "Daha ilk haftan. Formları ne zaman, nasıl dolduracağını Helen'a söyle." },
+      "useful": [
+        {
+          "say": "Is there a deadline?",
+          "reaction": {
+            "say": { "en": "Five today. After that, your first wages come next month.", "tr": "Bugün beş. Geç kalırsan ilk maaşın gelecek aya kalır." }
+          },
+          "note": { "en": "The forms must be in by five today, or your wages come a month late.", "tr": "Formlar bugün beşe kadar verilmeli, yoksa maaşın bir ay gecikir." },
+          "why": { "en": "'When you have a moment' sounds as if there is no hurry. At work, it's safer to check.", "tr": "'When you have a moment' acelesi yokmuş gibi durur. İş yerinde sorup emin olmak daha güvenli." }
+        },
+        {
+          "say": "Is there anything I should watch out for?",
+          "reaction": {
+            "say": { "en": "Pen and paper only. I don't read anything with a plug.", "tr": "Sadece kâğıt kalem. Fişe takılan hiçbir şeyi okumam." }
+          },
+          "note": { "en": "Helen only takes forms that are filled in by hand.", "tr": "Helen sadece elle doldurulmuş form kabul ediyor." },
+          "why": { "en": "It shows that you want to get it right the first time, and people like to tell you what usually goes wrong.", "tr": "İlk seferde doğru yapmak istediğini gösterir. İnsanlar da en sık yapılan hatayı anlatmayı sever." }
+        }
+      ],
+      "trap": {
+        "text": "Do I have to do them?",
+        "reaction": {
+          "say": { "en": "No. You don't have to eat, either.", "tr": "Hayır. Yemek yemek zorunda da değilsin." }
+        },
+        "note": { "en": "'Do I have to?' sounds like a child with homework, so Helen stops explaining.", "tr": "'Do I have to?' ödevden kaçan çocuk gibi duyulur, Helen da açıklamayı keser." }
+      },
+      "idle": {
+        "say": "Of course! And how was your evening?",
+        "reaction": {
+          "say": { "en": "Quiet. I counted it twice.", "tr": "Sakin. İki kere saydım." }
+        },
+        "note": { "en": "Kind, but it tells you nothing about the forms.", "tr": "Hoş bir soru ama formlar hakkında hiçbir şey öğrenmedin." }
+      },
+      "best": {
+        "say": "I'll sit down with a pen straight after this coffee.",
+        "reaction": {
+          "say": { "en": "A pen, and before five. I'll keep a chair for you.", "tr": "Kalemle, üstelik beşten önce. Sana bir sandalye ayırayım." }
+        },
+        "why": { "en": "By hand and before five. That's all Helen needs, and you get your wages.", "tr": "Elle ve beşten önce. Helen'a bu yeter, sen de maaşını alırsın." }
+      },
+      "poor": [
+        {
+          "say": "I'll take them home and go through them slowly tonight.",
+          "reaction": {
+            "say": { "en": "Tonight the wages are out. Yours aren't.", "tr": "Akşama maaşlar yatmış olur. Seninki hariç." }
+          },
+          "why": { "en": "Careful, but the forms must be in by five today. Tonight is too late.", "tr": "Özenli bir plan ama formlar bugün beşe kadar verilmeli. Akşam çok geç." }
+        },
+        {
+          "say": "I'll type them this morning, so they're easy to read.",
+          "reaction": {
+            "say": { "en": "Typed. So now I can copy them all by hand.", "tr": "Bilgisayarda. Demek hepsini elle ben yazacağım." }
+          },
+          "why": { "en": "In time and easy to read, but Helen only takes forms that are filled in by hand.", "tr": "Hem vaktinde hem okunaklı ama Helen sadece elle doldurulmuş form kabul ediyor." }
+        }
+      ]
+    },
+    {
+      "id": "river-some-time",
+      "situation": "small-talk",
+      "speaker": "victor",
+      "line": {
+        "say": { "en": "You should come and see my river some time, {name}.", "tr": "Bir ara gel de benim nehri gör, {name}." }
+      },
+      "aim": { "en": "You'd like to go, and you'd like to be asked again.", "tr": "Gitmek istiyorsun, bir daha çağrılmak da istiyorsun." },
+      "useful": [
+        {
+          "say": "I'd like that. When do you usually go?",
+          "reaction": {
+            "say": { "en": "Four in the morning. After that, it belongs to the ducks.", "tr": "Sabah dörtte. Ondan sonra nehir ördeklerin." }
+          },
+          "note": { "en": "Victor is only there at four in the morning.", "tr": "Victor orada sadece sabah dörtte oluyor." },
+          "why": { "en": "'Some time' is not a plan yet. This question shows that you mean it.", "tr": "'Some time' henüz bir plan değil. Bu soru, gerçekten gelmek istediğini gösterir." }
+        },
+        {
+          "say": "What do you like most about it?",
+          "reaction": {
+            "say": { "en": "The silence. My last guest talked. Once.", "tr": "Sessizliğini. Son misafirim konuştu. Bir kere." }
+          },
+          "note": { "en": "Victor goes there for the silence. Guests who talk aren't asked again.", "tr": "Victor oraya sessizlik için gidiyor. Konuşan misafir bir daha çağrılmıyor." },
+          "why": { "en": "It sounds like small talk, but the answer tells you how to be a good guest.", "tr": "Havadan sudan bir soru gibi durur ama cevabı, nasıl iyi misafir olacağını söyler." }
+        }
+      ],
+      "trap": {
+        "text": "Why do you invite me?",
+        "reaction": {
+          "say": { "en": "I'm beginning to ask myself that.", "tr": "Ben de kendime onu sormaya başladım." }
+        },
+        "note": { "en": "After an invitation, 'Why?' sounds as if you don't trust it. Show first that you like the idea.", "tr": "Davetin üstüne 'Neden?' demek, altında bir şey aramak gibi durur. Önce fikri beğendiğini göster." }
+      },
+      "idle": {
+        "say": "How lovely! Is it a big river?",
+        "reaction": {
+          "say": { "en": "It's a river. It's long.", "tr": "Nehir işte. Uzun." }
+        },
+        "note": { "en": "Polite, but it doesn't help you to be a good guest.", "tr": "Kibar bir soru ama nasıl iyi misafir olunur, onu söylemiyor." }
+      },
+      "best": {
+        "say": "Gladly. I'll get up early and bring a book.",
+        "reaction": {
+          "say": { "en": "A book. Good. You may turn the pages.", "tr": "Kitap. Güzel. Sayfa çevirmek serbest." }
+        },
+        "why": { "en": "Early and quiet. With other people a book can look rude, but next to Victor it's perfect.", "tr": "Erken ve sessiz. Başkasının yanında kitap okumak ayıp kaçabilir, Victor'un yanında ise tam yerinde." }
+      },
+      "poor": [
+        {
+          "say": "Gladly. I'll come by after lunch and just sit there.",
+          "reaction": {
+            "say": { "en": "After lunch there are only ducks. With opinions.", "tr": "Öğleden sonra orada sadece ördekler var. Hepsi de çok bilmiş." }
+          },
+          "why": { "en": "Quiet is right, but Victor is only there at four in the morning. You would sit with the ducks.", "tr": "Sessizlik doğru ama Victor orada sadece sabah dörtte oluyor. Sen ördeklerle oturursun." }
+        },
+        {
+          "say": "Gladly. Any time you like, and I'll bring my best stories.",
+          "reaction": {
+            "say": { "en": "Stories. The river is busy that day.", "tr": "Hikâye. Nehrin o gün işi var." }
+          },
+          "why": { "en": "Any time is fine, but Victor goes there for the silence. Stories are the last thing to bring.", "tr": "Saat konusunda sorun yok ama Victor oraya sessizlik için gidiyor. Götürülecek son şey hikâye." }
+        }
+      ]
+    },
+    {
+      "id": "birthday-nothing-big",
+      "situation": "small-talk",
+      "speaker": "maya",
+      "line": {
+        "say": { "en": "It's my birthday on Friday, {name}! But please, nothing big!", "tr": "Cuma günü doğum günüm, {name}! Ama lütfen, büyük bir şey olmasın!" }
+      },
+      "aim": { "en": "You want to do one small thing that Maya will really enjoy.", "tr": "Maya'yı gerçekten sevindirecek küçük bir şey yapmak istiyorsun." },
+      "useful": [
+        {
+          "say": "How exciting! Is there anything you can't eat?",
+          "reaction": {
+            "say": { "en": "Honey! One spoon, and I look like a balloon!", "tr": "Bal! Bir kaşık yesem balon gibi şişiyorum!" }
+          },
+          "note": { "en": "Maya can't eat honey.", "tr": "Maya bal yiyemiyor." },
+          "why": { "en": "A cake is a nice surprise, but not for everybody. This question is always welcome.", "tr": "Pasta güzel bir sürprizdir ama herkes için değil. Bu soruyu kimse yadırgamaz." }
+        },
+        {
+          "say": "How exciting! Can I tell the others?",
+          "reaction": {
+            "say": { "en": "Of course! A secret birthday is just a Friday!", "tr": "Tabii ki! Gizli doğum günü dediğin, sıradan bir cuma!" }
+          },
+          "note": { "en": "Maya wants everybody to know about it.", "tr": "Maya herkesin bilmesini istiyor." },
+          "why": { "en": "'Nothing big' doesn't always mean 'nothing'. This question finds out how much is welcome.", "tr": "'Nothing big' her zaman 'hiçbir şey yapma' demek değildir. Bu soru, ne kadarının hoşa gideceğini ortaya çıkarır." }
+        }
+      ],
+      "trap": {
+        "text": "How nice! Which age are you entering?",
+        "reaction": {
+          "say": { "en": "Entering? Is there a door?", "tr": "Girmek mi? Kapısı mı var?" }
+        },
+        "note": { "en": "In English you 'turn' an age, you don't 'enter' it. And at work, it's better not to ask.", "tr": "Türkçede bir yaşa girilir ama İngilizcede 'turn' denir. Zaten iş yerinde yaş sormamak daha iyi." }
+      },
+      "idle": {
+        "say": "How exciting! Do you like birthdays?",
+        "reaction": {
+          "say": { "en": "I love them! I have one every year!", "tr": "Bayılırım! Her sene bir tane yapıyorum!" }
+        },
+        "note": { "en": "Maya is happy to talk, but you still don't know what would be right.", "tr": "Maya anlatmaktan mutlu ama neyin uygun olacağını hâlâ bilmiyorsun." }
+      },
+      "best": {
+        "say": "Lovely! I'll ask everyone to sing for you at coffee.",
+        "reaction": {
+          "say": { "en": "In front of everybody? I'll practise looking surprised!", "tr": "Herkesin önünde mi? Şaşırmış gibi yapmaya çalışayım!" }
+        },
+        "why": { "en": "Everybody knows about it, and there is no honey in a song.", "tr": "Herkesin haberi oluyor, şarkının içinde bal da yok." }
+      },
+      "poor": [
+        {
+          "say": "Lovely! I'll bake you a small honey cake.",
+          "reaction": {
+            "say": { "en": "Honey! How... kind! Helen, do you want my piece?", "tr": "Ballı! Ne kadar... incesin! Helen, benim dilimi ister misin?" }
+          },
+          "why": { "en": "Small and kind, but Maya can't eat honey. Now Helen gets the cake.", "tr": "Küçük ve ince bir hediye ama Maya bal yiyemiyor. Pasta Helen'a kaldı." }
+        },
+        {
+          "say": "Lovely! I'll leave a card on your desk and keep it quiet.",
+          "reaction": {
+            "say": { "en": "Quiet! Yes! Quiet is... also nice!", "tr": "Sessiz sedasız! Evet! O da... güzel!" }
+          },
+          "why": { "en": "That is what the words said, but Maya wants everybody to know about it.", "tr": "Sözlerden bu anlaşılıyordu ama Maya herkesin bilmesini istiyor." }
+        }
+      ]
+    }
+  ]
+}
