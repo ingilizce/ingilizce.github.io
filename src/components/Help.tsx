@@ -204,14 +204,14 @@ export function HomeScreenHelp() {
   return (
     <MenuBody>
       <Pages inMenu>
-      <p data-wood="light">
-        <T en="On an iPhone, the game fills the screen when you open it from your Home Screen." tr="iPhone’da oyun, Ana Ekran’dan açınca bütün ekranı kaplar." />
-      </p>
-      {STEPS.map((step) => (
-        <p key={step.en} data-wood="light">
-          <T {...step} />
+        <p data-wood="light">
+          <T en="On an iPhone, the game fills the screen when you open it from your Home Screen." tr="iPhone’da oyun, Ana Ekran’dan açınca bütün ekranı kaplar." />
         </p>
-      ))}
+        {STEPS.map((step) => (
+          <p key={step.en} data-wood="light">
+            <T {...step} />
+          </p>
+        ))}
       </Pages>
     </MenuBody>
   );
