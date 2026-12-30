@@ -2,9 +2,11 @@ import { findSituation, roadmap } from '../game/content';
 import { KNOWN } from '../game/practice';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
+import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useOverhear } from '../stores/overhear';
+import Call, { PhonePlace } from './Call';
 import { NapPlace } from './Dream';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
@@ -103,8 +105,10 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
 export default function Places() {
   const listening = useOverhear((s) => s.now);
+  const calling = useCalls((s) => s.now);
   const isVisiting = useVisit();
   if (listening) return <Overhear now={listening} inMenu />;
+  if (calling) return <Call now={calling} inMenu />;
   if (isVisiting) return <Visit />;
   return (
     <>
@@ -113,6 +117,7 @@ export default function Places() {
         <Track key={track.id} {...track} />
       ))}
       <HidingPlaces />
+      <PhonePlace />
       <Saves />
     </>
   );
