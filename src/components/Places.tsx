@@ -151,7 +151,7 @@ export default function Places() {
     <MenuBody card={card} onBack={leave}>
       <Sections
         sections={[
-          { id: 'talks', icon: 'talk', title: { en: 'Conversations', tr: 'Konuşmalar' }, content: <Conversations /> },
+          { id: 'talks', icon: 'talk', title: { en: 'Talk', tr: 'Konuş' }, content: <Conversations /> },
           {
             id: 'neighbours',
             icon: 'home',
@@ -174,7 +174,7 @@ export default function Places() {
               </>
             ),
           },
-          { id: 'saves', icon: 'save', title: { en: 'Your progress', tr: 'İlerlemen' }, content: <Saves /> },
+          { id: 'saves', icon: 'save', title: { en: 'Progress', tr: 'İlerlemen' }, content: <Saves /> },
         ]}
       />
     </MenuBody>

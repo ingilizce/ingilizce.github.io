@@ -45,6 +45,12 @@ export async function load(view) {
   };
 }
 
+export async function loseForest(view, useWorld) {
+  view.document.querySelector('.world canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
+  for (let i = 0; i < 50 && !useWorld.getState().hasFailed; i++) await wait(100);
+  if (!useWorld.getState().hasFailed || view.document.querySelector('.world canvas')) throw new Error('The forest is still there');
+}
+
 /** Every card one can meet in the menu, step by step. Each step sets the stores and says what it is. */
 function* cards(stores, content) {
   const { useWorld, useWords, useErrands, useMessages, usePromises, useOverhear, useCalls, useStroll, useGame } = stores;
@@ -177,7 +183,8 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
       const page = view.document;
       const content = await load(view);
       const { useGame, useMenu, useWorld } = stores;
-      if (isPlain) useWorld.setState({ hasFailed: true });
+      // As when the graphics card gives up: the forest goes, and pictures take its place.
+      if (isPlain) await loseForest(view, useWorld);
       else useWorld.getState().enter();
       const note = (part) => {
         seen++;
