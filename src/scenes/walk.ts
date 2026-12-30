@@ -1,11 +1,12 @@
 /** Where one can walk on the island. Pure numbers from forest.json: no three.js, no physics engine. */
 import forest from './forest.json';
 import { bushBlocks } from './hideouts';
+import { railBlocks } from './rail';
 
 export type Point = { x: number; z: number };
 
 const { half, cells, heights, dock, bridge } = forest;
-const blocks = [...forest.blocks, ...bushBlocks];
+const blocks = [...forest.blocks, ...bushBlocks, ...railBlocks];
 const STEP = (2 * half) / cells;
 const ROW = cells + 1;
 

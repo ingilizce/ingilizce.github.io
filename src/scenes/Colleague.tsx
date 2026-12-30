@@ -8,6 +8,7 @@ import { isPleased } from '../game/dream';
 import { lastAnswer } from '../game/repair';
 import { useGame } from '../stores/game';
 import { gazeNow, useOverhear } from '../stores/overhear';
+import { feelingNow } from '../stores/promises';
 import { tableSituation } from '../stores/world';
 import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs } from './body';
 import { moodOf, partner, type Seat } from './director';
@@ -42,6 +43,7 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
   const { scene } = useGLTF(modelUrl(animal), false, true);
   const rig = useMemo(() => rigOf(scene), [scene]);
   const habit = HABITS[seat];
+  const { id } = tableSituation.cast.find((one) => one.seat === seat)!;
   const { scale, belly } = BUILD[animal];
   const hipY = forest.stool / scale + 0.035;
   const [me] = useState(() => ({
@@ -76,7 +78,9 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
     };
 
     // Mood
-    const { mood, hint } = s.screen === 'map' ? { mood: 0, hint: 0 } : moodOf(s, seat);
+    // A promise kept or forgotten counts more than how the meeting went.
+    const feeling = feelingNow(id);
+    const { mood, hint } = feeling !== null ? { mood: feeling, hint: 0 } : s.screen === 'map' ? { mood: 0, hint: 0 } : moodOf(s, seat);
     const answer = lastAnswer(s);
     if (answer !== me.answer) {
       me.answer = answer;

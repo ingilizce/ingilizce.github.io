@@ -20,6 +20,8 @@ type ErrandsState = {
   errand: Carry | null;
   /** Turned down or dropped: not asked for again during this visit. */
   away: string[];
+  /** You carry something you have promised, so there is no room for a parcel. Set by promises.ts. */
+  isFull: boolean;
 
   /** The neighbour asks you, if there is something to ask. */
   offer: (who: string) => void;
@@ -41,6 +43,7 @@ const YOU = 'you';
 export const useErrands = create<ErrandsState>((set, get) => ({
   errand: null,
   away: [],
+  isFull: false,
 
   offer: (who) => {
     const found = offerOf(who);
@@ -111,8 +114,8 @@ useGame.subscribe(({ screen }, before) => {
 
 /** What `who` would ask you now. Nobody does while you carry something. */
 export function offerOf(who: string): Errand | null {
-  const { errand, away } = useErrands.getState();
-  return errand ? null : pickErrand(useGame.getState().progress, Date.now(), who, away);
+  const { errand, away, isFull } = useErrands.getState();
+  return errand || isFull ? null : pickErrand(useGame.getState().progress, Date.now(), who, away);
 }
 
 /** You carry it, and here it can be handed over. */

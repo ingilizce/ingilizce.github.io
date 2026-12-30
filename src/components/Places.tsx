@@ -8,6 +8,7 @@ import { useOverhear } from '../stores/overhear';
 import { NapPlace } from './Dream';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
+import { Handover, PromiseList, useHandover } from './Promises';
 import Saves from './Saves';
 import { StoryStop } from './Story';
 import { T } from './text';
@@ -104,11 +105,14 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 export default function Places() {
   const listening = useOverhear((s) => s.now);
   const isVisiting = useVisit();
+  const handover = useHandover();
   if (listening) return <Overhear now={listening} inMenu />;
   if (isVisiting) return <Visit />;
+  if (handover) return <Handover fetched={handover} inMenu />;
   return (
     <>
       <Neighbours />
+      <PromiseList />
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}

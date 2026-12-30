@@ -3,6 +3,7 @@ import type { Bilingual } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
 import { NapOffer } from './Dream';
+import { PromiseScene } from './Promises';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -48,6 +49,7 @@ export default function Result() {
       <div ref={story} tabIndex={-1} className="story">
         <Flip text={situation.endings[ending]} />
       </div>
+      <PromiseScene />
       {list(
         { en: 'Practise again', tr: 'Bir daha çalış' },
         used.filter((phrase) => missed.includes(phrase.id)),

@@ -61,14 +61,14 @@ function Baskets({ live, baskets, size }: Service & { live: Live }) {
 
 const tint = new Color();
 /** One colour for the whole piece: the painted materials read it from the points. */
-function dye(geometry: BufferGeometry, color: string) {
+export function dye(geometry: BufferGeometry, color: string) {
   const { count } = geometry.getAttribute('position');
   tint.set(color);
   geometry.setAttribute('color', new Float32BufferAttribute(Array.from({ length: count }, () => tint.toArray()).flat(), 3));
   return geometry;
 }
 /** One mesh is cheaper to draw than its pieces. */
-function join(pieces: BufferGeometry[]) {
+export function join(pieces: BufferGeometry[]) {
   const all = mergeGeometries(pieces);
   pieces.forEach((piece) => piece.dispose());
   return all;
