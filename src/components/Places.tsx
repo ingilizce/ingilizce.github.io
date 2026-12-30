@@ -7,13 +7,15 @@ import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useOverhear } from '../stores/overhear';
+import { usePromises } from '../stores/promises';
 import Call, { PhonePlace } from './Call';
 import { NapPlace } from './Dream';
 import { FloorStop } from './Floor';
-import Neighbours, { Visit, useVisit } from './Neighbours';
+import Neighbours, { Visit, leaveVisit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
 import { Handover, PromiseList, useHandover } from './Promises';
 import Saves from './Saves';
+import { MenuBody, Sections } from './Sections';
 import { StoryStop } from './Story';
 import { T } from './text';
 import { TradeStop } from './Trade';
@@ -78,39 +80,50 @@ function Side({ situationId }: { situationId: string }) {
   return isTrade ? <TradeStop situationId={situationId} /> : <FloorStop situationId={situationId} />;
 }
 
-function Track({ title, stops }: Roadmap['tracks'][number]) {
-  const firstLater = stops.findIndex((stop) => !stop.situation);
+const stops = roadmap.tracks.flatMap((track) => track.stops);
+const ready = stops.filter((stop) => stop.situation);
+
+/** What there is to play, and on a page of its own what will come later. */
+function Conversations() {
   return (
-    <section className="track">
-      <h3 data-wood="dark">
-        <T {...title} />
-      </h3>
-      <ol>
-        {stops.map((stop, i) => (
-          <li key={stop.id}>
-            {stop.situation ? (
-              <>
-                <ReadyStop stop={stop} number={i + 1} />
-                <StoryStop situationId={stop.situation} />
-                <Side situationId={stop.situation} />
-                <NapPlace situationId={stop.situation} />
-              </>
-            ) : (
-              <span className="later" data-wood="pale">
-                <span className="number">{i + 1}</span>
-                <span>
-                  <T {...stop.title} />
-                </span>
-                <span className={i === firstLater ? 'when' : 'when sr-only'}>
-                  <T en="Coming later" tr="Daha sonra" />
-                </span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
+    <>
+      {ready.map((stop) => (
+        <section key={stop.id} className="stop">
+          <ReadyStop stop={stop} number={numberOf(stop)} />
+          <StoryStop situationId={stop.situation!} />
+          <Side situationId={stop.situation!} />
+          <NapPlace situationId={stop.situation!} />
+        </section>
+      ))}
+      {roadmap.tracks.map(({ id, title, stops }, i) => (
+        <section key={id} className="later-track">
+          <h3 data-wood="dark" data-new-page={i === 0 ? '' : undefined}>
+            <T {...title} />
+          </h3>
+          <ol>
+            {stops
+              .filter((stop) => !stop.situation)
+              .map((stop, j) => (
+                <li key={stop.id} className="later" data-wood="pale">
+                  <span className="number">{numberOf(stop)}</span>
+                  <span>
+                    <T {...stop.title} />
+                  </span>
+                  <span className={j === 0 ? 'when' : 'when sr-only'}>
+                    <T en="Coming later" tr="Daha sonra" />
+                  </span>
+                </li>
+              ))}
+          </ol>
+        </section>
+      ))}
+    </>
   );
+}
+
+/** Its place in its track, as on a map. */
+function numberOf(stop: Stop) {
+  return roadmap.tracks.find((track) => track.stops.includes(stop))!.stops.indexOf(stop) + 1;
 }
 
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
@@ -119,20 +132,51 @@ export default function Places() {
   const calling = useCalls((s) => s.now);
   const isVisiting = useVisit();
   const handover = useHandover();
-  if (listening) return <Overhear now={listening} inMenu />;
-  if (calling) return <Call now={calling} inMenu />;
-  if (isVisiting) return <Visit />;
-  if (handover) return <Handover fetched={handover} inMenu />;
+  const leave = () => {
+    useOverhear.getState().leave();
+    useCalls.getState().leave();
+    usePromises.getState().leave();
+    leaveVisit();
+  };
+  const card = listening ? (
+    <Overhear now={listening} inMenu />
+  ) : calling ? (
+    <Call now={calling} inMenu />
+  ) : isVisiting ? (
+    <Visit />
+  ) : handover ? (
+    <Handover fetched={handover} inMenu />
+  ) : null;
   return (
-    <>
-      <Neighbours />
-      <PromiseList />
-      {roadmap.tracks.map((track) => (
-        <Track key={track.id} {...track} />
-      ))}
-      <HidingPlaces />
-      <PhonePlace />
-      <Saves />
-    </>
+    <MenuBody card={card} onBack={leave}>
+      <Sections
+        sections={[
+          { id: 'talks', icon: 'talk', title: { en: 'Conversations', tr: 'Konuşmalar' }, content: <Conversations /> },
+          {
+            id: 'neighbours',
+            icon: 'home',
+            title: { en: 'Neighbours', tr: 'Komşular' },
+            content: (
+              <>
+                <Neighbours />
+                <PromiseList />
+              </>
+            ),
+          },
+          {
+            id: 'listening',
+            icon: 'ear',
+            title: { en: 'Listen', tr: 'Dinle' },
+            content: (
+              <>
+                <HidingPlaces />
+                <PhonePlace />
+              </>
+            ),
+          },
+          { id: 'saves', icon: 'save', title: { en: 'Your progress', tr: 'İlerlemen' }, content: <Saves /> },
+        ]}
+      />
+    </MenuBody>
   );
 }

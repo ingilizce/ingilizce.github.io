@@ -6,7 +6,9 @@ import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useWords } from '../stores/words';
 import Found from './Found';
+import Pages from './Pages';
 import Practice from './Practice';
+import { MenuBody } from './Sections';
 import { Flip, T } from './text';
 
 export const KIND: Record<Keyword['kind'], Bilingual> = {
@@ -111,30 +113,37 @@ export default function Words() {
     end();
     return end;
   }, [letGo, stop]);
-  if (find) return <Found find={find} inMenu />;
-  if (practice) return <Practice practice={practice} inMenu />;
+  const card = find ? <Found find={find} inMenu /> : practice ? <Practice practice={practice} inMenu /> : null;
+  const leave = () => {
+    letGo();
+    stop();
+  };
   const isFound = ({ id }: Keyword) => !!saved[id];
   return (
-    <div className="words">
-      <div className="stats" data-wood="dark">
-        <p>
-          <T
-            en={`${found} of ${keywords.length} found, ${known} known well`}
-            tr={`${keywords.length} kelimeden ${found} tanesini buldun, ${known} tanesini iyi biliyorsun`}
-          />
-        </p>
-        <Leaves />
+    <MenuBody card={card} onBack={leave}>
+      <div className="menu-side">
+        <div className="stats" data-wood="dark">
+          <p>
+            <T
+              en={`${found} of ${keywords.length} found, ${known} known well`}
+              tr={`${keywords.length} kelimeden ${found} tanesini buldun, ${known} tanesini iyi biliyorsun`}
+            />
+          </p>
+          <Leaves />
+        </div>
+        {found > 0 && (
+          <button type="button" className="primary" data-wood="teal" onClick={() => practise(folk[Math.floor(Math.random() * folk.length)].id)}>
+            <T en="Practise your words" tr="Kelimelerini çalış" />
+          </button>
+        )}
       </div>
-      {found > 0 && (
-        <button type="button" className="primary" data-wood="teal" onClick={() => practise(folk[Math.floor(Math.random() * folk.length)].id)}>
-          <T en="Practise your words" tr="Kelimelerini çalış" />
-        </button>
-      )}
-      <ul>
-        {[...keywords.filter(isFound), ...keywords.filter((word) => !isFound(word))].map((word) => (
-          <Entry key={word.id} word={word} />
-        ))}
-      </ul>
-    </div>
+      <Pages inMenu>
+        <ul>
+          {[...keywords.filter(isFound), ...keywords.filter((word) => !isFound(word))].map((word) => (
+            <Entry key={word.id} word={word} />
+          ))}
+        </ul>
+      </Pages>
+    </MenuBody>
   );
 }

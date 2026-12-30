@@ -12,6 +12,8 @@ import { T } from './text';
 import type { useBackground } from './useBackground';
 import Words from './Words';
 import { hush } from './useSpeech';
+// After those of the cards, because here they look different.
+import '../styles/menu.css';
 
 const TITLE: Record<MenuPage, Bilingual> = {
   home: { en: 'Menu', tr: 'Menü' },
@@ -69,11 +71,13 @@ function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) 
   const { openMap, openBriefing } = useGame.getState();
   const { open, close } = useMenu.getState();
   return (
-    <>
-      <button type="button" className="primary menu-continue" data-wood="teal" onClick={close}>
-        <T en="Continue" tr="Devam et" />
-      </button>
+    <div className="menu-home">
       <ul>
+        <li>
+          <button type="button" className="primary menu-continue" data-wood="teal" onClick={close}>
+            <T en="Continue" tr="Devam et" />
+          </button>
+        </li>
         {screen === 'meeting' && (
           <Item icon="back" onClick={openMap}>
             {isDream ? <T en="Wake up" tr="Uyan" /> : <T en="Leave the conversation" tr="Konuşmadan çık" />}
@@ -110,6 +114,8 @@ function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) 
         <Item icon="help" onClick={() => open('help')}>
           <T {...TITLE.help} />
         </Item>
+      </ul>
+      <ul className="menu-switches">
         {sound.available && (
           <Switch icon={sound.muted ? 'muted' : 'sound'} isOn={!sound.muted} onClick={() => sound.setMuted(!sound.muted)}>
             <T en="Sound" tr="Ses" />
@@ -141,13 +147,14 @@ function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) 
           <span lang="tr">Türkçe</span>
         </Switch>
       </ul>
-    </>
+    </div>
   );
 }
 
 /** One menu for the whole game, on every screen. Escape opens and closes it. */
 export default function Menu(settings: Settings) {
   const page = useMenu((s) => s.page);
+  const back = useMenu((s) => s.back);
   const { open, close } = useMenu.getState();
   const screen = useGame((s) => s.screen);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -165,9 +172,7 @@ export default function Menu(settings: Settings) {
   }, [isOpen]);
   // A new page starts at its title for keyboards and screen readers.
   useEffect(() => {
-    if (!page) return;
-    heading.current?.focus();
-    dialog.current?.scrollTo(0, 0);
+    if (page) heading.current?.focus();
   }, [page]);
   // Whatever moved the game on, also the Back button, is done with the menu.
   useEffect(() => close(), [screen]);
@@ -186,7 +191,7 @@ export default function Menu(settings: Settings) {
   return (
     <dialog
       ref={dialog}
-      className={`menu ${page === 'home' ? 'menu--home' : ''}`}
+      className={`menu ${page ? `menu--${page}` : ''}`}
       aria-labelledby="menu-title"
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && close()}
@@ -195,17 +200,15 @@ export default function Menu(settings: Settings) {
         <div className="menu-page">
           <div className="menu-head" data-wood="dark">
             {page !== 'home' && (
-              <button type="button" className="tool" data-wood="slice" onClick={() => open()}>
+              <button type="button" className="tool" data-wood="slice" data-back="" onClick={back ?? (() => open())}>
                 <Icon name="back" />
-                <span className="sr-only">
-                  <T {...TITLE.home} />
-                </span>
+                <span className="sr-only">{back ? <T en="Back" tr="Geri" /> : <T {...TITLE.home} />}</span>
               </button>
             )}
             <h2 id="menu-title" ref={heading} tabIndex={-1}>
               <T {...TITLE[page]} />
             </h2>
-            <button type="button" className="tool" data-wood="slice" onClick={close}>
+            <button type="button" className="tool" data-wood="slice" data-back={page === 'home' ? '' : undefined} onClick={close}>
               <Icon name="wrong" />
               <span className="sr-only">
                 <T en="Close" tr="Kapat" />
@@ -216,7 +219,7 @@ export default function Menu(settings: Settings) {
           {page === 'places' && <Places />}
           {page === 'words' && <Words />}
           {page === 'name' && (
-            <div className="help">
+            <div className="menu-name">
               <p data-wood="light">
                 <T
                   en="Your colleagues call you by this name. It stays on this device. Leave it empty to go without one."

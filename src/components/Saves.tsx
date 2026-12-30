@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import type { Bilingual } from '../game/schema';
 import { useGame } from '../stores/game';
 import Icon from './Icon';
+import { useMenuBack } from './Sections';
 import { T } from './text';
 
 const FILE_NAME = 'ingilizce-progress.json';
@@ -23,8 +24,11 @@ export default function Saves() {
   const keep = useRef<HTMLButtonElement>(null);
   const reset = useRef<HTMLButtonElement>(null);
 
+  const hasAsked = useRef(false);
   useEffect(() => {
     if (isAsking) keep.current?.focus();
+    else if (hasAsked.current) reset.current?.focus();
+    hasAsked.current = isAsking;
   }, [isAsking]);
 
   const save = () => {
@@ -43,71 +47,86 @@ export default function Saves() {
     // Choosing the same file again must count as a change.
     input.value = '';
   };
-  const close = () => {
-    setIsAsking(false);
-    reset.current?.focus();
-  };
+  const close = () => setIsAsking(false);
+  useMenuBack(isAsking, close);
 
-  return (
-    <details className="saves">
-      <summary data-wood="light">
-        <Icon name="more" />
-        <T en="Your progress" tr="İlerlemen" />
-      </summary>
-      <div className="saves-page" data-wood="light">
-        <p>
+  // The same element all the time, or a screen reader would not say what is new in it.
+  const status = (
+    <p key="status" role="status" className="whole-row" data-wood={note ? 'pale' : undefined}>
+      {note && <T {...note} />}
+    </p>
+  );
+  if (isAsking)
+    return (
+      <>
+        <p id="reset-question" className="whole-row" data-wood="light">
           <T
-            en="It is saved in this browser only. Save a file to keep it safe or move it to another device."
-            tr="Yalnızca bu tarayıcıda kayıtlı. Kaybetmemek ya da başka bir cihaza taşımak için dosya olarak kaydet."
+            en="Delete everything you have learned here? You cannot undo this."
+            tr="Buradaki bütün ilerlemen silinsin mi? Bunu geri alamazsın."
           />
         </p>
-        <div className="row">
-          <button type="button" className="plain" data-wood="dark" onClick={save}>
-            <T en="Save to a file" tr="Dosyaya kaydet" />
-          </button>
-          <button type="button" className="plain" data-wood="dark" onClick={() => file.current?.click()}>
-            <T en="Load a file" tr="Dosyadan yükle" />
-          </button>
-          <input ref={file} type="file" accept=".json,application/json" hidden onChange={load} />
-          <button
-            ref={reset}
-            type="button"
-            className="plain" data-wood="dark"
-            aria-expanded={isAsking}
-            onClick={() => {
-              setNote(null);
-              setIsAsking(true);
-            }}
-          >
-            <T en="Start from zero" tr="Sıfırdan başla" />
-          </button>
-        </div>
-        {isAsking && (
-          <div className="row" role="group" aria-labelledby="reset-question">
-            <p id="reset-question">
-              <T
-                en="Delete everything you have learned here? You cannot undo this."
-                tr="Buradaki bütün ilerlemen silinsin mi? Bunu geri alamazsın."
-              />
-            </p>
-            <button ref={keep} type="button" className="plain" data-wood="dark" onClick={close}>
-              <T en="Keep it" tr="Kalsın" />
-            </button>
-            <button
-              type="button"
-              className="plain plain--danger" data-wood="dark"
-              onClick={() => {
-                resetProgress();
-                setNote(DELETED);
-                close();
-              }}
-            >
-              <T en="Delete" tr="Sil" />
-            </button>
-          </div>
-        )}
-        <p role="status">{note && <T {...note} />}</p>
-      </div>
-    </details>
+        <button ref={keep} type="button" className="menu-item" data-wood="teal" aria-describedby="reset-question" onClick={close}>
+          <Icon name="back" />
+          <span>
+            <T en="Keep it" tr="Kalsın" />
+          </span>
+        </button>
+        <button
+          type="button"
+          className="menu-item"
+          data-wood="dark"
+          aria-describedby="reset-question"
+          onClick={() => {
+            resetProgress();
+            setNote(DELETED);
+            close();
+          }}
+        >
+          <Icon name="wrong" />
+          <span>
+            <T en="Delete" tr="Sil" />
+          </span>
+        </button>
+        {status}
+      </>
+    );
+  return (
+    <>
+      <p className="whole-row" data-wood="light">
+        <T
+          en="It is saved in this browser only. Save a file to keep it safe or move it to another device."
+          tr="Yalnızca bu tarayıcıda kayıtlı. Kaybetmemek ya da başka bir cihaza taşımak için dosya olarak kaydet."
+        />
+      </p>
+      <button type="button" className="menu-item" data-wood="light" onClick={save}>
+        <Icon name="save" />
+        <span>
+          <T en="Save to a file" tr="Dosyaya kaydet" />
+        </span>
+      </button>
+      <button type="button" className="menu-item" data-wood="light" onClick={() => file.current?.click()}>
+        <Icon name="repeat" />
+        <span>
+          <T en="Load a file" tr="Dosyadan yükle" />
+        </span>
+      </button>
+      <button
+        ref={reset}
+        type="button"
+        className="menu-item"
+        data-wood="light"
+        onClick={() => {
+          setNote(null);
+          setIsAsking(true);
+        }}
+      >
+        <Icon name="leaf" />
+        <span>
+          <T en="Start from zero" tr="Sıfırdan başla" />
+        </span>
+      </button>
+      <input ref={file} type="file" accept=".json,application/json" hidden onChange={load} />
+      {status}
+    </>
   );
 }
