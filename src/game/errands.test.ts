@@ -12,6 +12,7 @@ import { MAX_NAME, address } from './name';
 import { emptyProgress, recordAnswer, recordEvent } from './progress';
 import { promiseEvent, requests } from './promises';
 import type { Bilingual } from './schema';
+import { strollEvent, strolls } from './stroll';
 import type { Progress } from './types';
 
 const HOUR = 3_600_000;
@@ -74,12 +75,13 @@ describe('gossip in the content', () => {
   it('is told by the neighbours, about things that can happen', () => {
     expectUnique(all.map((one) => one.id));
     expect(all.length).toBeGreaterThanOrEqual(12);
-    const events = [ERRANDS, 'dream', 'story-launch', ...floors.map(floorEvent), ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id)), ...requests.map(({ id }) => promiseEvent(id))];
+    const events = [ERRANDS, 'dream', 'story-launch', ...floors.map(floorEvent), ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id)), ...requests.map(({ id }) => promiseEvent(id)), ...strolls.map(({ id }) => strollEvent(id))];
     for (const { who, when } of all) {
       expect(folkIds).toContain(who);
       expect(events).toContain(when.event);
       if (floors.some((one) => floorEvent(one) === when.event)) for (const how of when.how!) expect(['changed', 'half', 'without']).toContain(how);
       if (situations.some(({ id }) => id === when.event)) for (const how of when.how!) expect(['great', 'okay', 'bad']).toContain(how);
+      if (when.event.startsWith('stroll-')) for (const how of when.how!) expect(['close', 'fine', 'apart']).toContain(how);
       if (when.event.startsWith('promise-')) for (const how of when.how!) expect(['kept', 'broken']).toContain(how);
     }
   });

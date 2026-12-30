@@ -4,27 +4,34 @@ import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
 import { PHONE, isAtPhone, stand } from '../game/calls';
 import { findKeyword, folk } from '../game/content';
-import { findSpot, overheard, spotNear } from '../game/overhear';
+import { findSpot, overheard, peopleAt, spotNear } from '../game/overhear';
 import { hearStep, hearWater } from '../nature/nature';
 import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { isCaught, useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
+import { companion, isWaiting, useStroll } from '../stores/stroll';
 import { MEETING, stick, useWorld } from '../stores/world';
-import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
+import { LOST, PARTED, STROLL_PACE, THINK_PACE } from './beside';
+import { ANKLE, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
 import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
 import { centreOf } from './hideouts';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { errandPartner } from './ErrandMark';
 import { leavesLeft } from './Leaves';
-import { placeOf } from './Neighbour';
+import { areHome, placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
 import { can } from './telephone';
 import { findPath, heightAt, isOnBoards, move, rayToGround, waterNear } from './walk';
 
 const PACE = 2.5;
+/** Beside somebody you walk slowly, and while you think about your reply even more so. */
+function paceNow() {
+  const talk = companion() && useStroll.getState().now!.talk!;
+  return !talk || talk.step === 'parted' ? PACE : isWaiting(talk) ? STROLL_PACE : THINK_PACE;
+}
 
 const KEYS: Record<string, [number, number]> = {
   KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],
@@ -123,7 +130,10 @@ function useControls(live: Live) {
       const at = new Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
       const far = new Vector3(at.x, at.y, 0.5).unproject(camera).sub(camera.position).normalize();
       const goal = tapped(camera.position, far) ?? rayToGround(camera.position.x, camera.position.y, camera.position.z, far.x, far.y, far.z);
-      if (goal) live.path = findPath({ x: live.you.at.x, z: live.you.at.z }, goal);
+      if (goal) {
+        useStroll.getState().steer();
+        live.path = findPath({ x: live.you.at.x, z: live.you.at.z }, goal);
+      }
       stir();
     };
     const onWheel = (e: WheelEvent) => {
@@ -160,11 +170,18 @@ const [chairX, chairZ] = forest.seats[3];
 /** Who is close enough to talk to, or else where you can hide or pick up the telephone. */
 function whoIsNear(x: number, z: number) {
   const reachOf = (animal: string) => (animal === 'frog' ? 3.6 : 1.6);
-  const one = folk.find(({ animal }) => {
+  const isWithin = (animal: string, reach: number) => {
     const place = placeOf(animal);
-    return Math.hypot(place.x - x, place.z - z) < reachOf(animal);
-  });
-  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : spotNear(x, z) ?? (isAtPhone(x, z) ? PHONE : null));
+    return Math.hypot(place.x - x, place.z - z) < reach;
+  };
+  // On a walk there is nobody else, until you lose each other.
+  const beside = folk.find(({ id }) => id === companion());
+  if (beside) return isWithin(beside.animal, useStroll.getState().now!.talk!.step === 'parted' ? PARTED : LOST) ? beside.id : null;
+  // Whoever is on the way home has done enough talking.
+  const one = folk.find(({ id, animal }) => areHome([id]) && isWithin(animal, reachOf(animal)));
+  const spot = spotNear(x, z);
+  const isTalkedAt = spot && areHome(peopleAt(findSpot(spot)!.place));
+  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : (isTalkedAt ? spot : null) ?? (isAtPhone(x, z) ? PHONE : null));
 }
 
 /** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
@@ -228,6 +245,8 @@ export function Player({ live }: { live: Live }) {
     tail: spring(),
     /** 1 with the ears down and the knees bent, behind a bush. */
     duck: 0,
+    /** How far your head turns to whoever walks beside you. */
+    look: 0,
   }));
 
   useFrame(() => {
@@ -244,7 +263,7 @@ export function Player({ live }: { live: Live }) {
     const { now: listening } = useOverhear.getState();
     const spot = findSpot(listening?.spot ?? null);
     live.hides = !!spot;
-    live.partner = partner ? placeOf(partner.animal) : spot ? centreOf(spot.place) : useCalls.getState().now?.isThere ? can : errandPartner(near);
+    live.partner = partner ? placeOf(partner.animal) : spot ? centreOf(spot.place) : useCalls.getState().now?.isThere ? can : still && companion() ? null : errandPartner(near);
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
       you.heading += turnTo(you.heading, towards) * (still ? 1 : 1 - Math.exp(-7 * delta));
@@ -263,7 +282,10 @@ export function Player({ live }: { live: Live }) {
     }
     let push = Math.min(1, Math.hypot(x, y));
     let direction = Math.atan2(-Math.sin(view.yaw) * y + Math.cos(view.yaw) * x, -Math.cos(view.yaw) * y - Math.sin(view.yaw) * x);
-    if (push > 0.05) live.path = [];
+    if (push > 0.05) {
+      live.path = [];
+      useStroll.getState().steer();
+    }
     while (live.path.length && Math.hypot(live.path[0].x - you.at.x, live.path[0].z - you.at.z) < 0.22) live.path.shift();
     if (push <= 0.05 && live.path.length) {
       push = 1;
@@ -271,7 +293,7 @@ export function Player({ live }: { live: Live }) {
     }
 
     // Walk
-    you.speed = ease(you.speed, push > 0.05 ? push * PACE : 0, push > 0.05 ? 7 : 11, live);
+    you.speed = ease(you.speed, push > 0.05 ? push * paceNow() : 0, push > 0.05 ? 7 : 11, live);
     if (you.speed < 0.02) you.speed = 0;
     if (isSeated) {
       you.at.set(chairX, forest.floor, chairZ);
@@ -307,7 +329,7 @@ export function Player({ live }: { live: Live }) {
       you.at.y = Math.abs(you.at.y - ground) > 0.6 ? ground : ease(you.at.y, ground, 18, live);
       if (isWalking()) {
         useWorld.getState().setNear(whoIsNear(you.at.x, you.at.z));
-        if (!isMenuOpen() && lookForLeaves(you.at.x, you.at.z)) {
+        if (!isMenuOpen() && !companion() && lookForLeaves(you.at.x, you.at.z)) {
           // You stop to read it.
           held.clear();
           live.path = [];
@@ -347,7 +369,9 @@ export function Player({ live }: { live: Live }) {
     parts.chest.position.y = rig.waist.y + Math.min(0, up) * 0.35 - drop * 0.4 + breath * 0.0025;
     parts.chest.rotation.set(lean * 0.6 - up * moving * 1.2 + breath * 0.008, -body.yaw * 2.1 * moving, bank * 0.5 - body.roll * 1.5 * moving * calm - weight * 0.05);
     // The head keeps its eyes on the way ahead, and looks into a bend first.
-    const glance = still ? 0 : Math.sin(now * 0.45) * 0.22 * idle;
+    const { company } = live;
+    me.look = ease(me.look, company ? clampTurn(turnTo(you.heading, Math.atan2(company.x - you.at.x, company.z - you.at.z)), 1) * 0.5 : 0, 4, live);
+    const glance = me.look + (still ? 0 : Math.sin(now * 0.45) * 0.22 * idle);
     parts.head.rotation.set(-lean * 0.95 + up * moving * 0.8 - breath * 0.012, body.yaw * 1.1 * moving + glance + me.turn * 0.35, -bank * 0.8 + body.roll * 0.5 * moving + Math.sin(now * 0.7) * 0.025 * idle);
     you.head.set(0, hipY + rig.neck.y + 0.17, 0).applyAxisAngle(scene.up, you.heading).add(you.at);
 

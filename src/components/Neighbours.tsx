@@ -3,9 +3,11 @@ import { folk } from '../game/content';
 import { findErrand, people, personOf } from '../game/errands';
 import { isOpen, offerOf, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
+import { strollFor, useStroll } from '../stores/stroll';
 import { helloLine, useWorld } from '../stores/world';
 import Errand, { GiveTo } from './Errand';
 import Icon from './Icon';
+import Stroll from './Stroll';
 import { Flip, T } from './text';
 
 /** True while a neighbour talks to you in the menu, or somebody gets what you carry. */
@@ -15,23 +17,27 @@ export function useVisit() {
     const end = () => {
       useWorld.setState({ talk: null });
       useErrands.getState().leave();
+      useStroll.getState().leave();
     };
     end();
     return end;
   }, []);
   const isTalking = useWorld((s) => s.talk !== null);
-  return useErrands((s) => isOpen(s.errand)) || isTalking;
+  const isStrolling = useStroll((s) => s.now !== null);
+  return useErrands((s) => isOpen(s.errand)) || isTalking || isStrolling;
 }
 
 export function Visit() {
   const talk = useWorld((s) => s.talk);
   const errand = useErrands((s) => s.errand);
+  const strolling = useStroll((s) => s.now);
   const said = helloLine(talk);
   const who = talk?.id;
   const heading = useRef<HTMLParagraphElement>(null);
   // The pressed button is gone by then, so keyboards and screen readers go on from the words.
   useEffect(() => heading.current?.focus({ preventScroll: true }), [who]);
   if (isOpen(errand)) return <Errand errand={errand} inMenu />;
+  if (strolling) return <Stroll now={strolling} inMenu />;
   if (!talk || !said) return null;
   const { name, role } = personOf(talk.id);
   return (
@@ -54,7 +60,7 @@ export function Visit() {
   );
 }
 
-/** Those who say hello, have news and ask favours, for everybody who would rather not walk, or cannot. */
+/** Those who say hello, have news, ask favours and go for walks, for everybody who would rather not walk, or cannot. */
 export default function Neighbours() {
   const errand = useErrands((s) => s.errand);
   const { talkTo } = useWorld.getState();
@@ -92,7 +98,7 @@ export default function Neighbours() {
               <Icon name={offerOf(id) ? 'tag' : 'tree'} />
               <span>
                 {name}
-                <small>{offerOf(id) ? <T en="Has a favour to ask" tr="Senden bir ricası var" /> : <T {...role} />}</small>
+                <small>{offerOf(id) ? <T en="Has a favour to ask" tr="Senden bir ricası var" /> : strollFor(id) ? <T en="Would like company on a walk" tr="Yürüyüşe eşlik edecek birini arıyor" /> : <T {...role} />}</small>
               </span>
             </button>
           </li>

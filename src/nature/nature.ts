@@ -61,6 +61,11 @@ export function hearWater(next: number) {
   sounds?.water(near);
 }
 
+/** A bird, for when nobody knows what to say. */
+export function hearBird() {
+  if (sounds && sharedContext().state === 'running') sounds.bird(sharedContext().currentTime + 0.9);
+}
+
 export function hearStep(ground: Ground, side: number, loud: number) {
   // A sleeping context would keep every step, and play them all when it wakes up.
   if (sounds && sharedContext().state === 'running') sounds.step(ground, side, loud);

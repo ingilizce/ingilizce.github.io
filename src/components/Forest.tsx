@@ -10,6 +10,7 @@ import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
 import { useOverhear } from '../stores/overhear';
 import { isGift, isHandover, usePromises } from '../stores/promises';
+import { useStroll } from '../stores/stroll';
 import { useWords } from '../stores/words';
 import Call from './Call';
 import Errand, { Carried, GiveTo, JoinToo } from './Errand';
@@ -20,6 +21,7 @@ import NameTag from './NameTag';
 import Overhear from './Overhear';
 import Practice from './Practice';
 import { CarriedPromise, FetchToo, GivePromised, Handover } from './Promises';
+import Stroll from './Stroll';
 import { Flip, T } from './text';
 import { Rack } from './Words';
 
@@ -150,7 +152,8 @@ function Walk() {
   const said = helloLine(talk);
   const errand = useErrands((s) => s.errand);
   const promised = usePromises((s) => s.fetched);
-  const isAsking = isOpen(errand) || isHandover(promised);
+  const strolling = useStroll((s) => (s.now?.isThere ? s.now : null));
+  const isAsking = isOpen(errand) || isHandover(promised) || !!strolling;
   const isDelivery = isFor(errand, near);
   const isPromised = isGift(promised, near);
   return (
@@ -162,6 +165,7 @@ function Walk() {
           {calling && !isMenuOpen && <Call now={calling} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
           {!find && !practice && isOpen(errand) && !isMenuOpen && <Errand errand={errand} />}
+          {!find && !practice && strolling && !isMenuOpen && <Stroll now={strolling} />}
           {!find && !practice && isHandover(promised) && !isMenuOpen && <Handover fetched={promised} />}
           {!find && !practice && !isAsking && said && one && (
             <div key={talk!.line} className="bubble">

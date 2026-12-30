@@ -93,6 +93,7 @@ export function CameraRig({ live }: { live: Live }) {
     slip: { x: glide(0), z: glide(0) },
     focus: { x: glide(live.you.at.x), y: glide(live.you.at.y), z: glide(live.you.at.z) },
     lead: { x: glide(0), z: glide(0) },
+    beside: { x: glide(0), z: glide(0) },
     before: new Vector3(),
     shot: newShot(),
     other: newShot(),
@@ -123,6 +124,8 @@ export function CameraRig({ live }: { live: Live }) {
 
     // Behind the rabbit
     const { you, view, partner: listener } = live;
+    // On a walk with somebody it looks between you. Whoever prefers less movement keeps the usual view.
+    const beside = listener || live.still ? null : live.company;
     const isFree = live.now - view.touchedAt > 1.2;
     const pace = glideTo(rig.pace, Math.min(1, you.speed / 2.5), 0.7, live);
     const follow = glideTo(rig.follow, isFree && you.speed > 0.4 && !listener ? 1 : 0, 0.8, live);
@@ -167,9 +170,9 @@ export function CameraRig({ live }: { live: Live }) {
     const mid = listener ? 0.45 : 0;
     const soft = listener || talk > 0.05 ? 0.5 : 0.16;
     shot.at.set(
-      glideTo(focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, soft, live) + leadX,
+      glideTo(focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, soft, live) + leadX + glideTo(rig.beside.x, beside ? (beside.x - you.at.x) * 0.45 : 0, 0.8, live),
       glideTo(focus.y, you.at.y, 0.35, live) + 0.85 - talk * 0.12,
-      glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ,
+      glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ + glideTo(rig.beside.z, beside ? (beside.z - you.at.z) * 0.45 : 0, 0.8, live),
     );
     // It sees obstacles a moment before you pass them, so there is time to come closer gently.
     const wanted = full + talk * (live.hides && aspect < 0.8 ? 1.2 : -0.6);

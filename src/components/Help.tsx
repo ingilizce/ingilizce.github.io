@@ -112,6 +112,12 @@ export default function Help() {
       </p>
       <p data-wood="light">
         <T
+          en="Now and then a neighbour asks you to walk with them. Answer, add something small and ask back, and the talk stays alive. When you have to go, give a reason and a kind word."
+          tr="Ara sıra bir komşu seni yürüyüşe çağırır. Cevap ver, küçük bir şey ekle, sen de bir şey sor: Sohbet böyle canlı kalır. Gitmen gerekince bir sebep göster, bir de güzel söz söyle."
+        />
+      </p>
+      <p data-wood="light">
+        <T
           en="After a meeting, somebody may ask you for something. What you promise hangs on the rope beside the big stump: a tight knot for your word, a loose one for “I’ll try”. Get the thing from a neighbour and bring it to the stump, or say in good time that you need longer."
           tr="Toplantıdan sonra biri senden bir şey isteyebilir. Verdiğin söz büyük kütüğün yanındaki ipte asılı durur: Kesin sözün düğümü sıkı, “denerim”inki gevşektir. İstenen şeyi komşudan alıp kütüğe götür ya da yetişmeyecekse bunu vaktinde söyle."
         />

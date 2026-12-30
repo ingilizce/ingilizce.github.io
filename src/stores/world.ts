@@ -10,6 +10,7 @@ import { useGame } from './game';
 import { startChat, useGossip } from './gossip';
 import { useOverhear } from './overhear';
 import { isHandover, usePromises } from './promises';
+import { useStroll } from './stroll';
 import { useWords } from './words';
 
 /** The situation played at the table in the clearing. */
@@ -58,6 +59,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     usePromises.getState().leave();
     useOverhear.getState().leave();
     useCalls.getState().leave();
+    useStroll.getState().leave();
   },
   act: () => {
     const { mode, near, talkTo } = get();
@@ -65,6 +67,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
+    if (useStroll.getState().act()) return;
     if (useErrands.getState().act(near) || usePromises.getState().act(near)) return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const spot = findSpot(near);
@@ -78,12 +81,15 @@ export const useWorld = create<WorldState>((set, get) => ({
     const { lines, asks } = line > 0 ? useGossip.getState().chat! : startChat(id);
     const isOver = line >= lines.length;
     set({ talk: isOver ? null : { id, line } });
-    if (isOver && asks) useErrands.getState().offer(id);
+    if (!isOver || !asks) return;
+    useErrands.getState().offer(id);
+    // Only if there is no favour to ask.
+    useStroll.getState().offer(id);
   },
   practise: () => {
     const { mode, near } = get();
     if (mode !== 'walking' || !near || near === MEETING || near === PHONE || findSpot(near) || useGame.getState().screen !== 'map') return;
-    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched)) return;
+    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched) || useStroll.getState().now) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },
