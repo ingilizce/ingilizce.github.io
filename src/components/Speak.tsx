@@ -10,7 +10,7 @@ import Icon from './Icon';
 import { T } from './text';
 import { hush } from './useSpeech';
 
-type ReplyRound = Extract<Round, { kind: 'reply' }>;
+type SpokenRound = Extract<Round, { kind: 'reply' | 'room' }>;
 type State = 'idle' | 'opening' | 'listening' | 'thinking' | 'unclear' | 'blocked' | 'broken';
 
 const LABEL: Record<State, Bilingual> = {
@@ -56,8 +56,8 @@ function wakeEar() {
   return ear;
 }
 
-/** Answers a reply round by voice. Tapping an answer always works too. */
-export default function Speak({ round }: { round: ReplyRound }) {
+/** Answers a reply or room round by voice. Tapping an answer always works too. */
+export default function Speak({ round }: { round: SpokenRound }) {
   const choose = useGame((s) => s.choose);
   const isAnswered = useGame((s) => s.feedback !== null);
   const isPaused = useMenu((s) => s.page !== null);

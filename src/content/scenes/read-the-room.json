@@ -1,0 +1,932 @@
+{
+  "people": [
+    {
+      "id": "maya",
+      "tone": "soft",
+      "how": { "en": "First say something good about Maya's idea or effort. Then your point can follow.", "tr": "Önce Maya'nın fikri ya da emeği için iyi bir şey söyle. Asıl diyeceğin ondan sonra gelsin." }
+    },
+    {
+      "id": "victor",
+      "tone": "firm",
+      "how": { "en": "Short and straight. A long, careful opening costs you Victor's patience.", "tr": "Kısa ve net konuş. Lafı dolandırırsan Victor'un sabrı taşar." }
+    },
+    {
+      "id": "helen",
+      "tone": "neutral",
+      "how": { "en": "Give Helen a reason or a number. Feelings don't count, and neither does a bare 'no'.", "tr": "Helen'a bir sebep ya da rakam ver. Duygular da kuru bir 'hayır' da işe yaramaz." }
+    }
+  ],
+  "stakes": { "en": "But look at the moment first: in danger, be firm with everyone. When somebody is sad, be soft with everyone.", "tr": "Ama önce duruma bak: Tehlike varsa kime olursa olsun net konuş. Biri üzgünse kim olursa olsun yumuşak ol." },
+  "sets": [
+    {
+      "id": "room-april-flowers",
+      "situation": "meeting-disagree",
+      "phraseId": "see-your-point",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Everyone is out in blossom season, {name}! April is perfect, isn't it?", "tr": "Çiçek mevsiminde herkes dışarıda, {name}! Nisan harika, değil mi?" }
+      },
+      "intent": { "en": "April is too early for us.", "tr": "Nisan bizim için çok erken." },
+      "versions": {
+        "soft": {
+          "say": "I see your point, but I'm worried about the timing.",
+          "reaction": {
+            "say": { "en": "So you do like the idea! Okay, which month?", "tr": "Demek fikri beğendin! Peki, hangi ay?" }
+          },
+          "why": { "en": "You show Maya that the idea was heard, and only then name the worry. Now Maya can listen to it.", "tr": "Önce fikrini duyduğunu gösterdin, sonra endişeni söyledin. Maya artık seni dinleyebilir." }
+        },
+        "neutral": {
+          "say": "April is four weeks too early for us.",
+          "reaction": {
+            "say": { "en": "Four weeks. And the blossoms? Did you hear that part?", "tr": "Dört hafta. Peki ya çiçekler? Orayı duydun mu?" }
+          },
+          "why": { "en": "A clear fact, and Helen would like it. But Maya is still waiting to hear one word about the idea.", "tr": "Net bir bilgi, Helen olsa severdi. Ama Maya hâlâ fikri için tek bir söz bekliyor." }
+        },
+        "firm": {
+          "say": "No. We can't launch in April.",
+          "reaction": {
+            "say": { "en": "Wow. I brought blossoms, and you brought a wall.", "tr": "Vay be. Ben çiçekle geldim, sen duvar ördün." }
+          },
+          "why": { "en": "Short and clear, but Maya hears 'no' to the whole idea, not only to the month.", "tr": "Kısa ve net ama Maya bunu sadece aya değil, fikrin tamamına 'hayır' diye duyar." }
+        }
+      }
+    },
+    {
+      "id": "room-day-one",
+      "situation": "meeting-disagree",
+      "phraseId": "what-if-we-started",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I have one minute. Does the whole forest ride on day one? Yes or no?", "tr": "Bir dakikam var. İlk gün bütün orman biniyor mu? Evet mi, hayır mı?" }
+      },
+      "intent": { "en": "Not everyone on day one. A small group first.", "tr": "İlk gün herkes binmesin. Önce küçük bir grup." },
+      "versions": {
+        "soft": {
+          "say": "What if we started with a small group of users?",
+          "reaction": {
+            "say": { "en": "Now you're asking me. I wanted an answer.", "tr": "Şimdi de sen bana soruyorsun. Ben cevap istemiştim." }
+          },
+          "why": { "en": "A lovely way to offer an idea when there is time to talk. Victor has one minute and wants a yes or a no.", "tr": "Konuşacak vakit varken fikir sunmanın güzel bir yolu. Ama Victor'un bir dakikası var ve evet ya da hayır istiyor." }
+        },
+        "neutral": {
+          "say": "There are several good reasons to begin with a smaller group.",
+          "reaction": {
+            "say": { "en": "Several reasons. That minute is over.", "tr": "Birkaç sebep. O dakika bitti." }
+          },
+          "why": { "en": "Helen would ask for the reasons. Victor only hears that the answer still hasn't come.", "tr": "Helen olsa sebepleri sorardı. Victor'un duyduğu tek şey, cevabın hâlâ gelmediği." }
+        },
+        "firm": {
+          "say": "No. Fifty users first, then everyone.",
+          "reaction": {
+            "say": { "en": "Fifty. Good. That took you four seconds.", "tr": "Elli. Güzel. Dört saniyeni aldı." }
+          },
+          "why": { "en": "Answer first, plan second, nothing else. That is the kind of 'no' Victor respects.", "tr": "Önce cevap, sonra plan, fazlası yok. Victor'un saygı duyduğu 'hayır' böyle olur." }
+        }
+      }
+    },
+    {
+      "id": "room-skip-the-test",
+      "situation": "meeting-disagree",
+      "phraseId": "not-sure-i-agree",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "A week of testing costs six hundred acorns. I'd like to skip it.", "tr": "Bir haftalık test altı yüz palamut. Ben bunu atlamak istiyorum." }
+      },
+      "intent": { "en": "We should keep the test week.", "tr": "Test haftası kalmalı." },
+      "versions": {
+        "soft": {
+          "say": "I'm not sure I agree with that.",
+          "reaction": {
+            "say": { "en": "Not sure? Which of my numbers is the problem?", "tr": "Emin değil misin? Hangi rakamımda sorun var?" }
+          },
+          "why": { "en": "Polite, and a good way to open a talk. But Helen gave you a number, and there is none in your answer.", "tr": "Kibar, söze başlamak için de iyi. Ama Helen sana rakam verdi, senin cevabında rakam yok." }
+        },
+        "neutral": {
+          "say": "One broken rope costs two thousand. The test is cheaper.",
+          "reaction": {
+            "say": { "en": "Two thousand against six hundred. Keep the test.", "tr": "İki bine karşı altı yüz. Test kalsın." }
+          },
+          "why": { "en": "You answered a number with a number. That is how you change Helen's mind.", "tr": "Rakama rakamla cevap verdin. Helen'ın fikri böyle değişir." }
+        },
+        "firm": {
+          "say": "No. We're not skipping the test.",
+          "reaction": {
+            "say": { "en": "'No' is not a number, I'm afraid.", "tr": "Ne yazık ki 'hayır' bir rakam değil." }
+          },
+          "why": { "en": "Victor would nod at this. Helen needs to know why before she can say yes.", "tr": "Victor buna başını sallardı. Helen'ın 'olur' demesi için önce sebebini bilmesi gerek." }
+        }
+      }
+    },
+    {
+      "id": "room-monday-launch",
+      "situation": "meeting-disagree",
+      "phraseId": "enough-time-for-testing",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I've moved the launch to Monday. It saves us a week of wages.", "tr": "Açılışı pazartesiye aldım. Bir haftalık maaş kâr ediyoruz." }
+      },
+      "intent": { "en": "Monday is too soon.", "tr": "Pazartesi çok erken." },
+      "versions": {
+        "soft": {
+          "say": "I love how you save, but I have a small worry about Monday.",
+          "reaction": {
+            "say": { "en": "A small worry. How small, in acorns?", "tr": "Küçük bir endişe. Palamutla ne kadar küçük?" }
+          },
+          "why": { "en": "Kind words, and Maya would enjoy them. Helen is still waiting for the reason.", "tr": "Hoş sözler, Maya olsa hoşuna giderdi. Helen ise hâlâ sebebi bekliyor." }
+        },
+        "neutral": {
+          "say": "That doesn't leave us enough time for testing.",
+          "reaction": {
+            "say": { "en": "That's a reason. How many days does it take?", "tr": "İşte bu bir sebep. Kaç gün sürüyor?" }
+          },
+          "why": { "en": "No drama and no apology, just the reason. Helen can put that straight into the plan.", "tr": "Abartı yok, özür yok, sadece sebep var. Helen bunu doğrudan plana yazabilir." }
+        },
+        "firm": {
+          "say": "Monday is impossible. Move it back.",
+          "reaction": {
+            "say": { "en": "Back to when? And why? I need something to write.", "tr": "Ne zamana? Hem neden? Bir şey yazmam lazım." }
+          },
+          "why": { "en": "Clear, but it's an order without a reason, and Helen doesn't move a date for that.", "tr": "Net ama sebepsiz bir emir. Helen bunun için tarih değiştirmez." }
+        }
+      }
+    },
+    {
+      "id": "room-torn-rope",
+      "situation": "meeting-disagree",
+      "phraseId": "mind-if-i-push-back",
+      "listener": "maya",
+      "best": "firm",
+      "stakes": true,
+      "line": {
+        "say": { "en": "The rope looks a bit torn, but the scouts are climbing in right now! So cute!", "tr": "İp biraz yıpranmış ama izciler şu an sepete biniyor! Çok tatlılar!" }
+      },
+      "intent": { "en": "Nobody should get in that basket.", "tr": "O sepete kimse binmemeli." },
+      "versions": {
+        "soft": {
+          "say": "What a cute picture! I'm just a little worried about the rope.",
+          "reaction": {
+            "say": { "en": "Me too, a little! Smile, everyone! Up you go!", "tr": "Ben de, birazcık! Gülümseyin çocuklar! Haydi, yukarı!" }
+          },
+          "why": { "en": "Maya usually needs this kind of start. But a rope is breaking, and 'a little worried' stops nobody.", "tr": "Maya'ya normalde böyle başlamak iyidir. Ama ip kopmak üzere, 'biraz endişeliyim' kimseyi durdurmaz." }
+        },
+        "neutral": {
+          "say": "Do you mind if I push back on that?",
+          "reaction": {
+            "say": { "en": "Sure, right after the photo! They're already up!", "tr": "Tabii, fotoğraftan hemen sonra! Yukarı çıktılar bile!" }
+          },
+          "why": { "en": "Good for a talk at the table. Here you're asking for permission while somebody is in danger.", "tr": "Masada konuşurken iyidir. Burada ise birileri tehlikedeyken izin istiyorsun." }
+        },
+        "firm": {
+          "say": "Stop. Nobody gets in that basket.",
+          "reaction": {
+            "say": { "en": "Oh no, the rope! Scouts, out! Everybody out!", "tr": "Eyvah, ip! İzciler, inin! Herkes insin!" }
+          },
+          "why": { "en": "When somebody can get hurt, say it short and hard, even to Maya. You can be kind when they are safe.", "tr": "Birine zarar gelecekse Maya'ya bile kısa ve sert söyle. Güvende olduklarında gönlünü alırsın." }
+        }
+      }
+    },
+    {
+      "id": "room-ready-in-april",
+      "situation": "meeting-disagree",
+      "phraseId": "rather-not-commit",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Yes or no, {name}: will the line be ready in April?", "tr": "Evet mi, hayır mı, {name}: Hat nisanda hazır olacak mı?" }
+      },
+      "intent": { "en": "Not in April.", "tr": "Nisanda olmaz." },
+      "versions": {
+        "soft": {
+          "say": "That's a great question, and I really hope we can make it.",
+          "reaction": {
+            "say": { "en": "Hope is not a date. I own a calendar.", "tr": "Umut tarih değildir. Bende takvim var." }
+          },
+          "why": { "en": "Warm, but Victor asked for one word and got a whole sentence that means 'maybe'.", "tr": "Sıcak bir cevap ama Victor tek kelime istedi, sen ona uzun bir 'belki' verdin." }
+        },
+        "neutral": {
+          "say": "I'd rather not commit to that just yet.",
+          "reaction": {
+            "say": { "en": "That was neither a yes nor a no.", "tr": "Bu ne evet oldu ne hayır." }
+          },
+          "why": { "en": "Fine with Victor when he only wants your opinion. After 'yes or no', it sounds like hiding.", "tr": "Victor sadece fikrini sorduğunda iş görür. 'Evet mi, hayır mı' dedikten sonra ise kaçıyormuşsun gibi durur." }
+        },
+        "firm": {
+          "say": "No. It'll be ready on the tenth of May.",
+          "reaction": {
+            "say": { "en": "The tenth of May. Good. Next topic.", "tr": "On Mayıs. Güzel. Sıradaki konu." }
+          },
+          "why": { "en": "A 'no' with a date in it. Victor can plan with that, so nobody is angry.", "tr": "İçinde tarih olan bir 'hayır'. Victor bununla plan yapabilir, o yüzden kızmaz." }
+        }
+      }
+    },
+    {
+      "id": "room-with-me-or-not",
+      "situation": "meeting-disagree",
+      "phraseId": "i-hear-you-but",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I say we launch tomorrow. Are you with me or not?", "tr": "Ben yarın açalım diyorum. Benimle misin, değil misin?" }
+      },
+      "intent": { "en": "You want to wait.", "tr": "Beklemek istiyorsun." },
+      "versions": {
+        "soft": {
+          "say": "It's a brilliant idea, really. Perhaps we might just wait a tiny bit?",
+          "reaction": {
+            "say": { "en": "Is that a yes with a bow on it?", "tr": "Bu, süslenmiş bir 'evet' mi?" }
+          },
+          "why": { "en": "You packed the 'no' so softly that Victor can't find it.", "tr": "'Hayır'ı öyle bir sarıp sarmaladın ki Victor içinde bulamıyor." }
+        },
+        "neutral": {
+          "say": "There are some points for launching tomorrow, and some against.",
+          "reaction": {
+            "say": { "en": "I didn't ask for a list. I asked for you.", "tr": "Ben liste istemedim. Seni sordum." }
+          },
+          "why": { "en": "Balanced and fair, but Victor asked where you stand, and you are standing in the middle.", "tr": "Dengeli ve adil ama Victor nerede durduğunu sordu, sen ortada duruyorsun." }
+        },
+        "firm": {
+          "say": "I hear you, but I still think we should wait.",
+          "reaction": {
+            "say": { "en": "You don't move easily. Good. We'll wait.", "tr": "Kolay kolay geri adım atmıyorsun. Güzel. Bekleyelim." }
+          },
+          "why": { "en": "Three words to show you listened, then your position. Victor can push, but he knows where you are.", "tr": "Dinlediğini gösteren kısacık bir giriş, sonra kararın. Victor üstüne gelebilir ama nerede durduğunu bilir." }
+        }
+      }
+    },
+    {
+      "id": "room-nine-minute-song",
+      "situation": "meeting-disagree",
+      "phraseId": "differently-but-your-call",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I was up all night writing our launch song! It's nine minutes long! Well?", "tr": "Bütün gece açılış şarkımızı yazdım! Tam dokuz dakika! Ee, nasıl?" }
+      },
+      "intent": { "en": "The song is too long.", "tr": "Şarkı çok uzun." },
+      "versions": {
+        "soft": {
+          "say": "I can hear how much love is in it. Could we try a shorter one too?",
+          "reaction": {
+            "say": { "en": "You heard the love! Okay, a short one, just for you.", "tr": "Sevgiyi duydun! Tamam, senin için bir de kısası." }
+          },
+          "why": { "en": "First the night of work, then the wish. Maya gives you the short song and is still proud of the long one.", "tr": "Önce emeğini gördün, sonra isteğini söyledin. Maya kısa şarkıyı yazar, uzunuyla da gurur duymaya devam eder." }
+        },
+        "neutral": {
+          "say": "I'd do it differently, but it's your call.",
+          "reaction": {
+            "say": { "en": "Differently? After a whole night? Oh.", "tr": "Farklı mı? Bütün gecenin üstüne? Ya." }
+          },
+          "why": { "en": "Fair and honest, but 'differently' is all Maya hears. Nobody has said a word about the song itself.", "tr": "Adil ve dürüst ama Maya sadece 'farklı' kısmını duyuyor. Şarkının kendisi için kimse bir şey demedi." }
+        },
+        "firm": {
+          "say": "Nine minutes is too long. Cut it to one.",
+          "reaction": {
+            "say": { "en": "One minute? That's only the first 'la'!", "tr": "Bir dakika mı? O daha ilk 'la'!" }
+          },
+          "why": { "en": "Victor would thank you for this. Maya has been up all night and needs to hear something good first.", "tr": "Victor buna teşekkür ederdi. Maya ise bütün gece uyumadı, önce güzel bir şey duyması gerek." }
+        }
+      }
+    },
+    {
+      "id": "room-two-ropes",
+      "situation": "meeting-disagree",
+      "phraseId": "afraid-that-wont-work",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Could your team manage with two ropes instead of four? I need a saving.", "tr": "Ekibin dört ip yerine iki iple idare edebilir mi? Tasarruf lazım." }
+      },
+      "intent": { "en": "Two ropes are not enough.", "tr": "İki ip yetmez." },
+      "versions": {
+        "soft": {
+          "say": "I know you're trying to help, and I feel bad saying no.",
+          "reaction": {
+            "say": { "en": "Please don't feel bad. Just tell me the problem.", "tr": "Lütfen üzülme. Sen bana sorunu söyle." }
+          },
+          "why": { "en": "Kind, but it is all about your feelings. Helen needs to hear about the ropes.", "tr": "Nazik ama baştan sona senin duyguların. Helen'ın ipleri duyması gerek." }
+        },
+        "neutral": {
+          "say": "Two ropes carry forty kilos. Our baskets weigh sixty.",
+          "reaction": {
+            "say": { "en": "Sixty is more than forty. Four ropes, then.", "tr": "Altmış, kırktan büyük. Dört ip olsun o zaman." }
+          },
+          "why": { "en": "You didn't even need to say no. The numbers said it, and Helen trusts numbers.", "tr": "'Hayır' demene bile gerek kalmadı. Rakamlar söyledi, Helen de rakamlara güvenir." }
+        },
+        "firm": {
+          "say": "I'm afraid that won't work for my team.",
+          "reaction": {
+            "say": { "en": "Won't work, or costs more? I need to know which.", "tr": "Olmaz mı, yoksa pahalı mı? Hangisi, bilmem lazım." }
+          },
+          "why": { "en": "A clear and polite no. But without a reason, Helen can only ask the same thing again.", "tr": "Net ve kibar bir 'hayır'. Ama sebep olmayınca Helen'a soruyu tekrarlamak kalıyor." }
+        }
+      }
+    },
+    {
+      "id": "room-one-minute-morning",
+      "situation": "greetings",
+      "phraseId": "greet-not-too-bad",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Morning, {name}. I have one minute. How is the work going?", "tr": "Günaydın, {name}. Bir dakikam var. İş nasıl gidiyor?" }
+      },
+      "intent": { "en": "The work is going well.", "tr": "İş iyi gidiyor." },
+      "versions": {
+        "soft": {
+          "say": "Oh, how kind of you to ask! I think it's slowly getting there.",
+          "reaction": {
+            "say": { "en": "You think? Forty seconds left.", "tr": "Öyle mi sanıyorsun? Kırk saniye kaldı." }
+          },
+          "why": { "en": "Friendly, and Maya would sit down with you. Victor is still waiting for the news.", "tr": "Cana yakın, Maya olsa yanına otururdu. Victor ise hâlâ haberi bekliyor." }
+        },
+        "neutral": {
+          "say": "Not too bad, thanks. How about you?",
+          "reaction": {
+            "say": { "en": "My minute is not for me. How is the work?", "tr": "O dakika benim için değil. İş nasıl?" }
+          },
+          "why": { "en": "Perfect for a hello in the corridor. But Victor asked about the work, and the clock is running.", "tr": "Koridorda selamlaşırken tam yerinde. Ama Victor işi sordu, süre de işliyor." }
+        },
+        "firm": {
+          "say": "Good. The first rope is up.",
+          "reaction": {
+            "say": { "en": "Good. That's all I needed.", "tr": "Güzel. Bana bu kadarı yeter." }
+          },
+          "why": { "en": "One word and one piece of news. Victor leaves happy, and early.", "tr": "Tek kelime ve tek haber. Victor memnun gidiyor, üstelik erken." }
+        }
+      }
+    },
+    {
+      "id": "room-name-and-rules",
+      "situation": "greetings",
+      "phraseId": "greet-didnt-catch-your-name",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "That was my name, my department and the tea rules. Any questions?", "tr": "Adım, bölümüm ve çay kuralları bu kadar. Sorusu olan?" }
+      },
+      "intent": { "en": "You didn't hear her name. You need it again.", "tr": "Karşındakinin adını duymadın. Tekrar söylemesi lazım." },
+      "versions": {
+        "soft": {
+          "say": "I feel awful, but maybe I missed one tiny little thing?",
+          "reaction": {
+            "say": { "en": "One tiny thing. Which one? I said nine.", "tr": "Minicik bir şey. Hangisi? Dokuz şey söyledim." }
+          },
+          "why": { "en": "So careful that Helen can't tell what you need. She'd rather have the exact question.", "tr": "O kadar çekingen ki Helen neye ihtiyacın olduğunu anlayamıyor. Net bir soru duymak ister." }
+        },
+        "neutral": {
+          "say": "Sorry, I didn't quite catch your name.",
+          "reaction": {
+            "say": { "en": "Helen. Five letters. The tea rules are on the wall.", "tr": "Helen. Beş harf. Çay kuralları duvarda asılı." }
+          },
+          "why": { "en": "It says exactly what is missing and why. Helen can fix that in one second.", "tr": "Neyin eksik olduğunu, nedenini tam olarak söylüyor. Helen bunu bir saniyede çözer." }
+        },
+        "firm": {
+          "say": "Your name again?",
+          "reaction": {
+            "say": { "en": "Are you filling in a form? That's my job.", "tr": "Form mu dolduruyorsun? O benim işim." }
+          },
+          "why": { "en": "Short enough for Victor. Helen would like to hear why you're asking.", "tr": "Victor'a yetecek kadar kısa. Helen neden sorduğunu da duymak ister." }
+        }
+      }
+    },
+    {
+      "id": "room-the-seat",
+      "situation": "greetings",
+      "phraseId": "greet-hows-it-going",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Look who's here! I kept the best seat for you, right next to me!", "tr": "Bakın kim geldi! En güzel yeri sana ayırdım, tam yanımda!" }
+      },
+      "intent": { "en": "Good morning.", "tr": "Günaydın." },
+      "versions": {
+        "soft": {
+          "say": "You kept it for me? That's so kind. Good morning, Maya!",
+          "reaction": {
+            "say": { "en": "Of course! And I warmed it up for you!", "tr": "Tabii ki! Hem de senin için ısıttım!" }
+          },
+          "why": { "en": "Maya did something nice, and you noticed it before anything else. That's a real good morning.", "tr": "Maya bir incelik yaptı, sen de her şeyden önce onu fark ettin. İçten bir günaydın böyle olur." }
+        },
+        "neutral": {
+          "say": "Morning! How's it going?",
+          "reaction": {
+            "say": { "en": "Good... Did you hear the part about the seat?", "tr": "İyi... Yer ayırdığımı duydun mu peki?" }
+          },
+          "why": { "en": "A good hello on any other day. Today there's a seat in it, and you walked past it.", "tr": "Başka bir gün olsa güzel bir selam. Ama bugün sana yer ayırdı, sen görmeden geçtin." }
+        },
+        "firm": {
+          "say": "Morning, Maya.",
+          "reaction": {
+            "say": { "en": "That's all? I fought a badger for that seat!", "tr": "Bu kadar mı? O yer için porsukla kavga ettim!" }
+          },
+          "why": { "en": "Victor says no more than this himself. For Maya it's a closed door.", "tr": "Victor'un kendisi de bundan fazlasını söylemez. Maya için ise bu, kapalı bir kapı." }
+        }
+      }
+    },
+    {
+      "id": "room-carrot-cake",
+      "situation": "greetings",
+      "phraseId": "greet-thanks-for-having-me",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Surprise! I baked you a welcome cake! It has your ears!", "tr": "Sürpriz! Sana hoş geldin pastası yaptım! Kulakları seninki gibi!" }
+      },
+      "intent": { "en": "Thank you for the welcome.", "tr": "Karşılama için teşekkürler." },
+      "versions": {
+        "soft": {
+          "say": "You made this for me? It's wonderful. I feel at home already.",
+          "reaction": {
+            "say": { "en": "You do? Then I'll bake one every week!", "tr": "Sahi mi? O zaman her hafta yaparım!" }
+          },
+          "why": { "en": "You looked at the cake first and then said how you feel. That's the thank-you Maya was hoping for.", "tr": "Önce pastaya baktın, sonra ne hissettiğini söyledin. Maya'nın beklediği teşekkür buydu." }
+        },
+        "neutral": {
+          "say": "Thanks for having me. It's good to be here.",
+          "reaction": {
+            "say": { "en": "That's... polite. Did you see the ears?", "tr": "Çok... kibarsın. Kulakları gördün mü?" }
+          },
+          "why": { "en": "The right words for a whole group. Maya baked for you alone and would like to hear about the cake.", "tr": "Bütün bir gruba söylenecek doğru söz. Maya ise sadece senin için pasta yaptı, pastayı da duymak ister." }
+        },
+        "firm": {
+          "say": "Thank you. I'll have some later.",
+          "reaction": {
+            "say": { "en": "Later. Sure. I'll tell the ears.", "tr": "Sonra. Peki. Kulaklara söylerim." }
+          },
+          "why": { "en": "Correct and quick, and Victor does it like this. Maya takes it as 'I don't care'.", "tr": "Düzgün ve kısa, Victor da böyle yapar. Maya bunu 'umurumda değil' diye anlar." }
+        }
+      }
+    },
+    {
+      "id": "room-hello-who",
+      "situation": "greetings",
+      "phraseId": "greet-terrible-with-names",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Your form begins with 'Hello', and then nothing. Hello who?", "tr": "Formun 'Merhaba' diye başlıyor, sonrası yok. Merhaba kim?" }
+      },
+      "intent": { "en": "You've forgotten her name.", "tr": "Karşındakinin adını unuttun." },
+      "versions": {
+        "soft": {
+          "say": "Sorry, I'm terrible with names. What was yours again?",
+          "reaction": {
+            "say": { "en": "Terrible how often? I'd like to write it down.", "tr": "Ne sıklıkla berbat? Not almak isterim." }
+          },
+          "why": { "en": "Charming with most people. But Helen likes to hear what happened, not how you feel about yourself.", "tr": "Çoğu kişiye sevimli gelir. Ama Helen kendini nasıl gördüğünü değil, ne olduğunu duymak ister." }
+        },
+        "neutral": {
+          "say": "I met nine people yesterday, and I've lost your name.",
+          "reaction": {
+            "say": { "en": "Nine in one day. That's a fair reason. Helen.", "tr": "Bir günde dokuz kişi. Makul bir sebep. Helen." }
+          },
+          "why": { "en": "Honest, with a reason and even a number. Helen can accept a mistake that adds up.", "tr": "Dürüst, gerekçesi var, rakamı bile var. Helen, hesabı tutan bir hatayı kabul eder." }
+        },
+        "firm": {
+          "say": "I don't know your name. What is it?",
+          "reaction": {
+            "say": { "en": "I see. No reason, just the bill.", "tr": "Anladım. Gerekçe yok, sadece fatura." }
+          },
+          "why": { "en": "Clear, but it sounds as if her name was never important. One small reason would change that.", "tr": "Net ama sanki adı hiç önemli değilmiş gibi duruyor. Küçücük bir sebep bunu değiştirirdi." }
+        }
+      }
+    },
+    {
+      "id": "room-red-lever",
+      "situation": "greetings",
+      "phraseId": "greet-finding-my-feet",
+      "listener": "maya",
+      "best": "firm",
+      "stakes": true,
+      "line": {
+        "say": { "en": "It says 'danger', but I think it's only the lights! Pull it, {name}!", "tr": "Üstünde 'tehlike' yazıyor ama bence sadece ışıklar! Çek onu, {name}!" }
+      },
+      "intent": { "en": "Nobody should touch that lever yet.", "tr": "O kola şimdilik kimse dokunmamalı." },
+      "versions": {
+        "soft": {
+          "say": "I'm still finding my feet, so please bear with me.",
+          "reaction": {
+            "say": { "en": "Take your time! I'll pull it for you. Oh. Oh no.", "tr": "Acele etme! Senin yerine ben çekerim. Aa. Eyvah." }
+          },
+          "why": { "en": "It asks for patience, and Maya is happy to give it. But it stops nobody from pulling the lever.", "tr": "Sabır istiyorsun, Maya da seve seve sabrediyor. Ama bu, kolun çekilmesine engel olmuyor." }
+        },
+        "neutral": {
+          "say": "I haven't been trained on that lever yet.",
+          "reaction": {
+            "say": { "en": "Me neither! Let's learn it together! Three, two...", "tr": "Ben de! Birlikte öğrenelim! Üç, iki..." }
+          },
+          "why": { "en": "A good fact for a calm moment. Maya's hand is already moving, so she needs to hear 'don't'.", "tr": "Sakin bir anda söylenecek iyi bir bilgi. Ama Maya elini uzattı bile, 'dokunma' lafını duyması gerek." }
+        },
+        "firm": {
+          "say": "Don't touch it. Let's ask Victor first.",
+          "reaction": {
+            "say": { "en": "Okay, okay! Hands off! Is it not the lights?", "tr": "Tamam, tamam! Çektim elimi! Işıklar değil mi yani?" }
+          },
+          "why": { "en": "It says 'danger', so the danger comes first and the feelings second. Even Maya sees that.", "tr": "Üstünde 'tehlike' yazıyorsa önce tehlike gelir, sonra duygular. Bunu Maya da anlar." }
+        }
+      }
+    },
+    {
+      "id": "room-sit-or-stand",
+      "situation": "greetings",
+      "phraseId": "greet-mind-if-i-join",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Sit or stand, but decide. The coffee is getting cold.", "tr": "Otur ya da ayakta dur ama karar ver. Kahve soğuyor." }
+      },
+      "intent": { "en": "You'd like to sit with them.", "tr": "Yanlarına oturmak istiyorsun." },
+      "versions": {
+        "soft": {
+          "say": "Mind if I join you for a minute?",
+          "reaction": {
+            "say": { "en": "I've just said 'sit'. Do you need it in writing?", "tr": "Az önce 'otur' dedim. Yazılı mı istiyorsun?" }
+          },
+          "why": { "en": "Lovely when nobody has invited you yet. Victor already has, so now he's waiting for you.", "tr": "Henüz kimse çağırmadıysa çok hoş. Victor çağırdı bile, şimdi seni bekliyor." }
+        },
+        "neutral": {
+          "say": "I have ten minutes before work, so I could sit down.",
+          "reaction": {
+            "say": { "en": "You could. Will you?", "tr": "Oturabilirsin. Oturacak mısın?" }
+          },
+          "why": { "en": "Good information, but still no decision. Victor asked for only one of those.", "tr": "Bilgi güzel ama ortada hâlâ karar yok. Victor ikisinden sadece birini istemişti." }
+        },
+        "firm": {
+          "say": "I'll sit. Thanks.",
+          "reaction": {
+            "say": { "en": "Good. Coffee's there. Drink it while it's hot.", "tr": "Güzel. Kahve orada. Sıcakken iç." }
+          },
+          "why": { "en": "Decided, thanked, done. With Victor, three words can be perfectly friendly.", "tr": "Karar verdin, teşekkür ettin, bitti. Victor'la üç kelime de gayet dostça olabilir." }
+        }
+      }
+    },
+    {
+      "id": "room-brand-new-face",
+      "situation": "greetings",
+      "phraseId": "greet-already-met-briefly",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Hi, I'm Maya! I never forget a face, and yours is brand new!", "tr": "Selam, ben Maya! Gördüğüm yüzü asla unutmam, seninki yepyeni!" }
+      },
+      "intent": { "en": "You two have met before.", "tr": "Siz daha önce tanıştınız." },
+      "versions": {
+        "soft": {
+          "say": "I think we've already met, but only briefly.",
+          "reaction": {
+            "say": { "en": "The tie! Of course! You're so nice about it!", "tr": "Kravat! Tabii ya! Ne kadar incesin!" }
+          },
+          "why": { "en": "'I think' and 'only briefly' leave Maya a way out. The mistake becomes a small joke for two.", "tr": "'I think' ve 'only briefly' Maya'ya bir çıkış yolu bırakıyor. Hata, aranızda küçük bir şakaya dönüşüyor." }
+        },
+        "neutral": {
+          "say": "We met on Tuesday, next to the coffee.",
+          "reaction": {
+            "say": { "en": "Did we? Now I feel like I'm in court.", "tr": "Öyle mi? Kendimi mahkemede gibi hissettim." }
+          },
+          "why": { "en": "Helen would check the day and agree. Maya has just been proud of that memory, so facts hurt a little.", "tr": "Helen günü kontrol edip hak verirdi. Maya ise hafızasıyla daha yeni övündü, bu yüzden gerçekler biraz acıtıyor." }
+        },
+        "firm": {
+          "say": "No, we've met. You've forgotten me.",
+          "reaction": {
+            "say": { "en": "Ouch. Good morning to you too.", "tr": "Ah. Sana da günaydın." }
+          },
+          "why": { "en": "True, but it puts the blame on Maya in the first ten seconds. That's a cold start.", "tr": "Doğru ama daha ilk on saniyede Maya'yı suçluyor. Soğuk bir başlangıç." }
+        }
+      }
+    },
+    {
+      "id": "room-forty-years",
+      "situation": "small-talk",
+      "phraseId": "chat-must-have-been-tough",
+      "listener": "victor",
+      "best": "soft",
+      "stakes": true,
+      "line": {
+        "say": { "en": "My oldest friend left the forest today. Forty years. Well. Coffee?", "tr": "En eski dostum bugün ormandan taşındı. Kırk yıl. Neyse. Kahve?" }
+      },
+      "intent": { "en": "You're sorry for him.", "tr": "Onun adına üzüldün." },
+      "versions": {
+        "soft": {
+          "say": "That must have been tough.",
+          "reaction": {
+            "say": { "en": "It was. Thank you. Sit with me for a minute.", "tr": "Zordu. Sağ ol. Bir dakika otursana yanımda." }
+          },
+          "why": { "en": "Victor likes it short, but today he also needs it warm. This is both.", "tr": "Victor kısa sever ama bugün sıcak bir söze de ihtiyacı var. Bu cümlede ikisi de var." }
+        },
+        "neutral": {
+          "say": "Forty years is a long time.",
+          "reaction": {
+            "say": { "en": "It is. I can count.", "tr": "Öyle. Saymayı bilirim." }
+          },
+          "why": { "en": "True, and it sounds like a comment on the number. He told you about a friend.", "tr": "Doğru ama rakama yorum yapmış gibisin. O sana bir dosttan söz etti." }
+        },
+        "firm": {
+          "say": "These things happen. Yes, coffee, please.",
+          "reaction": {
+            "say": { "en": "There's the pot. I'm not thirsty any more.", "tr": "Cezve orada. Benim canım istemiyor artık." }
+          },
+          "why": { "en": "On most days Victor likes you to get to the point. Today the point was his friend, not the coffee.", "tr": "Victor çoğu gün sadede gelmeni sever. Bugün asıl konu kahve değil, dostuydu." }
+        }
+      }
+    },
+    {
+      "id": "room-singing-lesson",
+      "situation": "small-talk",
+      "phraseId": "chat-how-did-that-go",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I had my first singing lesson yesterday, and I only cried once!", "tr": "Dün ilk şan dersime girdim, sadece bir kere ağladım!" }
+      },
+      "intent": { "en": "You'd like to hear more.", "tr": "Devamını duymak istiyorsun." },
+      "versions": {
+        "soft": {
+          "say": "Your first lesson? That's brave! What did you sing?",
+          "reaction": {
+            "say": { "en": "Brave! Yes! Sit down, I'll show you everything!", "tr": "Cesurca! Evet! Otur, sana hepsini göstereceğim!" }
+          },
+          "why": { "en": "Maya was proud and a little nervous. You saw that first, and then asked.", "tr": "Maya hem gururlu hem biraz tedirgindi. Önce bunu gördün, sonra sordun." }
+        },
+        "neutral": {
+          "say": "So, how did that go?",
+          "reaction": {
+            "say": { "en": "I've just said. I cried. Once.", "tr": "Söyledim ya. Ağladım. Bir kere." }
+          },
+          "why": { "en": "A great question when you know nothing yet. Maya has just told you, and hoped for a kind word.", "tr": "Henüz bir şey bilmiyorsan harika bir soru. Maya az önce anlattı, tatlı bir söz bekliyordu." }
+        },
+        "firm": {
+          "say": "Why did you cry?",
+          "reaction": {
+            "say": { "en": "Can we start with the singing part, please?", "tr": "Önce şan kısmından başlasak olur mu?" }
+          },
+          "why": { "en": "Straight to the sore spot. Maya wanted to talk about the brave part.", "tr": "Doğrudan hassas noktaya. Maya işin cesaret kısmını konuşmak istiyordu." }
+        }
+      }
+    },
+    {
+      "id": "room-six-years-of-bees",
+      "situation": "small-talk",
+      "phraseId": "chat-how-did-you-get-into-that",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I've kept bees for six years. Nobody here has ever asked why.", "tr": "Altı yıldır arıcılık yapıyorum. Burada kimse nedenini sormadı." }
+      },
+      "intent": { "en": "You'd like to know how it started.", "tr": "Nasıl başladığını merak ettin." },
+      "versions": {
+        "soft": {
+          "say": "Bees! How lovely! That sounds absolutely magical!",
+          "reaction": {
+            "say": { "en": "It's honey, not magic. Was there a question?", "tr": "Sihir değil, bal. Bir şey mi soracaktın?" }
+          },
+          "why": { "en": "So much sugar, and no question. Maya would love it, but Helen can't answer 'magical'.", "tr": "Şekeri bol ama içinde soru yok. Maya bayılırdı, Helen ise 'sihirli' lafına ne cevap versin?" }
+        },
+        "neutral": {
+          "say": "How did you get into that?",
+          "reaction": {
+            "say": { "en": "A bee landed on a bill. I have notes from day one.", "tr": "Faturama bir arı kondu. İlk günden beri not tutuyorum." }
+          },
+          "why": { "en": "One plain question that has a real answer. Helen can tell the story in the right order.", "tr": "Gerçek bir cevabı olan sade bir soru. Helen hikâyeyi sırasıyla anlatabilir." }
+        },
+        "firm": {
+          "say": "Why bees?",
+          "reaction": {
+            "say": { "en": "Why not bees? Is this an interview?", "tr": "Neden olmasın? Mülakatta mıyız?" }
+          },
+          "why": { "en": "Two words are enough for Victor. Helen hears a test, not interest.", "tr": "Victor'a iki kelime yeter. Helen bunu merak değil, sınav gibi duyar." }
+        }
+      }
+    },
+    {
+      "id": "room-about-to-pour",
+      "situation": "small-talk",
+      "phraseId": "chat-better-get-back-to-it",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Are you staying or going? I'm holding the pot.", "tr": "Kalıyor musun, gidiyor musun? Cezve elimde." }
+      },
+      "intent": { "en": "You have to go back to work.", "tr": "İşin başına dönmen gerek." },
+      "versions": {
+        "soft": {
+          "say": "Oh, that's so kind! I really don't want to be rude, but...",
+          "reaction": {
+            "say": { "en": "But what? My arm is getting tired.", "tr": "Ama ne? Kolum yoruldu." }
+          },
+          "why": { "en": "All wrapping and no answer. Victor is still holding the pot.", "tr": "Baştan sona ambalaj, cevap yok. Victor'un elinde hâlâ cezve var." }
+        },
+        "neutral": {
+          "say": "I'd love to, but I'd better get back to it.",
+          "reaction": {
+            "say": { "en": "So, going. You could have started with that.", "tr": "Gidiyorsun yani. Baştan onu söyleseydin." }
+          },
+          "why": { "en": "This is a warm way out, and Maya would like it. Victor needs only the last part of it.", "tr": "Kalkmanın sıcak bir yolu, Maya'nın hoşuna giderdi. Victor'a cümlenin sadece sonu yeter." }
+        },
+        "firm": {
+          "say": "Going. I have a rope to check.",
+          "reaction": {
+            "say": { "en": "Good. More coffee for me.", "tr": "İyi. Bana daha çok kahve kalır." }
+          },
+          "why": { "en": "He asked with two words, and you answered with one of them. No hard feelings at all.", "tr": "İki seçenek sundu, sen birini söyledin. Kimse alınmadı." }
+        }
+      }
+    },
+    {
+      "id": "room-nodding",
+      "situation": "small-talk",
+      "phraseId": "chat-neither-do-i",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I don't understand the budget meetings. I just nod! Don't tell Helen!", "tr": "Bütçe toplantılarını anlamıyorum. Sadece başımı sallıyorum! Helen duymasın!" }
+      },
+      "intent": { "en": "You don't understand them.", "tr": "Sen de anlamıyorsun." },
+      "versions": {
+        "soft": {
+          "say": "Neither do I. And I thought I was the only one.",
+          "reaction": {
+            "say": { "en": "Really? Let's nod together on Thursday!", "tr": "Sahi mi? Perşembe birlikte sallayalım!" }
+          },
+          "why": { "en": "Maya told you a secret, and you gave one back. Now there are two of you.", "tr": "Maya sana bir sır verdi, sen de karşılığını verdin. Artık iki kişisiniz." }
+        },
+        "neutral": {
+          "say": "Most people don't. The tables are forty pages long.",
+          "reaction": {
+            "say": { "en": "Forty? So it's the tables. Not... us. Okay.", "tr": "Kırk mı? Yani sorun tablolarda. Bizde... değil. Peki." }
+          },
+          "why": { "en": "Helen would enjoy that fact. Maya was hoping to hear about you, not about the tables.", "tr": "Bu bilgi Helen'ın hoşuna giderdi. Maya tabloları değil, seni duymak istiyordu." }
+        },
+        "firm": {
+          "say": "Same here. Ask Helen to explain them.",
+          "reaction": {
+            "say": { "en": "I told you a secret, not a problem!", "tr": "Ben sana sır verdim, sorun değil!" }
+          },
+          "why": { "en": "Useful advice, but nobody asked for any. Maya wanted company, not a solution.", "tr": "İşe yarar bir tavsiye ama isteyen olmadı. Maya çözüm değil, dert ortağı arıyordu." }
+        }
+      }
+    },
+    {
+      "id": "room-four-acorns-a-cup",
+      "situation": "small-talk",
+      "phraseId": "chat-is-it-just-me",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "This new coffee costs four acorns a cup. What do you think of it?", "tr": "Bu yeni kahvenin fincanı dört palamut. Sence nasıl?" }
+      },
+      "intent": { "en": "The coffee is very strong.", "tr": "Kahve çok sert." },
+      "versions": {
+        "soft": {
+          "say": "Is it just me, or is this coffee stronger than usual?",
+          "reaction": {
+            "say": { "en": "I can't answer for you. Stronger by how much?", "tr": "Onu ben bilemem. Ne kadar daha sert?" }
+          },
+          "why": { "en": "A nice way to break a silence. But Helen asked for your opinion, and got a question back.", "tr": "Sessizliği bozmanın hoş bir yolu. Ama Helen fikrini sordu, karşılığında soru aldı." }
+        },
+        "neutral": {
+          "say": "It's twice as strong. One cup is enough for me now.",
+          "reaction": {
+            "say": { "en": "One instead of two. So it's cheaper. Very good.", "tr": "İki yerine bir. Demek daha ucuz. Çok iyi." }
+          },
+          "why": { "en": "A fact, and what follows from it. Helen has already done the sum.", "tr": "Bir bilgi ve ondan çıkan sonuç. Helen hesabını yaptı bile." }
+        },
+        "firm": {
+          "say": "Too strong.",
+          "reaction": {
+            "say": { "en": "Too strong for what? For four acorns?", "tr": "Neye göre sert? Dört palamuda göre mi?" }
+          },
+          "why": { "en": "Victor would put the pot down and nod. Helen wants to know what you compare it with.", "tr": "Victor cezveyi bırakıp başını sallardı. Helen neyle kıyasladığını bilmek ister." }
+        }
+      }
+    },
+    {
+      "id": "room-carrot-money",
+      "situation": "small-talk",
+      "phraseId": "chat-keeping-that-one-to-myself",
+      "listener": "helen",
+      "best": "neutral",
+      "stakes": false,
+      "line": {
+        "say": { "en": "What do you spend on carrots a month? It's only for my table.", "tr": "Ayda havuca ne kadar harcıyorsun? Sadece tablom için soruyorum." }
+      },
+      "intent": { "en": "You don't want to tell her.", "tr": "Ona söylemek istemiyorsun." },
+      "versions": {
+        "soft": {
+          "say": "Oh, I'd rather not say, if that's really all right with you?",
+          "reaction": {
+            "say": { "en": "It is all right. But what do I write in the box?", "tr": "Olur tabii. Ama kutuya ne yazacağım?" }
+          },
+          "why": { "en": "Polite, but it leaves Helen with an empty box and nothing to put in it.", "tr": "Kibar ama Helen'ın elinde boş bir kutu kalıyor, içine yazacak bir şey yok." }
+        },
+        "neutral": {
+          "say": "I don't share that, but most rabbits spend about forty acorns.",
+          "reaction": {
+            "say": { "en": "An average. I can work with an average.", "tr": "Ortalama. Ortalamayla çalışabilirim." }
+          },
+          "why": { "en": "You kept your secret and still gave a number. That's all Helen needed.", "tr": "Sırrını sakladın ama bir rakam da verdin. Helen'a gereken buydu." }
+        },
+        "firm": {
+          "say": "Nice try, but I'm keeping that one to myself.",
+          "reaction": {
+            "say": { "en": "It wasn't a try. It was column four.", "tr": "Deneme değildi. Dördüncü sütundu." }
+          },
+          "why": { "en": "A smiling no that works with curious people. Helen wasn't being curious. She was filling in a table.", "tr": "Meraklılara karşı işe yarayan, gülümseyen bir 'hayır'. Ama Helen meraktan sormadı, tablo dolduruyordu." }
+        }
+      }
+    },
+    {
+      "id": "room-the-bank-said-yes",
+      "situation": "small-talk",
+      "phraseId": "chat-over-the-moon",
+      "listener": "victor",
+      "best": "firm",
+      "stakes": false,
+      "line": {
+        "say": { "en": "The bank said yes. We have the money. Say something.", "tr": "Banka 'evet' dedi. Para tamam. Bir şey söyle." }
+      },
+      "intent": { "en": "That's great news.", "tr": "Bu harika bir haber." },
+      "versions": {
+        "soft": {
+          "say": "Oh, I'm so, so happy for you! What a beautiful moment!",
+          "reaction": {
+            "say": { "en": "It's a loan. Not a baby.", "tr": "Bu bir kredi. Bebek değil." }
+          },
+          "why": { "en": "Maya would hug you for it. Victor is happy too, but he keeps it under one word.", "tr": "Maya olsa sana sarılırdı. Victor da mutlu ama bunu tek kelimeye sığdırıyor." }
+        },
+        "neutral": {
+          "say": "Wow, you must be over the moon!",
+          "reaction": {
+            "say": { "en": "The moon? No. I'm at work.", "tr": "Ay mı? Hayır. İşteyim." }
+          },
+          "why": { "en": "Good for big personal news. Victor has been waiting to start, not to celebrate.", "tr": "Büyük, kişisel haberler için güzel. Victor ise kutlamayı değil, başlamayı bekliyordu." }
+        },
+        "firm": {
+          "say": "Excellent. When do we start?",
+          "reaction": {
+            "say": { "en": "Now. But finish your coffee.", "tr": "Şimdi. Ama önce kahveni bitir." }
+          },
+          "why": { "en": "One happy word, then the next step. That's how Victor celebrates.", "tr": "Tek bir mutlu kelime, sonra sıradaki adım. Victor böyle kutlar." }
+        }
+      }
+    },
+    {
+      "id": "room-poster-without-ears",
+      "situation": "small-talk",
+      "phraseId": "chat-let-you-get-back-to-it",
+      "listener": "maya",
+      "best": "soft",
+      "stakes": false,
+      "line": {
+        "say": { "en": "The bear on my poster has no ears yet, and I'm still telling stories!", "tr": "Afişimdeki ayının daha kulakları yok, ben hâlâ hikâye anlatıyorum!" }
+      },
+      "intent": { "en": "It's time to end this chat.", "tr": "Sohbeti bitirme vakti geldi." },
+      "versions": {
+        "soft": {
+          "say": "Anyway, I'll let you get back to it.",
+          "reaction": {
+            "say": { "en": "You're sweet! Come and see the ears later!", "tr": "Çok tatlısın! Sonra gel de kulakları gör!" }
+          },
+          "why": { "en": "It sounds like a present, not like an ending. Maya leaves with a smile.", "tr": "Sohbeti bitirmek gibi değil, iyilik yapmak gibi duyuluyor. Maya gülümseyerek kalkıyor." }
+        },
+        "neutral": {
+          "say": "It's ten past. The break is over.",
+          "reaction": {
+            "say": { "en": "Oh. Are you Helen now?", "tr": "Aa. Helen mı oldun sen şimdi?" }
+          },
+          "why": { "en": "A correct time, but Maya hears a bell. One warm word would have been enough.", "tr": "Saat doğru ama Maya'nın kulağına zil gibi geliyor. Tek bir sıcak söz yeterdi." }
+        },
+        "firm": {
+          "say": "Go and paint the ears.",
+          "reaction": {
+            "say": { "en": "I was having fun, you know.", "tr": "Ben burada eğleniyordum, biliyor musun?" }
+          },
+          "why": { "en": "With Victor, this is a normal goodbye. For Maya, it's being sent out of the room.", "tr": "Victor'la bu sıradan bir vedadır. Maya için ise odadan kovulmak gibi." }
+        }
+      }
+    }
+  ]
+}

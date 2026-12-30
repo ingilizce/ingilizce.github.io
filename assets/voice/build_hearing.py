@@ -27,7 +27,8 @@ START, END = 1, 2
 root = Path(__file__).resolve().parents[2]
 out = root / "src/hearing"
 
-texts = set()
+texts = {version["say"] for one in json.loads((root / "src/content/scenes/read-the-room.json").read_text(encoding="utf-8"))["sets"]
+         for version in one["versions"].values()}
 for path in (root / "src/content/situations").glob("*.json"):
     for phrase in json.loads(path.read_text(encoding="utf-8"))["phrases"]:
         texts |= {phrase["text"], *(trap["text"] for trap in phrase["traps"])}

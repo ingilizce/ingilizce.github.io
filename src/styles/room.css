@@ -1,0 +1,80 @@
+/* "Read the room" and saving the moment after a bad answer */
+.listeners {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+}
+.listeners h2 {
+  font-weight: 750;
+}
+.listeners ul {
+  display: grid;
+  gap: 8px;
+}
+.listeners strong {
+  color: var(--person-dark);
+  font-weight: 750;
+}
+.listener .plain {
+  color: var(--person-dark);
+}
+.listener > div {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.listener > div[hidden] {
+  display: none;
+}
+
+.repair {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+  /* The buttons stay at the lower edge and must not cover the last way */
+  scroll-margin-bottom: 96px;
+}
+.mended {
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+/* The first verdict steps back behind the newer one */
+.mended ~ .why .verdict {
+  font-size: 19px;
+}
+.actions--two {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.actions--two .primary {
+  min-width: 0;
+  padding-inline: 12px;
+}
+
+@media (min-width: 820px) {
+  .listeners,
+  .repair,
+  .mended {
+    grid-column: 1 / -1;
+  }
+  .listeners ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  /* The words on top, the buttons at the bottom, and this between them */
+  .briefing:has(.listeners),
+  .outcome:has(.repair, .mended) {
+    grid-template-rows: auto 1fr auto;
+  }
+  .actions--two {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+  }
+}
+@media (max-height: 520px) and (min-width: 640px) {
+  .listeners ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

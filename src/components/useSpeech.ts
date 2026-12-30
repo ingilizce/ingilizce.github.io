@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { findKeyword, folk } from '../game/content';
 import { callsYou } from '../game/name';
+import { partsOf } from '../game/repair';
 import { useGame } from '../stores/game';
 import { useName } from '../stores/name';
 import { useSpoken, type Part } from '../stores/spoken';
@@ -120,14 +121,8 @@ export function useSpeech() {
     if (!available || muted) return;
     const unsubscribe = useGame.subscribe((now, before) => {
       if (now.utterance?.id === before.utterance?.id) return;
-      const { utterance, feedback } = now;
-      if (!utterance) return hush();
-      const reaction = feedback !== before.feedback && feedback?.reaction;
-      const next = upcoming(now);
-      if (!reaction) return void say([utterance], next);
-      const reply = { text: reaction.line.en, voice: reaction.speaker };
-      // After a miss, `utterance` is the phrase you needed, so it comes last.
-      say(feedback.correct ? [utterance, reply] : [reply, utterance], next);
+      if (!now.utterance) return hush();
+      say(partsOf(now, before), upcoming(now));
     });
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);

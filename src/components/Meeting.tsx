@@ -1,5 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { address } from '../game/name';
+import { lastAnswer } from '../game/repair';
+import { bestOf, fitOf } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import type { Feedback, Round } from '../game/types';
 import { useGame } from '../stores/game';
@@ -7,6 +9,8 @@ import { isMenuOpen } from '../stores/menu';
 import { useName } from '../stores/name';
 import Build from './Build';
 import Icon from './Icon';
+import Repair, { Mended } from './Repair';
+import { Intent } from './Room';
 import Speak from './Speak';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import { useGuard } from './useGuard';
@@ -30,11 +34,11 @@ function Caption({ name, seat, line, className }: { name: string; seat: string; 
 
 /** What is being said. After your answer: your line, then theirs. */
 export function Subtitles({ round }: { round: Round }) {
-  const feedback = useGame((s) => s.feedback);
+  const answer = useGame(lastAnswer);
   const { name, seat } = useMember(round.speaker);
-  if (!feedback?.reaction) {
+  if (!answer?.reaction) {
     // Here the Turkish line would give the answer away.
-    const isSecret = round.kind === 'decode' && !feedback;
+    const isSecret = round.kind === 'decode' && !answer;
     return (
       <div className="subtitles">
         {isSecret ? (
@@ -56,10 +60,11 @@ export function Subtitles({ round }: { round: Round }) {
           <b>
             <T en="You:" tr="Sen:" />
           </b>{' '}
-          {feedback.answer}
+          {/* The phrase that follows stands below, and long lines would cover the faces. */}
+          {'said' in answer ? answer.said[0] + (answer.said.length > 1 ? ' …' : '') : answer.answer}
         </span>
       </p>
-      <Caption key="reply" className="reply" name={name} seat={seat} line={feedback.reaction.line} />
+      <Caption key={'said' in answer ? 'repair' : 'reply'} className="reply" name={name} seat={seat} line={answer.reaction.line} />
     </div>
   );
 }
@@ -71,7 +76,7 @@ export function Announcer() {
     const round = s.screen === 'meeting' && s.rounds[s.index];
     if (!round) return '';
     const { name } = s.situation!.cast.find((member) => member.id === round.speaker)!;
-    return `${name}: ${(s.feedback?.reaction?.line ?? round.line).en}`;
+    return `${name}: ${(lastAnswer(s)?.reaction?.line ?? round.line).en}`;
   });
   return (
     <p className="sr-only" aria-live="polite">
@@ -111,6 +116,7 @@ function Question({ round }: { round: Round }) {
     decode: { en: `What does ${name} really mean?`, tr: `${name} aslında ne demek istiyor?` },
     build: { en: `Answer ${name}. You want to say:`, tr: `${name} cevap bekliyor. Demek istediğin:` },
     reply: { en: `What do you say to ${name}?`, tr: `${name} cevap bekliyor. Ne dersin?` },
+    room: { en: `Which way works best with ${name}? You want to say:`, tr: `${name} hangisini daha iyi karşılar? Demek istediğin:` },
   }[round.kind];
   return (
     <h2 ref={heading} tabIndex={-1} className="question">
@@ -164,36 +170,63 @@ const verdictOn = (round: Round, feedback: Feedback): Bilingual => {
   return isDecode ? { en: 'Not what they mean', tr: 'Kastettiği bu değil' } : { en: 'Not quite', tr: 'Tam olmadı' };
 };
 
-function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
-  const phrase = useGame((s) => s.situation!.phrases.find((p) => p.id === feedback.phraseId)!);
+/** Goes on. It waits a moment each time it appears, so that a double tap skips nothing. While there is something to choose, the focus stays there. */
+function Next({ about, isSkip }: { about: string; isSkip: boolean }) {
   const next = useGame((s) => s.next);
   const button = useRef<HTMLButtonElement>(null);
   const isReady = useGuard();
-  useEffect(() => button.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    if (!isSkip) button.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <button
+      ref={button}
+      type="button"
+      className={isSkip ? 'primary primary--quiet' : 'primary'}
+      aria-describedby={about}
+      onClick={() => isReady() && next()}
+    >
+      {isSkip ? <T en="Leave it" tr="Böyle kalsın" /> : <T en="Next" tr="Devam" />}
+    </button>
+  );
+}
+
+function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
+  const phrase = useGame((s) => s.situation!.phrases.find((p) => p.id === feedback.phraseId)!);
+  const repair = useGame((s) => s.repair);
+  const { name } = useMember(round.speaker);
+  const [isRepairing, setIsRepairing] = useState(false);
+  const isReady = useGuard();
+  const isChoosing = isRepairing && !repair?.chosen;
+  const isRoom = round.kind === 'room';
 
   return (
     <div className="outcome">
+      {repair?.chosen && <Mended chosen={repair.chosen} />}
       <div id="why" className="why">
         <h2 className="verdict">
-          <Icon name={feedback.correct ? 'right' : 'wrong'} />
-          <T {...verdictOn(round, feedback)} />
+          <Icon name={feedback.correct ? 'right' : isRoom ? 'almost' : 'wrong'} />
+          <T {...(isRoom ? fitOf(round, feedback, name) : verdictOn(round, feedback))} />
         </h2>
         <Flip text={feedback.why} />
       </div>
       <div className="phrase">
-        <p className="phrase-text">{phrase.text}</p>
-        <p>{round.kind === 'decode' ? phrase.meaning.text : <span lang="tr">{phrase.tr}</span>}</p>
+        {isRoom && !feedback.correct && (
+          <p>
+            <T en="This fits better:" tr="Şu daha uygun:" />
+          </p>
+        )}
+        <p className="phrase-text">{isRoom ? bestOf(round).text : phrase.text}</p>
+        <p>{round.kind === 'decode' ? phrase.meaning.text : <span lang="tr">{isRoom ? round.intent.tr : phrase.tr}</span>}</p>
       </div>
-      <div className="actions">
-        <button
-          ref={button}
-          type="button"
-          className="primary"
-          aria-describedby="why"
-          onClick={() => isReady() && next()}
-        >
-          <T en="Next" tr="Devam" />
-        </button>
+      {isChoosing && repair && <Repair repair={repair} name={name} />}
+      <div className={repair && !isRepairing ? 'actions actions--two' : 'actions'}>
+        {repair && !isRepairing && (
+          <button type="button" className="primary primary--quiet" onClick={() => isReady() && setIsRepairing(true)}>
+            <T en="Save the moment" tr="Durumu toparla" />
+          </button>
+        )}
+        <Next key={repair?.chosen ? 'mended' : isChoosing ? 'choosing' : 'answered'} about={repair?.chosen ? 'mended' : 'why'} isSkip={isChoosing} />
       </div>
     </div>
   );
@@ -221,8 +254,9 @@ export default function Meeting({ round }: { round: Round }) {
     <>
       <div className="task" data-answered={feedback ? true : undefined}>
         <Question round={round} />
+        {round.kind === 'room' && <Intent round={round} />}
         {round.kind === 'build' ? <Build round={round} /> : <Choices round={round} />}
-        {round.kind === 'reply' && <Speak round={round} />}
+        {(round.kind === 'reply' || round.kind === 'room') && <Speak round={round} />}
       </div>
       {feedback && <Outcome round={round} feedback={feedback} />}
     </>

@@ -1,0 +1,292 @@
+{
+  "sets": [
+    {
+      "id": "repair-blunt-wrong",
+      "slip": "blunt",
+      "good": {
+        "say": "Sorry, that came out wrong. What I meant was:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Oh, that sounds much better. Thank you.", "tr": "Ha, bu çok daha iyi. Sağ ol." }
+          },
+          "victor": {
+            "say": { "en": "That's all right. I heard you this time.", "tr": "Sorun değil. Bu sefer duydum." }
+          },
+          "helen": {
+            "say": { "en": "Accepted. The second one I can write down.", "tr": "Kabul. İkincisini not edebilirim." }
+          }
+        },
+        "why": { "en": "One 'sorry', then the right sentence. The moment is over before it gets heavy.", "tr": "Tek bir 'sorry', ardından doğru cümle. Ortam ağırlaşmadan konu kapandı." }
+      },
+      "sorry": {
+        "say": "Oh no, I'm so, so sorry! I feel terrible. Please, please forgive me!",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "It's fine. Really. Please breathe.", "tr": "Sorun değil. Gerçekten. Lütfen nefes al." }
+        },
+        "why": { "en": "Now they have to comfort you, and they still don't know what you meant.", "tr": "Şimdi de seni teselli etmek onlara düştü. Ne demek istediğin de hâlâ belli değil." }
+      },
+      "defend": {
+        "say": "Why are you upset? I didn't say anything bad.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "So now I'm the problem?", "tr": "Yani şimdi sorun ben miyim?" }
+        },
+        "why": { "en": "You're arguing with their feeling, and nobody wins that. Own it and say it again.", "tr": "Karşındakinin duygusuyla tartışıyorsun, bunun kazananı olmaz. Üstlen ve yeniden söyle." }
+      }
+    },
+    {
+      "id": "repair-blunt-colder",
+      "slip": "blunt",
+      "good": {
+        "say": "That sounded colder than I wanted, sorry. Let me say it again:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Ah, there you are. That was somebody else before.", "tr": "Hah, işte bu sensin. Az önceki başkasıydı." }
+          },
+          "victor": {
+            "say": { "en": "Fine. That's better.", "tr": "Tamam. Böyle daha iyi." }
+          },
+          "helen": {
+            "say": { "en": "Thank you. I prefer this version.", "tr": "Teşekkürler. Bu halini tercih ederim." }
+          }
+        },
+        "why": { "en": "You name the problem yourself, so nobody else has to. Then you simply do it better.", "tr": "Sorunu kendin söylüyorsun, başkasına gerek kalmıyor. Sonra da daha iyisini yapıyorsun." }
+      },
+      "sorry": {
+        "say": "Sorry, sorry, I'm awful, I know, I'm really very sorry, I mean:",
+        "restates": true,
+        "reaction": {
+          "say": { "en": "I counted three sorries. What came after them?", "tr": "Üç özür saydım. Sonrasında ne dedin?" }
+        },
+        "why": { "en": "The right sentence is in there, but nobody finds it behind all those apologies. One is enough.", "tr": "Doğru cümle orada ama onca özrün arkasında kimse bulamaz. Bir tanesi yeter." }
+      },
+      "defend": {
+        "say": "That's just how I talk. You'll get used to it.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "I'd rather not.", "tr": "Alışmasam daha iyi." }
+        },
+        "why": { "en": "This tells them it will happen again. It takes less time to say it better.", "tr": "Bu, 'yine yapacağım' demek. Daha iyisini söylemek daha kısa sürer." }
+      }
+    },
+    {
+      "id": "repair-weak-hold-on",
+      "slip": "weak",
+      "good": {
+        "say": "Hold on, that's not what I wanted to say. I meant:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Oh! I'm glad you told me.", "tr": "Aa! İyi ki söyledin." }
+          },
+          "victor": {
+            "say": { "en": "There it is. Start with that next time.", "tr": "İşte bu. Bir dahaki sefere bununla başla." }
+          },
+          "helen": {
+            "say": { "en": "Now I know where you stand. Good.", "tr": "Şimdi ne düşündüğünü biliyorum. Güzel." }
+          }
+        },
+        "why": { "en": "You stop the moment before it's gone and put your real message in it.", "tr": "Fırsat kaçmadan araya giriyor, asıl mesajını veriyorsun." }
+      },
+      "sorry": {
+        "say": "Sorry, forget it. It's my fault, I always do this, I'm so sorry.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Always do what? You've lost me.", "tr": "Hep ne yaparsın? Anlamadım ki." }
+        },
+        "why": { "en": "Saying sorry for being quiet makes you even quieter. Your message is still missing.", "tr": "Çekingen kaldığın için özür dilemek seni daha da silikleştiriyor. Mesajın hâlâ ortada yok." }
+      },
+      "defend": {
+        "say": "I only said that because I didn't want to upset anybody.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "All right. And what did you want to say?", "tr": "Peki. Asıl ne demek istiyordun?" }
+        },
+        "why": { "en": "Explaining why you held back takes longer than saying it. They're still waiting.", "tr": "Neden çekindiğini anlatmak, söylemekten uzun sürüyor. Onlar hâlâ bekliyor." }
+      }
+    },
+    {
+      "id": "repair-weak-properly",
+      "slip": "weak",
+      "good": {
+        "say": "Sorry, let me say that properly:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Yes! Now I can hear you!", "tr": "Evet! Şimdi sesini duydum!" }
+          },
+          "victor": {
+            "say": { "en": "Good. Now I know what you think.", "tr": "Güzel. Şimdi ne düşündüğünü biliyorum." }
+          },
+          "helen": {
+            "say": { "en": "Thank you. That's a real answer.", "tr": "Teşekkürler. İşte bu gerçek bir cevap." }
+          }
+        },
+        "why": { "en": "One short sentence, and you get a second chance. Most people are glad that you take it.", "tr": "Kısacık bir cümleyle ikinci bir şans alıyorsun. Çoğu kişi bunu kullanmana sevinir." }
+      },
+      "sorry": {
+        "say": "I'm so sorry, I'm really bad at this, please don't be angry, I mean:",
+        "restates": true,
+        "reaction": {
+          "say": { "en": "Nobody was angry. Was there something after that?", "tr": "Kimse kızmamıştı ki. Sonra bir şey mi dedin?" }
+        },
+        "why": { "en": "They weren't angry. After all that, your real message sounds like one more apology.", "tr": "Kimse kızgın değildi. Bunca laftan sonra asıl mesajın da bir özür gibi duyuluyor." }
+      },
+      "defend": {
+        "say": "Well, you could see it from my face.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Your face says 'good morning'. It always does.", "tr": "Yüzün 'günaydın' diyor. Hep öyle diyor." }
+        },
+        "why": { "en": "A hint isn't a message. In English, people expect you to say it.", "tr": "İma, mesaj yerine geçmez. İngilizcede söylemeni beklerler." }
+      }
+    },
+    {
+      "id": "repair-unclear-try-again",
+      "slip": "unclear",
+      "good": {
+        "say": "Sorry, let me try that again:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Ohh, that! Now I get it!", "tr": "Haaa, o! Şimdi anladım!" }
+          },
+          "victor": {
+            "say": { "en": "Understood. Good.", "tr": "Anlaşıldı. Güzel." }
+          },
+          "helen": {
+            "say": { "en": "Now it makes sense. Thank you.", "tr": "Şimdi oldu. Teşekkürler." }
+          }
+        },
+        "why": { "en": "Everybody does this, native speakers too. Say it again, and the slip is forgotten.", "tr": "Bunu herkes yapar, ana dili İngilizce olanlar da. Yeniden söyle, hata unutulur." }
+      },
+      "sorry": {
+        "say": "I'm so sorry, my English is terrible. I'm so embarrassed, really.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Your English is fine. What did you want to say?", "tr": "İngilizcen gayet iyi. Ne demek istemiştin?" }
+        },
+        "why": { "en": "Now the talk is about your English and not about your message. Don't put yourself down.", "tr": "Artık konu mesajın değil, İngilizcen oldu. Kendini küçümseme." }
+      },
+      "defend": {
+        "say": "But that's exactly how we say it in my language.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "I believe you. I still don't understand it.", "tr": "İnanırım. Ama hâlâ anlamadım." }
+        },
+        "why": { "en": "It may be true, but it doesn't help the listener. They need the sentence, not the reason.", "tr": "Doğru olabilir ama karşındakinin işine yaramıyor. Ona sebep değil, cümle lazım." }
+      }
+    },
+    {
+      "id": "repair-unclear-come-out",
+      "slip": "unclear",
+      "good": {
+        "say": "That didn't come out right. What I wanted to say was:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "There it is! I like that one!", "tr": "İşte bu! Bunu sevdim!" }
+          },
+          "victor": {
+            "say": { "en": "Clear. Go on.", "tr": "Net. Devam et." }
+          },
+          "helen": {
+            "say": { "en": "Thank you. I nearly wrote down the other one.", "tr": "Teşekkürler. Az kalsın ötekini yazıyordum." }
+          }
+        },
+        "why": { "en": "Calm and short. You treat it as a small thing, so for them it is one too.", "tr": "Sakin ve kısa. Sen küçük bir şey gibi davranınca onlar için de öyle oluyor." }
+      },
+      "sorry": {
+        "say": "Oh no, sorry, sorry, that was so stupid of me, I'm so sorry, I mean:",
+        "restates": true,
+        "reaction": {
+          "say": { "en": "Sorry for what? You lost me at the second one.", "tr": "Ne için özür? İkincisinde koptum ben." }
+        },
+        "why": { "en": "A small slip doesn't need a big apology. Under all that, the sentence gets lost again.", "tr": "Küçük bir dil sürçmesi büyük bir özür istemez. O kalabalıkta cümlen yine kayboluyor." }
+      },
+      "defend": {
+        "say": "You understood me. Why are you looking at me like that?",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Because I didn't understand you.", "tr": "Çünkü seni anlamadım." }
+        },
+        "why": { "en": "If they had understood, they wouldn't look like that. Another try costs nothing.", "tr": "Anlasalardı öyle bakmazlardı. Bir daha denemek bedava." }
+      }
+    },
+    {
+      "id": "repair-beside-start-again",
+      "slip": "beside",
+      "good": {
+        "say": "Sorry, that was a strange thing to say. Let me start again:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Ha! Much better than the first one!", "tr": "Ha! İlkinden çok daha iyi!" }
+          },
+          "victor": {
+            "say": { "en": "Granted. That's better.", "tr": "Kabul. Böyle daha iyi." }
+          },
+          "helen": {
+            "say": { "en": "Good. I'll cross out the first one.", "tr": "İyi. İlkinin üstünü çiziyorum." }
+          }
+        },
+        "why": { "en": "You saw it before they had to tell you. That's already half of the repair.", "tr": "Onlar söylemeden kendin fark ettin. İşin yarısı bu zaten." }
+      },
+      "sorry": {
+        "say": "Oh no! I can't believe I said that! What must you think of me now?",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Nothing yet. But the list is getting longer.", "tr": "Henüz bir şey düşünmüyorum. Ama liste uzuyor." }
+        },
+        "why": { "en": "Now the whole talk is about you. Make it small, and it will be small.", "tr": "Bütün konu sen oldun. Büyütmezsen büyümez." }
+      },
+      "defend": {
+        "say": "What's the problem? Everybody says that where I come from.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "Then I'd love to hear what they say next.", "tr": "O zaman devamında ne derler, merak ettim." }
+        },
+        "why": { "en": "It may be normal at home, but these people are here. A quick new start helps more.", "tr": "Senin orada normal olabilir ama karşındakiler burada. Baştan almak daha çok işe yarar." }
+      }
+    },
+    {
+      "id": "repair-beside-forget",
+      "slip": "beside",
+      "good": {
+        "say": "Sorry, forget I said that. What I meant to say was:",
+        "restates": true,
+        "reactions": {
+          "maya": {
+            "say": { "en": "Forgotten! This one I like.", "tr": "Unuttum bile! Bunu sevdim." }
+          },
+          "victor": {
+            "say": { "en": "Forgotten.", "tr": "Unutuldu." }
+          },
+          "helen": {
+            "say": { "en": "Fine. It never happened.", "tr": "Tamam. Hiç yaşanmadı." }
+          }
+        },
+        "why": { "en": "You take it back in one breath and put something better in its place.", "tr": "Tek nefeste geri alıyor, yerine daha iyisini koyuyorsun." }
+      },
+      "sorry": {
+        "say": "Sorry, please don't think I'm rude, I'm normally very polite, honestly, I mean:",
+        "restates": true,
+        "reaction": {
+          "say": { "en": "I believe you. What came after 'honestly'?", "tr": "İnanıyorum. 'Honestly'den sonra ne dedin?" }
+        },
+        "why": { "en": "You're defending your whole character, and the real sentence comes too late.", "tr": "Bütün karakterini savunmaya giriştin, asıl cümle çok geç geldi." }
+      },
+      "defend": {
+        "say": "I was only making conversation. Relax.",
+        "restates": false,
+        "reaction": {
+          "say": { "en": "I was relaxed. Until just now.", "tr": "Rahattım. Az öncesine kadar." }
+        },
+        "why": { "en": "'Relax' has never relaxed anybody. A short 'sorry' does.", "tr": "'Relax' bugüne kadar kimseyi rahatlatmadı. Kısa bir 'sorry' rahatlatır." }
+      }
+    }
+  ]
+}

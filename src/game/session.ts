@@ -4,7 +4,8 @@ import { isDue } from './progress';
 import type { Phrase, Situation } from './schema';
 import type { Option, Progress, Round, Tile } from './types';
 
-type Kind = Round['kind'];
+/** Rooms are mixed in later: see room.ts. */
+type Kind = Exclude<Round['kind'], 'room'>;
 type Random = () => number;
 
 const MIN_ROUNDS = 10;
@@ -165,9 +166,14 @@ export function scheduleReturn(rounds: Round[], index: number, situation: Situat
   const phrase = situation.phrases.find((p) => p.id === phraseId);
   if (!phrase || rounds.some((r) => r.phraseId === phraseId && r.isReturn)) return rounds;
 
-  const planned = rounds.findIndex((r, i) => i > index && r.phraseId === phraseId);
+  // A room practises the phrase only if that is the version that fits.
+  const isPractice = (r: Round) => r.kind !== 'room' || r.options.some((o) => o.correct && o.text === phrase.text);
+  const planned = rounds.findIndex((r, i) => i > index && r.phraseId === phraseId && isPractice(r));
   if (planned > 0) return rounds.with(planned, { ...rounds[planned], isReturn: true });
 
   const extra = makeRound(kind === 'build' ? 'reply' : 'build', phrase, situation, rounds, random, true);
-  return rounds.toSpliced(index + RETURN_AFTER, 0, extra);
+  let at = index + RETURN_AFTER;
+  // Not right before or after a room with the same phrase.
+  while (at <= rounds.length && [rounds[at - 1], rounds[at]].some((r) => r?.phraseId === phraseId && r.kind === 'room')) at++;
+  return rounds.toSpliced(at, 0, extra);
 }
