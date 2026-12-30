@@ -243,7 +243,10 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
           </p>
         )}
         <p className="phrase-text">{isRoom ? bestOf(round).text : phrase.text}</p>
-        <p>{round.kind === 'decode' ? phrase.meaning.text : <span lang="tr">{isRoom ? round.intent.tr : phrase.tr}</span>}</p>
+        {/* A room may need another line than the phrase, and that one has no translation. */}
+        {(!isRoom || bestOf(round).text === phrase.text) && (
+          <p>{round.kind === 'decode' ? phrase.meaning.text : <span lang="tr">{phrase.tr}</span>}</p>
+        )}
       </div>
       {isChoosing && repair && <Repair repair={repair} name={name} />}
       <div className={repair && !isRepairing ? 'actions actions--two' : 'actions'}>

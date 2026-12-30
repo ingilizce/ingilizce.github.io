@@ -20,9 +20,12 @@
   font-weight: 600;
   line-height: 1.45;
 }
+/* Also after a word that is shown, or "I s__" would read as "Is__" */
+.recall-gaps > span {
+  margin-right: 6px;
+}
 /* The strokes stand apart, so that they can be counted */
 .recall-gaps [aria-hidden='true'] {
-  margin-right: 6px;
   letter-spacing: 0.12em;
   white-space: nowrap;
 }

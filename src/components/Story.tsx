@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Bilingual } from '../game/schema';
 import { findEnding, findStory, onTable, tellEnding } from '../game/story';
 import { useGame } from '../stores/game';
+import { useMenu } from '../stores/menu';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 import '../styles/story.css';
@@ -29,7 +30,12 @@ export function useStoryTitle(): Bilingual | null {
 export function OnTable() {
   const story = useStory();
   const facts = useGame((s) => (s.screen === 'meeting' || (s.screen === 'result' && s.ending !== 'bad') ? s.tale?.facts : undefined));
-  if (!story || !facts) return null;
+  return story && facts ? <Facts story={story} facts={facts} /> : null;
+}
+
+/** Appears when the meeting starts, so what has changed since then is known. */
+function Facts({ story, facts }: { story: Parameters<typeof onTable>[0]; facts: Parameters<typeof onTable>[1] }) {
+  const [first] = useState(facts);
   return (
     <p className="on-table" aria-live="polite">
       <b>
@@ -37,7 +43,7 @@ export function OnTable() {
       </b>
       {onTable(story, facts).map(({ name, value, text }) => (
         <span key={name} className="on-table-item">
-          <span key={value}>
+          <span key={value} data-changed={first?.[name] !== value || undefined}>
             <T {...text} />
           </span>
         </span>
@@ -61,12 +67,16 @@ export function StoryOffer() {
 
 /** In "Places", under the stop of its situation. */
 export function StoryStop({ situationId }: { situationId: string }) {
-  const { openBriefing } = useGame.getState();
+  const open = () => {
+    useGame.getState().openBriefing(situationId, 'story');
+    // From one briefing to another the screen stays the same, so the menu would stay open.
+    useMenu.getState().close();
+  };
   const story = findStory(situationId);
   const last = useLastEnding(situationId);
   if (!story) return null;
   return (
-    <button type="button" className="ready ready--story" data-wood="teal" onClick={() => openBriefing(situationId, 'story')}>
+    <button type="button" className="ready ready--story" data-wood="teal" onClick={open}>
       <span className="number" />
       <span className="ready-title">
         <T {...story.title} />

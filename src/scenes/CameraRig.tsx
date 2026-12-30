@@ -144,8 +144,8 @@ export function CameraRig({ live }: { live: Live }) {
     if (listener && live.now - view.touchedAt > 0.6) {
       const behind = Math.atan2(you.at.x - listener.x, you.at.z - listener.z);
       const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
-      // From behind the bush you look over your own shoulder.
-      view.yaw += turnTo(view.yaw, behind + side * (live.hides ? 0.3 : 1.05)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
+      // From behind the bush you look over your own shoulder. An upright screen has room for everybody only straight ahead.
+      view.yaw += turnTo(view.yaw, behind + side * (live.hides ? (aspect < 0.8 ? 0.08 : 0.3) : 1.05)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
       view.pitch = ease(view.pitch, live.hides ? 0.3 : 0.16, 3, live);
     } else if (!listener && follow > 0.05) {
       // Back up a little after a conversation or a look at the sky; a view you chose in between stays.
@@ -172,7 +172,7 @@ export function CameraRig({ live }: { live: Live }) {
       glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ,
     );
     // It sees obstacles a moment before you pass them, so there is time to come closer gently.
-    const wanted = full - talk * 0.6;
+    const wanted = full + talk * (live.hides && aspect < 0.8 ? 1.2 : -0.6);
     const soon = ahead.copy(shot.at).addScaledVector(heading.set(aheadX, 0, aheadZ), you.speed * 0.45);
     const roomAt = (tilt: number) => Math.min(roomBehind(shot.at, yaw, level + tilt, wanted), roomBehind(soon, yaw + rig.turn.at * 0.3, level + tilt, wanted));
     if (roomAt(0) > wanted - 0.05) rig.dodgeTo = 0;

@@ -27,6 +27,20 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
       tr: 'Bir cümle seç ya da mikrofona basıp söyle. Nasıl söylediğin akıllarında kalır.',
     },
   },
+  {
+    title: { en: 'Read the room', tr: 'Karşındakini tanı' },
+    text: {
+      en: 'Three good ways to say the same thing. Choose the one that works best with this person.',
+      tr: 'Aynı şeyi söylemenin üç doğru yolu. Bu kişiye en uygun olanı seç.',
+    },
+  },
+  {
+    title: { en: 'Save the moment', tr: 'Durumu toparla' },
+    text: {
+      en: 'After a bad answer you can try to put it right, twice in a meeting. Short and calm works best.',
+      tr: 'Kötü bir cevaptan sonra durumu düzeltmeyi deneyebilirsin, bir toplantıda iki kere. Kısa ve sakin olan işe yarar.',
+    },
+  },
 ];
 
 /** How to walk. Which one is shown depends on the pointer. */

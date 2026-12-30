@@ -3,6 +3,7 @@ import { KNOWN } from '../game/practice';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
+import { useMenu } from '../stores/menu';
 import { useOverhear } from '../stores/overhear';
 import { NapPlace } from './Dream';
 import Neighbours, { Visit, useVisit } from './Neighbours';
@@ -49,9 +50,13 @@ function Progress({ situationId }: { situationId: string }) {
 }
 
 function ReadyStop({ stop, number }: { stop: Stop; number: number }) {
-  const openBriefing = useGame((s) => s.openBriefing);
+  const open = () => {
+    useGame.getState().openBriefing(stop.situation!);
+    // From one briefing to another the screen stays the same, so the menu would stay open.
+    useMenu.getState().close();
+  };
   return (
-    <button type="button" className="ready" data-wood="teal" onClick={() => openBriefing(stop.situation!)}>
+    <button type="button" className="ready" data-wood="teal" onClick={open}>
       <span className="number">{number}</span>
       <span className="ready-title">
         <T {...stop.title} />

@@ -24,11 +24,11 @@ export const bushes = overheard.spots.map(({ id, place, at: [x, z] }) => {
     id,
     place,
     middle,
-    /** The three round shrubs it is made of; `size` is the scale of a tree crown. */
+    /** The three round shrubs it is made of; `size` is the scale of a tree crown. Low enough to look over: the camera is often behind one. */
     shrubs: [
-      { ...middle, size: 0.38 },
-      { x: middle.x - dz * SIDE, z: middle.z + dx * SIDE, size: 0.32 },
-      { x: middle.x + dz * SIDE, z: middle.z - dx * SIDE, size: 0.34 },
+      { ...middle, size: 0.3 },
+      { x: middle.x - dz * SIDE, z: middle.z + dx * SIDE, size: 0.25 },
+      { x: middle.x + dz * SIDE, z: middle.z - dx * SIDE, size: 0.27 },
     ],
   };
 });

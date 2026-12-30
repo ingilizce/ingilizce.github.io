@@ -64,7 +64,7 @@ export function Bushes({ live }: { live: Live }) {
       <primitive object={mesh} />
       <group ref={dots}>
         {bushes.map(({ id, middle: { x, z } }) => (
-          <group key={id} position={[x, heightAt(x, z) + 1.25, z]} scale={0.001}>
+          <group key={id} position={[x, heightAt(x, z) + 1.05, z]} scale={0.001}>
             {[-1, 0, 1].map((k) => (
               <mesh key={k} position-x={k * 0.14}>
                 <icosahedronGeometry args={[0.045, 1]} />

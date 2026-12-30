@@ -8,7 +8,11 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 
 - Three situations are playable, each with 12 phrases, about 4 per round of play: "Disagree politely in a meeting", "Greet people and introduce yourself" and "Make small talk". The other stops on the roadmap are placeholders.
 - The table in the forest opens the first playable stop on the roadmap (the meeting). The other situations open from "Places". All use the same three people, because the table is drawn once with one cast; a test checks this.
-- Each phrase is met three ways: **decode** (what do they really mean?), **build** (put the pieces in order) and **reply** (choose a line and live with the consequence).
+- Each phrase is met four ways: **decode** (what do they really mean?), **build** (put the pieces in order), **reply** (choose a line and live with the consequence) and, once it is known (box 3), **recall** (type it from memory) instead of build.
+- **Read the room**: two rounds in every practice meeting show one message in three tones, all good English; which one fits depends on the listener (Victor: short, Helen: a reason, Maya: her idea first) and on the stakes. A poor fit costs a mood but is never a miss.
+- **Repair**: after a bad spoken answer, at most twice per meeting, you may save the moment. It brings back the mood, not the phrase.
+- **The launch meeting** (`mode: 'story'`): one branching meeting whose ending stays on the rope in the forest. **The dream** (`mode: 'dream'`): the rudest reply is right; open once a situation has been played.
+- **In the forest**: neighbours ask you to carry things (errands review phrases that are due), they gossip about what you did, and behind three bushes you can listen to colleagues and work out what they meant.
 - Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
 - The meeting happens at a tree-stump table in the clearing. HR (Greta), the post (Pip) and Otto in his boat say hello and practise keywords with you.
@@ -37,11 +41,13 @@ GitHub Pages serves files and runs no server code.
 ## Layout
 
 ```
-src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json and situations/<id>.json
+src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json, situations/<id>.json and scenes/ (rooms, repairs, story, dream, errands, gossip, overheard)
 src/game/           content schema, round building, judging, progress (no React)
 src/stores/game.ts  the rules of a meeting
 src/stores/words.ts finding keywords and practising them
 src/stores/world.ts the walk between meetings: who is near, who is talking
+src/stores/spoken.ts lines said outside a meeting: which one is being said, and whether anybody can be heard
+src/stores/errands.ts, gossip.ts, overhear.ts  what happens in the forest; their rules are in src/game/ under the same names
 src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
@@ -66,6 +72,14 @@ public/models/      exported .glb files
 - Rounds are drawn in random order, so every line must make sense alone, and the phrase must be the clearly best reply to each of its cues.
 - Traps are real mistakes of Turkish speakers. If a competent speaker could defend one, it is not a trap. Say "sounds rude here" when that is the truth, not "wrong".
 - Keywords: an id is permanent too. Each has one `uses` entry for every neighbour, and its two `rivals` must be clearly impossible in that gap, by grammar or meaning. `build` is the keyword exactly as its `example` has it, cut into words, or with `·` into parts of one word; `decoys` must fit nowhere in it. `at` is its place in the forest; a test checks that one can walk there. Levels are our estimate.
+- In `scenes/`, everything spoken stands under a key named `say`; the voice build and its test find it at any depth. Ids there are permanent too, because the diary refers to them.
+- Rooms (`read-the-room.json`): each contains its phrase word for word, under that phrase's `tone`. In each situation exactly one room has stakes that overrule the listener's habit. `mixRooms` only takes the place of reply rounds, so meetings keep their length.
+- Repairs (`repair.json`) are joined to any phrase, so an opener must fit before all of them.
+- The story (`story-launch.json`) is a graph: the first entry whose `when` fits counts, and the last one has no condition. An option is a `phrase`, your own `say` at a price, or a `text` with a `trap`. Tests walk every path. No repairs there.
+- The dream (`dream.json`) lists only phrases where the `too-blunt` trap is clearly the rudest option.
+- Recall forgives one typo in a word of five or more letters, never grammar. When adding phrases, extend `OTHER_WORDS` in `src/game/recall.ts` with real words that are one letter away. An answer with half or more of its words shown as hints counts as not remembered.
+- Errands without their own `wrong` list use the traps of their phrase, so those reactions must fit the scene. An errand is offered only while a phrase you have met is due.
+- Overheard scenes use only people who are at that place, and never the learner's name: they do not know you are there.
 - To call the learner by name, write `, {name}` in a line or a reaction, in both languages. The line must also read well without it, because the name is optional, so never add a Turkish suffix to it. Never use it in phrases, traps' own texts or explanations; a test checks this. Show such text through `Say`, `T` or `Flip`, or `address()`.
 - Only one order of `chunks` may be correct, decoys included.
 - English explanations use simple words. Turkish is written, not translated, and uses "sen".
@@ -91,7 +105,7 @@ public/models/      exported .glb files
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
 - The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
-- Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`; version 1 is still read). Call `hydrate()` after mount; the prerendered page has no progress.
+- Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`, version 3 `diary`; older ones are still read). `diary` holds what happened, by event id: how often, how it ended last, and when. A dream writes only there, and a story only there and to its phrases. Call `hydrate()` after mount; the prerendered page has no progress.
 - Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link. `assets/share/picture.js` sets it up in the running game; after a change, raise its `v` in `index.astro`.
 - Default to `.astro` components; use React only where there is interactivity.
 - WebGL cannot render at build time: load the scene lazily and mount it only in the browser, as `Backdrop.tsx` does.
@@ -112,9 +126,9 @@ People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts
 
 ## Hearing
 
-In a **reply** round the learner may say an answer instead of tapping it. [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX) (English, int8 weights, MIT) runs in the browser, also through ONNX Runtime Web.
+In a **reply** or **room** round the learner may say an answer instead of tapping it. [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX) (English, int8 weights, MIT) runs in the browser, also through ONNX Runtime Web.
 
-- **After changing a phrase or a trap, run `uv run assets/voice/build_hearing.py`** and commit `src/hearing/`. A test fails if you forget.
+- **After changing a phrase, a trap, a room or an answer of the story, run `uv run assets/voice/build_hearing.py`** and commit `src/hearing/`. A test fails if you forget.
 - It does not write down free speech. It scores how well each answer on the screen fits the sound, because plain transcription fails on strong Turkish accents. So it cannot judge answers that are not on the screen, nor pronunciation.
 - `src/hearing/pick.ts` holds the two limits. When unsure it asks again: a wrong guess would cost the learner a mood.
 - The download is about 20 MB compressed and starts at the first press of the microphone. The sound never leaves the device, and the microphone closes after each answer.

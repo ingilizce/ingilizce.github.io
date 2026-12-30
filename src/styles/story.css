@@ -18,7 +18,7 @@
   content: ' · ';
 }
 /* What has just changed is marked for a moment, after the reaction has appeared */
-.on-table-item > span {
+.on-table-item > [data-changed] {
   border-radius: 4px;
   animation: mark 2.4s 500ms;
 }
