@@ -36,7 +36,7 @@ afterEach(() => void vi.useRealTimers());
 describe('by ear', () => {
   it('says the line, and asks only when you have heard it', () => {
     pickUp();
-    expect(useSpoken.getState()).toMatchObject({ parts: [{ text: call.say.en, voice: call.who }], next: [{ text: call.careful.say, voice: call.who }] });
+    expect(useSpoken.getState()).toMatchObject({ parts: [{ text: call.say.en, voice: call.who, isFast: true }], next: [{ text: call.careful.say, voice: call.who }] });
     expect(now()).toMatchObject({ step: 'listen', playing: 'fast', isHeard: false, isSilent: false, isKnown: false, shown: [] });
     goOn();
     begin();
@@ -213,7 +213,7 @@ it('goes on with the key of the rabbit, and offers no words to practise', () => 
   useGame.getState().collectKeyword('verdict');
   const { setNear, act, practise } = useWorld.getState();
   setNear(PHONE);
-  expect(ringing(PHONE)).toEqual([{ text: call.say.en, voice: call.who }]);
+  expect(ringing(PHONE)).toEqual([{ text: call.say.en, voice: call.who, isFast: true }]);
   expect(ringing('greta')).toEqual([]);
   practise();
   expect(useCalls.getState().now).toBeNull();

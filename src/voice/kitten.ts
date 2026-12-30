@@ -5,10 +5,12 @@ import type { Answer, Order } from './worker';
 
 /** A little slower than normal, for learners. */
 const SPEED = 0.92;
+/** As people talk among themselves, where catching it is the exercise. */
+const FAST = 1.25;
 /** Clips kept for a repeat: about 15 MB. */
 const KEEP = 40;
 
-const keyOf = ({ text, voice, name = '' }: Line) => `${voice}|${name}|${text}`;
+const keyOf = ({ text, voice, name = '', isFast = false }: Line) => `${voice}|${name}|${isFast}|${text}`;
 
 export type Kitten = ReturnType<typeof createKitten>;
 
@@ -25,7 +27,7 @@ export function createKitten(worker: Pick<Worker, 'postMessage' | 'onmessage' | 
   const pump = () => {
     if (state !== 'ready' || busy) return;
     busy = queue.shift() ?? null;
-    if (busy) worker.postMessage({ ...busy, speed: SPEED } satisfies Order);
+    if (busy) worker.postMessage({ ...busy, speed: busy.isFast ? FAST : SPEED } satisfies Order);
   };
   const deliver = (line: Line, clip: Clip | null) => {
     const key = keyOf(line);

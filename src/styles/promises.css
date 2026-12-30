@@ -109,3 +109,8 @@
     font-size: 17px;
   }
 }
+
+/* While they wait for an answer, the way out must not lie on top of what you can say. */
+.panel:has(.promise .choices) .actions {
+  position: static;
+}

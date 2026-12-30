@@ -7,8 +7,8 @@ import type { Folk } from '../game/schema';
 import { storyLines } from '../game/story';
 import type { GameState } from '../game/types';
 
-/** `voice` is a voice of Kitten TTS, or 'you'. `name` is yours, if the line calls you by it. */
-export type Line = { text: string; voice: string; name?: string };
+/** `voice` is a voice of Kitten TTS, or 'you'. `name` is yours, if the line calls you by it. `isFast`: at full speed, not slowed for learners. */
+export type Line = { text: string; voice: string; name?: string; isFast?: boolean };
 
 /** What may be said next in a meeting, the likeliest first, so it can be made while you think. */
 export function upcoming(state: GameState): Line[] {

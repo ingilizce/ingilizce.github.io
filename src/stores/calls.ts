@@ -44,7 +44,7 @@ type CallsState = {
   leave: () => void;
 };
 
-const fast = ({ who, say }: Call): Part => ({ voice: who, text: say.en });
+const fast = ({ who, say }: Call): Part => ({ voice: who, text: say.en, isFast: true });
 const careful = ({ who, careful }: Call): Part => ({ voice: who, text: careful.say });
 /** Seconds until the first word, as in overhear.ts: some browsers promise a voice and never speak. */
 const PATIENCE = 9;
