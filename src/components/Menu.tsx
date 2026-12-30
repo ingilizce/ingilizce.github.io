@@ -23,6 +23,7 @@ const TITLE: Record<MenuPage, Bilingual> = {
 
 type Settings = {
   sound: { available: boolean; muted: boolean; setMuted: (muted: boolean) => void };
+  music: { available: boolean; isOn: boolean; setOn: (isOn: boolean) => void };
   fullscreen: { available: boolean; isOn: boolean; needsHomeScreen: boolean; setOn: (isOn: boolean) => void };
   turkish: boolean;
   setTurkish: (turkish: boolean) => void;
@@ -52,7 +53,7 @@ function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }
   );
 }
 
-function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
+function Home({ sound, music, fullscreen, turkish, setTurkish }: Settings) {
   const screen = useGame((s) => s.screen);
   const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
   const name = useName((s) => s.name);
@@ -103,6 +104,16 @@ function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
         {sound.available && (
           <Switch icon={sound.muted ? 'muted' : 'sound'} isOn={!sound.muted} onClick={() => sound.setMuted(!sound.muted)}>
             <T en="Sound" tr="Ses" />
+          </Switch>
+        )}
+        {music.available && (
+          <Switch icon="music" isOn={music.isOn} onClick={() => music.setOn(!music.isOn)}>
+            <T en="Music" tr="Müzik" />
+            {music.isOn && sound.muted && (
+              <small>
+                <T en="You hear it when Sound is on." tr="Ses açıkken duyarsın." />
+              </small>
+            )}
           </Switch>
         )}
         {fullscreen.available && (

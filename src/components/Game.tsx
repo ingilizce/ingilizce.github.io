@@ -15,6 +15,7 @@ import Result, { HEADLINE } from './Result';
 import { T, Turkish } from './text';
 import { restingScroll, useRestingScroll } from './useRestingScroll';
 import { useFullscreen } from './useFullscreen';
+import { useMusic } from './useMusic';
 import { useSaved } from './useSaved';
 import { useSpeech } from './useSpeech';
 
@@ -40,6 +41,9 @@ export default function Game() {
   const ending = useGame((s) => s.ending);
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
+  const music = useMusic(speech.muted);
+  /** One button for everything that can be heard. */
+  const sound = { ...speech, available: speech.available || music.available };
   const fullscreen = useFullscreen();
   useRestingScroll();
   /** The forest draws the bar and the menu in wood. Without it, or before, they are plain. */
@@ -104,7 +108,7 @@ export default function Game() {
             <button type="button" className="tool" data-wood={turkish ? 'teal' : 'light'} aria-pressed={turkish} onClick={() => setTurkish(!turkish)}>
               <span lang="tr">Türkçe</span>
             </button>
-            {speech.available && (
+            {sound.available && (
               <button
                 type="button"
                 className="tool"
@@ -155,7 +159,7 @@ export default function Game() {
             <Announcer />
           </main>
         )}
-        {!isLoading && <Menu sound={speech} fullscreen={fullscreen} turkish={turkish} setTurkish={setTurkish} />}
+        {!isLoading && <Menu sound={sound} music={music} fullscreen={fullscreen} turkish={turkish} setTurkish={setTurkish} />}
       </div>
     </Turkish>
   );

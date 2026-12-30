@@ -1,4 +1,6 @@
 /** Records one answer from the microphone. The sound never leaves the device. */
+import { FADE_OUT } from '../music/music';
+import { claimSession } from '../voice/session';
 import { createSilence } from './silence';
 
 const RATE = 16000;
@@ -19,12 +21,6 @@ export const canRecord = () =>
   typeof WebAssembly === 'object' &&
   typeof Worker === 'function';
 
-/** An iPhone keeps the microphone silent in `playback`, which the player asks for. */
-function setSession(type: string) {
-  const session = (navigator as { audioSession?: { type: string } }).audioSession;
-  if (session) session.type = type;
-}
-
 async function decode(blob: Blob) {
   const context = new OfflineAudioContext(1, 1, RATE);
   const buffer = await context.decodeAudioData(await blob.arrayBuffer());
@@ -35,17 +31,20 @@ async function decode(blob: Blob) {
 export async function record(onLevel: (level: number) => void): Promise<Recording> {
   // Made before waiting for permission, while the click still counts.
   const context = new AudioContext();
-  setSession('play-and-record');
+  claimSession('microphone', true);
+  // The music fades out meanwhile. Permission usually takes as long, so this costs nothing.
+  const quiet = new Promise((resolve) => setTimeout(resolve, FADE_OUT * 1000));
   let stream: MediaStream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
   } catch (error) {
-    setSession('playback');
+    claimSession('microphone', false);
     void context.close();
     throw error;
   }
+  await quiet;
 
   const recorder = new MediaRecorder(stream);
   const parts: Blob[] = [];
@@ -61,7 +60,7 @@ export async function record(onLevel: (level: number) => void): Promise<Recordin
       clearTimeout(limit);
       stream.getTracks().forEach((track) => track.stop());
       void context.close();
-      setSession('playback');
+      claimSession('microphone', false);
       resolve();
     };
   });

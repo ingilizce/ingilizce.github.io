@@ -5,6 +5,7 @@ import type { Bilingual } from '../game/schema';
 import type { Round } from '../game/types';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { useVoice } from '../stores/voice';
 import Icon from './Icon';
 import { T } from './text';
 import { hush } from './useSpeech';
@@ -73,6 +74,14 @@ export default function Speak({ round }: { round: ReplyRound }) {
       showLoaded = () => {};
     };
   }, []);
+
+  // However it ends, the music comes back when the microphone is no longer needed.
+  const isListening = state === 'opening' || state === 'listening';
+  useEffect(() => {
+    if (!isListening) return;
+    useVoice.setState({ isListening: true });
+    return () => useVoice.setState({ isListening: false });
+  }, [isListening]);
 
   // Leaving, tapping an answer or opening the menu closes the microphone.
   useEffect(() => {

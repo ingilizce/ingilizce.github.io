@@ -9,9 +9,13 @@ type VoiceState = {
   /** True while Kitten speaks for everybody. If not, nobody can tell when a line starts or ends. */
   isLive: boolean;
   heard: Heard | null;
+  /** Somebody speaks or is about to, with either kind of voice. The music steps back. */
+  isSpeaking: boolean;
+  /** The microphone is open or opening. The music is silent, or it would be recorded too. */
+  isListening: boolean;
 };
 
-export const useVoice = create<VoiceState>(() => ({ isLive: false, heard: null }));
+export const useVoice = create<VoiceState>(() => ({ isLive: false, heard: null, isSpeaking: false, isListening: false }));
 
 export const heardAt = (heard: Heard | null, now: number) => (heard && now >= heard.from && now < heard.to ? heard : null);
 

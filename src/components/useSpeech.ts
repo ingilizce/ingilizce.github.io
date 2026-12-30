@@ -50,15 +50,27 @@ export function hush() {
   turn++;
   player.stop();
   deviceStop();
-  useVoice.setState({ heard: null });
+  useVoice.setState({ heard: null, isSpeaking: false });
 }
 
 async function say(parts: Part[], next: Line[] = []) {
   hush();
   const mine = turn;
+  const finish = () => {
+    if (mine === turn) useVoice.setState({ heard: null, isSpeaking: false });
+  };
+  /** With the browser's own voices, from this part on. */
+  const speakHere = (from: number) => {
+    player.enter();
+    deviceSpeak(parts.slice(from).map(forDevice), () => {
+      if (mine === turn) player.leave();
+      finish();
+    });
+  };
+  useVoice.setState({ isSpeaking: true });
   if (!kitten?.isReady()) {
     useVoice.setState({ isLive: false });
-    return deviceSpeak(parts.map(forDevice));
+    return speakHere(0);
   }
   player.unlock();
   useVoice.setState({ isLive: true });
@@ -68,14 +80,14 @@ async function say(parts: Part[], next: Line[] = []) {
     if (mine !== turn) return;
     if (!clip) {
       useVoice.setState({ isLive: false, heard: null });
-      return deviceSpeak(parts.slice(i).map(forDevice));
+      return speakHere(i);
     }
     const { from, to } = player.play(clip);
     useVoice.setState({ heard: { voice: part.voice, from, to, levels: clip.levels } });
     await wait(to - performance.now() / 1000 + GAP);
     if (mine !== turn) return;
   }
-  useVoice.setState({ heard: null });
+  finish();
 }
 
 /** Speaks what the stores say. The same words are always on screen, so silence is harmless. */

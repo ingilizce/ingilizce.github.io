@@ -5,6 +5,8 @@ export type Role = 'left' | 'middle' | 'right' | 'you';
 export type DevicePart = { text: string; name: string; role: Role; pitch?: number };
 
 const RATE = 0.92;
+/** Letters per second, slower than any voice reads. */
+const SLOWEST = 7;
 
 /** Voice names that fit the people on the set, best first, in the lists of macOS, iOS, Windows, Edge and Chrome. */
 const CASTING: Record<Role, { names: RegExp[]; pitch: number }> = {
@@ -40,8 +42,9 @@ export function deviceStop() {
   if (hasDevice()) speechSynthesis.cancel();
 }
 
-export function deviceSpeak(parts: DevicePart[]) {
-  if (!hasDevice()) return;
+/** `onOver` is called when all is said, or when nothing can be said. After deviceStop it means nothing any more. */
+export function deviceSpeak(parts: DevicePart[], onOver: () => void) {
+  if (!hasDevice()) return onOver();
   speechSynthesis.cancel();
   const all = speechSynthesis.getVoices();
   queue = parts.map(({ text, name, role, pitch }) => {
@@ -54,5 +57,10 @@ export function deviceSpeak(parts: DevicePart[]) {
     line.rate = RATE;
     return line;
   });
+  const last = queue.at(-1)!;
+  last.onend = last.onerror = onOver;
+  // Some browsers forget to say that a voice has ended.
+  const letters = parts.reduce((sum, { text }) => sum + text.length, 0);
+  setTimeout(onOver, (letters / SLOWEST + 3) * 1000);
   queue.forEach((line) => speechSynthesis.speak(line));
 }
