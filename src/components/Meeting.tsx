@@ -16,6 +16,7 @@ import Recall from './Recall';
 import Repair, { Mended } from './Repair';
 import { Intent } from './Room';
 import Speak from './Speak';
+import { useSubject } from './Story';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -91,7 +92,8 @@ export function Announcer() {
 
 /** The goal stays in sight: some answers are good English and still give it up. */
 export function Goal() {
-  const { title, goal } = useGame((s) => (s.mode === 'dream' ? dream : s.situation!));
+  const subject = useSubject();
+  const { title, goal } = useIsDream() ? dream : subject;
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="aim">
@@ -170,9 +172,12 @@ const TRAP: Record<TrapKind, Bilingual> = {
   'off-topic': { en: 'Beside the point', tr: 'Konu dışı' },
 };
 
+const AT_A_PRICE: Bilingual = { en: 'It works, but it costs you', tr: 'İşe yarıyor ama bedeli var' };
+
 const verdictOn = (round: Round, feedback: Feedback, isDream: boolean): Bilingual => {
   if (isDream) return feedback.correct ? { en: 'Wonderfully rude', tr: 'Şahane bir kabalık' } : { en: 'Not rude enough', tr: 'Yeterince kaba değil' };
   const isDecode = round.kind === 'decode';
+  if (round.kind === 'reply' && round.options.some((o) => o.isCostly && o.text === feedback.answer)) return AT_A_PRICE;
   if (feedback.correct) return isDecode ? { en: 'Exactly', tr: 'Aynen öyle' } : { en: 'That works', tr: 'Tam yerinde' };
   if (round.kind === 'recall' && feedback.answer === NOTHING) return { en: 'Not this time', tr: 'Bu sefer aklına gelmedi' };
   const trap = 'options' in round ? round.options.find((o) => o.text === feedback.answer)?.trap : feedback.trap;

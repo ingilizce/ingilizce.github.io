@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { dream } from '../game/dream';
 import { useGame } from '../stores/game';
 import { Listeners } from './Room';
+import { StoryOffer } from './Story';
 import { Flip, T } from './text';
 
 export default function Briefing() {
@@ -24,6 +25,7 @@ export default function Briefing() {
         <button ref={button} type="button" className="primary" onClick={start}>
           <T en="Start" tr="Başla" />
         </button>
+        <StoryOffer />
       </div>
     </div>
   );

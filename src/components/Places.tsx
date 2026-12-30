@@ -8,6 +8,7 @@ import { NapPlace } from './Dream';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
 import Saves from './Saves';
+import { StoryStop } from './Story';
 import { T } from './text';
 
 type Stop = Roadmap['tracks'][number]['stops'][number];
@@ -73,6 +74,7 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
             {stop.situation ? (
               <>
                 <ReadyStop stop={stop} number={i + 1} />
+                <StoryStop situationId={stop.situation} />
                 <NapPlace situationId={stop.situation} />
               </>
             ) : (

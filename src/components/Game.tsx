@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { dream } from '../game/dream';
+import { roundCount } from '../game/story';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
@@ -14,6 +15,7 @@ import Loading from './Loading';
 import Menu from './Menu';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
+import { OnTable, StoryBriefing, StoryResult, useStoryTitle } from './Story';
 import { T, Turkish } from './text';
 import { restingScroll, useRestingScroll } from './useRestingScroll';
 import { useFullscreen } from './useFullscreen';
@@ -40,7 +42,8 @@ export default function Game() {
   const isDream = useIsDream();
   const round = useGame((s) => (s.screen === 'meeting' ? s.rounds[s.index] : undefined));
   const index = useGame((s) => s.index);
-  const count = useGame((s) => s.rounds.length);
+  const count = useGame(roundCount);
+  const storyTitle = useStoryTitle();
   const ending = useGame((s) => s.ending);
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
@@ -100,7 +103,7 @@ export default function Game() {
           {round && (
             <div className="rounds" data-wood="dark">
               <span className="sr-only">
-                Round {index + 1} of {count}
+                Round {index + 1} {storyTitle ? '' : `of ${count}`}
               </span>
               {Array.from({ length: count }, (_, i) => (
                 <span key={i} className="tick" data-state={i < index ? 'done' : i === index ? 'now' : undefined} />
@@ -150,14 +153,25 @@ export default function Game() {
               ) : (
                 <h1 className="subtitles subtitles--title">
                   <span className="line">
-                    <T {...(screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title)} />
+                    <T {...(storyTitle ?? (screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title))} />
                   </span>
                 </h1>
               )}
             </div>
             <Cast show={screen === 'briefing' ? 'role' : 'mood'} />
+            <OnTable />
             <div key={shot} className="panel">
-              {round ? <Meeting round={round} /> : screen === 'briefing' ? <Briefing /> : isDream ? <DreamResult /> : <Result />}
+              {round ? (
+                <Meeting round={round} />
+              ) : storyTitle ? (
+                screen === 'briefing' ? <StoryBriefing /> : <StoryResult />
+              ) : screen === 'briefing' ? (
+                <Briefing />
+              ) : isDream ? (
+                <DreamResult />
+              ) : (
+                <Result />
+              )}
             </div>
             <Announcer />
           </main>

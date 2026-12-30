@@ -9,6 +9,7 @@ import { MAX_REPAIRS, offerRepair, slipOf } from '../game/repair';
 import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
+import { answerStory, beginStory, endingOf, findStory } from '../game/story';
 import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
@@ -129,6 +130,7 @@ export const useGame = create<GameState>((set, get) => {
     offered: [],
     repairs: 0,
     ending: null,
+    tale: null,
     utterance: null,
     progress: emptyProgress(),
 
@@ -150,9 +152,13 @@ export const useGame = create<GameState>((set, get) => {
     start: () => {
       const { screen, situation, mode, progress } = get();
       if (!situation || (screen !== 'briefing' && screen !== 'result')) return;
-      const plan = () => planMeeting(situation, progress, Date.now(), Math.random);
-      const rounds =
-        mode === 'dream' ? planDream(situation, progress, Math.random) : mode === 'talk' ? mixRooms(plan(), roomsFor(situation.id), Math.random) : plan();
+      const story = mode === 'story' ? findStory(situation.id) : null;
+      const plan = () => {
+        if (mode === 'dream') return planDream(situation, progress, Math.random);
+        const usual = planMeeting(situation, progress, Date.now(), Math.random);
+        return mode === 'talk' ? mixRooms(usual, roomsFor(situation.id), Math.random) : usual;
+      };
+      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: plan(), tale: null };
       set({
         screen: 'meeting',
         rounds,
@@ -167,6 +173,7 @@ export const useGame = create<GameState>((set, get) => {
         offered: [],
         repairs: 0,
         ending: null,
+        tale,
         utterance: speak(rounds[0].line.en, rounds[0].speaker),
       });
     },
@@ -176,6 +183,12 @@ export const useGame = create<GameState>((set, get) => {
       if (!round || !('options' in round)) return;
       const option = round.options.find((o) => o.id === optionId);
       if (!option) return;
+      if (get().tale) {
+        const { progress, said, change } = answerStory(get(), optionId, Date.now(), Math.random);
+        if (progress !== get().progress) keep(progress);
+        set({ ...change, utterance: speak(said, 'you') });
+        return;
+      }
       answer(round, {
         correct: option.correct,
         answer: option.text,
@@ -266,7 +279,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     next: () => {
-      const { screen, situation, mode, rounds, index, moods, feedback, progress } = get();
+      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale } = get();
       if (screen !== 'meeting' || !feedback) return;
       const round = rounds[index + 1];
       if (round) {
@@ -277,6 +290,14 @@ export const useGame = create<GameState>((set, get) => {
         const ending = endingFor(turnOver(moods));
         keep(recordEvent(progress, DREAM, ending, Date.now()));
         return set({ screen: 'result', ending, utterance: null });
+      }
+      if (tale) {
+        // It has its own place in the diary: the best ending of the situation is about practice.
+        const story = findStory(situation!.id)!;
+        const { id, mood } = endingOf(story, tale.facts, moods);
+        get().remember(story.id, id);
+        set({ screen: 'result', ending: mood, tale: { ...tale, ending: id }, utterance: null });
+        return;
       }
       const ending = endingFor(moods);
       keep(recordEvent(recordMeeting(progress, situation!.id, ending), situation!.id, ending, Date.now()));
