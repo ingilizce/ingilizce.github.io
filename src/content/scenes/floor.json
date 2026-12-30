@@ -1,0 +1,1111 @@
+{
+  "openers": [
+    {
+      "id": "jump-in",
+      "say": "Can I jump in here?",
+      "why": {
+        "gap": {
+          "en": "The point was finished, and nobody else had started. A short, friendly question is all you need here.",
+          "tr": "Söz bitmişti, yeni başlayan da yoktu. Burada kısa ve sıcak bir soru yeter."
+        },
+        "mid": {
+          "en": "Friendly words at the wrong second: the turn was not free yet. You get it, but you took it from somebody.",
+          "tr": "Söz kibar ama an yanlış: Sıra daha boşta değildi. Sözü aldın ama birinin elinden aldın."
+        },
+        "urgent": {
+          "en": "Too gentle for this. It sounds as if it can wait, so they let it wait. Say that it can't.",
+          "tr": "Bu an için fazla yumuşak. Bekleyebilirmiş gibi duyuluyor, onlar da bekletiyor. Bekleyemeyeceğini söyle."
+        },
+        "closed": {
+          "en": "There is nothing left to jump into: they are already on the next subject. First ask to go back.",
+          "tr": "Araya girecek bir şey kalmadı, çoktan sonraki konuya geçtiler. Önce geri dönmeyi iste."
+        }
+      }
+    },
+    {
+      "id": "cant-wait",
+      "say": "Sorry to interrupt, but this can't wait.",
+      "why": {
+        "urgent": {
+          "en": "You say sorry, and you say why you interrupt. When something really can't wait, nobody minds half a sentence.",
+          "tr": "Hem özür diledin hem niye böldüğünü söyledin. İş gerçekten bekleyemiyorsa yarım kalan cümleye kimse takılmaz."
+        },
+        "mid": {
+          "en": "The right words for a fire. This could wait for one more sentence, and now everybody knows it.",
+          "tr": "Yangın çıksa tam yerinde olurdu. Bu ise bir cümle daha bekleyebilirdi, artık bunu herkes biliyor."
+        }
+      }
+    },
+    {
+      "id": "before-we-move-on",
+      "say": "Before we move on, can I add something?",
+      "why": {
+        "gap": {
+          "en": "The point was finished, and you ask for a turn before the next one begins. Nobody loses anything.",
+          "tr": "Söz bitmişti, sen de yenisi başlamadan sıra istedin. Kimsenin bir kaybı yok."
+        },
+        "closing": {
+          "en": "This is what the line is made for. It holds the door just before it closes, and it blames nobody.",
+          "tr": "Bu cümle tam da bu an için var. Kapı kapanmadan araya ayağını koyuyor, kimseyi de suçlamıyor."
+        },
+        "mid": {
+          "en": "Nobody was moving on. The turn was still taken, so this sounds as if you want to hurry them.",
+          "tr": "Kimse başka konuya geçmiyordu. Sıra hâlâ doluydu, o yüzden onları acele ettiriyormuşsun gibi duyuluyor."
+        },
+        "closed": {
+          "en": "A good line, one moment too late: they have already moved on. Now you need a line that goes back.",
+          "tr": "Güzel cümle ama bir an geç kaldı: Çoktan başka konuya geçtiler. Artık geri dönen bir cümle lazım."
+        }
+      }
+    },
+    {
+      "id": "push-back",
+      "phrase": "mind-if-i-push-back",
+      "why": {
+        "gap": {
+          "en": "There was a finished idea to push back on, and you asked first. Now nobody is surprised that you disagree.",
+          "tr": "Ortada itiraz edilecek, bitmiş bir fikir vardı ve önce izin istedin. Artık karşı çıkman kimseyi şaşırtmaz."
+        }
+      }
+    },
+    {
+      "id": "another-look",
+      "phrase": "take-another-look",
+      "reopens": true,
+      "why": {
+        "closed": {
+          "en": "After a decision you need a line that goes back, and this is one. They were finished, though, so opening it again costs you something with everybody.",
+          "tr": "Karar çıktıktan sonra geri dönen bir cümle gerekir, bu da onlardan biri. Ama konu kapanmıştı, yeniden açmanın herkeste bir bedeli var."
+        }
+      }
+    },
+    {
+      "id": "go-back",
+      "say": "Sorry, could we go back a step?",
+      "reopens": true,
+      "why": {
+        "closed": {
+          "en": "After a decision you need a line that goes back, and this one is short and calm. But the subject was closed, and nobody likes to open it again.",
+          "tr": "Karar çıktıktan sonra geri dönen bir cümle gerekir, bu hem kısa hem sakin. Ama konu kapanmıştı, kimse yeniden açmayı sevmez."
+        }
+      }
+    },
+    {
+      "id": "one-concern",
+      "say": "Actually, I have one concern.",
+      "why": {
+        "ask": {
+          "en": "The question was for the whole table, and that includes you. No excuses, one clear line, and they listen.",
+          "tr": "Soru bütün masayaydı, yani sana da. Mazeret yok, tek ve net bir cümle var; hemen kulak veriyorlar."
+        }
+      }
+    },
+    {
+      "id": "join-you",
+      "phrase": "greet-mind-if-i-join",
+      "why": {
+        "gap": {
+          "en": "Light and friendly, just right for a chat before work. You ask for a place in the conversation, and they make room.",
+          "tr": "Hafif ve sıcak, işten önceki sohbete tam uyuyor. Sohbette yer istiyorsun, onlar da yer açıyor."
+        },
+        "mid": {
+          "en": "The line is fine, the second is not: the turn was still taken. Let people land first, then join them.",
+          "tr": "Cümle iyi ama an yanlış: Sıra hâlâ doluydu. Önce sözlerini bitirsinler, sonra katıl."
+        }
+      }
+    },
+    {
+      "id": "finding-my-feet",
+      "phrase": "greet-finding-my-feet",
+      "why": {
+        "closing": {
+          "en": "You're new, and you say it without making yourself small. People give a new colleague one more minute, even at the end.",
+          "tr": "Yenisin ve bunu kendini küçültmeden söylüyorsun. Yeni gelene herkes bir dakika daha verir, son anda bile."
+        }
+      }
+    },
+    {
+      "id": "how-did-that-go",
+      "phrase": "chat-how-did-that-go",
+      "reaction": {
+        "say": {
+          "en": "Wet. Very wet. Why do you ask, {name}?",
+          "tr": "Islak. Çok ıslak. Niye sordun, {name}?"
+        }
+      },
+      "why": {
+        "gap": {
+          "en": "Asking about somebody's story is the easiest way in. They answer, and then they look at you.",
+          "tr": "Söze girmenin en kolay yolu, anlatılan şeyi sormaktır. Cevap verirler, sonra da sana bakarlar."
+        }
+      }
+    },
+    {
+      "id": "take-a-word",
+      "text": "Can I take a word, please?",
+      "trap": "word-for-word",
+      "reaction": {
+        "say": {
+          "en": "Take a word? Take two. Anyway.",
+          "tr": "Kelime mi alacaksın? İki tane al. Neyse."
+        }
+      },
+      "why": {
+        "en": "'Söz almak' is not 'take a word' in English. Say 'Can I say something?' And 'Can I have a word?' asks for a private talk.",
+        "tr": "'Söz almak' İngilizcede 'take a word' olmaz. 'Can I say something?' de. 'Can I have a word?' ise baş başa konuşmak istediğini anlatır."
+      }
+    },
+    {
+      "id": "with-honey",
+      "text": "I'm cutting your word with honey.",
+      "trap": "word-for-word",
+      "reaction": {
+        "say": {
+          "en": "Honey? Where? Oh. Then let me go on.",
+          "tr": "Bal mı? Nerede? Ha. O zaman devam edeyim."
+        }
+      },
+      "why": {
+        "en": "'Sözünü balla kesiyorum' is lovely in Turkish. In English nobody knows it, and they only hear a knife and some honey.",
+        "tr": "'Sözünü balla kesiyorum' Türkçede çok hoş. İngilizcede bunu bilen yok, duydukları tek şey bir bıçak ve biraz bal."
+      }
+    },
+    {
+      "id": "listen-me",
+      "text": "Please listen me, I will say something.",
+      "trap": "grammar",
+      "reaction": {
+        "say": {
+          "en": "Listen... to you? In a moment.",
+          "tr": "Seni mi dinleyelim? Birazdan."
+        }
+      },
+      "why": {
+        "en": "It's 'listen to me'. And even with 'to' it sounds like a teacher in front of a class. Ask for a turn instead.",
+        "tr": "Doğrusu 'listen to me'. Ama 'to' ile bile sınıfa seslenen öğretmen gibi duyulur. Onun yerine sıra iste."
+      }
+    },
+    {
+      "id": "one-minute",
+      "text": "Stop, stop. One minute!",
+      "trap": "too-blunt",
+      "why": {
+        "en": "'Bir dakika, bir dakika!' can be friendly in Turkish. 'Stop, stop' in English is for cars and small children. They stop, but not happily.",
+        "tr": "'Bir dakika, bir dakika!' Türkçede samimi kaçabilir. İngilizcede 'stop, stop' arabalara ve küçük çocuklara söylenir. Dururlar ama keyifleri kaçar."
+      }
+    },
+    {
+      "id": "let-me-speak",
+      "text": "You never let me speak!",
+      "trap": "too-blunt",
+      "why": {
+        "en": "'Konuşturmuyorsunuz ki!' may get a smile among friends. Here it blames the whole table, and nobody had stopped you.",
+        "tr": "'Konuşturmuyorsunuz ki!' arkadaş arasında gülümsetir. Burada bütün masayı suçluyor, oysa seni susturan olmadı."
+      }
+    },
+    {
+      "id": "you-cant",
+      "text": "No, no. You can't decide it like this.",
+      "trap": "too-blunt",
+      "why": {
+        "en": "Now they defend the decision instead of thinking about it. Ask to go back to it. Don't tell them what they can't do.",
+        "tr": "Şimdi kararı düşünmek yerine savunuyorlar. Konuya dönmeyi rica et, neyi yapamayacaklarını söyleme."
+      }
+    },
+    {
+      "id": "not-important",
+      "text": "Sorry, sorry, maybe it's not important, but...",
+      "trap": "too-weak",
+      "why": {
+        "en": "You tell them that it isn't important, and they believe you. One 'sorry' is plenty, and it needs no 'maybe'.",
+        "tr": "Önemli olmadığını kendin söylüyorsun, onlar da inanıyor. Bir tane 'sorry' yeter de artar, 'maybe' ise hiç gerekmez."
+      }
+    },
+    {
+      "id": "small-thing",
+      "text": "Erm, just a very small thing, if you have time...",
+      "trap": "too-weak",
+      "why": {
+        "en": "So small and so quiet that nobody has to stop for it. If it matters, don't call it small.",
+        "tr": "O kadar küçük, o kadar sessiz ki kimsenin durması gerekmiyor. Önemliyse ona küçük deme."
+      }
+    },
+    {
+      "id": "never-mind",
+      "text": "I was going to say something, but never mind.",
+      "trap": "too-weak",
+      "why": {
+        "en": "'Bir şey diyecektim ama neyse' makes people curious in Turkish. In English 'never mind' means 'forget it', and they do.",
+        "tr": "'Bir şey diyecektim ama neyse' Türkçede merak uyandırır. İngilizcede 'never mind' 'unut gitsin' demektir, onlar da unutur."
+      }
+    }
+  ],
+  "people": {
+    "maya": {
+      "yields": {
+        "say": {
+          "en": "Go ahead, {name}! I'm all ears.",
+          "tr": "Buyur, {name}! Kulağım sende."
+        }
+      },
+      "cross": {
+        "say": {
+          "en": "Oh. OK, I'll be quiet, then. Go on, {name}.",
+          "tr": "Aa. Peki, ben susayım o zaman. Buyur, {name}."
+        }
+      },
+      "reopens": {
+        "say": {
+          "en": "But we'd just finished, {name}! OK, quickly.",
+          "tr": "Ama daha yeni bitirmiştik, {name}! Peki, çabuk."
+        }
+      },
+      "over": [
+        {
+          "say": {
+            "en": "Mm-hm. Anyway!",
+            "tr": "Hı hı. Neyse!"
+          }
+        },
+        {
+          "say": {
+            "en": "Yes, yes, lovely. One second!",
+            "tr": "Evet, evet, çok güzel. Bir saniye!"
+          }
+        }
+      ],
+      "moved": {
+        "say": {
+          "en": "We've done that one, {name}. Keep up!",
+          "tr": "Orayı geçtik, {name}. Geride kalma!"
+        }
+      }
+    },
+    "victor": {
+      "yields": {
+        "say": {
+          "en": "Let's hear it, {name}.",
+          "tr": "Dinliyoruz, {name}."
+        }
+      },
+      "cross": {
+        "say": {
+          "en": "Hm. I hope this is good, {name}.",
+          "tr": "Hm. Umarım değer, {name}."
+        }
+      },
+      "reopens": {
+        "say": {
+          "en": "We've just decided that, {name}. Two minutes.",
+          "tr": "Ona daha yeni karar verdik, {name}. İki dakikan var."
+        }
+      },
+      "over": [
+        {
+          "say": {
+            "en": "Hm? Nothing? Then let's go on.",
+            "tr": "Hm? Yok mu bir şey? Devam edelim o zaman."
+          }
+        },
+        {
+          "say": {
+            "en": "Later. Where were we?",
+            "tr": "Sonra. Nerede kalmıştık?"
+          }
+        }
+      ],
+      "moved": {
+        "say": {
+          "en": "That's done, {name}. Next.",
+          "tr": "O iş bitti, {name}. Sıradaki."
+        }
+      }
+    },
+    "helen": {
+      "yields": {
+        "say": {
+          "en": "Please, {name}. Go ahead.",
+          "tr": "Lütfen, {name}. Buyur."
+        }
+      },
+      "cross": {
+        "say": {
+          "en": "I see. You first, then, {name}.",
+          "tr": "Anlıyorum. Önce sen konuş o zaman, {name}."
+        }
+      },
+      "reopens": {
+        "say": {
+          "en": "It's already in my book, {name}. In ink. Well, go on.",
+          "tr": "Deftere geçirdim bile, {name}. Hem de mürekkeple. Neyse, buyur."
+        }
+      },
+      "over": [
+        {
+          "say": {
+            "en": "Did somebody speak? Anyway.",
+            "tr": "Biri bir şey mi dedi? Neyse."
+          }
+        },
+        {
+          "say": {
+            "en": "Hold that thought. We're nearly there.",
+            "tr": "Aklında tut. Az kaldı."
+          }
+        }
+      ],
+      "moved": {
+        "say": {
+          "en": "I've turned that page, {name}. We're on the next one.",
+          "tr": "O sayfayı çevirdim, {name}. Sonrakindeyiz."
+        }
+      }
+    }
+  },
+  "notes": {
+    "free": {
+      "en": "You waited until the turn was free, and then you didn't wait any longer.",
+      "tr": "Sıranın boşalmasını bekledin, boşalınca da daha fazla beklemedin."
+    },
+    "urgent": {
+      "en": "You broke into a sentence, and you were right to. When something really can't wait, say so and go.",
+      "tr": "Bir cümleyi böldün ve haklıydın. İş gerçekten bekleyemiyorsa bunu söyle ve gir."
+    },
+    "price": {
+      "en": "It worked, but the way you came in cost you something. With a friendly line at a free moment, it costs nothing.",
+      "tr": "İşe yaradı ama söze girişinin bir bedeli oldu. Boş bir anda, sıcak bir cümleyle bedava."
+    },
+    "late": {
+      "en": "Your point was good, but the decision was already made. The same words, a little earlier, would have done more.",
+      "tr": "Söylediğin doğruydu ama karar çoktan çıkmıştı. Aynı sözler biraz önce söylense daha çok işe yarardı."
+    },
+    "rude": {
+      "en": "Your point was good, but you broke into a sentence, and not gently. After that they listened with one ear.",
+      "tr": "Söylediğin doğruydu ama bir cümleyi böldün, üstelik sertçe. Ondan sonra seni yarım kulakla dinlediler."
+    },
+    "words": {
+      "en": "You found your way in. It was the point itself that got lost: say the fact, calmly, and what you want instead.",
+      "tr": "Söze girmeyi başardın. Kaybolan, asıl söyleyeceğindi: Sakince gerçeği söyle, yerine ne istediğini de ekle."
+    },
+    "both": {
+      "en": "The moment was hard already, and the words didn't help. Nobody remembers your reason.",
+      "tr": "An zaten zordu, sözler de yardımcı olmadı. Sebebini hatırlayan yok."
+    },
+    "unheard": {
+      "en": "You tried, but your first words were not strong or clear enough to stop anybody. So nobody heard the rest.",
+      "tr": "Denedin ama ilk sözlerin kimseyi durduracak kadar güçlü ya da net değildi. Gerisini de kimse duymadı."
+    },
+    "silent": {
+      "en": "You waited for somebody to ask you. In most meetings nobody does.",
+      "tr": "Birinin sana sormasını bekledin. Çoğu toplantıda kimse sormaz."
+    }
+  },
+  "scenes": [
+    {
+      "id": "press-day",
+      "situation": "meeting-disagree",
+      "title": {
+        "en": "The press day",
+        "tr": "Basın günü"
+      },
+      "brief": {
+        "en": "Maya, Victor and Helen are planning a day for the press: the Forest Times will come and watch the first basket fly. You know something that they don't. The rope only comes on Wednesday evening, and testing it takes two days.",
+        "tr": "Maya, Victor ve Helen bir basın günü planlıyor: Orman Postası gelip ilk sepetin uçuşunu izleyecek. Sen onların bilmediği bir şeyi biliyorsun. İp ancak çarşamba akşamı geliyor, denemesi de iki gün sürüyor."
+      },
+      "goal": {
+        "en": "Stop them from choosing a day before the rope is tested, and keep all three on your side.",
+        "tr": "İp denenmeden bir gün seçmelerine engel ol, üçünü de küstürme."
+      },
+      "lines": [
+        {
+          "speaker": "maya",
+          "to": "victor",
+          "cue": "mid",
+          "say": {
+            "en": "So, the Forest Times called me. And the thing is, if they come on Thursday...",
+            "tr": "Orman Postası beni aradı. Şimdi mesele şu, perşembe gelirlerse..."
+          },
+          "clue": {
+            "en": "'The thing is, if...' is only the beginning. An 'if' always has a second half.",
+            "tr": "'The thing is, if...' daha başlangıç. 'If' varsa arkasından ikinci yarısı gelir."
+          },
+          "openers": [
+            "jump-in",
+            "one-minute",
+            "not-important"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "victor",
+          "cue": "gap",
+          "say": {
+            "en": "...our first basket is on the front page! That's my whole idea.",
+            "tr": "...ilk sepetimiz birinci sayfada! Bütün fikrim bu."
+          },
+          "clue": {
+            "en": "'That's my whole idea' puts a full stop after the point, and Victor had not started yet.",
+            "tr": "'That's my whole idea' sözün sonuna nokta koyuyor, Victor da daha başlamamıştı."
+          },
+          "openers": [
+            "push-back",
+            "take-a-word",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "helen",
+          "cue": "mid",
+          "say": {
+            "en": "The front page. I like it. Helen, what will it cost us?",
+            "tr": "Birinci sayfa. Hoşuma gitti. Helen, bu bize kaça patlar?"
+          },
+          "clue": {
+            "en": "A question, but with a name on it. The next turn belongs to Helen.",
+            "tr": "Bir soru ama üstünde isim yazıyor. Sıra Helen'da."
+          },
+          "openers": [
+            "cant-wait",
+            "with-honey",
+            "listen-me"
+          ]
+        },
+        {
+          "speaker": "helen",
+          "to": "victor",
+          "cue": "gap",
+          "say": {
+            "en": "One cake and one pot of tea. That's all from me.",
+            "tr": "Bir pasta, bir demlik çay. Benden bu kadar."
+          },
+          "clue": {
+            "en": "'That's all from me' gives the turn back to the table.",
+            "tr": "'That's all from me' sözü masaya geri veriyor."
+          },
+          "openers": [
+            "jump-in",
+            "let-me-speak",
+            "never-mind"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "you",
+          "cue": "ask",
+          "say": {
+            "en": "Good. Any thoughts, before I write it down?",
+            "tr": "Güzel. Yazmadan önce diyeceği olan var mı?"
+          },
+          "clue": {
+            "en": "'Any thoughts?' has no name on it, so it's for you too. It doesn't get easier than this.",
+            "tr": "'Any thoughts?' kimsenin adını taşımıyor, yani sana da soruluyor. Bundan kolayı yok."
+          },
+          "openers": [
+            "one-concern",
+            "not-important",
+            "take-a-word"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "maya",
+          "cue": "closing",
+          "say": {
+            "en": "Right, so that's settled, then. Thursday.",
+            "tr": "Tamam, karar çıktı o zaman. Perşembe."
+          },
+          "clue": {
+            "en": "'So that's settled, then' closes the subject. This is the last moment before it's really closed.",
+            "tr": "'So that's settled, then' konuyu kapatıyor. Gerçekten kapanmadan önceki son an bu."
+          },
+          "openers": [
+            "before-we-move-on",
+            "one-minute",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "helen",
+          "cue": "closed",
+          "say": {
+            "en": "Lovely! Now, the important question. What kind of cake?",
+            "tr": "Harika! Şimdi asıl önemli soru. Nasıl bir pasta?"
+          },
+          "clue": {
+            "en": "'Now' opens the next subject. From here on you have to go back.",
+            "tr": "'Now' yeni konuyu açıyor. Bundan sonra geri dönmen gerekir."
+          },
+          "openers": [
+            "another-look",
+            "before-we-move-on",
+            "you-cant"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "phrase": "enough-time-for-testing",
+          "say": "The rope comes on Wednesday. That doesn't leave us enough time for testing.",
+          "why": {
+            "en": "One fact, then what it means for everybody. It says nothing about Maya or the idea, so there's nobody to defend.",
+            "tr": "Önce bir gerçek, sonra bunun herkes için anlamı. Ne Maya'ya ne de fikrine laf var, yani savunmaya geçen de yok."
+          },
+          "reaction": {
+            "who": "victor",
+            "say": {
+              "en": "Not tested? Then not on Thursday. Thank you, {name}.",
+              "tr": "Denenmedi mi? O zaman perşembe olmaz. Sağ ol, {name}."
+            }
+          },
+          "late": {
+            "who": "victor",
+            "say": {
+              "en": "Hm. That's a problem. But Thursday is Thursday, {name}.",
+              "tr": "Hm. Bu bir sorun. Ama perşembe dedik bir kere, {name}."
+            }
+          }
+        },
+        {
+          "text": "Thursday is maybe a little bit early, but OK, no problem.",
+          "trap": "too-weak",
+          "why": {
+            "en": "After 'OK, no problem' nobody remembers the first half. The reason, the rope, isn't even in the sentence.",
+            "tr": "'OK, no problem' deyince ilk yarıyı kimse hatırlamaz. Asıl sebep, yani ip, cümlede hiç geçmiyor."
+          },
+          "reaction": {
+            "who": "maya",
+            "say": {
+              "en": "No problem? Perfect! You're the best.",
+              "tr": "Sorun yok mu? Mükemmel! Bir tanesin."
+            }
+          }
+        },
+        {
+          "text": "You know nothing about ropes. We can't test it by Thursday!",
+          "trap": "too-blunt",
+          "why": {
+            "en": "The second sentence is a good reason. After the first one, nobody hears it any more.",
+            "tr": "İkinci cümle iyi bir sebep. Ama birincisinden sonra onu duyan kalmıyor."
+          },
+          "reaction": {
+            "who": "maya",
+            "say": {
+              "en": "I know that they go from tree to tree. Is there more?",
+              "tr": "Ağaçtan ağaca gittiklerini biliyorum. Dahası mı var?"
+            }
+          }
+        }
+      ],
+      "endings": {
+        "changed": {
+          "headline": {
+            "en": "The basket waits until Monday.",
+            "tr": "Sepet pazartesiye kaldı."
+          },
+          "story": {
+            "en": "The press comes on Monday, after two days of testing. The basket flies, nobody gets wet, and the front page shows a happy forest and Maya's new hat.",
+            "tr": "Basın, iki günlük denemeden sonra pazartesi geliyor. Sepet uçuyor, kimse ıslanmıyor, birinci sayfada mutlu bir orman ve Maya'nın yeni şapkası var."
+          }
+        },
+        "half": {
+          "headline": {
+            "en": "An empty basket on Thursday.",
+            "tr": "Perşembe günü boş bir sepet."
+          },
+          "story": {
+            "en": "The press still comes on Thursday, but Victor lets nobody sit in the basket, just in case. The photographer takes forty pictures of nothing. The best one is on page nine.",
+            "tr": "Basın yine perşembe geliyor ama Victor ne olur ne olmaz diye sepete kimseyi bindirmiyor. Fotoğrafçı boşluğun kırk fotoğrafını çekiyor. En iyisi dokuzuncu sayfada."
+          }
+        },
+        "without": {
+          "headline": {
+            "en": "Front page, but wet.",
+            "tr": "Birinci sayfa ama ıslak."
+          },
+          "story": {
+            "en": "On Thursday the rope is one night old, and nobody has tested it. The basket stops over the lake. Then it isn't over the lake any more. The photographer gets everything.",
+            "tr": "Perşembe günü ip daha bir gecelik, deneyen de olmamış. Sepet gölün üstünde duruyor. Sonra artık üstünde değil. Fotoğrafçı hepsini çekiyor."
+          }
+        }
+      }
+    },
+    {
+      "id": "welcome-cake",
+      "situation": "greetings",
+      "title": {
+        "en": "The welcome cake",
+        "tr": "Hoş geldin pastası"
+      },
+      "brief": {
+        "en": "On Friday there is a welcome breakfast for everybody who is new. You're new, and so is Bruno, the carpenter. The others haven't met Bruno yet, but you have: he can't eat nuts, not even one. At this company, that's a rare problem.",
+        "tr": "Cuma günü işe yeni başlayanlar için bir hoş geldin kahvaltısı var. Sen yenisin, marangoz Bruno da öyle. Ötekiler Bruno'yla daha tanışmadı ama sen tanıştın: Fındık fıstık yiyemiyor, bir tane bile. Bu şirkette ender rastlanan bir dert."
+      },
+      "goal": {
+        "en": "Tell them about Bruno before the cake is ordered. It's your first week, so be friendly, but be heard.",
+        "tr": "Pasta sipariş edilmeden onlara Bruno'yu anlat. İlk haftan, o yüzden sıcak ol ama sesini de duyur."
+      },
+      "lines": [
+        {
+          "speaker": "helen",
+          "to": "victor",
+          "cue": "gap",
+          "say": {
+            "en": "The welcome breakfast is on Friday, with hazelnut cake, as always. That's the plan.",
+            "tr": "Hoş geldin kahvaltısı cuma günü, her zamanki gibi fındıklı pastayla. Plan bu."
+          },
+          "clue": {
+            "en": "'That's the plan' finishes the point. Good moments can come early.",
+            "tr": "'That's the plan' sözü bitiriyor. İyi an bazen erken gelir."
+          },
+          "openers": [
+            "join-you",
+            "take-a-word",
+            "not-important"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "helen",
+          "cue": "mid",
+          "say": {
+            "en": "I love that cake! And what I was thinking is, we could also...",
+            "tr": "O pastaya bayılıyorum! Bir de diyordum ki, şey de yapabiliriz..."
+          },
+          "clue": {
+            "en": "'We could also...' stops before the idea has arrived.",
+            "tr": "'We could also...' daha fikrin kendisi gelmeden duruyor."
+          },
+          "openers": [
+            "join-you",
+            "one-minute",
+            "listen-me"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "helen",
+          "cue": "gap",
+          "say": {
+            "en": "...put walnuts on top. Then it looks like the forest!",
+            "tr": "...üstüne ceviz koyabiliriz. Orman gibi görünür!"
+          },
+          "clue": {
+            "en": "Now the idea is complete, and Helen hasn't answered yet.",
+            "tr": "Fikir şimdi tamamlandı, Helen da daha cevap vermedi."
+          },
+          "openers": [
+            "before-we-move-on",
+            "let-me-speak",
+            "never-mind"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "victor",
+          "cue": "urgent",
+          "say": {
+            "en": "Oh, look, there's Bruno! I left a nut roll on his bench, and when he takes a bite...",
+            "tr": "Aa, bakın, Bruno! Tezgâhına fındıklı çörek bıraktım, bir ısırık alınca..."
+          },
+          "clue": {
+            "en": "This is the middle of a sentence, and still the right moment. Some things can't wait for a full stop.",
+            "tr": "Cümlenin tam ortası ama yine de doğru an. Bazı şeyler noktayı bekleyemez."
+          },
+          "openers": [
+            "cant-wait",
+            "jump-in",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "helen",
+          "cue": "mid",
+          "say": {
+            "en": "He's giving it to a pigeon. Strange man. Helen, is one cake enough?",
+            "tr": "Güvercine veriyor. Tuhaf adam. Helen, bir pasta yeter mi?"
+          },
+          "clue": {
+            "en": "The question has a name on it. Helen speaks next, not you.",
+            "tr": "Sorunun üstünde isim var. Sıradaki sen değilsin, Helen."
+          },
+          "openers": [
+            "jump-in",
+            "with-honey",
+            "not-important"
+          ]
+        },
+        {
+          "speaker": "helen",
+          "to": "victor",
+          "cue": "closing",
+          "say": {
+            "en": "I'll order two, then, both with nuts. So, if nobody minds...",
+            "tr": "İki tane söyleyeyim o zaman, ikisi de fındıklı. İtirazı olan yoksa..."
+          },
+          "clue": {
+            "en": "'If nobody minds...' means: speak now or eat the cake.",
+            "tr": "'If nobody minds...' şu demek: Ya şimdi konuş ya da pastayı ye."
+          },
+          "openers": [
+            "finding-my-feet",
+            "take-a-word",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "maya",
+          "cue": "closed",
+          "say": {
+            "en": "Good, that's done. Now, who has the key to the kitchen?",
+            "tr": "Güzel, bu iş tamam. Peki mutfağın anahtarı kimde?"
+          },
+          "clue": {
+            "en": "'That's done. Now...' The cake is ordered, and the talk is about keys.",
+            "tr": "'That's done. Now...' Pasta sipariş edildi, artık anahtar konuşuluyor."
+          },
+          "openers": [
+            "go-back",
+            "before-we-move-on",
+            "you-cant"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "say": "Bruno can't eat nuts, not even one. Could we get something else for him?",
+          "why": {
+            "en": "Who, what, and an easy way out, all in two short sentences. The question at the end makes it simple to say yes.",
+            "tr": "Kim, ne ve kolay bir çözüm, hepsi iki kısa cümlede. Sondaki soru da 'evet' demeyi kolaylaştırıyor."
+          },
+          "reaction": {
+            "who": "helen",
+            "say": {
+              "en": "Not even one? Thank you, {name}. No nuts for Bruno, then.",
+              "tr": "Bir tane bile mi? Sağ ol, {name}. O zaman Bruno'ya fındık yok."
+            }
+          },
+          "late": {
+            "who": "helen",
+            "say": {
+              "en": "Oh dear. The order is out, {name}. I'll see what I can do.",
+              "tr": "Eyvah. Sipariş gitti, {name}. Bakalım ne yapabilirim."
+            }
+          }
+        },
+        {
+          "text": "Nuts touch Bruno. This cake is not good for him.",
+          "trap": "word-for-word",
+          "why": {
+            "en": "'Fındık ona dokunuyor' is not 'touch' in English. Say 'He can't eat nuts' or 'He's allergic to nuts'.",
+            "tr": "'Fındık ona dokunuyor' İngilizcede 'touch' ile söylenmez. 'He can't eat nuts' ya da 'He's allergic to nuts' de."
+          },
+          "reaction": {
+            "who": "maya",
+            "say": {
+              "en": "They touch him? That sounds like something for HR.",
+              "tr": "Ona dokunuyorlar mı? Bu İK'lık bir konu galiba."
+            }
+          }
+        },
+        {
+          "text": "How can you not know this? Bruno can't eat nuts!",
+          "trap": "too-blunt",
+          "why": {
+            "en": "The news is important, but it comes as an accusation. They couldn't know: only you have met him.",
+            "tr": "Haber önemli ama suçlama gibi geliyor. Bilmelerine imkân yoktu, onunla bir tek sen tanıştın."
+          },
+          "reaction": {
+            "who": "helen",
+            "say": {
+              "en": "How could I? I've never met him.",
+              "tr": "Nereden bileyim? Onunla hiç tanışmadım."
+            }
+          }
+        }
+      ],
+      "endings": {
+        "changed": {
+          "headline": {
+            "en": "Two cakes, one without nuts.",
+            "tr": "İki pasta, biri fındıksız."
+          },
+          "story": {
+            "en": "On Friday there is a hazelnut cake and a carrot cake. Bruno has three pieces of carrot, stays healthy and tells everybody your name. Even Victor knows it now.",
+            "tr": "Cuma günü masada bir fındıklı, bir de havuçlu pasta var. Bruno havuçludan üç dilim yiyor, sapasağlam kalıyor ve herkese adını söylüyor. Artık Victor bile biliyor."
+          }
+        },
+        "half": {
+          "headline": {
+            "en": "An egg with a candle.",
+            "tr": "Üstünde mumla bir yumurta."
+          },
+          "story": {
+            "en": "On Friday everybody gets hazelnut cake, and Bruno gets a boiled egg with a candle in it. He says thank you twice. Nobody knows where to look.",
+            "tr": "Cuma günü herkese fındıklı pasta, Bruno'ya da üstüne mum dikilmiş bir haşlanmış yumurta veriliyor. İki kere teşekkür ediyor. Kimse nereye bakacağını bilemiyor."
+          }
+        },
+        "without": {
+          "headline": {
+            "en": "Breakfast with a nurse.",
+            "tr": "Hemşireli kahvaltı."
+          },
+          "story": {
+            "en": "On Friday Bruno takes a bite of the cake, and the nurse takes Bruno. By lunch he's fine again. Helen asks who knew about this, and you look into your cup.",
+            "tr": "Cuma günü Bruno pastadan bir lokma alıyor, hemşire de Bruno'yu. Öğlene kadar düzeliyor. Helen bunu bilen var mıydı diye soruyor, sen fincanına bakıyorsun."
+          }
+        }
+      }
+    },
+    {
+      "id": "ottos-boat",
+      "situation": "small-talk",
+      "title": {
+        "en": "Otto's boat",
+        "tr": "Otto'nun kayığı"
+      },
+      "brief": {
+        "en": "A coffee break. The others are talking about Saturday, when the whole team goes out together. This morning Otto told you a secret: there's a hole in the bottom of his boat. It stays dry because he sits on it.",
+        "tr": "Kahve molası. Ötekiler cumartesiyi konuşuyor, bütün ekip birlikte bir yere gidecek. Bu sabah Otto sana bir sır verdi: Kayığının dibinde bir delik var. Kayık kuru kalıyor, çünkü Otto deliğin üstünde oturuyor."
+      },
+      "goal": {
+        "en": "Keep the team out of that boat, without spoiling the mood. It's only coffee, so nobody will ask for your opinion.",
+        "tr": "Ekibi o kayıktan uzak tut ama havayı da bozma. Altı üstü bir kahve, yani kimse fikrini sormayacak."
+      },
+      "lines": [
+        {
+          "speaker": "maya",
+          "to": "victor",
+          "cue": "mid",
+          "say": {
+            "en": "I've been thinking about Saturday, and what I'd really love is...",
+            "tr": "Cumartesiyi düşünüyordum da, benim asıl istediğim..."
+          },
+          "clue": {
+            "en": "'What I'd really love is...' You don't know yet what it is, and neither does Victor.",
+            "tr": "'What I'd really love is...' Ne istediğini daha sen de bilmiyorsun, Victor da."
+          },
+          "openers": [
+            "jump-in",
+            "listen-me",
+            "never-mind"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "victor",
+          "cue": "gap",
+          "say": {
+            "en": "...a trip on the lake. All of us, in Otto's boat!",
+            "tr": "...göl gezisi. Hep beraber, Otto'nun kayığında!"
+          },
+          "clue": {
+            "en": "The wish is out, and Maya looks at Victor, who is still drinking. A free moment.",
+            "tr": "Dilek söylendi. Maya, hâlâ kahvesini içen Victor'a bakıyor. Boş bir an."
+          },
+          "openers": [
+            "before-we-move-on",
+            "one-minute",
+            "take-a-word"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "maya",
+          "cue": "gap",
+          "say": {
+            "en": "I crossed the lake in that boat once. With my mother-in-law.",
+            "tr": "O kayıkla gölü bir kere geçtim. Kayınvalidemle."
+          },
+          "clue": {
+            "en": "A short story with a full stop. Stories like that are waiting for a question.",
+            "tr": "Noktası konmuş kısa bir hikâye. Böyle hikâyeler soru bekler."
+          },
+          "openers": [
+            "how-did-that-go",
+            "let-me-speak",
+            "not-important"
+          ]
+        },
+        {
+          "speaker": "helen",
+          "to": "maya",
+          "cue": "mid",
+          "say": {
+            "en": "Otto's boat costs nothing, and I like nothing. The only question is...",
+            "tr": "Otto'nun kayığı bedava, bedavayı da severim. Tek soru şu..."
+          },
+          "clue": {
+            "en": "'The only question is...' and the question hasn't come yet.",
+            "tr": "'The only question is...' dedi ama soru daha gelmedi."
+          },
+          "openers": [
+            "before-we-move-on",
+            "one-minute",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "helen",
+          "to": "maya",
+          "cue": "mid",
+          "say": {
+            "en": "...who makes the sandwiches. You, Maya?",
+            "tr": "...sandviçleri kim yapacak. Sen mi, Maya?"
+          },
+          "clue": {
+            "en": "The question has a name on it: Maya's.",
+            "tr": "Sorunun üstünde bir isim var: Maya."
+          },
+          "openers": [
+            "cant-wait",
+            "listen-me",
+            "never-mind"
+          ]
+        },
+        {
+          "speaker": "maya",
+          "to": "you",
+          "cue": "ask",
+          "say": {
+            "en": "Me! With cheese! So, is everybody happy with Saturday?",
+            "tr": "Ben! Peynirli! Eee, cumartesi herkese uyar mı?"
+          },
+          "clue": {
+            "en": "'Is everybody happy?' sounds like a yes already, but it's a real question, and you're part of 'everybody'.",
+            "tr": "'Is everybody happy?' kulağa çoktan 'evet' gibi gelse de gerçek bir soru. 'Everybody'nin içinde sen de varsın."
+          },
+          "openers": [
+            "one-concern",
+            "let-me-speak",
+            "small-thing"
+          ]
+        },
+        {
+          "speaker": "victor",
+          "to": "maya",
+          "cue": "closing",
+          "say": {
+            "en": "Then we have a plan. Boat, lake, sandwiches.",
+            "tr": "O zaman plan hazır. Kayık, göl, sandviç."
+          },
+          "clue": {
+            "en": "'Then we have a plan' is how a chat makes a decision. One moment later it's done.",
+            "tr": "'Then we have a plan', sohbette karar böyle çıkar. Bir an sonra iş işten geçer."
+          },
+          "openers": [
+            "before-we-move-on",
+            "take-a-word",
+            "never-mind"
+          ]
+        },
+        {
+          "speaker": "helen",
+          "to": "victor",
+          "cue": "closed",
+          "say": {
+            "en": "Good. Now, something serious. Who took my cup?",
+            "tr": "Güzel. Şimdi ciddi bir konu. Fincanımı kim aldı?"
+          },
+          "clue": {
+            "en": "The boat is decided. Now it's about a cup.",
+            "tr": "Kayık işi karara bağlandı. Artık konu fincan."
+          },
+          "openers": [
+            "go-back",
+            "jump-in",
+            "you-cant"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "say": "Otto says there's a hole in the boat. What about a walk around the lake?",
+          "why": {
+            "en": "You say what's wrong and who told you, and you bring another plan. Nobody's Saturday is lost.",
+            "tr": "Sorunu ve kimden duyduğunu söylüyor, yerine başka bir plan koyuyorsun. Kimsenin cumartesisi yanmıyor."
+          },
+          "reaction": {
+            "who": "victor",
+            "say": {
+              "en": "A hole? Then we walk. I like dry feet, {name}.",
+              "tr": "Delik mi? O zaman yürürüz. Ayağım kuru kalsın isterim, {name}."
+            }
+          },
+          "late": {
+            "who": "victor",
+            "say": {
+              "en": "A hole? But I've told my mother-in-law. Bring a bucket.",
+              "tr": "Delik mi? Ama kayınvalideme söyledim bile. Kova getirin."
+            }
+          }
+        },
+        {
+          "text": "The boat takes water. Otto told me.",
+          "trap": "word-for-word",
+          "why": {
+            "en": "'Su alıyor' is not 'takes water' here. Say 'The boat leaks' or 'There's a hole in it'.",
+            "tr": "'Su alıyor' burada 'takes water' olmaz. 'The boat leaks' ya da 'There's a hole in it' de."
+          },
+          "reaction": {
+            "who": "victor",
+            "say": {
+              "en": "It takes water? Good. Then we don't have to bring any.",
+              "tr": "Su mu alıyor? İyi. Biz getirmeyiz o zaman."
+            }
+          }
+        },
+        {
+          "text": "The boat is nice, but I can't swim very well, sorry.",
+          "trap": "too-weak",
+          "why": {
+            "en": "Now it's about you, not about the boat. They solve your problem and keep the hole.",
+            "tr": "Şimdi konu kayık değil, sen oldun. Senin derdini çözüyorlar, delik olduğu gibi kalıyor."
+          },
+          "reaction": {
+            "who": "maya",
+            "say": {
+              "en": "Then you sit in the middle, {name}! Easy.",
+              "tr": "Sen de ortaya oturursun, {name}! Çok kolay."
+            }
+          }
+        }
+      ],
+      "endings": {
+        "changed": {
+          "headline": {
+            "en": "Around the lake, with dry feet.",
+            "tr": "Gölün etrafında, kuru ayakla."
+          },
+          "story": {
+            "en": "On Saturday you all walk around the lake. It takes three hours, and Victor calls it 'strategy'. Otto waves from his boat. He doesn't stand up.",
+            "tr": "Cumartesi hep beraber gölün etrafında yürüyorsunuz. Üç saat sürüyor, Victor buna 'strateji' diyor. Otto kayığından el sallıyor. Ayağa kalkmıyor."
+          }
+        },
+        "half": {
+          "headline": {
+            "en": "One boat, four buckets.",
+            "tr": "Bir kayık, dört kova."
+          },
+          "story": {
+            "en": "On Saturday you take the boat, but everybody brings a bucket, just in case. You don't see much of the lake from outside. Most of it is in the boat with you.",
+            "tr": "Cumartesi kayıkla açılıyorsunuz ama ne olur ne olmaz diye herkes bir kova getiriyor. Gölü dışarıdan pek göremiyorsunuz. Çoğu kayıkta, yanınızda."
+          }
+        },
+        "without": {
+          "headline": {
+            "en": "Otto stands up.",
+            "tr": "Otto ayağa kalkıyor."
+          },
+          "story": {
+            "en": "On Saturday Otto stands up to say hello, and the lake comes in to say hello, too. You all swim home. Maya calls it 'team building'. Nobody finds the sandwiches.",
+            "tr": "Cumartesi Otto selam vermek için ayağa kalkıyor, göl de selam vermek için içeri giriyor. Hep beraber yüzerek dönüyorsunuz. Maya buna 'ekip ruhu' diyor. Sandviçleri bulan olmuyor."
+          }
+        }
+      }
+    }
+  ]
+}

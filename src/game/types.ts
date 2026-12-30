@@ -136,12 +136,32 @@ export type Progress = {
   diary: Record<string, Memory>;
 };
 
-/** How a situation is played: the usual practice, one connected story, or a dream where everything is upside down. */
-export type Mode = 'talk' | 'story' | 'dream';
+/** How a situation is played: the usual practice, one connected story, a dream where everything is upside down, or a conversation nobody asks you into. */
+export type Mode = 'talk' | 'story' | 'dream' | 'floor';
 
 /** A story as it is being told. `facts` hold what stands on the table and what people remember. */
 export type Tale = {
   facts: Record<string, string>;
+  /** Phrase ids said well. */
+  used: string[];
+  /** Id of the ending, once it is over. */
+  ending: string | null;
+};
+
+/** A conversation of the others while you look for the moment to get in. */
+export type Floor = {
+  /** Id in floor.json. */
+  scene: string;
+  /** Which line has been said last. */
+  line: number;
+  /** You listen, choose how to begin, or have the floor and make your point. */
+  step: 'listen' | 'open' | 'point';
+  /** Ids of the openers or places of the points, in the order you see them. */
+  options: string[];
+  /** The openers you have used, and after which line. */
+  tries: { line: number; opener: string }[];
+  /** Place of the point you made. */
+  point: string | null;
   /** Phrase ids said well. */
   used: string[];
   /** Id of the ending, once it is over. */
@@ -177,6 +197,8 @@ export type GameState = {
   ending: Ending | null;
   /** Set while a story is played and on its result; null in every other mode. */
   tale: Tale | null;
+  /** Set while you play "Take the floor" and on its result; null in every other mode. There are no rounds then. */
+  floor: Floor | null;
   utterance: Utterance | null;
   progress: Progress;
 
@@ -185,8 +207,12 @@ export type GameState = {
   openMap: () => void;
   openBriefing: (situationId: string, mode?: Mode) => void;
   start: () => void;
-  /** Answer a decode, reply or room round. */
+  /** Answer a decode, reply or room round, or say an opener or a point in "Take the floor". */
   choose: (optionId: string) => void;
+  /** "Take the floor": let them go on, also when you have already taken a breath. */
+  keepListening: () => void;
+  /** "Take the floor": see how you could begin. */
+  stepIn: () => void;
   /** Put a tile at `at` (end by default). Also moves a tile that is already placed. */
   placeTile: (tileId: string, at?: number) => void;
   removeTile: (tileId: string) => void;

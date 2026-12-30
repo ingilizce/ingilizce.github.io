@@ -480,5 +480,149 @@
         }
       }
     ]
+  },
+  {
+    "id": "press-monday",
+    "who": "pip",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "A new invitation for the press, {name}. Monday, not Thursday. I hear you did that with one sentence.",
+          "tr": "Basına yeni davetiye taşıdım, {name}. Perşembe değil, pazartesi. Tek bir cümleyle sen başarmışsın."
+        }
+      }
+    ]
+  },
+  {
+    "id": "press-page-nine",
+    "who": "greta",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "half"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "An empty basket on page nine, {name}. HR is happy. Nobody fell out of it.",
+          "tr": "Dokuzuncu sayfada boş bir sepet, {name}. İK memnun. İçinden düşen olmadı."
+        }
+      }
+    ]
+  },
+  {
+    "id": "press-in-the-lake",
+    "who": "greta",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "The whole forest has seen that photo, {name}. I hear you knew about the rope. Next time, tell them louder.",
+          "tr": "O fotoğrafı bütün orman gördü, {name}. İpi biliyormuşsun diye duydum. Bir dahakine daha yüksek sesle söyle."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bruno-carrot",
+    "who": "greta",
+    "when": {
+      "event": "floor-welcome-cake",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Bruno says you saved his breakfast, {name}. Nobody asked you, and you spoke up. I have no form for that.",
+          "tr": "Bruno kahvaltısını senin kurtardığını söylüyor, {name}. Kimse sormadan konuşmuşsun. Bunun için bir formum yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bruno-nurse",
+    "who": "pip",
+    "when": {
+      "event": "floor-welcome-cake",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I had to run for the nurse on Friday, {name}. Now they all ask who knew about the nuts. I only carry the post.",
+          "tr": "Hemşireye ben koştum, {name}. Şimdi herkes fındığı kim biliyordu diye soruyor. Ben sadece postacıyım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-walk",
+    "who": "otto",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You all walked past on Saturday, {name}. I waved. I didn't get up. You know why.",
+          "tr": "Cumartesi hepiniz önümden yürüyüp geçtiniz, {name}. El salladım. Kalkmadım. Nedenini biliyorsun."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-buckets",
+    "who": "pip",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "half"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Four buckets for one boat trip, {name}? I didn't ask. I only delivered them.",
+          "tr": "Bir kayık gezisine dört kova mı, {name}? Sormadım. Sadece teslim ettim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-stood-up",
+    "who": "otto",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I only stood up to be polite, {name}. And you knew about the hole. The fish is still laughing.",
+          "tr": "Ayıp olmasın diye kalkmıştım, {name}. Sen de deliği biliyordun. Balık hâlâ gülüyor."
+        }
+      }
+    ]
   }
 ]

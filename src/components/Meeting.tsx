@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { verdictOnAsk } from '../game/ask';
 import { dream } from '../game/dream';
+import { heardIn } from '../game/floor';
 import { address } from '../game/name';
 import { NOTHING } from '../game/recall';
 import { lastAnswer } from '../game/repair';
@@ -40,9 +41,9 @@ function Caption({ name, seat, line, className }: { name: string; seat: string; 
 }
 
 /** What is being said. After your answer: your line, then theirs. */
-export function Subtitles({ round }: { round: Round }) {
+export function Subtitles({ round }: { round: Pick<Round, 'speaker' | 'line'> & { kind?: Round['kind'] } }) {
   const answer = useGame(lastAnswer);
-  const { name, seat } = useMember(round.speaker);
+  const { name, seat } = useMember(answer?.reaction?.speaker ?? round.speaker);
   if (!answer?.reaction) {
     // Here the Turkish line would give the answer away.
     const isSecret = round.kind === 'decode' && !answer;
@@ -80,10 +81,11 @@ export function Subtitles({ round }: { round: Round }) {
 export function Announcer() {
   const you = useName((s) => s.name);
   const line = useGame((s) => {
-    const round = s.screen === 'meeting' && s.rounds[s.index];
+    const round = s.screen === 'meeting' && (s.floor ? heardIn(s.floor) : s.rounds[s.index]);
     if (!round) return '';
-    const { name } = s.situation!.cast.find((member) => member.id === round.speaker)!;
-    return `${name}: ${(lastAnswer(s)?.reaction?.line ?? round.line).en}`;
+    const { speaker, line } = lastAnswer(s)?.reaction ?? round;
+    const { name } = s.situation!.cast.find((member) => member.id === speaker)!;
+    return `${name}: ${line.en}`;
   });
   return (
     <p className="sr-only" aria-live="polite">
@@ -188,7 +190,7 @@ const verdictOn = (round: Round, feedback: Feedback, isDream: boolean): Bilingua
 };
 
 /** Goes on. It waits a moment each time it appears, so that a double tap skips nothing. While there is something to choose, the focus stays there. */
-function Next({ about, isSkip }: { about: string; isSkip: boolean }) {
+export function Next({ about, isSkip = false }: { about: string; isSkip?: boolean }) {
   const next = useGame((s) => s.next);
   const button = useRef<HTMLButtonElement>(null);
   const isReady = useGuard();

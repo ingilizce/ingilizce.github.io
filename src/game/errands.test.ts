@@ -6,6 +6,7 @@ import { findSituation, folk, roadmap } from './content';
 import { ERRANDS, TABLE, answersFor, errandEvent, errands, optionsFor, personOf, phraseOf, pickErrand, spotOf } from './errands';
 import { errandsSchema, gossipSchema } from './errandsSchema';
 import { seeded } from './fixture';
+import { findFloor, floorEvent } from './floor';
 import { gossip, metEvent, talkWith } from './gossip';
 import { MAX_NAME, address } from './name';
 import { emptyProgress, recordAnswer, recordEvent } from './progress';
@@ -67,15 +68,17 @@ describe('errands in the content', () => {
 });
 
 describe('gossip in the content', () => {
+  const floors = situations.flatMap(({ id }) => findFloor(id) ?? []);
   const all = gossipSchema.parse(gossipJson);
 
   it('is told by the neighbours, about things that can happen', () => {
     expectUnique(all.map((one) => one.id));
     expect(all.length).toBeGreaterThanOrEqual(12);
-    const events = [ERRANDS, 'dream', 'story-launch', ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id)), ...requests.map(({ id }) => promiseEvent(id))];
+    const events = [ERRANDS, 'dream', 'story-launch', ...floors.map(floorEvent), ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id)), ...requests.map(({ id }) => promiseEvent(id))];
     for (const { who, when } of all) {
       expect(folkIds).toContain(who);
       expect(events).toContain(when.event);
+      if (floors.some((one) => floorEvent(one) === when.event)) for (const how of when.how!) expect(['changed', 'half', 'without']).toContain(how);
       if (situations.some(({ id }) => id === when.event)) for (const how of when.how!) expect(['great', 'okay', 'bad']).toContain(how);
       if (when.event.startsWith('promise-')) for (const how of when.how!) expect(['kept', 'broken']).toContain(how);
     }

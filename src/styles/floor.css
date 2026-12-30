@@ -1,0 +1,46 @@
+/* "Take the floor": waiting for the moment, and the conversation once more at the end. The rest is that of a meeting and a story. */
+.menu .track .ready--floor {
+  margin-top: 7px;
+}
+.floor-how {
+  margin-top: 8px;
+}
+.choice--back:not(:active) {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+}
+
+.moments h2 {
+  margin-bottom: 3px;
+  font-weight: 750;
+}
+.moments li {
+  padding: 10px 0 11px 12px;
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  border-left: 4px solid transparent;
+}
+.moments li[data-free] {
+  border-left-color: #2f6b57;
+}
+.moments strong {
+  color: var(--person-dark);
+  font-weight: 750;
+}
+.moment-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+[data-free] > .moment-kind {
+  color: #235544;
+  font-weight: 650;
+}
+.moment-kind .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+}

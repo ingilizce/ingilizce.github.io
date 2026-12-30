@@ -8,6 +8,7 @@ import { useMenu } from '../stores/menu';
 import { useOverhear } from '../stores/overhear';
 import Call, { PhonePlace } from './Call';
 import { NapPlace } from './Dream';
+import { FloorStop } from './Floor';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
 import { Handover, PromiseList, useHandover } from './Promises';
@@ -83,6 +84,7 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
               <>
                 <ReadyStop stop={stop} number={i + 1} />
                 <StoryStop situationId={stop.situation} />
+                <FloorStop situationId={stop.situation} />
                 <NapPlace situationId={stop.situation} />
               </>
             ) : (

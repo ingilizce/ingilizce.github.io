@@ -75,8 +75,8 @@ export function partsOf(now: Pick<GameState, 'utterance'> & Answered, before: An
   const { utterance, feedback, repair } = now;
   if (!utterance) return [];
   const last = lastAnswer(now);
-  // Where your own words should not be heard, `utterance` is already the reaction.
-  if (!last?.reaction || utterance.voice !== 'you' || (before && last === lastAnswer(before))) return [utterance];
+  // Somebody else's words are never a new answer of yours: a reaction alone, or a new line.
+  if (utterance.voice !== 'you' || !last?.reaction || (before && last === lastAnswer(before))) return [utterance];
   const reply = { text: last.reaction.line.en, voice: last.reaction.speaker };
   // The last part of a repair is the utterance itself.
   if (repair?.chosen) return [...repair.chosen.said.slice(0, -1).map((text) => ({ text, voice: 'you' })), utterance, reply];

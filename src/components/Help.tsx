@@ -48,6 +48,13 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
       tr: 'Kötü bir cevaptan sonra durumu düzeltmeyi deneyebilirsin, bir toplantıda iki kere. Kısa ve sakin olan işe yarar.',
     },
   },
+  {
+    title: { en: 'Take the floor', tr: 'Söz al' },
+    text: {
+      en: 'They talk to each other, and nobody asks you. Listen for the moment when the turn is free, then get in. You find these conversations under “Places”.',
+      tr: 'Kendi aralarında konuşurlar, sana soran olmaz. Sıranın boşaldığı anı yakala ve söze gir. Bu konuşmalar “Yerler” sayfasında.',
+    },
+  },
 ];
 
 /** How to walk. Which one is shown depends on the pointer. */
