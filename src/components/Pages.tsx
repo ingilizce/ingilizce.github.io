@@ -1,3 +1,4 @@
+import '../styles/pages.css';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from './Icon';
 import { T } from './text';
