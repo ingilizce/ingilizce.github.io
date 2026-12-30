@@ -13,7 +13,7 @@ You are a rabbit in a tie, and your colleagues are animals too. Walk through the
 | 3D modelling | [Blender](https://www.blender.org/), driven through Blender MCP |
 | Site | [Astro](https://astro.build/) (static output) with [React](https://react.dev/) |
 | 3D on the web | [React Three Fiber](https://r3f.docs.pmnd.rs/) |
-| Voices | [Kitten TTS 2 Pico](https://github.com/KittenML/KittenTTS) in the browser, on WebAssembly with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) |
+| Voices | [Kitten TTS 2 Nano](https://github.com/KittenML/KittenTTS) in the browser, on WebAssembly with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) |
 | Motion | [Motion](https://motion.dev/) |
 | State | [Zustand](https://zustand.docs.pmnd.rs/) |
 | Hosting | [GitHub Pages](https://docs.github.com/pages) |

@@ -32,16 +32,6 @@ export function trim(wave: Float32Array, durations: BigInt64Array): Float32Array
   return audio;
 }
 
-/** Plays the sound faster, which makes it higher. The model speaks slower to make up for it. */
-export function raise(audio: Float32Array<ArrayBuffer>, pitch: number): Float32Array<ArrayBuffer> {
-  if (pitch === 1) return audio;
-  return Float32Array.from({ length: Math.floor((audio.length - 1) / pitch) }, (_, i) => {
-    const at = i * pitch;
-    const left = Math.floor(at);
-    return audio[left] + (audio[left + 1] - audio[left]) * (at - left);
-  });
-}
-
 /** Brings every voice to the same loudness, without letting any peak distort. Changes `audio` itself. */
 export function even(audio: Float32Array<ArrayBuffer>): Float32Array<ArrayBuffer> {
   const loudness = Math.sqrt(audio.reduce((sum, v) => sum + v * v, 0) / audio.length);

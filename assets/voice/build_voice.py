@@ -26,7 +26,7 @@ and the browser only makes the sound. Writes to src/voice/:
 
   lines.json    how each line is pronounced, the token of each phoneme, and the voices in voices.bin
   voices.bin    float32 [voice, row, 256]: the style of each voice for a line of `row` tokens
-  kitten.onnx   the English model of Kitten TTS 2 Pico with int4 weights, unchanged
+  kitten.onnx   the English model of Kitten TTS 2 Nano with int4 weights, unchanged
 """
 import json
 import shutil
@@ -36,9 +36,9 @@ import numpy as np
 from huggingface_hub import snapshot_download
 from kittenml.kittentts2_tiny import KittenTTS2Tiny
 
-MODEL = "KittenML/kitten-tts-2-pico"
-REVISION = "a5632deac7d92f6178db814d933eba746a97f2dc"
-YOU = {"name": "frank", "pitch": 1.3}
+MODEL = "KittenML/kitten-tts-2-nano"
+REVISION = "0843ae614780b04e4260c91b601e374c4b81250d"
+YOU = "danny"
 
 root = Path(__file__).resolve().parents[2]
 content, out = root / "src/content", root / "src/voice"
@@ -54,10 +54,10 @@ for phrase in (phrase for situation in situations for phrase in situation["phras
     spoken += [cue[part]["en"] for cue in phrase["cues"] for part in ("line", "reaction")]
     spoken += [trap["reaction"]["en"] for trap in phrase["traps"]]
 spoken = sorted(set(spoken))
-voices = sorted({YOU["name"], *(one["voice"]["name"] for one in folk), *(one["voice"]["name"] for s in situations for one in s["cast"])})
+voices = sorted({YOU, *(one["voice"] for one in folk), *(one["voice"] for s in situations for one in s["cast"])})
 
 repo = Path(snapshot_download(MODEL, revision=REVISION, allow_patterns=[
-    "config.json", "vocab.json", "g2p/**", "voices_en.npz", "kitten_tts_2_pico_en_int4.onnx"]))
+    "config.json", "vocab.json", "g2p/**", "voices_en.npz", "kitten_tts_2_nano_en_int4.onnx"]))
 tts = KittenTTS2Tiny(str(repo), weights="int4")
 
 lines = {}
@@ -77,7 +77,7 @@ pack = np.stack([tts._pack("en", voice)[:rows] for voice in voices]).astype("<f4
 
 out.mkdir(exist_ok=True)
 (out / "voices.bin").write_bytes(pack.tobytes())
-shutil.copyfile(repo / "kitten_tts_2_pico_en_int4.onnx", out / "kitten.onnx")
+shutil.copyfile(repo / "kitten_tts_2_nano_en_int4.onnx", out / "kitten.onnx")
 data = {"you": YOU, "voices": voices, "rows": rows, "vocab": tts.vocab, "lines": lines}
 (out / "lines.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(lines), "lines,", len(voices), "voices,", pack.nbytes // 1024, "KB")
