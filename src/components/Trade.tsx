@@ -258,7 +258,6 @@ function Outcome({ trade, feedback }: { trade: State; feedback: Feedback }) {
         </h2>
         <Flip text={feedback.why} />
       </div>
-      <div className="trade-after">
         {needed && (
           <div className="phrase">
             <p>
@@ -270,7 +269,6 @@ function Outcome({ trade, feedback }: { trade: State; feedback: Feedback }) {
           </div>
         )}
         <Notes trade={trade} />
-      </div>
     </Sheet>
   );
 }

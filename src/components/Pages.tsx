@@ -4,6 +4,8 @@ import Icon from './Icon';
 import { T } from './text';
 import { SMALLEST, STEP, shrink } from './useFit';
 
+const isHeading = (item: Element) => item.matches('h2, h3, [data-heading]');
+
 /** Where each page begins, and the size it was worked out for. */
 function split(box: HTMLElement) {
   const items = [...box.children] as HTMLElement[];
@@ -22,15 +24,17 @@ function split(box: HTMLElement) {
   const starts = [0];
   for (;;) {
     const from = starts.at(-1)!;
+    // A heading goes with what it is about, even where that makes both a little smaller.
     let to = from + 1;
+    while (to < items.length && isHeading(items[to - 1])) to++;
+    const least = to;
     show(from, to);
     while (to < items.length) {
       show(from, to + 1);
       if (isOver()) break;
       to++;
     }
-    // A heading goes with what it is about.
-    while (to < items.length && to > from + 1 && items[to - 1].matches('h2, h3, [data-heading]')) to--;
+    while (to < items.length && to > least && isHeading(items[to - 1])) to--;
     if (to >= items.length) return { starts, turnTo };
     starts.push(to);
   }

@@ -49,7 +49,7 @@
   padding-inline: 0.75rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .listeners,
   .repair,
   .mended {
@@ -82,7 +82,7 @@
 .tune-aside:has(.listener [aria-expanded='true']) {
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .listener > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;

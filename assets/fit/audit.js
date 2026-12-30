@@ -39,7 +39,7 @@ export function check(view) {
     const box = e.getBoundingClientRect();
     if (box.width < 2) continue;
     if (box.left < -1 || box.top < -1 || box.right > w + 1 || box.bottom > h + 1) wrong.push(`${nameOf(e)} sticks out: ${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)}`);
-    if (e.scrollWidth > e.clientWidth + 2 && style.display !== 'inline' && e.clientWidth) wrong.push(`${nameOf(e)} is too narrow for its words`);
+    if (e.scrollWidth > e.clientWidth + 2 && style.overflowX !== 'visible' && e.clientWidth) wrong.push(`${nameOf(e)} is too narrow for its words`);
   }
   return wrong;
 }
@@ -48,7 +48,7 @@ export async function open([width, height], turkish = false) {
   const frame = document.createElement('iframe');
   frame.style.cssText = `position:fixed;top:0;left:0;border:0;width:${width}px;height:${height}px`;
   frame.src = '/';
-  document.body.replaceChildren(frame);
+  document.body.append(frame);
   await new Promise((done) => (frame.onload = done));
   const view = frame.contentWindow;
   // A store of its own, so that nobody's progress is lost, and a clock that makes no one wait.
@@ -89,8 +89,7 @@ async function play({ view, stores }, see) {
 
 export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2 } = {}) {
   const found = {};
-  for (const size of sizes)
-    for (const turkish of languages) {
+  const run = async (size, turkish) => {
       const game = await open(SIZES[size], turkish);
       const { useGame } = game.stores;
       const fits = {};
@@ -122,7 +121,13 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
             see();
           }
       found[`${size}${turkish ? ' tr' : ''} | smallest words and most pages`] = Object.fromEntries(Object.entries(fits).filter(([, { fit, pages }]) => fit < 1 || pages > 1).map(([part, { fit, pages }]) => [part, `${fit} ${pages}`]));
-    }
+      game.view.frameElement.remove();
+  };
+  // Three at a time: they mostly wait.
+  const jobs = sizes.flatMap((size) => languages.map((turkish) => [size, turkish]));
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let job; (job = jobs.shift()); ) await run(...job);
+  }));
   return found;
 }
 
@@ -130,7 +135,7 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
 export const brief = ({ worst, ...found }) => Object.entries(found).map(([key, one]) => (one.times ? `${one.times}x ${key} (${one.example.match(/-?\d+/g)?.join(' ') ?? ''})` : `${key}: ${JSON.stringify(one)}`));
 
 /** Goes on in a meeting until a round of this kind stands on the screen; `answered` shows what came of it. */
-export async function goTo({ stores }, situation, mode, kind, answered = false) {
+export async function goTo({ view, stores }, situation, mode, kind, answered = false) {
   const { useGame } = stores;
   for (let tries = 0; tries < 12; tries++) {
     useGame.getState().openMap();
@@ -144,7 +149,7 @@ export async function goTo({ stores }, situation, mode, kind, answered = false) 
       if (isHere && !answered) return;
       if (s.trade || s.floor) {
         if (kind === (s.trade ? 'trade' : 'floor') && i > 3) return;
-        const button = [...(document.querySelector('iframe').contentDocument.querySelectorAll('.panel .choice, .panel .primary') ?? [])].filter(isShown);
+        const button = [...view.document.querySelectorAll('.panel .choice, .panel .primary')].filter(isShown);
         button[Math.floor(Math.random() * button.length)]?.click();
         await wait(20);
         continue;
