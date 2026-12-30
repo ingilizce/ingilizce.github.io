@@ -150,7 +150,7 @@ function Delivery({ message, inMenu = false }: Props) {
               <Flip text={originalOf(one)} />
             </div>
           )}
-          <ol className="practice-options errand-options">
+          <ol className="practice-options errand-options message-options">
             {options.map((id, i) => (
               <li key={id}>
                 <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(id)}>

@@ -112,3 +112,19 @@
     font-size: 15px;
   }
 }
+/* Four versions want comparing: on a phone the rack and the stick step aside for as long as you choose */
+@media (max-width: 599px) {
+  .forest:has(.message-options) :is(.rack, .stick) {
+    display: none;
+  }
+  .walk:has(.message-options) {
+    padding-bottom: max(24px, calc(var(--safe-bottom) + 12px));
+  }
+  .walk .practice:has(.message-options) {
+    --below: 24px;
+  }
+  .message-options .word-choice {
+    padding-block: 7px 8px;
+    font-size: 16px;
+  }
+}

@@ -58,7 +58,7 @@
   padding: 8px 12px 9px 10px;
   display: flex;
   gap: 7px;
-  align-items: baseline;
+  align-items: center;
   border-radius: var(--radius);
   box-shadow: inset 0 0 0 1.5px var(--quiet);
   color: var(--quiet);
