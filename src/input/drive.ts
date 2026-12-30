@@ -28,7 +28,6 @@ const REFRESH = 500;
 /** How long the line says that the browser refuses full screen. */
 const TOLD = 6000;
 
-const NOTHING: Reading = { held: new Set(), left: { x: 0, y: 0 }, right: { x: 0, y: 0 }, lt: 0, rt: 0 };
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isLoading = () => !!document.querySelector('main[inert]');
 const inMeeting = () => useGame.getState().screen === 'meeting';
@@ -191,7 +190,12 @@ export function drive(): () => void {
     else if (button === 'menu') isMenuOpen() ? close() : open();
     else if (button === 'lb' || button === 'rb') {
       const turner = lastOf(`[data-turn="${button === 'lb' ? 'back' : 'on'}"]`);
-      if (turner) return turner.click();
+      if (turner) {
+        turner.click();
+        // Reading on is not choosing: whatever would have gone on still does.
+        if (now) requestAnimationFrame(() => isUsable(now) && choose(now));
+        return;
+      }
       const tiles = usable('.sentence .tile');
       if (!tiles.length) return;
       // The tile listens to the arrow keys; without one in hand, the last one is taken.

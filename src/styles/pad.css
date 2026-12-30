@@ -92,13 +92,15 @@
 }
 .is-pad :is(.choice, .word-choice, .piece):not([data-carved]):focus .number {
   border-color: var(--ink);
+  color: var(--ink);
 }
 .is-pad .piece[aria-pressed='true']:focus .number {
   border-color: currentColor;
+  color: inherit;
 }
 .is-pad :is(.choice, .word-choice, .piece):not([data-carved]):focus .number::before {
   content: 'A';
-  color: var(--ink);
+  color: currentColor;
   font-size: 0.875rem;
   font-weight: 750;
 }
@@ -110,8 +112,8 @@
   width: 0.75rem;
   height: 0.75rem;
   background:
-    linear-gradient(45deg, transparent 43%, var(--ink) 43% 57%, transparent 57%),
-    linear-gradient(-45deg, transparent 43%, var(--ink) 43% 57%, transparent 57%);
+    linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%);
 }
 
 /* The line at the lower edge */
@@ -178,6 +180,7 @@
     --room: calc(var(--screen) - var(--safe-top) - var(--safe-bottom) - 2.25rem);
   }
   .is-pad .page--set {
+    min-height: 0;
     height: calc(var(--screen) - 2.25rem);
   }
   body:has(.page--set) .pad-line:not([data-over]) {
