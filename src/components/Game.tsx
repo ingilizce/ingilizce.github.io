@@ -70,7 +70,7 @@ export default function Game() {
         <header className="bar">
           {isMap ? (
             <p className="brand" data-wood="dark" lang="tr">
-              Herkes için İngilizce
+              Pragmatik İngilizce
             </p>
           ) : (
             <button type="button" className="tool" data-wood="light" onClick={openMap}>

@@ -5,16 +5,41 @@ import latinExt from '@fontsource-variable/bricolage-grotesque/files/bricolage-g
 import '../styles/global.css';
 import Game from '../components/Game';
 
-const title = 'Herkes için İngilizce: practise hard conversations';
+const name = 'Pragmatik İngilizce';
+const title = `İş İngilizcesi konuşma pratiği | ${name}`;
 const description =
-  'Zor konuşmaların İngilizce provasını yap. Ormanda çalışan kravatlı bir tavşansın: ne diyeceğini seç, iş arkadaşlarının tepkisini gör. Ücretsiz, üyelik yok.';
+  'Toplantıda kibarca karşı çıkmanın İngilizce provasını yap. Ormanda çalışan kravatlı bir tavşansın: ne diyeceğini seç, tepkileri gör. Ücretsiz, üyelik yok.';
 const icon =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23322b3d'/%3E%3Ccircle cx='7.5' cy='12' r='3.5' fill='%23e0a526'/%3E%3Ccircle cx='16' cy='12' r='3.5' fill='%23c4472f'/%3E%3Ccircle cx='24.5' cy='12' r='3.5' fill='%2386c9b0'/%3E%3Crect x='5' y='21' width='22' height='4' fill='%23fff'/%3E%3C/svg%3E";
+const picture = new URL('/share.jpg', Astro.site).href;
+const pictureText = 'Göl kenarındaki iskelede kravatlı bir tavşan, önünde teknesinde balık tutan bir kurbağa';
+const about = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name, url: Astro.site, inLanguage: 'tr' },
+    {
+      '@type': ['LearningResource', 'WebApplication'],
+      name,
+      description,
+      url: Astro.site,
+      image: picture,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      learningResourceType: 'Oyun',
+      teaches: 'İş İngilizcesi',
+      educationalLevel: 'Orta seviye',
+      inLanguage: ['tr', 'en'],
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'TRY' },
+    },
+  ],
+});
 ---
 
 <!doctype html>
 {/* Translating the page would give the answers away, and it breaks React. */}
-<html lang="en" translate="no">
+{/* The page is for Turkish speakers, so its head is Turkish; the game itself starts in English, so the body says "en". */}
+<html lang="tr" translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,12 +66,18 @@ const icon =
     <link rel="preload" as="font" type="font/woff2" href={latinExt} crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content="ingilizce" />
+    <meta property="og:site_name" content={name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pictureText} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={about} />
   </head>
-  <body>
+  <body lang="en">
     <Game client:load />
     <noscript>
       <p class="noscript" lang="tr">Oyun JavaScript ile çalışıyor. Tarayıcında JavaScript’i açıp sayfayı yenile.</p>

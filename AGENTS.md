@@ -2,7 +2,7 @@
 
 Interactive 3D website for the `ingilizce` GitHub organization, served at https://ingilizce.github.io/.
 
-**Goal: pragmatic English for adults.** The learner speaks Turkish, had English at school (about intermediate) and wants to do well at work, and later to follow films comfortably. The motto stays "Herkes için İngilizce". It is not for children or beginners, and not only for software people.
+**Goal: pragmatic English for adults.** The learner speaks Turkish, had English at school (about intermediate) and wants to do well at work, and later to follow films comfortably. The name is "Pragmatik İngilizce". It is not for children or beginners, and not only for software people.
 
 ## Current state
 
@@ -82,6 +82,7 @@ public/models/      exported .glb files
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`; version 1 is still read). Call `hydrate()` after mount; the prerendered page has no progress.
+- Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link, cut from `still.webp`.
 - Default to `.astro` components; use React only where there is interactivity.
 - WebGL cannot render at build time: load the scene lazily and mount it only in the browser, as `Backdrop.tsx` does.
 - React context does not cross Astro islands. Share state between islands through a Zustand store.
