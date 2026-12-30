@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import puzzled from '../content/puzzled.json';
 import { findSituation } from '../game/content';
 import { matches } from '../game/judge';
-import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordFind, recordMeeting, saveProgress } from '../game/progress';
+import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import type { Bilingual } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
@@ -67,6 +67,7 @@ export const useGame = create<GameState>((set, get) => {
   return {
     screen: 'map',
     situation: null,
+    mode: 'talk',
     rounds: [],
     index: 0,
     moods: {},
@@ -84,10 +85,10 @@ export const useGame = create<GameState>((set, get) => {
 
     openMap: () => set({ screen: 'map', utterance: null }),
 
-    openBriefing: (situationId) => {
+    openBriefing: (situationId, mode = 'talk') => {
       const situation = findSituation(situationId);
       if (!situation || get().screen === 'meeting') return;
-      set({ screen: 'briefing', situation, utterance: null });
+      set({ screen: 'briefing', situation, mode, utterance: null });
     },
 
     start: () => {
@@ -159,7 +160,7 @@ export const useGame = create<GameState>((set, get) => {
         return;
       }
       const ending = endingFor(moods);
-      keep(recordMeeting(progress, situation!.id, ending));
+      keep(recordEvent(recordMeeting(progress, situation!.id, ending), situation!.id, ending, Date.now()));
       set({ screen: 'result', ending, utterance: null });
     },
 
@@ -174,6 +175,10 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     answerKeyword: (id, correct) => keep(recordAnswer(get().progress, id, correct, Date.now(), 'keywords')),
+
+    answerPhrase: (id, correct) => keep(recordAnswer(get().progress, id, correct, Date.now())),
+
+    remember: (event, how) => keep(recordEvent(get().progress, event, how, Date.now())),
 
     exportProgress: () => JSON.stringify(get().progress),
 

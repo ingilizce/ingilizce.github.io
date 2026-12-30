@@ -58,17 +58,25 @@ export type PhraseProgress = {
   /** When its rest began, in epoch milliseconds: the last miss or climb. */
   lastSeen: number;
 };
+/** One thing that happened: how often, how it ended last time, and when (epoch milliseconds). */
+export type Memory = { times: number; last: string; at: number };
 export type Progress = {
-  version: 2;
+  version: 3;
   phrases: Record<string, PhraseProgress>;
   /** Only those found so far. */
   keywords: Record<string, PhraseProgress>;
   situations: Record<string, { played: number; best: Ending }>;
+  /** What happened to you, by event id: people and places in the forest can refer to it. */
+  diary: Record<string, Memory>;
 };
+
+/** How a situation is played: the usual practice, one connected story, or a dream where everything is upside down. */
+export type Mode = 'talk' | 'story' | 'dream';
 
 export type GameState = {
   screen: Screen;
   situation: Situation | null;
+  mode: Mode;
   rounds: Round[];
   index: number;
   /** Mood per cast id. */
@@ -86,7 +94,7 @@ export type GameState = {
   /** Load saved progress. Call after the page mounts and when another tab saves; the store never reads storage by itself. */
   hydrate: () => void;
   openMap: () => void;
-  openBriefing: (situationId: string) => void;
+  openBriefing: (situationId: string, mode?: Mode) => void;
   start: () => void;
   /** Answer a decode or reply round. */
   choose: (optionId: string) => void;
@@ -101,6 +109,10 @@ export type GameState = {
   /** Keep a keyword found in the forest. */
   collectKeyword: (id: string) => void;
   answerKeyword: (id: string, correct: boolean) => void;
+  /** Answer with a phrase outside a meeting. */
+  answerPhrase: (id: string, correct: boolean) => void;
+  /** Writes an event into the diary; `how` says how it ended. Both have the form of a content id. */
+  remember: (event: string, how: string) => void;
   exportProgress: () => string;
   /** False if the text is not valid progress; the saved progress is then untouched. */
   importProgress: (text: string) => boolean;

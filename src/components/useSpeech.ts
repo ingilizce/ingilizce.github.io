@@ -3,17 +3,15 @@ import { findKeyword, folk } from '../game/content';
 import { callsYou } from '../game/name';
 import { useGame } from '../stores/game';
 import { useName } from '../stores/name';
+import { useSpoken, type Part } from '../stores/spoken';
 import { useVoice } from '../stores/voice';
 import { isKept, sceneOf, useWords } from '../stores/words';
-import { helloLine, useWorld } from '../stores/world';
+import { helloLine, tableSituation, useWorld } from '../stores/world';
 import { deviceSpeak, deviceStop, hasDevice, isEnglish, type Role } from '../voice/device';
 import { createKitten, type Kitten } from '../voice/kitten';
 import { createPlayer } from '../voice/player';
 import { helloLines, upcoming, type Line } from '../voice/upcoming';
 import { useSaved } from './useSaved';
-
-/** `voice` is a cast or folk id, or 'you'. */
-type Part = { text: string; voice: string };
 
 const YOU = 'you';
 /** Seconds between two people. */
@@ -32,7 +30,7 @@ const canRunKitten = () => typeof WebAssembly === 'object' && typeof Worker === 
 const savesData = () => !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 const wait = (seconds: number) => new Promise<null>((resolve) => setTimeout(resolve, seconds * 1000, null));
 
-const memberOf = (id: string) => useGame.getState().situation?.cast.find((member) => member.id === id);
+const memberOf = (id: string) => (useGame.getState().situation ?? tableSituation).cast.find((member) => member.id === id);
 /** Lines that call you by your name are made for that name. */
 const named = (line: Line): Line => (callsYou(line.text) ? { ...line, name: useName.getState().name } : line);
 const lineOf = ({ text, voice }: Part): Line =>
@@ -159,8 +157,14 @@ export function useSpeech() {
       // After a miss, the right answer comes last.
       say(isRight ? [mine, theirs] : [theirs, mine]);
     });
+    const unsubscribeSpoken = useSpoken.subscribe(({ parts, next }, before) => {
+      if (parts === before.parts) return;
+      if (parts.length) say(parts, next.map(lineOf));
+      else hush();
+    });
     return () => {
       unsubscribe();
+      unsubscribeSpoken();
       unsubscribeWorld();
       unsubscribeWords();
       hush();

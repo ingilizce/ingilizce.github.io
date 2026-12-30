@@ -47,6 +47,18 @@ root = Path(__file__).resolve().parents[2]
 content, out = root / "src/content", root / "src/voice"
 read = lambda path: json.loads(path.read_text(encoding="utf-8"))
 
+
+def said(value):
+    """Every text under a `say` key, at any depth: the rule for all newer content."""
+    if isinstance(value, list):
+        return [text for one in value for text in said(one)]
+    if not isinstance(value, dict):
+        return []
+    here = value.get("say")
+    mine = [here] if isinstance(here, str) else [here["en"]] if here else []
+    return mine + [text for one in value.values() for text in said(one)]
+
+
 situations = [read(path) for path in sorted((content / "situations").glob("*.json"))]
 folk = read(content / "forest-folk.json")
 
@@ -60,6 +72,8 @@ for phrase in (phrase for situation in situations for phrase in situation["phras
     spoken.append(phrase["text"])
     spoken += [cue[part]["en"] for cue in phrase["cues"] for part in ("line", "reaction")]
     spoken += [trap["reaction"]["en"] for trap in phrase["traps"]]
+for path in content.rglob("*.json"):
+    spoken += said(read(path))
 spoken += [text.replace(CALL, "") for text in spoken if CALL in text]
 spoken = sorted(set(spoken))
 voices = sorted({YOU, *(one["voice"] for one in folk), *(one["voice"] for s in situations for one in s["cast"])})

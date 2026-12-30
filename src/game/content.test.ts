@@ -12,6 +12,7 @@ const files = import.meta.glob<unknown>('../content/situations/*.json', {
   eager: true,
   import: 'default',
 });
+const scenes = Object.values(import.meta.glob<unknown>('../content/scenes/*.json', { eager: true, import: 'default' }));
 const situations = Object.entries(files).map(([path, data]) => ({
   file: path.split('/').at(-1)!.replace('.json', ''),
   data,
@@ -174,12 +175,12 @@ describe('your name', () => {
   /** Every text in a file, with the path to it. */
   const textsOf = (value: unknown, path = ''): [string, string][] =>
     typeof value === 'string' ? [[path, value]] : Object.entries(value ?? {}).flatMap(([key, one]) => textsOf(one, `${path}/${key}`));
-  const said = [...situations.map(({ data }) => data), folkJson, keywordsJson].flatMap((data) => textsOf(data)).filter(([, text]) => /[{}]/.test(text));
+  const said = [...situations.map(({ data }) => data), folkJson, keywordsJson, ...scenes].flatMap((data) => textsOf(data)).filter(([, text]) => /[{}]/.test(text));
 
   it('is said only by the others, once in a line, after a comma', () => {
     expect(said.length).toBeGreaterThan(0);
     for (const [path, text] of said) {
-      expect(path).toMatch(/\/cues\/\d+\/(line|reaction)\/(en|tr)$|\/traps\/\d+\/reaction\/(en|tr)$|^\/\d+\/lines\/\d+\/(en|tr)$/);
+      expect(path).toMatch(/\/cues\/\d+\/(line|reaction)\/(en|tr)$|\/traps\/\d+\/reaction\/(en|tr)$|\/say\/(en|tr)$|^\/\d+\/lines\/\d+\/(en|tr)$/);
       expect(callsYou(text)).toBe(true);
       expect(address(text, '')).not.toMatch(/[{}]/);
     }

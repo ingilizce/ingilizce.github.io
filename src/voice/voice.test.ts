@@ -15,10 +15,18 @@ import { even, levelsOf, tokensOf, trim, type Clip } from './sound';
 import { helloLines, upcoming } from './upcoming';
 
 const situations = roadmap.tracks.flatMap((t) => t.stops).flatMap((stop) => (stop.situation ? [findSituation(stop.situation)!] : []));
+/** Every text under a `say` key, at any depth: the rule for all newer content. */
+const saidIn = (value: unknown): string[] => {
+  if (typeof value !== 'object' || value === null) return [];
+  const here = (value as { say?: string | { en: string } }).say;
+  return [...(here ? [typeof here === 'string' ? here : here.en] : []), ...Object.values(value).flatMap(saidIn)];
+};
+const content = Object.values(import.meta.glob<unknown>('../content/**/*.json', { eager: true, import: 'default' }));
 const REBUILD = 'run: uv run assets/voice/build_voice.py';
 
 test('everything that can be said has a pronunciation and a voice', () => {
   const spoken = [
+    ...content.flatMap(saidIn),
     ...puzzled.map((line) => line.en),
     ...folk.flatMap((one) => one.lines.map((line) => line.en)),
     ...keywords.flatMap((word) => [word.example, ...word.uses.flatMap((use) => [use.line.en, fill(use, word), use.reaction.en])]),

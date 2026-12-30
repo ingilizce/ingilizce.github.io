@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { emptyProgress, isDue, loadProgress, parseProgress, recordAnswer, recordMeeting, saveProgress } from './progress';
+import { emptyProgress, isDue, loadProgress, parseProgress, recordAnswer, recordEvent, recordMeeting, saveProgress } from './progress';
 
 const DAY = 86_400_000;
 const NOW = 1000 * DAY;
@@ -31,8 +31,20 @@ test('the best ending is kept', () => {
 });
 
 const good = { box: 2, seen: 3, missed: 1, lastSeen: NOW };
-const file = (phrases: unknown, situations: unknown = {}, version: unknown = 2) =>
-  JSON.stringify({ version, phrases, keywords: {}, situations });
+const file = (phrases: unknown, situations: unknown = {}, version: unknown = 3, diary: unknown = {}) =>
+  JSON.stringify({ version, phrases, keywords: {}, situations, diary });
+
+test('the diary keeps how often and how it ended last', () => {
+  let p = recordEvent(emptyProgress(), 'nap', 'bad', NOW);
+  p = recordEvent(p, 'nap', 'great', NOW + DAY);
+  expect(p.diary.nap).toEqual({ times: 2, last: 'great', at: NOW + DAY });
+  expect(parseProgress(JSON.stringify(p))).toEqual(p);
+});
+
+test('progress from before the diary is still read', () => {
+  const old = JSON.stringify({ version: 2, phrases: { a: good }, keywords: { b: good }, situations: {} });
+  expect(parseProgress(old)).toEqual({ version: 3, phrases: { a: good }, keywords: { b: good }, situations: {}, diary: {} });
+});
 
 test('valid progress survives a round trip, unknown phrase ids included', () => {
   const text = file({ 'from-the-future': good }, { m: { played: 1, best: 'okay' } });
@@ -41,7 +53,7 @@ test('valid progress survives a round trip, unknown phrase ids included', () => 
 
 test('progress from before the keywords is still read', () => {
   const old = JSON.stringify({ version: 1, phrases: { a: good }, situations: {} });
-  expect(parseProgress(old)).toEqual({ version: 2, phrases: { a: good }, keywords: {}, situations: {} });
+  expect(parseProgress(old)).toEqual({ version: 3, phrases: { a: good }, keywords: {}, situations: {}, diary: {} });
 });
 
 test.each([
@@ -50,7 +62,9 @@ test.each([
   ['array of phrases', file([good])],
   ['no situations', JSON.stringify({ version: 1, phrases: {} })],
   ['no keywords', JSON.stringify({ version: 2, phrases: {}, situations: {} })],
-  ['other version', file({}, {}, 3)],
+  ['other version', file({}, {}, 4)],
+  ['no diary', JSON.stringify({ version: 3, phrases: {}, keywords: {}, situations: {} })],
+  ['diary without an ending', file({}, {}, 3, { nap: { times: 1, at: NOW } })],
   ['box out of range', file({ a: { ...good, box: 6 } })],
   ['text instead of a number', file({ a: { ...good, seen: '3' } })],
   ['more missed than seen', file({ a: { ...good, missed: 4 } })],

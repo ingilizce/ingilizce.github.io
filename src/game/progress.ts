@@ -7,7 +7,7 @@ const LAST_BOX = 5;
 const REST = [0, 0.5, 2.5, 6.5, 15.5, 34.5].map((days) => days * DAY);
 const RANK: Record<Ending, number> = { bad: 0, okay: 1, great: 2 };
 
-export const emptyProgress = (): Progress => ({ version: 2, phrases: {}, keywords: {}, situations: {} });
+export const emptyProgress = (): Progress => ({ version: 3, phrases: {}, keywords: {}, situations: {}, diary: {} });
 
 /** A date in the future means the clock changed, so the phrase counts as due. */
 export const isDue = (p: PhraseProgress, now: number) =>
@@ -42,6 +42,11 @@ export function recordMeeting(progress: Progress, situationId: string, ending: E
   };
 }
 
+export function recordEvent(progress: Progress, event: string, how: string, now: number): Progress {
+  const times = (progress.diary[event]?.times ?? 0) + 1;
+  return { ...progress, diary: { ...progress.diary, [event]: { times, last: how, at: now } } };
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
@@ -67,13 +72,13 @@ const readPhrases = (value: unknown) =>
       : null,
   );
 
-/** Null if the text is not valid progress. Version 1 had no keywords. Unknown phrase ids are kept: they may come from a newer version. */
+/** Null if the text is not valid progress. Version 1 had no keywords, version 2 no diary. Unknown phrase ids are kept: they may come from a newer version. */
 export function parseProgress(text: string): Progress | null {
   try {
     const data: unknown = JSON.parse(text);
-    if (!isRecord(data) || (data.version !== 1 && data.version !== 2)) return null;
+    if (!isRecord(data) || (data.version !== 1 && data.version !== 2 && data.version !== 3)) return null;
     return {
-      version: 2,
+      version: 3,
       phrases: readPhrases(data.phrases),
       keywords: data.version === 1 ? {} : readPhrases(data.keywords),
       situations: readRecord(data.situations, ({ played, best }) =>
@@ -81,6 +86,12 @@ export function parseProgress(text: string): Progress | null {
           ? { played, best: best as Ending }
           : null,
       ),
+      diary:
+        data.version === 3
+          ? readRecord(data.diary, ({ times, last, at }) =>
+              isCount(times) && typeof last === 'string' && isId(last) && isCount(at) ? { times, last, at } : null,
+            )
+          : {},
     };
   } catch {
     return null;
