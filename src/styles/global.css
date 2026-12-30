@@ -917,7 +917,7 @@ h2:focus-visible,
 .stick {
   display: none;
   position: absolute;
-  left: 20px;
+  right: 20px;
   bottom: max(24px, calc(var(--safe-bottom) + 12px));
   width: 112px;
   height: 112px;
@@ -1159,6 +1159,14 @@ h2:focus-visible,
   .leaves span {
     width: 22px;
     height: 22px;
+  }
+}
+
+/* The stick has the right corner, for the thumb: the rack goes to the left one */
+@media (pointer: coarse) {
+  .rack {
+    right: auto;
+    left: var(--edge);
   }
 }
 
@@ -1924,11 +1932,11 @@ details[open] > summary .icon {
   }
 }
 
-/* Beside the stick, not over it */
+/* Between the rack and the stick, not over them */
 @media (max-height: 520px) and (min-width: 640px) and (pointer: coarse) {
   .walk {
-    padding-left: 148px;
-    padding-right: 172px;
+    padding-left: 172px;
+    padding-right: 148px;
   }
 }
 
