@@ -363,5 +363,122 @@
         }
       }
     ]
+  },
+  {
+    "id": "lantern-light",
+    "who": "pip",
+    "when": { "event": "promise-maya-lantern", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "You said lantern, and then there was a lantern, {name}! Please stop. People will want that from the mail too.",
+          "tr": "Fener dedin, sonra fener geldi, {name}! Lütfen yapma. Millet postadan da aynısını bekler."
+        }
+      }
+    ]
+  },
+  {
+    "id": "lantern-night",
+    "who": "greta",
+    "when": { "event": "promise-maya-lantern", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "The lantern never came, {name}, so Maya's photo is called 'Night'. I've filed it under 'Art'.",
+          "tr": "Fener gelmeyince Maya'nın fotoğrafının adı 'Gece' oldu, {name}. Ben de 'Sanat' diye dosyaladım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "song-from-memory",
+    "who": "pip",
+    "when": { "event": "promise-maya-song-sheets", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Maya sings without the words now, {name}. They change every day. Yesterday it was about soup.",
+          "tr": "Maya artık şarkıyı sözlere bakmadan söylüyor, {name}. Her gün değişiyor. Dünkü çorba hakkındaydı."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sticky-documents",
+    "who": "greta",
+    "when": { "event": "promise-victor-honey", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor is in a good mood, and every form he signs sticks to me, {name}. What did you bring him?",
+          "tr": "Victor'un keyfi yerinde, imzaladığı her form da elime yapışıyor, {name}. Ona ne getirdin sen?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "umbrella-back",
+    "who": "pip",
+    "when": { "event": "promise-victor-umbrella", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "You got something back from Otto, {name}? He's had my pen since May. Would you like another job?",
+          "tr": "Otto'dan bir şey geri mi aldın, {name}? Kalemim mayıstan beri onda. Bir iş daha ister misin?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "umbrella-form",
+    "who": "greta",
+    "when": { "event": "promise-victor-umbrella", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor came to HR completely wet, {name}. There's a form for umbrellas now. I named it after you.",
+          "tr": "Victor İK'ya sırılsıklam geldi, {name}. Artık şemsiye için bir form var. Ona senin adını verdim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "stamp-is-back",
+    "who": "pip",
+    "when": { "event": "promise-helen-stamp", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen has that stamp back, {name}. I asked for a chair. Here's my paper. That isn't a chair.",
+          "tr": "Helen kaşesine kavuşmuş, {name}. Bir sandalye istemiştim. İşte kâğıdım. Bu bir sandalye değil."
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-by-hand",
+    "who": "otto",
+    "when": { "event": "promise-helen-stamp", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen has to write every 'no' by hand now, {name}. It takes longer, but there's more love in it.",
+          "tr": "Helen artık her 'hayır'ı elle yazıyor, {name}. Daha uzun sürüyor ama içinde daha çok sevgi var."
+        }
+      }
+    ]
+  },
+  {
+    "id": "receipts-in-person",
+    "who": "otto",
+    "when": { "event": "promise-helen-receipts", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen went for those receipts in person, {name}. Pip hid behind the mailbox. Under it, in the end.",
+          "tr": "Helen o fişleri almaya bizzat gitmiş, {name}. Pip posta kutusunun arkasına saklanmış. Sonunda altına."
+        }
+      }
+    ]
   }
 ]

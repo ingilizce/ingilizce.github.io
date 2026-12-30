@@ -5,6 +5,7 @@ import { folk } from '../game/content';
 import { findErrand, seatOf, spotOf } from '../game/errands';
 import { errandSpeech, offerOf, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
+import { handoverSpeech } from '../stores/promises';
 import { useWorld } from '../stores/world';
 import forest from './forest.json';
 import { seconds, wake, type Live } from './live';
@@ -22,9 +23,9 @@ function overHead(id: string) {
   return { x, z, y: Math.max(0, heightAt(x, z)) + 1.6 };
 }
 
-/** Whoever talks to you about an errand, if you stand beside them. */
+/** Whoever talks to you about an errand or hands you what you have promised, if you stand beside them. */
 export function errandPartner(near: string | null) {
-  const speech = errandSpeech(useErrands.getState().errand);
+  const speech = errandSpeech(useErrands.getState().errand) ?? handoverSpeech();
   if (!speech || spotOf(speech.who) !== near) return null;
   const { x, z } = overHead(speech.who);
   return { x, z };
@@ -39,9 +40,10 @@ export function ErrandMark({ live }: { live: Live }) {
   const invalidate = useThree((s) => s.invalidate);
   const errand = useErrands((s) => s.errand);
   const away = useErrands((s) => s.away);
+  const isFull = useErrands((s) => s.isFull);
   const progress = useGame((s) => s.progress);
   const target = errand ? (errand.step === 'offered' ? null : findErrand(errand.id).to) : null;
-  const marks = useMemo(() => (errand ? (target ? [target] : []) : folk.map(({ id }) => id).filter(offerOf)), [errand, target, away, progress]);
+  const marks = useMemo(() => (errand ? (target ? [target] : []) : folk.map(({ id }) => id).filter(offerOf)), [errand, target, away, isFull, progress]);
 
   useEffect(
     () =>

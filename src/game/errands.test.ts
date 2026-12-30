@@ -9,6 +9,7 @@ import { seeded } from './fixture';
 import { gossip, metEvent, talkWith } from './gossip';
 import { MAX_NAME, address } from './name';
 import { emptyProgress, recordAnswer, recordEvent } from './progress';
+import { promiseEvent, requests } from './promises';
 import type { Bilingual } from './schema';
 import type { Progress } from './types';
 
@@ -71,11 +72,12 @@ describe('gossip in the content', () => {
   it('is told by the neighbours, about things that can happen', () => {
     expectUnique(all.map((one) => one.id));
     expect(all.length).toBeGreaterThanOrEqual(12);
-    const events = [ERRANDS, 'dream', 'story-launch', ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id))];
+    const events = [ERRANDS, 'dream', 'story-launch', ...situations.map(({ id }) => id), ...folkIds.map(metEvent), ...errands.map(({ id }) => errandEvent(id)), ...requests.map(({ id }) => promiseEvent(id))];
     for (const { who, when } of all) {
       expect(folkIds).toContain(who);
       expect(events).toContain(when.event);
       if (situations.some(({ id }) => id === when.event)) for (const how of when.how!) expect(['great', 'okay', 'bad']).toContain(how);
+      if (when.event.startsWith('promise-')) for (const how of when.how!) expect(['kept', 'broken']).toContain(how);
     }
   });
 

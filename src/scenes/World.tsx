@@ -17,6 +17,7 @@ import { ErrandMark } from './ErrandMark';
 import { Express } from './Express';
 import forest from './forest.json';
 import { Glow } from './Glow';
+import { Knots } from './Knots';
 import { Daylight, Land } from './Land';
 import { Leaves } from './Leaves';
 import { ease, newLive, seconds, wake, type Live } from './live';
@@ -207,6 +208,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
       <Phone live={live} />
       <Beacon live={live} />
       <ErrandMark live={live} />
+      <Knots live={live} />
     </>
   );
 }

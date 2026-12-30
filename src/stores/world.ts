@@ -9,6 +9,7 @@ import { isOpen, useErrands } from './errands';
 import { useGame } from './game';
 import { startChat, useGossip } from './gossip';
 import { useOverhear } from './overhear';
+import { isHandover, usePromises } from './promises';
 import { useWords } from './words';
 
 /** The situation played at the table in the clearing. */
@@ -54,6 +55,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     set({ near, talk: null });
     useWords.getState().stop();
     useErrands.getState().leave();
+    usePromises.getState().leave();
     useOverhear.getState().leave();
     useCalls.getState().leave();
   },
@@ -63,7 +65,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
-    if (useErrands.getState().act(near)) return;
+    if (useErrands.getState().act(near) || usePromises.getState().act(near)) return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const spot = findSpot(near);
     if (spot) return useOverhear.getState().now ? useOverhear.getState().goOn() : useOverhear.getState().hide(spot.place, spot.id);
@@ -81,7 +83,7 @@ export const useWorld = create<WorldState>((set, get) => ({
   practise: () => {
     const { mode, near } = get();
     if (mode !== 'walking' || !near || near === MEETING || near === PHONE || findSpot(near) || useGame.getState().screen !== 'map') return;
-    if (useWords.getState().find || isOpen(useErrands.getState().errand)) return;
+    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched)) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },

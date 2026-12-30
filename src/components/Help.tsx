@@ -103,6 +103,12 @@ export default function Help() {
           tr="Havadaki paket, kimin senden bir ricası olduğunu ya da taşıdığın şeyin kime gideceğini gösterir. Her zaman hayır diyebilirsin."
         />
       </p>
+      <p data-wood="light">
+        <T
+          en="After a meeting, somebody may ask you for something. What you promise hangs on the rope beside the big stump: a tight knot for your word, a loose one for “I’ll try”. Get the thing from a neighbour and bring it to the stump, or say in good time that you need longer."
+          tr="Toplantıdan sonra biri senden bir şey isteyebilir. Verdiğin söz büyük kütüğün yanındaki ipte asılı durur: Kesin sözün düğümü sıkı, “denerim”inki gevşektir. İstenen şeyi komşudan alıp kütüğe götür ya da yetişmeyecekse bunu vaktinde söyle."
+        />
+      </p>
       <h3 data-wood="dark">
         <T en="In a conversation" tr="Konuşurken" />
       </h3>

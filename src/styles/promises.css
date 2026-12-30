@@ -1,0 +1,111 @@
+/* Promises: a colleague with a request around a meeting, and the list of your knots in "Places" */
+.promise {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+  border-block: 1.5px solid var(--ink);
+}
+.promise .question {
+  color: var(--person-dark);
+  font-weight: 750;
+}
+.promise-line {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.promise .promise-line strong {
+  font-weight: 750;
+}
+.promise [tabindex='-1']:focus-visible {
+  outline: none;
+}
+.promise-outcome {
+  display: grid;
+  gap: 8px;
+  animation: deal 260ms var(--settle) backwards;
+}
+.promise .why {
+  margin-top: 4px;
+}
+.promise .verdict {
+  font-size: 21px;
+}
+.promise .verdict .icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.4;
+}
+.promise-note {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+/* The list. In wood each promise is a plank, like what you carry for a neighbour. */
+.promised {
+  padding: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.promised .icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.promised p {
+  flex: 1 1 200px;
+}
+.page--wooden .menu .promised {
+  padding: 14px 30px 17px;
+  color: #3c2a30;
+  font-weight: 540;
+}
+.page--wooden .menu .promised .plain {
+  padding: 8px 20px;
+  color: #fff1d3;
+}
+
+@media (min-width: 820px) {
+  .promise {
+    grid-column: 1 / -1;
+    padding: 16px 0 18px;
+  }
+  .promise-line {
+    max-width: 46em;
+    font-size: 21px;
+  }
+  .promise .verdict {
+    font-size: 24px;
+  }
+  .promise .why {
+    max-width: 46em;
+  }
+  .promise .choice {
+    min-height: 64px;
+    font-size: 19px;
+  }
+  /* Four whole sentences: two by two */
+  .promise .choices:has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The promise on top, the words, how the others listen, the buttons at the bottom */
+  .briefing:has(> .promise):has(.listeners) {
+    grid-template-rows: auto auto 1fr auto;
+  }
+}
+/* Phones on their side have one narrow column */
+@media (max-height: 520px) and (min-width: 640px) {
+  .promise-line {
+    font-size: 17px;
+  }
+  .promise .choices:has(> :nth-child(4)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .promise .choice {
+    min-height: 48px;
+    font-size: 17px;
+  }
+}

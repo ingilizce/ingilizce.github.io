@@ -10,6 +10,7 @@ import Call, { PhonePlace } from './Call';
 import { NapPlace } from './Dream';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
+import { Handover, PromiseList, useHandover } from './Promises';
 import Saves from './Saves';
 import { StoryStop } from './Story';
 import { T } from './text';
@@ -107,12 +108,15 @@ export default function Places() {
   const listening = useOverhear((s) => s.now);
   const calling = useCalls((s) => s.now);
   const isVisiting = useVisit();
+  const handover = useHandover();
   if (listening) return <Overhear now={listening} inMenu />;
   if (calling) return <Call now={calling} inMenu />;
   if (isVisiting) return <Visit />;
+  if (handover) return <Handover fetched={handover} inMenu />;
   return (
     <>
       <Neighbours />
+      <PromiseList />
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}
