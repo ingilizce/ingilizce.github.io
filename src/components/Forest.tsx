@@ -7,6 +7,7 @@ import { useCalls } from '../stores/calls';
 import { isFor, isOpen, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { isForHere, isTalking, useMessages } from '../stores/messages';
 import { useName } from '../stores/name';
 import { useOverhear } from '../stores/overhear';
 import { isGift, isHandover, usePromises } from '../stores/promises';
@@ -16,6 +17,7 @@ import Errand, { Carried, GiveTo, JoinToo } from './Errand';
 import { WalkKeys } from './Help';
 import Found from './Found';
 import Icon from './Icon';
+import Message, { CarriedMessage, PassTo } from './Messages';
 import NameTag from './NameTag';
 import Overhear from './Overhear';
 import Practice from './Practice';
@@ -150,9 +152,11 @@ function Walk() {
   const said = helloLine(talk);
   const errand = useErrands((s) => s.errand);
   const promised = usePromises((s) => s.fetched);
-  const isAsking = isOpen(errand) || isHandover(promised);
+  const message = useMessages((s) => s.message);
+  const isAsking = isOpen(errand) || isHandover(promised) || isTalking(message);
   const isDelivery = isFor(errand, near);
   const isPromised = isGift(promised, near);
+  const isAwaited = isForHere(message, near);
   return (
     <>
       <div className="walk">
@@ -163,6 +167,7 @@ function Walk() {
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
           {!find && !practice && isOpen(errand) && !isMenuOpen && <Errand errand={errand} />}
           {!find && !practice && isHandover(promised) && !isMenuOpen && <Handover fetched={promised} />}
+          {!find && !practice && isTalking(message) && !isMenuOpen && <Message message={message} />}
           {!find && !practice && !isAsking && said && one && (
             <div key={talk!.line} className="bubble">
               <p className="who">
@@ -176,7 +181,7 @@ function Walk() {
           )}
         </div>
         {!near && !find && !hasWords && <Hint />}
-        {!find && !practice && (isDelivery || isPromised) && near === MEETING && <JoinToo />}
+        {!find && !practice && (isDelivery || isPromised || isAwaited) && near === MEETING && <JoinToo />}
         {!find && !practice && !isAsking && !said && one && <FetchToo near={one.id} />}
         {!find && !practice && !isAsking && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
@@ -190,6 +195,8 @@ function Walk() {
               <GiveTo errand={errand!} />
             ) : isPromised ? (
               <GivePromised fetched={promised!} />
+            ) : isAwaited ? (
+              <PassTo message={message!} />
             ) : near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />
             ) : findSpot(near) ? (
@@ -223,6 +230,7 @@ export default function Forest({ isWaiting }: { isWaiting: boolean }) {
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
       {isWalking && <Carried />}
       {isWalking && <CarriedPromise />}
+      {isWalking && <CarriedMessage />}
       {isWalking && <Rack />}
       {isWalking && (
         <button type="button" className="places-button" data-wood="light" onClick={openPlaces}>

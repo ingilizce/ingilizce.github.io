@@ -66,7 +66,7 @@ export function PromiseScene() {
   return scene && <Matter key={`${scene.kind} ${scene.id}`} scene={scene} />;
 }
 
-function Card({ who, title, children }: { who: string; title: Bilingual; children: ReactNode }) {
+export function Card({ who, title, children }: { who: string; title: Bilingual; children: ReactNode }) {
   return (
     <section className="promise" data-seat={seatOf(who)}>
       <h2 className="question">
@@ -77,7 +77,7 @@ function Card({ who, title, children }: { who: string; title: Bilingual; childre
   );
 }
 
-function Line({ who, text }: { who: string; text: Bilingual }) {
+export function Line({ who, text }: { who: string; text: Bilingual }) {
   return (
     <div className="promise-line">
       <strong>{personOf(who).name}:</strong> <Flip text={text} />
@@ -241,6 +241,7 @@ const getIt = ({ from }: Request): Bilingual => ({ en: `Get it from ${personOf(f
 export function FetchToo({ near }: { near: string }) {
   // Both change what one can fetch here.
   useErrands((s) => s.errand);
+  useErrands((s) => s.isFull);
   usePromises((s) => s.fetched);
   useGame((s) => s.progress);
   const thing = thingFor(near);
@@ -317,7 +318,8 @@ const KNOTS: Record<Knot, Bilingual> = {
 export function PromiseList() {
   const progress = useGame((s) => s.progress);
   const fetched = usePromises((s) => s.fetched);
-  const errand = useErrands((s) => s.errand);
+  // An errand or a message
+  const isBusy = useErrands((s) => !!s.errand || (s.isFull && !fetched));
   const { fetch, give, drop } = usePromises.getState();
   const open = openPromises(progress);
   if (open.length === 0 && !hasAnswered(progress)) return null;
@@ -345,7 +347,7 @@ export function PromiseList() {
                 <br />
                 <T {...KNOTS[knot]} />{' '}
                 {hasIt ? <T en="You have it with you." tr="Şu an yanında." /> : <Where from={from} />}{' '}
-                {!hasIt && (errand || fetched) && <T en="Your hands are full right now." tr="Şu an ellerin dolu." />}
+                {!hasIt && (isBusy || fetched) && <T en="Your hands are full right now." tr="Şu an ellerin dolu." />}
               </p>
               {hasIt ? (
                 <>
@@ -357,7 +359,7 @@ export function PromiseList() {
                   </button>
                 </>
               ) : (
-                !errand &&
+                !isBusy &&
                 !fetched && (
                   <button type="button" className="plain" data-wood="teal" onClick={() => fetch(id)}>
                     <T {...getIt(request)} />

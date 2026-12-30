@@ -8,6 +8,7 @@ import { useCalls } from './calls';
 import { isOpen, useErrands } from './errands';
 import { useGame } from './game';
 import { startChat, useGossip } from './gossip';
+import { isTalking, useMessages } from './messages';
 import { useOverhear } from './overhear';
 import { isHandover, usePromises } from './promises';
 import { useWords } from './words';
@@ -56,6 +57,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     useWords.getState().stop();
     useErrands.getState().leave();
     usePromises.getState().leave();
+    useMessages.getState().leave();
     useOverhear.getState().leave();
     useCalls.getState().leave();
   },
@@ -65,7 +67,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
-    if (useErrands.getState().act(near) || usePromises.getState().act(near)) return;
+    if (useErrands.getState().act(near) || usePromises.getState().act(near) || useMessages.getState().act(near)) return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const spot = findSpot(near);
     if (spot) return useOverhear.getState().now ? useOverhear.getState().goOn() : useOverhear.getState().hide(spot.place, spot.id);
@@ -78,12 +80,15 @@ export const useWorld = create<WorldState>((set, get) => ({
     const { lines, asks } = line > 0 ? useGossip.getState().chat! : startChat(id);
     const isOver = line >= lines.length;
     set({ talk: isOver ? null : { id, line } });
-    if (isOver && asks) useErrands.getState().offer(id);
+    if (!isOver || !asks) return;
+    // Only one of them has something to ask.
+    useErrands.getState().offer(id);
+    useMessages.getState().offer(id);
   },
   practise: () => {
     const { mode, near } = get();
     if (mode !== 'walking' || !near || near === MEETING || near === PHONE || findSpot(near) || useGame.getState().screen !== 'map') return;
-    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched)) return;
+    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched) || isTalking(useMessages.getState().message)) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },

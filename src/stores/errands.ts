@@ -20,7 +20,7 @@ type ErrandsState = {
   errand: Carry | null;
   /** Turned down or dropped: not asked for again during this visit. */
   away: string[];
-  /** You carry something you have promised, so there is no room for a parcel. Set by promises.ts. */
+  /** You carry something you have promised, or a message, so there is no room for a parcel. Set by promises.ts and messages.ts. */
   isFull: boolean;
 
   /** The neighbour asks you, if there is something to ask. */

@@ -4,6 +4,7 @@ import { folk } from '../game/content';
 import { errandSpeech, isFor, useErrands } from './errands';
 import { useGame } from './game';
 import { useGossip } from './gossip';
+import { useMessages } from './messages';
 import { useSpoken } from './spoken';
 import { useWords } from './words';
 import { MEETING, helloLine, useWorld } from './world';
@@ -29,7 +30,7 @@ function know(phrases: string[], met = folk.map((one) => one.id)) {
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW });
   vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
-  for (const store of [useGame, useWords, useWorld, useErrands, useGossip, useSpoken]) (store as typeof useWords).setState(store.getInitialState() as never, true);
+  for (const store of [useGame, useWords, useWorld, useErrands, useMessages, useGossip, useSpoken]) (store as typeof useWords).setState(store.getInitialState() as never, true);
   world().enter();
 });
 afterEach(() => {
@@ -77,8 +78,10 @@ test('from the favour to the thanks: E does everything but the answer', () => {
   world().act();
   expect(world().talk).toBeNull();
   expect(e().errand).toBeNull();
+  // Nothing more to carry, but there is something to pass on.
   world().act();
-  expect(heard()).toBe(folk.find((one) => one.id === 'otto')!.lines[0].en);
+  expect(heard()).toBeNull();
+  expect(useMessages.getState().message).toMatchObject({ step: 'offered' });
 });
 
 test('a wrong answer is explained, counts, and still ends the errand', () => {

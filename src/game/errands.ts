@@ -32,7 +32,7 @@ export const errandEvent = (id: string) => `errand-${id}`;
 export const ERRANDS = 'errands';
 
 /** An errand done just now is not asked for again, however the answer was. */
-const REST = 43_200_000;
+export const REST = 43_200_000;
 const rests = (progress: Progress, id: string, now: number) => {
   const done = progress.diary[errandEvent(id)];
   return !!done && now >= done.at && now - done.at < REST;
