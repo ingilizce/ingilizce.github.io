@@ -12,8 +12,11 @@ const bilingual = z.strictObject({ en: text, tr: text });
 /** Everyone here is an animal; each has a model in public/models/. */
 const animal = z.enum(['rabbit', 'fox', 'bear', 'squirrel', 'badger', 'frog', 'hedgehog']);
 
-/** The voices we use from Kitten TTS 2 Nano. A new one also needs a run of assets/voice/build_voice.py. */
-const voice = z.enum(['eleanor', 'martha', 'serena', 'iris', 'grace', 'edith', 'otis', 'vincent', 'max', 'danny']);
+/** The English voices of Kitten TTS 2 Pico. They are only four, so `pitch` tells people apart: above 1 is higher. */
+const voice = z.strictObject({
+  name: z.enum(['eleanor', 'edith', 'otis', 'frank']),
+  pitch: z.number().min(0.8).max(1.4),
+});
 
 export const castMemberSchema = z.strictObject({
   id,
@@ -96,3 +99,4 @@ export type Situation = z.infer<typeof situationSchema>;
 export type Roadmap = z.infer<typeof roadmapSchema>;
 export type Bilingual = z.infer<typeof bilingual>;
 export type TrapKind = z.infer<typeof trapSchema>['kind'];
+export type Voice = z.infer<typeof voice>;

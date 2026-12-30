@@ -1,9 +1,8 @@
 import puzzled from '../content/puzzled.json';
-import type { Folk } from '../game/schema';
+import type { Folk, Voice } from '../game/schema';
 import type { GameState } from '../game/types';
 
-/** `voice` is a voice of Kitten TTS, or 'you'. */
-export type Line = { text: string; voice: string };
+export type Line = { text: string; voice: Voice | 'you' };
 
 /** What may be said next in a meeting, the likeliest first, so it can be made while you think. */
 export function upcoming({ screen, situation, rounds, index, feedback }: GameState): Line[] {

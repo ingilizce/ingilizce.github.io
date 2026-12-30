@@ -3,12 +3,12 @@ import type { Clip } from './sound';
 import type { Line } from './upcoming';
 import type { Answer, Order } from './worker';
 
-/** A little slower than normal, for learners. */
-const SPEED = 0.92;
+/** Slower than normal, for learners: this model is a fast talker. */
+const SPEED = 0.8;
 /** Clips kept for a repeat: about 15 MB. */
 const KEEP = 40;
 
-const keyOf = ({ text, voice }: Line) => `${voice}|${text}`;
+const keyOf = ({ text, voice }: Line) => `${voice === 'you' ? voice : `${voice.name} ${voice.pitch}`}|${text}`;
 
 export type Kitten = ReturnType<typeof createKitten>;
 

@@ -79,11 +79,11 @@ public/models/      exported .glb files
 
 ## Voices
 
-People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts-2-nano) (English, int4 weights, Apache 2.0), which runs in the visitor's browser on WebAssembly through ONNX Runtime Web.
+People speak with [Kitten TTS 2 Pico](https://huggingface.co/KittenML/kitten-tts-2-pico) (English, int4 weights, Apache 2.0; the smallest model there is), which runs in the visitor's browser on WebAssembly through ONNX Runtime Web.
 
 - **After changing any spoken English line or a `voice`, run `uv run assets/voice/build_voice.py`** and commit `src/voice/`. A test fails if you forget. The script works out every pronunciation, because Kitten's text front end needs Python; the browser only makes the sound. Text that is not known in advance cannot be spoken by Kitten yet.
-- Each cast member and neighbour has a `voice` in the content; yours is in the script.
-- The download is about 13 MB compressed (24 MB as files), so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
+- Each cast member and neighbour has a `voice` in the content; yours is in the script. The model has four English voices, so people who share one need a different `pitch`, and nobody at the same table should share one.
+- The download is about 8 MB compressed, half of it ONNX Runtime, so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
 - GitHub Pages cannot send the headers WebAssembly threads need, so there is one thread. `src/voice/upcoming.ts` lists what may be said next, and those lines are made while the visitor thinks.
 - Mouths follow the real sound (`live.sound`). With the browser's own voices or no sound, `planBeats` estimates from the text.
 

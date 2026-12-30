@@ -8,7 +8,7 @@ import type { GameState } from '../game/types';
 import { heardAt, levelAt } from '../stores/voice';
 import { createKitten } from './kitten';
 import data from './lines.json';
-import { even, levelsOf, tokensOf, trim, type Clip } from './sound';
+import { even, levelsOf, raise, tokensOf, trim, type Clip } from './sound';
 import { helloLines, upcoming } from './upcoming';
 
 const situations = roadmap.tracks.flatMap((t) => t.stops).flatMap((stop) => (stop.situation ? [findSituation(stop.situation)!] : []));
@@ -31,7 +31,7 @@ test('everything that can be said has a pronunciation and a voice', () => {
     for (const symbol of phonemes) expect(data.vocab).toHaveProperty([symbol]);
     expect(tokensOf(phonemes, data.vocab).length).toBeLessThanOrEqual(data.rows);
   }
-  const voices = [data.you, ...folk.map((one) => one.voice), ...situations.flatMap((s) => s.cast.map((c) => c.voice))];
+  const voices = [data.you, ...folk.map((one) => one.voice), ...situations.flatMap((s) => s.cast.map((c) => c.voice))].map((voice) => voice.name);
   for (const voice of voices) expect(data.voices, REBUILD).toContain(voice);
 });
 
@@ -64,13 +64,19 @@ test('sound is cut, evened out and measured', () => {
   expect(levelAt(heard, 6)).toBe(0);
 });
 
+test('a higher voice is a shorter sound', () => {
+  const audio = Float32Array.from([0, 1, 2, 3, 4, 5, 6]);
+  expect([...raise(audio, 1.5)]).toEqual([0, 1.5, 3, 4.5]);
+  expect(raise(audio, 1)).toBe(audio);
+});
+
 function setup() {
   const worker = { postMessage: vi.fn(), terminate: vi.fn(), onmessage: null, onerror: null } as any;
   const kitten = createKitten(worker);
   const asked = () => worker.postMessage.mock.calls.map(([order]: any) => order.text);
   return { worker, kitten, asked, answer: (data: unknown) => worker.onmessage({ data }) };
 }
-const line = (text: string) => ({ text, voice: 'grace' });
+const line = (text: string) => ({ text, voice: { name: 'edith' as const, pitch: 1 } });
 const clip = {} as Clip;
 
 test('lines are made one at a time, and a new list replaces the old one', async () => {

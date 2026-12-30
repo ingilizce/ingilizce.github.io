@@ -3,7 +3,7 @@ import { InferenceSession, Tensor, env } from 'onnxruntime-web/wasm';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import modelUrl from './kitten.onnx?url';
 import data from './lines.json';
-import { even, levelsOf, tokensOf, trim, type Clip } from './sound';
+import { even, levelsOf, raise, tokensOf, trim, type Clip } from './sound';
 import type { Line } from './upcoming';
 import voicesUrl from './voices.bin?url';
 
@@ -35,16 +35,17 @@ async function load() {
 
 async function say({ text, voice, speed }: Order): Promise<Clip | null> {
   const { session, styles } = await loaded;
-  const person = data.voices.indexOf(voice === YOU ? data.you : voice);
+  const { name, pitch } = voice === YOU ? data.you : voice;
+  const person = data.voices.indexOf(name);
   if (!lines[text] || person < 0) return null;
   const tokens = tokensOf(lines[text], data.vocab);
   const row = (person * data.rows + Math.min(tokens.length, data.rows) - 1) * STYLE;
   const { waveform, durations } = await session.run({
     input_ids: new Tensor('int64', BigInt64Array.from(tokens, BigInt), [1, tokens.length]),
     style: new Tensor('float32', styles.slice(row, row + STYLE), [1, STYLE]),
-    speed: new Tensor('float32', [speed], [1]),
+    speed: new Tensor('float32', [speed / pitch], [1]),
   });
-  const audio = even(trim(waveform.data as Float32Array, durations.data as BigInt64Array));
+  const audio = even(raise(trim(waveform.data as Float32Array, durations.data as BigInt64Array), pitch));
   return { audio, levels: levelsOf(audio) };
 }
 

@@ -1,13 +1,13 @@
 {
- "you": "danny",
+ "you": {
+  "name": "frank",
+  "pitch": 1.3
+ },
  "voices": [
-  "danny",
-  "grace",
-  "martha",
-  "max",
-  "otis",
-  "serena",
-  "vincent"
+  "edith",
+  "eleanor",
+  "frank",
+  "otis"
  ],
  "rows": 79,
  "vocab": {
