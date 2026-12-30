@@ -5,6 +5,7 @@ import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import '../styles/dream.css';
 import Icon from './Icon';
+import Sheet from './Sheet';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -77,7 +78,19 @@ export function DreamResult() {
 
   const phrases = situation.phrases.filter((phrase) => rounds.some((round) => round.phraseId === phrase.id));
   return (
-    <div className="result">
+    <Sheet
+      className="result"
+      actions={
+        <div className="actions dream-actions">
+          <button type="button" className="primary" onClick={() => isReady() && openMap()}>
+            <T en="Wake up" tr="Uyan" />
+          </button>
+          <button type="button" className="primary primary--quiet" onClick={() => isReady() && start()}>
+            <T en="Five more minutes" tr="Beş dakika daha" />
+          </button>
+        </div>
+      }
+    >
       <div ref={story} tabIndex={-1} className="story">
         <Flip text={dream.endings[ending]} />
       </div>
@@ -95,14 +108,6 @@ export function DreamResult() {
           ))}
         </ul>
       </section>
-      <div className="actions dream-actions">
-        <button type="button" className="primary" onClick={() => isReady() && openMap()}>
-          <T en="Wake up" tr="Uyan" />
-        </button>
-        <button type="button" className="primary primary--quiet" onClick={() => isReady() && start()}>
-          <T en="Five more minutes" tr="Beş dakika daha" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

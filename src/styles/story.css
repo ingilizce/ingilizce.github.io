@@ -51,7 +51,7 @@
   margin-top: 0.4375rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .actions:has(> .second-way) {
     grid-template-columns: auto auto;
     justify-content: start;

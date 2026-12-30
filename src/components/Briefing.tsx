@@ -7,6 +7,7 @@ import { MessageScene } from './Messages';
 import { PromiseScene } from './Promises';
 import { Listeners } from './Room';
 import { StoryOffer } from './Story';
+import Sheet from './Sheet';
 import { Flip, T } from './text';
 
 export default function Briefing() {
@@ -19,7 +20,17 @@ export default function Briefing() {
     if (!usePromises.getState().scene && !useMessages.getState().scene) button.current?.focus({ preventScroll: true });
   }, []);
   return (
-    <div className="briefing">
+    <Sheet
+      className="briefing"
+      actions={
+        <div className="actions">
+          <button ref={button} type="button" className="primary" onClick={start}>
+            <T en="Start" tr="Başla" />
+          </button>
+          <StoryOffer />
+        </div>
+      }
+    >
       <PromiseScene />
       <MessageScene />
       <Flip text={brief} />
@@ -30,12 +41,6 @@ export default function Briefing() {
         <Flip text={goal} />
       </div>
       {mode === 'talk' && <Listeners />}
-      <div className="actions">
-        <button ref={button} type="button" className="primary" onClick={start}>
-          <T en="Start" tr="Başla" />
-        </button>
-        <StoryOffer />
-      </div>
-    </div>
+    </Sheet>
   );
 }

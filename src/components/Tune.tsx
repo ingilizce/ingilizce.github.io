@@ -4,7 +4,7 @@ import { chosenIn, describeFace, faceFor, modelFor, piecesOf, sentenceOf, type F
 import type { TuneRound } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
-import { Heading, lookUp } from './Ask';
+import { Heading } from './Ask';
 import Icon from './Icon';
 import { Listener } from './Room';
 import { Key } from './Pad';
@@ -113,14 +113,15 @@ export default function Tune({ round }: { round: TuneRound }) {
         </div>
       </div>
 
-      <p className="tune-note">
-        <T
-          en="The face shows how hard it sounds, not whether every piece fits."
-          tr="Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını değil."
-        />
-      </p>
-
-      <Listener id={round.speaker} />
+      <div className="tune-aside">
+        <p className="tune-note">
+          <T
+            en="The face shows how hard it sounds, not whether every piece fits."
+            tr="Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını değil."
+          />
+        </p>
+        <Listener id={round.speaker} />
+      </div>
 
       <div className="actions">
         <button type="button" className="primary" onClick={() => isReady() && say()}>
@@ -146,9 +147,9 @@ export default function Tune({ round }: { round: TuneRound }) {
 /** Under the verdict, where other rounds show their phrase: your sentence, one that lands well, and what your pieces did. */
 export function Tuned({ round, answer, isGood }: { round: TuneRound; answer: string; isGood: boolean }) {
   const chosen = chosenIn(round, useGame((s) => s.pieces));
-  useEffect(() => void lookUp(), []);
   return (
-    <div className="phrase tuned">
+    <>
+      <div className="phrase tuned">
       <div>
         <p>
           <T en="You said:" tr="Senin cümlen:" />
@@ -159,23 +160,22 @@ export function Tuned({ round, answer, isGood }: { round: TuneRound; answer: str
         <p>{isGood ? <T en="This lands well, too:" tr="Şu da iyi olurdu:" /> : <T en="This lands better:" tr="Şu daha iyi olurdu:" />}</p>
         <p className={isGood ? 'tuned-mine' : 'phrase-text'}>{modelFor(round, answer)}</p>
       </div>
+      </div>
       {chosen.length === 0 ? (
         <p>
           <T en="You used no pieces, only the plain sentence." tr="Hiç parça kullanmadın, cümleyi yalın hâliyle söyledin." />
         </p>
       ) : (
-        <ul className="tuned-pieces">
-          {chosen.map(({ id, text, kind, does }) => (
-            <li key={id} data-kind={kind}>
-              <strong>
-                {kind === 'spoiler' && <Icon name="almost" />}
-                {text.replace(/^[,:] /, '')}
-              </strong>
-              <Flip text={does} />
-            </li>
-          ))}
-        </ul>
+        chosen.map(({ id, text, kind, does }) => (
+          <div key={id} className="tuned-piece" data-kind={kind}>
+            <strong>
+              {kind === 'spoiler' && <Icon name="almost" />}
+              {text.replace(/^[,:] /, '')}
+            </strong>
+            <Flip text={does} />
+          </div>
+        ))
       )}
-    </div>
+    </>
   );
 }

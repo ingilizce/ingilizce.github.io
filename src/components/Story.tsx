@@ -5,6 +5,7 @@ import { findEnding, findStory, onTable, tellEnding } from '../game/story';
 import { findTrade } from '../game/trade';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import Sheet from './Sheet';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 import '../styles/story.css';
@@ -104,7 +105,19 @@ export function StoryBriefing() {
   const isReady = useGuard();
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="briefing">
+    <Sheet
+      className="briefing"
+      actions={
+        <div className="actions">
+          <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Start" tr="Başla" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(story.situation)}>
+            <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <Flip text={story.brief} />
       <div className="goal">
         <h2>
@@ -117,15 +130,7 @@ export function StoryBriefing() {
           </p>
         )}
       </div>
-      <div className="actions">
-        <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Start" tr="Başla" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(story.situation)}>
-          <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -164,21 +169,25 @@ export function StoryResult() {
   const words = useRef<HTMLDivElement>(null);
   useEffect(() => words.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="result">
+    <Sheet
+      className="result"
+      actions={
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Try another way" tr="Başka türlü dene" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(story.situation)}>
+            <T en="Practise the phrases" tr="Kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <div ref={words} tabIndex={-1} className="story story-end">
         <Flip text={tellEnding(story, facts, moods)} />
         <Flip text={findEnding(story, ending)!.place} />
       </div>
       <Phrases title={{ en: 'Practise again', tr: 'Bir daha çalış' }} ids={missed} />
       <Phrases title={{ en: 'You used these well', tr: 'Bunları yerinde kullandın' }} ids={used} />
-      <div className="actions">
-        <button type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Try another way" tr="Başka türlü dene" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(story.situation)}>
-          <T en="Practise the phrases" tr="Kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

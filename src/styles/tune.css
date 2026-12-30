@@ -81,6 +81,11 @@
   font-size: 0.9375rem;
 }
 
+.tune-aside {
+  display: grid;
+  gap: inherit;
+}
+
 .tuned {
   display: grid;
   gap: 0.75rem;
@@ -88,24 +93,25 @@
 .tuned-mine {
   font-weight: 600;
 }
-.tuned-pieces {
-  display: grid;
-  gap: 0.5rem;
-}
-.tuned-pieces strong {
+.tuned-piece strong {
   display: flex;
   gap: 0.375rem;
   align-items: center;
   font-weight: 750;
 }
-.tuned-pieces .icon {
+.tuned-piece .icon {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
   stroke-width: 3;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
+  .tune-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: center;
+  }
   /* Side by side, so that everything one needs is above the button */
   .tune-result {
     grid-template-columns: auto minmax(16.25rem, 1fr);
@@ -144,5 +150,10 @@
   }
   .piece[aria-pressed='true'] {
     border-width: 0.25rem;
+  }
+}
+@media (max-width: 639px), (max-height: 520px) {
+  .tune-note {
+    display: none;
   }
 }

@@ -42,7 +42,7 @@
   border-top: 0;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .dream-actions {
     grid-template-columns: auto auto;
     justify-content: start;
