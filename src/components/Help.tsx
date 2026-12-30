@@ -35,6 +35,13 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
     },
   },
   {
+    title: { en: 'Ask first', tr: 'Önce sor' },
+    text: {
+      en: 'Somebody wants a promise, but says it vaguely. Ask up to two questions, then decide what you can promise.',
+      tr: 'Biri senden söz istiyor ama ne istediği tam belli değil. En fazla iki soru sor, sonra neye söz vereceğine karar ver.',
+    },
+  },
+  {
     title: { en: 'Save the moment', tr: 'Durumu toparla' },
     text: {
       en: 'After a bad answer you can try to put it right, twice in a meeting. Short and calm works best.',

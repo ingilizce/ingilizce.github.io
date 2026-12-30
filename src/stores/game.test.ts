@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fixture, seeded } from '../game/fixture';
 import { parseProgress } from '../game/progress';
-import type { Round } from '../game/types';
+import type { PhraseRound, Round } from '../game/types';
 import { useGame } from './game';
 
 vi.mock('../game/content', () => ({
@@ -9,7 +9,8 @@ vi.mock('../game/content', () => ({
 }));
 
 const s = () => useGame.getState();
-const round = () => s().rounds[s().index];
+/** The test situation has no scenes to ask in. */
+const round = () => s().rounds[s().index] as PhraseRound;
 let stored: Map<string, string>;
 
 beforeEach(() => {
@@ -178,7 +179,7 @@ test('a week of daily play: every phrase is met, each day differs, a missed phra
     clock.mockReturnValue(start + day * 22 * 3_600_000);
     const hadNew = fixture.phrases.some((p) => !s().progress.phrases[p.id]);
     play((n) => n !== 0);
-    const today = [...new Set(s().rounds.map((r) => r.phraseId))];
+    const today = [...new Set(s().rounds.map((r) => r.phraseId!))];
     expect(today).toEqual(expect.arrayContaining(missed));
     if (hadNew) expect(today.filter((id) => yesterday.includes(id)).length).toBeLessThanOrEqual(2);
     yesterday = today;

@@ -1,4 +1,5 @@
 import puzzled from '../content/puzzled.json';
+import { askLines } from '../game/ask';
 import { silence } from '../game/recall';
 import { bestOf } from '../game/room';
 import type { Folk } from '../game/schema';
@@ -17,13 +18,15 @@ export function upcoming(state: GameState): Line[] {
   const round = rounds[index];
   const next = rounds[index + 1];
   const lines: Line[] = [];
-  if (!feedback && round.kind === 'room') {
+  if (!feedback && round.kind === 'ask') {
+    lines.push(...askLines(round, state.asked).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) })));
+  } else if (!feedback && round.kind === 'room') {
     // Whichever you choose, you say it and they react.
     const best = bestOf(round);
     for (const { text, reaction } of [best, ...round.options.filter((o) => o !== best)]) {
       lines.push({ text, voice: 'you' }, { text: reaction.en, voice: voiceOf(round.speaker) });
     }
-  } else if (!feedback && round.kind !== 'decode' && round.kind !== 'room') {
+  } else if (!feedback && round.kind !== 'decode' && round.kind !== 'room' && round.kind !== 'ask') {
     const phrase = situation.phrases.find((p) => p.id === round.phraseId)!;
     const best = round.kind === 'reply' ? round.options.find((o) => o.correct)! : null;
     const right = round.kind === 'reply' ? best!.reaction! : round.reaction;

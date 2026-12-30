@@ -37,7 +37,8 @@ export type Round =
   | (Base & { kind: 'recall'; intent: Bilingual; reaction: Bilingual })
   /** Answer them. Every choice has a consequence. */
   | (Base & { kind: 'reply'; options: Option[] })
-  | RoomRound;
+  | RoomRound
+  | AskRound;
 
 /** All three versions of `intent` are good English; `correct` marks the one that fits this listener and this moment. */
 export type RoomRound = Base & {
@@ -48,12 +49,39 @@ export type RoomRound = Base & {
   stakes: boolean;
 };
 
+/** Something about their vague line that you can ask first. */
+export type AskQuestion = {
+  id: string;
+  /** Two are useful; `trap` is a mistake or too blunt, `idle` is polite but no help. */
+  kind: 'useful' | 'trap' | 'idle';
+  /** How it lands, as in an answer: only the trap annoys. */
+  correct: boolean;
+  /** Your words, as in a repair, but always one part. */
+  said: string[];
+  reaction: { speaker: string; line: Bilingual };
+  /** What you know now, or why you learned nothing. */
+  note: Bilingual;
+  /** Why it is a good question; null if it is not. */
+  why: Bilingual | null;
+};
+/** They want a promise and say it vaguely. Ask first, or commit at once. It teaches no phrase. */
+export type AskRound = Omit<Base, 'phraseId'> & {
+  kind: 'ask';
+  phraseId: null;
+  aim: Bilingual;
+  questions: AskQuestion[];
+  /** All are good English. Each wrong one `ignores` what one useful question, given by its text, would tell you. */
+  commitments: { id: string; text: string; correct: boolean; ignores: string | null; why: Bilingual; reaction: Bilingual }[];
+};
+/** Every round that practises a phrase. */
+export type PhraseRound = Exclude<Round, AskRound>;
+
 export type Feedback = {
   correct: boolean;
   /** What you answered. */
   answer: string;
-  /** The phrase worth remembering. */
-  phraseId: string;
+  /** The phrase worth remembering; null where the round was not about one. */
+  phraseId: string | null;
   why: Bilingual;
   reaction: { speaker: string; line: Bilingual } | null;
   /** Where there are no options to look it up in: the known mistake you made. */
@@ -132,6 +160,8 @@ export type GameState = {
   built: string[];
   /** In a recall round: the words of the phrase shown as a hint, by their place in it. */
   revealed: number[];
+  /** In an ask round: what you have asked so far, in order. */
+  asked: AskQuestion[];
   /** Set once the round is answered. */
   feedback: Feedback | null;
   /** Phrase ids missed in this meeting. */
@@ -168,6 +198,10 @@ export type GameState = {
   hint: (draft: string) => void;
   /** "I don't remember": ends a recall round and shows the phrase. */
   giveUp: () => void;
+  /** In an ask round: find out more before you commit. */
+  ask: (questionId: string) => void;
+  /** Answer an ask round. */
+  commit: (commitmentId: string) => void;
   /** Try to save the moment. The phrase still counts as missed. */
   mend: (optionId: string) => void;
   next: () => void;
