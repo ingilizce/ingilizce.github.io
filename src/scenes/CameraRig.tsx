@@ -3,6 +3,8 @@ import { animate, motionValue } from 'motion';
 import { useState } from 'react';
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three';
 import { useGame } from '../stores/game';
+import { isTalking, useMessages } from '../stores/messages';
+import { useStroll } from '../stores/stroll';
 import { useWorld } from '../stores/world';
 import { partner } from './director';
 import forest from './forest.json';
@@ -55,6 +57,13 @@ const blend = (a: Shot, b: Shot, t: number) => {
 /** Field of view that shows `tall` metres at the target. */
 const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(tall / 2 / shot.from.distanceTo(shot.at)));
 
+/** How much of the height the picture moves up, so that faces that tell you something stay above the replies. */
+function raiseNow(aspect: number) {
+  const { now } = useStroll.getState();
+  const isReading = now?.isThere ? now.talk && !now.isMoving : isTalking(useMessages.getState().message);
+  return isReading ? (aspect < 0.8 ? 0.24 : 0.2) : now?.isThere ? 0.08 : 0;
+}
+
 const probe = new Vector3();
 const ahead = new Vector3();
 const heading = new Vector3();
@@ -90,6 +99,7 @@ export function CameraRig({ live }: { live: Live }) {
     turn: glide(0),
     pace: glide(0),
     lift: glide(0),
+    raise: glide(0),
     slip: { x: glide(0), z: glide(0) },
     focus: { x: glide(live.you.at.x), y: glide(live.you.at.y), z: glide(live.you.at.z) },
     lead: { x: glide(0), z: glide(0) },
@@ -239,12 +249,15 @@ export function CameraRig({ live }: { live: Live }) {
 
     shot.from.y = Math.max(shot.from.y, heightAt(shot.from.x, shot.from.z) + 0.3);
     // Draw every frame until the walking camera has come to rest.
-    if (isMap && p < 0.001 && !live.still && shot.from.distanceTo(rig.before) > 0.02 * live.delta) wake(live, 0.2);
+    if (isMap && p < 0.001 && !live.still && (shot.from.distanceTo(rig.before) > 0.02 * live.delta || (rig.raise.at > 0.001 && Math.abs(rig.raise.at - raiseNow(aspect)) > 0.001))) wake(live, 0.2);
     rig.before.copy(shot.from);
     camera.position.copy(shot.from);
     camera.lookAt(shot.at);
     camera.fov = shot.fov;
     camera.aspect = aspect;
+    const raise = glideTo(rig.raise, isMap && !postcard ? raiseNow(aspect) : 0, 0.7, live);
+    if (raise > 0.001) camera.setViewOffset(size.width, size.height, 0, raise * size.height, size.width, size.height);
+    else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
   });
   return null;

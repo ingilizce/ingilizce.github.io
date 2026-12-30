@@ -14,9 +14,12 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 - **The launch meeting** (`mode: 'story'`): one branching meeting whose ending stays on the rope in the forest. **The dream** (`mode: 'dream'`): the rudest reply is right; open once a situation has been played.
 - **Ask first** and **Soften or sharpen** take turns as the one extra round of a practice meeting (`src/game/extra.ts`). In the first, somebody wants a promise and says it vaguely; you may ask two questions before you choose one of three promises. In the second, you switch four or five pieces of one sentence on and off. The listener's face shows only how hard it sounds; whether a piece was out of place or missing comes out after you say it. In both, a poor answer costs a mood, never a phrase, and there is no repair.
 - **Take the floor** (`mode: 'floor'`): the others talk to each other and nobody asks you. After each line you keep listening or step in; the moment and the opener decide what it costs, and your point decides the rest. One scene per situation, opened from "Places".
+- **Hidden interests** (`mode: 'trade'`): two colleagues have said no to something you need. Ask what is behind it, then offer the right thing with "If I ..., could you ...?". What you give without an "if" is gone, and whoever has had enough turns away for good. One scene for the meeting and one for small talk; in "Places" it takes turns with "Take the floor", and each briefing links to the other.
 - **Promises**: after a practice meeting a colleague sometimes asks for something. A firm promise is a tight knot on the rope beside the table, a loose one a loose knot, a polite no none. Fetch the thing from a neighbour and bring it to the table, or be asked about it at a later briefing. The date moves once; after a month it is only a joke.
 - **In the forest**: neighbours ask you to carry things (errands review phrases that are due), they gossip about what you did, and behind three bushes you can listen to colleagues and work out what they meant.
 - **Pass it on**: somebody gives you a message for somebody else, and you choose the words. The sender tells you later how it arrived: a neighbour at the next chat, the table before the next meeting.
+- **Walk with me**: a neighbour you have got to know asks you to walk along. Answer, add something small and ask back, and they stay close; a dead end brings silence, and too much makes them walk further away. You may leave early, politely.
+- A neighbour asks for one thing at a time: a favour first, then a message, then a walk.
 - **No subtitles**: on a tin-can telephone at the lower rope post, a colleague says one fast line ("Whaddaya mean, they gotta walk?"). You hear it without words, uncover only those you can't catch, say what the caller means, and see what fast speech did to each word. It is a first taste of the movie track; the "Catch fast speech" stop stays a placeholder.
 - Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
@@ -46,14 +49,15 @@ GitHub Pages serves files and runs no server code.
 ## Layout
 
 ```
-src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json, situations/<id>.json and scenes/ (rooms, repairs, story, dream, errands, gossip, overheard, ask-first, tune, floor, promises, messages, calls)
+src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json, situations/<id>.json and scenes/ (rooms, repairs, story, dream, errands, gossip, overheard, ask-first, tune, floor, trade, promises, messages, calls, strolls)
 src/game/           content schema, round building, judging, progress (no React)
 src/stores/game.ts  the rules of a meeting
 src/stores/words.ts finding keywords and practising them
 src/stores/world.ts the walk between meetings: who is near, who is talking
 src/stores/spoken.ts lines said outside a meeting: which one is being said, and whether anybody can be heard
 src/stores/errands.ts, gossip.ts, overhear.ts  what happens in the forest; their rules are in src/game/ under the same names
-src/stores/promises.ts, messages.ts, calls.ts  promises, messages to pass on and the telephone; rules in src/game/ likewise
+src/stores/promises.ts, messages.ts, calls.ts, stroll.ts  promises, messages to pass on, the telephone and walks with a neighbour; rules in src/game/ likewise
+src/scenes/beside.ts, escort.ts  how a neighbour walks beside you, and how that follows the talk
 src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
@@ -93,7 +97,9 @@ public/models/      exported .glb files
 - Promises (`promises.json`): `trap.means` is what they hear (`firm` or `declined`). `bad` must also fit after the date has moved, and `due.loose` is milder than `due.firm`. Lines must stay true however many days later they are said. All state is in the diary as `promise-<id>`; waiting times are in `src/game/promises.ts`.
 - Messages (`messages.json`): the original holds something that should stay private. `whole` and `raw` keep every fact, `soft` loses those in `loses`, `slip` keeps them but has a mistake, blame or a side taken. `later` must be funny at any time of day. A message never goes from the table to the table.
 - Calls (`calls.json`): `say` is the spelling the voices read, `shown` the one on the screen where the voices need another. With every `short` word in full, the shown line must be exactly `careful`; a test checks this. The right answer comes first, and the wrong ones come from mishearing a short word. Uncovering a word never costs anything, and hidden words must not appear in labels.
-- Gossip may refer to `promise-<id>` and `floor-<id>`.
+- Hidden interests (`trade.json`): exactly one item per person has `yes`, with `early` for an offer before the reason is known; all others have `no`. An early refusal must not show whether the item was right. Good offers read "If ..., could you ...?". `trade.test.ts` searches every state, so run it after any change.
+- Walks (`strolls.json`): every turn has a `good`, a `dull` and a `much` reply; a topic with `when: 'good'` comes only after a good one, and the last topic of a turn must start afresh. New routes must pass `beside.test.ts` (room for two, water, obstacles, feet).
+- Gossip may refer to `promise-<id>`, `floor-<id>`, `trade-<id>` and `stroll-<id>`.
 - To call the learner by name, write `, {name}` in a line or a reaction, in both languages. The line must also read well without it, because the name is optional, so never add a Turkish suffix to it. Never use it in phrases, traps' own texts or explanations; a test checks this. Show such text through `Say`, `T` or `Flip`, or `address()`.
 - Only one order of `chunks` may be correct, decoys included.
 - English explanations use simple words. Turkish is written, not translated, and uses "sen".
@@ -117,6 +123,8 @@ public/models/      exported .glb files
 - Safari from iOS 26 on shows a page behind its clock and address bar, but only parts that are scrolled there, and it stops doing so when something `position: fixed` covers the window. So there (`:root.behind-bars`, upright) the picture is taller than the window and the page rests at `--peek-top`: use `restingScroll()`, not 0, and nothing fixed. Check changes in the iOS simulator; Chrome cannot show this.
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
+- Neighbours can be away from home: use `placeOf` and `areHome` in `Neighbour.tsx`, never `forest.folk`.
+- Where a face or a distance answers the learner, it must stay above the words: `raiseNow` in `CameraRig.tsx` moves the picture up on the walk.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
 - The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`, version 3 `diary`; older ones are still read). `diary` holds what happened, by event id: how often, how it ended last, and when. A dream writes only there, and a story only there and to its phrases. Call `hydrate()` after mount; the prerendered page has no progress.

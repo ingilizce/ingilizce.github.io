@@ -108,8 +108,8 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
         )}
         {bye && <Flip text={bye} />}
         {stage && (
-          // In the forest one can see it, except a silence.
-          <p className={inMenu || kind === 'dull' ? 'stroll-stage' : 'stroll-stage stroll-stage--seen'}>
+          // Also in the forest: from behind, one sees the distance but not the face.
+          <p className="stroll-stage">
             <T {...stage} />
           </p>
         )}

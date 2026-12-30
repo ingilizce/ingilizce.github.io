@@ -16,17 +16,6 @@
 .page--wooden .menu .stroll-stage {
   color: #3c2a30;
 }
-/* What one can see in the forest is said only to those who cannot */
-@media (prefers-reduced-motion: no-preference) {
-  .stroll-stage--seen {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
 /* Low and wide */
 @media (max-height: 520px) and (min-width: 640px) {
   .stroll-stage {
