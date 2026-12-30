@@ -882,12 +882,10 @@ h2:focus-visible,
 .opening {
   position: relative;
   width: min(100%, 35rem);
-  max-height: 100%;
   margin-top: auto;
   padding: 1.25rem var(--edge) max(1.125rem, var(--safe-bottom));
   display: grid;
   gap: 0.75rem;
-  overflow-y: auto;
   border-radius: 1.5rem 1.5rem 0 0;
   background: rgb(255 251 238 / 0.95);
   box-shadow: var(--lift);
@@ -932,13 +930,23 @@ h2:focus-visible,
   font-size: 1rem;
   font-weight: 600;
 }
+/* Who is talking stands at the bottom, over the picture. Nothing here scrolls: `--above` keeps clear of "Places" and of
+   what you carry, `--below` of the rack and the stick, and what is longer than the room in between has pages. */
 .walk {
+  --above: 4.25rem;
+  --below: max(1.5rem, calc(var(--safe-bottom) + 0.75rem));
   width: 100%;
+  min-height: 0;
   margin-top: auto;
-  padding: 0 var(--edge) max(1.5rem, calc(var(--safe-bottom) + 0.75rem));
-  display: grid;
-  justify-items: center;
+  padding: var(--above) var(--edge) var(--below);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
+}
+.walk > * {
+  flex: none;
+  max-width: 100%;
 }
 .forest > .walk {
   pointer-events: none;
@@ -947,8 +955,12 @@ h2:focus-visible,
 .bubble {
   pointer-events: auto;
 }
-.speech {
+.walk > .speech {
+  flex: 0 1 auto;
   width: min(100%, 32.5rem);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 .forest .walk > .speech {
   pointer-events: none;
@@ -1041,7 +1053,7 @@ h2:focus-visible,
   }
   /* Speech and buttons stand above the stick */
   .walk {
-    padding-bottom: calc(9.5rem + var(--safe-bottom));
+    --below: calc(9.5rem + var(--safe-bottom));
   }
 }
 
@@ -1115,9 +1127,31 @@ h2:focus-visible,
 .puzzle strong {
   font-weight: 750;
 }
+/* A card: their words, yours, and what you can do. Explanations and long answers take what is left, in pages. */
 .practice {
-  display: grid;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
+}
+.practice > *,
+.them > *,
+.you > * {
+  flex: none;
+}
+.them,
+.you {
+  display: contents;
+}
+.practice .bubble--you,
+.practice .errand-options {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.practice .bubble--you {
+  display: flex;
+  flex-direction: column;
 }
 .practice > .act {
   min-width: 0;
@@ -1132,23 +1166,6 @@ h2:focus-visible,
 .word-choice.refused {
   opacity: 0.55;
   animation: jolt 300ms;
-}
-/* A long explanation scrolls; the buttons stay */
-.walk .practice {
-  --above: 10rem;
-  --below: 2.25rem;
-  max-height: calc(var(--room) - var(--above) - var(--below));
-  display: flex;
-  flex-direction: column;
-}
-.walk .practice > * {
-  flex: none;
-}
-.walk .practice > .found,
-.walk .practice > .bubble--you {
-  flex: 0 1 auto;
-  min-height: 3.75rem;
-  overflow-y: auto;
 }
 .practice .who:focus-visible {
   outline: none;
@@ -1166,10 +1183,13 @@ h2:focus-visible,
   text-decoration: line-through 2px;
 }
 .lesson {
-  margin-top: 0.5rem;
   display: grid;
+  align-content: start;
   gap: 0.375rem;
   font-size: 1rem;
+}
+.lesson .said {
+  font-size: 1.1875rem;
 }
 .practice-options,
 .practice-actions {
@@ -1255,15 +1275,24 @@ h2:focus-visible,
   animation: none;
 }
 /* No room beside the words: the rack goes below them */
-@media (max-width: 1080px) and (pointer: fine) {
+@media (max-width: 999px) and (pointer: fine) {
   .walk {
-    padding-bottom: 9.75rem;
+    --below: 9.75rem;
   }
 }
-@media (max-width: 1080px), (pointer: coarse) {
-  .walk .practice {
-    --below: 10.25rem;
-  }
+/* While somebody waits for your answer, the rack and the stick step aside: a tap on the ground still walks away */
+.forest:has(.practice:not(.is-leaf, .is-moving)) :is(.rack, .stick) {
+  display: none;
+}
+.walk:has(.practice:not(.is-leaf, .is-moving)) {
+  --below: max(1.5rem, calc(var(--safe-bottom) + 0.75rem));
+}
+/* A turned page of a card */
+.walk .page-turner {
+  min-height: 2.75rem;
+  margin-block: 0.25rem -0.5rem;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
 }
 @media (max-width: 599px) {
   .rack {
@@ -2058,17 +2087,6 @@ details[open] > summary .icon {
     margin-left: calc(-1 * var(--safe-left));
     padding-left: calc(var(--safe-left) + var(--edge) - 0.5rem);
   }
-  .opening {
-    margin-bottom: 0;
-    padding: 0.875rem var(--edge);
-    gap: 0.5rem;
-  }
-  .opening h1 {
-    font-size: 1.5rem;
-  }
-  .walk {
-    padding-bottom: max(1rem, var(--safe-bottom));
-  }
   .set {
     grid-template: var(--stage-height) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -2105,22 +2123,57 @@ details[open] > summary .icon {
   }
 }
 
+/* Wide: they are on the left, you are on the right, and both stay low, so that the faces are seen above them */
+@media (min-width: 820px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
+  .walk > .speech {
+    max-width: 29rem;
+  }
+  .walk > .speech:has(.practice) {
+    max-width: 32.5rem;
+  }
+  .walk > .speech:has(.practice--sides, .practice--broad) {
+    width: min(100%, 60rem);
+    max-width: none;
+  }
+  .walk .practice--sides {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 21rem) minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+    align-items: end;
+  }
+  .walk .practice--sides:has(> .practice-actions) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .walk .practice--sides :is(.them, .you) {
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .walk .them {
+    grid-area: 1 / 1;
+  }
+  .walk .you {
+    grid-area: 1 / 2 / -1;
+  }
+  .walk .practice--sides > .practice-actions {
+    grid-area: 2 / 1;
+  }
+  .walk .bubble--you {
+    margin-left: 0;
+  }
+  .walk .practice--broad .practice-actions .primary {
+    flex: none;
+    min-width: 13rem;
+  }
+}
+
+/* A phone on its side: the card is on the right, and `CameraRig` moves the two of you into the room on the left */
 @media (max-height: 520px) and (min-width: 640px) {
   .rack {
     width: 8rem;
     padding: 0.625rem 1.5rem 0.75rem;
-  }
-  .walk .practice {
-    --above: 4.125rem;
-    --below: 1.5rem;
-    gap: 0.375rem;
-  }
-  .walk .practice .bubble {
-    padding: 0.5rem 1rem 0.625rem;
-    font-size: 1.0625rem;
-  }
-  .walk .practice .who {
-    margin: 0;
   }
   .rack .leaves {
     display: none;
@@ -2130,15 +2183,159 @@ details[open] > summary .icon {
     gap: 0;
   }
   .walk {
-    padding-right: 10.75rem;
+    --above: 0.5rem;
+    --below: max(0.75rem, var(--safe-bottom));
+    padding-inline: 10.75rem;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: flex-end;
+    gap: 0.5rem;
+  }
+  .walk > .speech {
+    flex: 0 1 100%;
+  }
+  .walk:has(> .speech > *) {
+    --below: max(0.75rem, var(--safe-bottom));
+    width: 59%;
+    margin-left: auto;
+    padding-inline: 0 var(--edge);
+  }
+  .walk:has(.practice) {
+    flex-flow: column;
+  }
+  .walk:has(.practice) > .speech {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+  .forest:has(.speech > *) :is(.rack, .stick, .carried-place) {
+    display: none;
+  }
+  .walk .practice {
+    gap: 0.375rem;
+  }
+  .walk .bubble {
+    padding: 0.4375rem 1rem 0.5625rem;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .walk .who {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  .walk .lesson {
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+  }
+  .walk .lesson .said {
+    font-size: 1rem;
+  }
+  .walk .practice .bubble--you {
+    margin-left: 0;
+  }
+  /* The title: words on the left, buttons on the right */
+  .opening {
+    width: auto;
+    margin: auto var(--edge) max(0.75rem, var(--safe-bottom));
+    padding: 0.875rem 1.25rem;
+    grid-template: auto auto 1fr / minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    border-radius: 1.5rem;
+  }
+  .opening h1 {
+    font-size: 1.375rem;
+  }
+  .opening .in-turkish {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+  }
+  .opening > p {
+    font-size: 0.9375rem;
+  }
+  .opening > .small {
+    align-self: end;
+    font-size: 0.875rem;
+  }
+  .opening > :is(.opening-actions, .name-form) {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opening .primary {
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.0625rem;
+  }
+  .opening .plain {
+    justify-self: center;
+  }
+}
+@media (max-height: 520px) and (min-width: 640px) and (pointer: coarse) {
+  /* Between the rack and the stick, not over them */
+  .walk {
+    padding-right: 9.25rem;
   }
 }
 
-/* Between the rack and the stick, not over them */
-@media (max-height: 520px) and (min-width: 640px) and (pointer: coarse) {
-  .walk {
-    padding-left: 10.75rem;
-    padding-right: 9.25rem;
+/* Small screens: the pages are turned in the row of the buttons, which costs no height */
+@media (max-width: 599px), (max-height: 520px) and (min-width: 640px) {
+  .walk .practice {
+    position: relative;
+  }
+  .walk .page-turner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 2.75rem;
+    margin: 0;
+    gap: 0;
+    border-radius: 1.375rem;
+    background: rgb(255 253 246 / 0.92);
+    box-shadow: var(--lift);
+  }
+  .walk .page-turner p {
+    min-width: 2rem;
+  }
+  .walk .practice:has(.page-turner) > .practice-actions {
+    padding-right: 8rem;
+  }
+  .walk .practice:has(.page-turner):not(:has(.practice-actions, .message-again)) {
+    padding-bottom: 3.25rem;
+  }
+  .walk .practice-actions {
+    flex-wrap: nowrap;
+  }
+  .walk .practice-actions .primary {
+    min-height: 2.75rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+  .walk .them > .message-again {
+    order: 1;
+  }
+  /* The message takes the place of the answer, until you fold it up again */
+  .walk .them:has(.message-original) > .bubble:first-child {
+    display: none;
+  }
+}
+
+/* An upright phone: what you carry steps aside while somebody talks */
+@media (max-width: 599px) {
+  .forest:has(.speech > *) .carried-place {
+    display: none;
+  }
+  /* Their face and how far away they walk are part of the answer, so these cards leave more of the picture */
+  .walk:has(.shows-face) {
+    --above: max(4.25rem, calc(var(--room) * 0.26));
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+  .walk .bubble {
+    padding: 0.625rem 1rem 0.75rem;
+    font-size: 1.0625rem;
+  }
+  .walk .lesson .said {
+    font-size: 1.0625rem;
   }
 }
 
@@ -2187,10 +2384,8 @@ details[open] > summary .icon {
     display: none;
   }
   .behind-bars .opening {
-    max-height: calc(100% + var(--peek-bottom));
     margin-bottom: calc(-1 * var(--peek-bottom));
     padding-bottom: calc(18px + var(--peek-bottom));
-    overscroll-behavior: contain;
   }
 }
 

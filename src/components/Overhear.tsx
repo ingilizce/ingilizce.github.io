@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { folk } from '../game/content';
 import { RIGHT, answersTo, diaryKey, findScene, overheard, scenesAt } from '../game/overhear';
 import type { OverheardLine } from '../game/overhearSchema';
@@ -8,8 +8,10 @@ import { isMenuOpen } from '../stores/menu';
 import { isCaught, useOverhear, type Listening } from '../stores/overhear';
 import { useSpoken } from '../stores/spoken';
 import { tableSituation } from '../stores/world';
+import Pages from './Pages';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 import '../styles/overhear.css';
 
 type Props = { now: Listening; inMenu?: boolean };
@@ -68,9 +70,11 @@ function Step({ now, inMenu = false }: Props) {
             ? { en: 'Next line', tr: 'Sonraki cümle' }
             : null;
 
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
   const wood = (tone: string) => (inMenu ? tone : undefined);
   return (
-    <div className="practice overhear">
+    <div ref={card} className={`practice overhear ${step === 'ask' ? 'practice--sides' : step === 'end' ? 'practice--broad' : ''}`}>
       {step === 'listen' && (
         // A screen reader must not talk over the voices.
         <div className="bubble overheard" data-wood={wood('light')} aria-live={isPlaying ? 'off' : 'polite'}>
@@ -102,27 +106,33 @@ function Step({ now, inMenu = false }: Props) {
       )}
       {step === 'ask' && (
         <>
-          <div className="bubble" data-wood={wood('light')}>
-            <p ref={heading} tabIndex={-1} className="overheard-question">
-              <T {...questionOf(now)} />
-            </p>
+          <div className="them">
+            <div className="bubble" data-wood={wood('light')}>
+              <p ref={heading} tabIndex={-1} className="overheard-question">
+                <T {...questionOf(now)} />
+              </p>
+            </div>
+            {isCaught(now) && <Noticed now={now} wood={wood} />}
           </div>
-          {!isOpen && <Outcome now={now} wood={wood} />}
+          <div className="you">
+            {isOpen ? (
+              <ol className="practice-options">
+                {options.map((index, i) => (
+                  <li key={index}>
+                    <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(index)}>
+                      <span className="number" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>{answersTo(scene, question)[index].text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <Outcome now={now} wood={wood} />
+            )}
+          </div>
         </>
-      )}
-      {isOpen && (
-        <ol className="practice-options">
-          {options.map((index, i) => (
-            <li key={index}>
-              <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(index)}>
-                <span className="number" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>{answersTo(scene, question)[index].text}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
       )}
       {step === 'end' && (
         <div className="bubble overheard" data-wood={wood('light')}>
@@ -138,15 +148,16 @@ function Step({ now, inMenu = false }: Props) {
               )}
             </span>
           </p>
-          <Dialogue lines={scene.lines} current={isPlaying ? now.line : -1} marked={scene.key} />
-          <div className="lesson">
-            <Flip text={scene.lesson} />
-          </div>
+          <Dialogue lines={scene.lines} current={isPlaying ? now.line : -1} marked={scene.key}>
+            <div className="overheard-lesson">
+              <Flip text={scene.lesson} />
+            </div>
+          </Dialogue>
         </div>
       )}
       <div className="practice-actions">
         {next && (
-          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && goOn()}>
+          <button type="button" className="primary" data-wood={wood('teal')} data-back={step === 'end' ? '' : undefined} onClick={() => isReady() && !readOn() && goOn()}>
             <T {...next} />
             <kbd aria-hidden="true">E</kbd>
           </button>
@@ -164,7 +175,7 @@ function Step({ now, inMenu = false }: Props) {
           </button>
         )}
         {inMenu && step !== 'end' && (
-          <button type="button" className="primary primary--quiet" data-wood="dark" onClick={leave}>
+          <button type="button" className="primary primary--quiet" data-wood="dark" data-back onClick={leave}>
             <T en="Stop listening" tr="Dinlemeyi bırak" />
           </button>
         )}
@@ -191,79 +202,92 @@ function questionOf({ scene: id, question }: Listening): Bilingual {
   };
 }
 
-/** What you said, why not, and what they say to the bush. */
-function Outcome({ now, wood }: { now: Listening; wood: (tone: string) => string | undefined }) {
-  const scene = findScene(now.scene);
-  const answers = answersTo(scene, now.question);
-  const { text, why } = answers[now.answer!];
-  const notices = scene.caught[now.question];
+/** What they say to the bush. */
+function Noticed({ now, wood }: { now: Listening; wood: (tone: string) => string | undefined }) {
+  const { who, say } = findScene(now.scene).caught[now.question];
   return (
-    <>
-      {isCaught(now) && (
-        <div className="bubble" data-wood={wood('light')}>
-          <p className="who">
-            <strong>{nameOf(notices.who)}</strong>{' '}
-            <span>
-              <T en="has noticed the bush" tr="çalıyı fark etti" />
-            </span>
-          </p>
-          <Turkish value={false}>
-            <Flip text={notices.say} />
-          </Turkish>
-        </div>
-      )}
-      <div className="bubble bubble--you" data-wood={wood('pale')}>
-        <p>
-          <strong className={why ? 'crossed' : undefined}>{text}</strong>
-        </p>
-        <div className="lesson">
-          {why ? (
-            <>
-              <Flip text={why} />
-              <p>
-                <T en="The answer:" tr="Doğrusu:" /> <strong>{answers[RIGHT].text}</strong>
-              </p>
-            </>
-          ) : (
-            <p>
-              <T en="Exactly." tr="Aynen öyle." /> {!now.missed && <T en="And nobody has noticed you." tr="Üstelik seni fark eden olmadı." />}
-            </p>
-          )}
-        </div>
-      </div>
-    </>
+    <div className="bubble" data-wood={wood('light')}>
+      <p className="who">
+        <strong>{nameOf(who)}</strong>{' '}
+        <span>
+          <T en="has noticed the bush" tr="çalıyı fark etti" />
+        </span>
+      </p>
+      <Turkish value={false}>
+        <Flip text={say} />
+      </Turkish>
+    </div>
   );
 }
 
-/** What they say, in English first even in the Turkish interface: this is about listening. */
-function Dialogue({ lines, current, marked = -1 }: { lines: OverheardLine[]; current: number; marked?: number }) {
-  const list = useRef<HTMLOListElement>(null);
-  // The line being said stays in sight when the words are longer than their bubble.
+/** What you said, and why not. */
+function Outcome({ now, wood }: { now: Listening; wood: (tone: string) => string | undefined }) {
+  const answers = answersTo(findScene(now.scene), now.question);
+  const { text, why } = answers[now.answer!];
+  return (
+    <div className="bubble bubble--you" data-wood={wood('pale')}>
+      <Pages className="lesson">
+        <p className="said">
+          <strong className={why ? 'crossed' : undefined}>{text}</strong>
+        </p>
+        {why && <Flip text={why} />}
+        <p>
+          {why ? (
+            <>
+              <T en="The answer:" tr="Doğrusu:" /> <strong>{answers[RIGHT].text}</strong>
+            </>
+          ) : (
+            <>
+              <T en="Exactly." tr="Aynen öyle." /> {!now.missed && <T en="And nobody has noticed you." tr="Üstelik seni fark eden olmadı." />}
+            </>
+          )}
+        </p>
+      </Pages>
+    </div>
+  );
+}
+
+/**
+ * What they say, in English first even in the Turkish interface: this is about listening. Where it is longer than the
+ * screen it has pages, and the one with the line being said comes by itself; the others are one step back.
+ */
+function Dialogue({ lines, current, marked = -1, children }: { lines: OverheardLine[]; current: number; marked?: number; children?: ReactNode }) {
+  const now = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const line = list.current?.children[current];
-    const box = list.current?.closest('.overheard');
-    if (!line || !box) return;
-    const below = line.getBoundingClientRect().bottom + 14 - box.getBoundingClientRect().bottom;
-    if (below > 0) box.scrollTop += below;
+    let frame = 0;
+    const follow = () => {
+      const line = now.current;
+      if (!line?.matches('[data-off-page]')) return;
+      const isLater = !![...line.parentElement!.children].find((one) => !one.matches('[data-off-page]') && one.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const turner = line.closest('.overheard')!.querySelector<HTMLElement>(`[data-turn="${isLater ? 'on' : 'back'}"]`);
+      const focused = document.activeElement as HTMLElement | null;
+      turner?.click();
+      // Nobody has asked for it, so the focus stays where it was.
+      frame = requestAnimationFrame(() => {
+        focused?.focus({ preventScroll: true });
+        follow();
+      });
+    };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
   }, [current, lines.length]);
   return (
-    <ol ref={list} className="overheard-lines">
+    <Pages className="overheard-lines">
       {lines.map(({ who, say }, i) => (
-        <li key={i} className={`${i === current ? 'is-now' : ''} ${i === marked ? 'is-key' : ''}`}>
-          <p className="who">
-            <strong>{nameOf(who)}</strong>{' '}
-            {i === marked && (
-              <span>
-                · <T en="the key line" tr="kilit cümle" />
-              </span>
-            )}
-          </p>
+        <div key={i} ref={i === current ? now : undefined} className={`overheard-line ${i === current ? 'is-now' : ''} ${i === marked ? 'is-key' : ''}`}>
+          <strong>{nameOf(who)}</strong>
           <Turkish value={false}>
             <Flip text={say} />
           </Turkish>
-        </li>
+          {i === marked && (
+            <span className="overheard-key">
+              <T en="the key line" tr="kilit cümle" />
+            </span>
+          )}
+        </div>
       ))}
-    </ol>
+      {children}
+    </Pages>
   );
 }
 

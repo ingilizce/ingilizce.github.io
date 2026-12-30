@@ -3,8 +3,10 @@ import { findKeyword, folk } from '../game/content';
 import { explain } from '../game/practice';
 import { isMenuOpen } from '../stores/menu';
 import { sceneOf, useWords, type Practice as Current } from '../stores/words';
+import Pages from './Pages';
 import { Blank, Flip, T } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 
 type Props = { practice: Current; inMenu?: boolean };
 
@@ -21,6 +23,8 @@ function Exchange({ practice, inMenu = false }: Props) {
   const one = folk.find(({ id }) => id === who)!;
   const isReady = useGuard();
   const heading = useRef<HTMLParagraphElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
   const isAnswered = practice.answer !== null;
   const [before, after] = use.reply.split('___');
   const wood = (tone: string) => (inMenu ? tone : undefined);
@@ -39,62 +43,63 @@ function Exchange({ practice, inMenu = false }: Props) {
   }, [options, inMenu, answer]);
 
   return (
-    <div className="practice">
-      <div className="bubble" data-wood={wood('light')}>
-        <p ref={heading} tabIndex={-1} className="who">
-          <strong>{one.name}</strong>{' '}
-          <span>
-            <T {...one.role} />
-          </span>
-        </p>
-        <Flip key={isAnswered ? 'reaction' : 'line'} text={isAnswered ? reaction : use.line} />
+    <div ref={card} className="practice practice--sides">
+      <div className="them">
+        <div className="bubble" data-wood={wood('light')}>
+          <p ref={heading} tabIndex={-1} className="who">
+            <strong>{one.name}</strong>{' '}
+            <span>
+              <T {...one.role} />
+            </span>
+          </p>
+          <Flip key={isAnswered ? 'reaction' : 'line'} text={isAnswered ? reaction : use.line} />
+        </div>
       </div>
-      <div className="bubble bubble--you" data-wood={wood('pale')}>
-        <p>
-          {before}
-          {isAnswered ? (
-            <strong className={isRight ? undefined : 'crossed'}>{findKeyword(practice.answer!).text}</strong>
-          ) : (
-            <Blank />
-          )}
-          {after}
-        </p>
-        {isAnswered && (
-          <div className="lesson">
-            {!isRight && (
-              <>
-                <Flip text={explain(findKeyword(practice.answer!))} />
-                <p>
-                  <T en="You needed" tr="Doğrusu" /> <strong>{word.text}</strong>.
-                </p>
-              </>
+      <div className="you">
+        <div className="bubble bubble--you" data-wood={wood('pale')}>
+          <Pages key={`${isAnswered}`} className="lesson">
+            <p className="said">
+              {before}
+              {isAnswered ? (
+                <strong className={isRight ? undefined : 'crossed'}>{findKeyword(practice.answer!).text}</strong>
+              ) : (
+                <Blank />
+              )}
+              {after}
+            </p>
+            {isAnswered && !isRight && <Flip text={explain(findKeyword(practice.answer!))} />}
+            {isAnswered && !isRight && (
+              <p>
+                <T en="You needed" tr="Doğrusu" /> <strong>{word.text}</strong>.
+              </p>
             )}
-            <Flip text={word.meaning} />
-          </div>
+            {isAnswered && <Flip text={word.meaning} />}
+          </Pages>
+        </div>
+        {!isAnswered && (
+          <ol className="practice-options">
+            {options.map((id, i) => (
+              <li key={id}>
+                <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(id)}>
+                  <span className="number" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span>{findKeyword(id).text}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         )}
       </div>
-      {isAnswered ? (
+      {isAnswered && (
         <div className="practice-actions">
-          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && practise(who)}>
+          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && !readOn() && practise(who)}>
             <T en="Go on" tr="Devam et" />
           </button>
-          <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={stop}>
+          <button type="button" className="primary primary--quiet" data-wood={wood('dark')} data-back onClick={stop}>
             <T en="Done" tr="Bu kadar" />
           </button>
         </div>
-      ) : (
-        <ol className="practice-options">
-          {options.map((id, i) => (
-            <li key={id}>
-              <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(id)}>
-                <span className="number" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>{findKeyword(id).text}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
       )}
     </div>
   );
