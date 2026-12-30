@@ -101,6 +101,7 @@ export default function Ask({ round }: { round: AskRound }) {
   const [isDeciding, setIsDeciding] = useState(false);
   const canAsk = asked.length < MAX_QUESTIONS;
   const isAsking = canAsk && !isDeciding;
+  /** Each step starts afresh. The heading and the list are neighbours, so they need keys of their own. */
   const step = `${isAsking ? 'ask' : 'promise'}-${asked.length}`;
 
   useEffect(() => {
@@ -109,7 +110,7 @@ export default function Ask({ round }: { round: AskRound }) {
 
   return (
     <>
-      <Heading key={step}>
+      <Heading key={`${step}-heading`}>
         {!isAsking ? (
           <T en={`What do you promise ${name}?`} tr={`${name} cevap bekliyor. Neye söz veriyorsun?`} />
         ) : asked.length > 0 ? (
@@ -124,7 +125,7 @@ export default function Ask({ round }: { round: AskRound }) {
       {asked.length > 0 && <Notes round={round} asked={asked} />}
       {isAsking ? (
         <List
-          key={step}
+          key={`${step}-list`}
           items={round.questions.filter((question) => !asked.includes(question)).map(({ id, said }) => ({ id, text: said[0] }))}
           onPick={ask}
           other={<T en="Answer now" tr="Hemen cevap ver" />}
@@ -132,7 +133,7 @@ export default function Ask({ round }: { round: AskRound }) {
         />
       ) : (
         <List
-          key={step}
+          key={`${step}-list`}
           items={round.commitments}
           onPick={commit}
           other={<T en="Ask first" tr="Önce sor" />}
