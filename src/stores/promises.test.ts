@@ -33,7 +33,8 @@ function play(mode: Mode = 'talk') {
   for (let i = 0; i < 80 && game().screen === 'meeting'; i++) {
     const { rounds, index } = game();
     const round = rounds[index];
-    if ('options' in round) game().choose(round.options[0].id);
+    if (round.kind === 'ask') game().commit(round.commitments[0].id);
+    else if ('options' in round) game().choose(round.options[0].id);
     else if (round.kind === 'build') {
       game().placeTile(round.tiles[0].id);
       game().say();
