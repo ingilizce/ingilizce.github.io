@@ -78,7 +78,7 @@ function Exchange({ practice, inMenu = false }: Props) {
           <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && practise(who)}>
             <T en="Go on" tr="Devam et" />
           </button>
-          <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={stop}>
+          <button type="button" className="primary primary--quiet" data-back="" data-wood={wood('dark')} onClick={stop}>
             <T en="Done" tr="Bu kadar" />
           </button>
         </div>

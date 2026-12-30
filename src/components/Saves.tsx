@@ -90,7 +90,7 @@ export default function Saves() {
                 tr="Buradaki bütün ilerlemen silinsin mi? Bunu geri alamazsın."
               />
             </p>
-            <button ref={keep} type="button" className="plain" data-wood="dark" onClick={close}>
+            <button ref={keep} type="button" data-back="" className="plain" data-wood="dark" onClick={close}>
               <T en="Keep it" tr="Kalsın" />
             </button>
             <button

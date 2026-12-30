@@ -207,7 +207,7 @@ function Choices({ trade }: { trade: State }) {
       <ol className={trade.step === 'choose' || trade.step === 'offer' ? 'choices choices--short' : 'choices'}>
         {tradeOptions(trade).map(({ id, text }, i) => (
           <li key={id}>
-            <button type="button" className={id === BACK ? 'choice choice--away' : 'choice'} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && choose(id)}>
+            <button type="button" className={id === BACK ? 'choice choice--away' : 'choice'} data-back={id === BACK ? '' : undefined} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && choose(id)}>
               <span className="number" aria-hidden="true">
                 {i + 1}
               </span>

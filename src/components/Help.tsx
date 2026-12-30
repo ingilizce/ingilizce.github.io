@@ -71,7 +71,7 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
   },
 ];
 
-/** How to walk. Which one is shown depends on the pointer. */
+/** How to walk. Which one is shown depends on the pointer, and on whether a gamepad is in use. */
 export function WalkKeys() {
   return (
     <>
@@ -85,6 +85,12 @@ export function WalkKeys() {
         <T
           en="Tap where you want to go, or use the stick. Drag to look around, pinch to zoom."
           tr="Gitmek istediğin yere dokun ya da çubuğu kullan. Etrafa bakmak için sürükle, yakınlaşmak için iki parmağını aç."
+        />
+      </span>
+      <span className="for-pads">
+        <T
+          en="Walk with the left stick, look around with the right one, zoom with the triggers."
+          tr="Sol çubukla yürü, sağ çubukla etrafa bak, tetiklerle yakınlaş ya da uzaklaş."
         />
       </span>
     </>
@@ -140,6 +146,12 @@ export default function Help() {
         <T
           en="After a meeting, somebody may ask you for something. What you promise hangs on the rope beside the big stump: a tight knot for your word, a loose one for “I’ll try”. Get the thing from a neighbour and bring it to the stump, or say in good time that you need longer."
           tr="Toplantıdan sonra biri senden bir şey isteyebilir. Verdiğin söz büyük kütüğün yanındaki ipte asılı durur: Kesin sözün düğümü sıkı, “denerim”inki gevşektir. İstenen şeyi komşudan alıp kütüğe götür ya da yetişmeyecekse bunu vaktinde söyle."
+        />
+      </p>
+      <p data-wood="light">
+        <T
+          en="You can play the whole game with a gamepad. Press any button and the signs on the screen change to its buttons. The stick or the cross chooses, the lower button presses, the right one goes back, and the menu button opens the menu."
+          tr="Oyunun tamamını oyun koluyla oynayabilirsin. Bir tuşa basınca ekrandaki işaretler kolun tuşlarına döner. Çubuk ya da yön tuşları seçer, alttaki tuş basar, sağdaki geri döner, menü tuşu menüyü açar."
         />
       </p>
       <h3 data-wood="dark">

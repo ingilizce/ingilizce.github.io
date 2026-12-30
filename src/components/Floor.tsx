@@ -133,7 +133,7 @@ function Choices({ floor }: { floor: State }) {
       <ol className="choices">
         {choicesOf(floor).map(({ id, label, pick }, i) => (
           <li key={id}>
-            <button type="button" className={id === 'back' ? 'choice choice--back' : 'choice'} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && pick()}>
+            <button type="button" className={id === 'back' ? 'choice choice--back' : 'choice'} data-back={id === 'back' ? '' : undefined} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && pick()}>
               <span className="number" aria-hidden="true">
                 {i + 1}
               </span>

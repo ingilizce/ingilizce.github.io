@@ -205,6 +205,7 @@ export function Next({ about, isSkip = false }: { about: string; isSkip?: boolea
       type="button"
       className={isSkip ? 'primary primary--quiet' : 'primary'}
       aria-describedby={about}
+      data-back={isSkip ? '' : undefined}
       onClick={() => isReady() && next()}
     >
       {isSkip ? <T en="Leave it" tr="Böyle kalsın" /> : <T en="Next" tr="Devam" />}

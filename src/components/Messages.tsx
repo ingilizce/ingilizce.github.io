@@ -12,6 +12,7 @@ import { useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
 import Icon from './Icon';
 import { Card, Line } from './Promises';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import '../styles/messages.css';
@@ -77,7 +78,7 @@ function Offer({ message, inMenu = false }: Props) {
         <button type="button" className="primary" data-wood={wood('teal')} onClick={take}>
           <T en="I'll pass it on" tr="İletirim" />
         </button>
-        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
+        <button type="button" className="primary primary--quiet" data-back="" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
           <T en="Not now" tr="Şimdi olmaz" />
         </button>
       </div>
@@ -143,7 +144,7 @@ function Delivery({ message, inMenu = false }: Props) {
         <>
           <button type="button" className="message-again" data-wood={wood('dark')} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
             <T en={`What did ${nameOf(from)} say?`} tr={`${nameOf(from)} ne demişti?`} />
-            {!inMenu && <kbd aria-hidden="true">R</kbd>}
+            {!inMenu && <Key name="R" />}
           </button>
           {isOpen && (
             <div className="bubble message-original" data-wood={wood('pale')} aria-live="polite">
@@ -270,7 +271,7 @@ function Note({ id }: { id: string }) {
           </div>
         )}
         <button type="button" className="message-again" aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
-          {isOpen ? <T en="Fold it up" tr="Katla" /> : <T en="Read it again" tr="Tekrar oku" />} <kbd aria-hidden="true">R</kbd>
+          {isOpen ? <T en="Fold it up" tr="Katla" /> : <T en="Read it again" tr="Tekrar oku" />} <Key name="R" />
         </button>
       </div>
       <button type="button" onClick={drop}>

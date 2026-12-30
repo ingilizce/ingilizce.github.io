@@ -109,3 +109,12 @@ export function helloLine(talk: WorldState['talk']): { name: string; line: Bilin
 
 /** The thumb stick, from -1 to 1: x to the right, y forward. Read every frame, so it lives outside React. `rests` until it is pushed anew. */
 export const stick = { x: 0, y: 0, rests: false };
+
+/** The other stick of a gamepad looks around: x to the right, y up. Its triggers come closer (`zoom` below 0) or go back. From -1 to 1, read every frame. */
+export const gaze = { x: 0, y: 0, zoom: 0 };
+
+/** You are on your feet in the forest. */
+export const isWalking = () => {
+  const { mode, hasFailed } = useWorld.getState();
+  return mode === 'walking' && !hasFailed && useGame.getState().screen === 'map';
+};

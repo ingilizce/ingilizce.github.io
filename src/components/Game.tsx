@@ -16,6 +16,7 @@ import Icon from './Icon';
 import Loading from './Loading';
 import Menu from './Menu';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
+import Pad from './Pad';
 import Result, { HEADLINE } from './Result';
 import { OnTable, StoryBriefing, StoryResult, useStoryTitle } from './Story';
 import { T, Turkish } from './text';
@@ -113,7 +114,7 @@ export default function Game() {
               Pragmatik İngilizce
             </p>
           ) : (
-            <button type="button" className="tool" data-wood="light" onClick={openMap}>
+            <button type="button" className="tool" data-wood="light" data-back={screen === 'meeting' ? undefined : ''} onClick={openMap}>
               <Icon name="back" />
               <span className="tool-name">
                 {isDream ? <T en="Wake up" tr="Uyan" /> : screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
@@ -205,6 +206,7 @@ export default function Game() {
           </main>
         )}
         {!isLoading && <Menu sound={sound} background={background} fullscreen={fullscreen} turkish={turkish} setTurkish={setTurkish} />}
+        <Pad />
       </div>
     </Turkish>
   );

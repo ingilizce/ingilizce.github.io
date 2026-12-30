@@ -5,6 +5,7 @@ import {
 } from 'three';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
+import { isPadUsed } from '../stores/pad';
 import { NARROW, PIXEL, carve, discard, measure, post, rope, scale, type Carving } from './carve';
 import { ease, wake, type Live } from './live';
 import { light } from './shaders/light';
@@ -115,7 +116,7 @@ export function Woodwork({ live }: { live: Live }) {
     observer.observe(page, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-checked', 'aria-pressed', 'aria-expanded', 'class', 'd', 'data-box', 'data-state', 'data-wood', 'open'] });
     // Letters painted before the font has arrived are painted again.
     void document.fonts.ready.then(change);
-    const events = ['pointerdown', 'pointerup', 'keydown', 'keyup', 'resize'] as const;
+    const events = ['pointerdown', 'pointerup', 'keydown', 'keyup', 'resize', 'pad'] as const;
     events.forEach((name) => window.addEventListener(name, stir));
     window.addEventListener('pointermove', onMove);
     page.addEventListener('scroll', stir, true);
@@ -184,7 +185,7 @@ export function Woodwork({ live }: { live: Live }) {
   /** Comes forward under the pointer, gives way to a press, and slides its acorn. */
   const respond = (piece: HTMLElement, plank: Plank) => {
     const isButton = piece.matches('button, summary');
-    const goal = !isButton ? 0 : piece.matches(':active') ? -0.05 : piece.matches(':hover, :focus-visible') ? 0.13 : 0;
+    const goal = !isButton ? 0 : piece.matches(':active') ? -0.05 : piece.matches(isPadUsed() ? ':focus' : ':hover, :focus-visible') ? 0.13 : 0;
     plank.lift = ease(plank.lift, goal, 16, live);
     plank.group.position.z = plank.lift;
     const { toggle } = plank;

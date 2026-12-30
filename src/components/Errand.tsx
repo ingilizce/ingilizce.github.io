@@ -6,6 +6,7 @@ import { isMenuOpen } from '../stores/menu';
 import { useWords } from '../stores/words';
 import { tableSituation, useWorld } from '../stores/world';
 import Icon from './Icon';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import '../styles/errands.css';
@@ -56,7 +57,7 @@ function Offer({ errand, inMenu = false }: Props) {
         <button type="button" className="primary" data-wood={wood('teal')} onClick={take}>
           <T en="I'll take it" tr="Götürürüm" />
         </button>
-        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
+        <button type="button" className="primary primary--quiet" data-back="" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
           <T en="Not now" tr="Şimdi olmaz" />
         </button>
       </div>
@@ -164,7 +165,7 @@ export function JoinToo() {
   return (
     <button type="button" className="primary primary--quiet act act--second" onClick={join}>
       <T en="Join the meeting" tr="Toplantıya katıl" />
-      <kbd aria-hidden="true">J</kbd>
+      <Key name="J" />
     </button>
   );
 }

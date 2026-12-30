@@ -7,6 +7,7 @@ import { isMenuOpen } from '../stores/menu';
 import { Heading, lookUp } from './Ask';
 import Icon from './Icon';
 import { Listener } from './Room';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 
@@ -124,6 +125,7 @@ export default function Tune({ round }: { round: TuneRound }) {
       <div className="actions">
         <button type="button" className="primary" onClick={() => isReady() && say()}>
           <T en="Say it" tr="Söyle" />
+          <Key pad="x" />
         </button>
       </div>
 

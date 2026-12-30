@@ -6,6 +6,7 @@ import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { useSpoken } from '../stores/spoken';
 import { tableSituation } from '../stores/world';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import '../styles/overhear.css';
@@ -130,7 +131,7 @@ function Step({ now, inMenu = false }: Props) {
         {next && (
           <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && goOn()}>
             <T {...next} />
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
         )}
         {canAgain && (
@@ -142,17 +143,17 @@ function Step({ now, inMenu = false }: Props) {
             ) : (
               <T en="Listen again" tr="Tekrar dinle" />
             )}
-            <kbd aria-hidden="true">R</kbd>
+            <Key name="R" />
           </button>
         )}
         {canSlowly && (
           <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && slowly()}>
             <T en="Hear every word" tr="Tane tane dinle" />
-            <kbd aria-hidden="true">T</kbd>
+            <Key name="T" />
           </button>
         )}
         {inMenu && step !== 'end' && (
-          <button type="button" className="primary primary--quiet" data-wood="dark" onClick={leave}>
+          <button type="button" className="primary primary--quiet" data-back="" data-wood="dark" onClick={leave}>
             <T en="Hang up" tr="Telefonu kapat" />
           </button>
         )}

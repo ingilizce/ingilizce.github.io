@@ -61,7 +61,7 @@ export function useFullscreen() {
   const setOn = (isOn: boolean) => {
     saveWindow(!isOn);
     if (isOn) void start();
-    else if (document.fullscreenElement) void document.exitFullscreen();
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   };
   return { ...state, setOn };
 }
