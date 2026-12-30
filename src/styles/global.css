@@ -985,7 +985,7 @@ h2:focus-visible,
 .who strong {
   font-weight: 750;
 }
-.who span {
+.who > span {
   color: var(--quiet);
 }
 .act {
@@ -1382,7 +1382,6 @@ h2:focus-visible,
 /* On its side a phone shows little more than one line above the keyboard: the tag */
 @media (pointer: coarse) and (max-height: 520px) and (min-width: 640px) {
   .is-typing .naming {
-    margin-block: 0 auto;
     padding-top: 0.5rem;
   }
   .is-typing .naming > :is(h1, p),
@@ -2160,6 +2159,9 @@ details[open] > summary .icon {
   .walk .practice--sides > .practice-actions {
     grid-area: 2 / 1;
   }
+  .walk .practice--sides .practice-actions .primary {
+    padding-inline: 0.75rem;
+  }
   .walk .bubble--you {
     margin-left: 0;
   }
@@ -2285,6 +2287,18 @@ details[open] > summary .icon {
   /* Between the rack and the stick, not over them */
   .walk {
     padding-right: 9.25rem;
+  }
+  /* The keyboard leaves room for the tag alone, so it stays at the top */
+  .naming {
+    margin-block: 0 auto;
+  }
+  .is-typing .naming {
+    width: min(100% - 2 * var(--edge), 35rem);
+    margin-inline: auto;
+    grid-template: none;
+  }
+  .is-typing .naming > .name-form {
+    grid-area: auto;
   }
 }
 

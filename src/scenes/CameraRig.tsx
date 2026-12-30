@@ -64,12 +64,17 @@ const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(ta
 
 /** The same as in the CSS: here the words are on the right, not below. */
 const LOW = { height: 520, width: 640 };
+/** On an upright screen lower than this, the signs hang in front of faces that are higher up. */
+const SMALL = 700;
 /** The part of the width that they leave free. */
 const BESIDE = 0.41;
 type Size = { width: number; height: number };
 const isLow = ({ width, height }: Size) => height <= LOW.height && width >= LOW.width;
 
-/** How far the picture moves to the left and up, as shares of its size, so that faces that tell you something are not behind the words. */
+/**
+ * How far the picture moves to the left and up, as shares of its size, so that faces that tell you something are not
+ * behind the words. With the words on the right it moves down a little, out from behind the signs.
+ */
 function shiftNow(size: Size): { x: number; y: number } {
   const { now: walk } = useStroll.getState();
   const { talk } = useWorld.getState();
@@ -80,12 +85,12 @@ function shiftNow(size: Size): { x: number; y: number } {
   const isListening = !!useOverhear.getState().now?.spot;
   const isCalling = !!useCalls.getState().now?.isThere;
   const isWords = isWalk || isReading || isAnswering || isListening || isCalling || talk;
-  if (isLow(size)) return isWords || useWords.getState().find ? { x: 0.5 - BESIDE / 2, y: 0.04 } : { x: 0, y: 0 };
+  if (isLow(size)) return isWords || useWords.getState().find ? { x: 0.5 - BESIDE / 2, y: -0.06 } : { x: 0, y: 0 };
   const aspect = size.width / size.height;
   const isUpright = aspect < 0.8;
   // Almost square, the words take the most of it.
-  if (isReading) return { x: 0, y: isUpright ? 0.24 : aspect < 1.1 ? 0.32 : 0.2 };
-  if (isAnswering || (isUpright && isCalling)) return { x: 0, y: isUpright ? 0.24 : 0.1 };
+  if (isReading) return { x: 0, y: isUpright ? (size.height < SMALL ? 0.19 : 0.24) : aspect < 1.1 ? 0.32 : 0.2 };
+  if (isAnswering || isCalling) return { x: 0, y: isUpright ? 0.24 : 0.1 };
   if (isListening) return { x: 0, y: isUpright ? 0.12 : 0 };
   if (isWalk) return { x: 0, y: 0.08 };
   return { x: 0, y: talk && isUpright ? 0.16 : 0 };
@@ -159,7 +164,8 @@ export function CameraRig({ live }: { live: Live }) {
     }
     const aspect = size.width / size.height;
     const { shot, other } = rig;
-    const { x: aside, y: raise } = isMap && !postcard ? shiftNow(size) : { x: 0, y: 0 };
+    const { x, y: raise } = isMap && !postcard ? shiftNow(size) : { x: 0, y: 0 };
+    let aside = x;
 
     // Behind the rabbit
     const { you, view, partner: listener } = live;
@@ -187,6 +193,11 @@ export function CameraRig({ live }: { live: Live }) {
     // Whoever talks to you from a boat is further away than others.
     const back = Math.max(0, apart - 1.7) * (aspect < 1.1 ? 0.55 : 0.2);
     const field = aspect < 0.8 ? 52 : 44;
+    if (listener && aspect < 1.1) {
+      // You are nearer to the camera than somebody in a boat, and so further from the middle of the picture.
+      const isRight = (you.at.x - listener.x) * Math.cos(view.yaw) > (you.at.z - listener.z) * Math.sin(view.yaw);
+      aside += Math.min(0.12, back * 0.2) * (isRight ? 1 : -1);
+    }
     if (listener && live.now - view.touchedAt > 0.6) {
       const behind = Math.atan2(you.at.x - listener.x, you.at.z - listener.z);
       const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
@@ -292,7 +303,7 @@ export function CameraRig({ live }: { live: Live }) {
     camera.fov = shot.fov;
     camera.aspect = aspect;
     const [left, up] = [glideTo(rig.aside, aside, 0.7, live), glideTo(rig.raise, raise, 0.7, live)];
-    if (left > 0.001 || up > 0.001) camera.setViewOffset(size.width, size.height, left * size.width, up * size.height, size.width, size.height);
+    if (Math.max(Math.abs(left), Math.abs(up)) > 0.001) camera.setViewOffset(size.width, size.height, left * size.width, up * size.height, size.width, size.height);
     else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
   });
