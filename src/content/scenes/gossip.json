@@ -363,5 +363,470 @@
         }
       }
     ]
+  },
+  {
+    "id": "lantern-light",
+    "who": "pip",
+    "when": { "event": "promise-maya-lantern", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "You said lantern, and then there was a lantern, {name}! Please stop. People will want that from the mail too.",
+          "tr": "Fener dedin, sonra fener geldi, {name}! Lütfen yapma. Millet postadan da aynısını bekler."
+        }
+      }
+    ]
+  },
+  {
+    "id": "lantern-night",
+    "who": "greta",
+    "when": { "event": "promise-maya-lantern", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "The lantern never came, {name}, so Maya's photo is called 'Night'. I've filed it under 'Art'.",
+          "tr": "Fener gelmeyince Maya'nın fotoğrafının adı 'Gece' oldu, {name}. Ben de 'Sanat' diye dosyaladım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "song-from-memory",
+    "who": "pip",
+    "when": { "event": "promise-maya-song-sheets", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Maya sings without the words now, {name}. They change every day. Yesterday it was about soup.",
+          "tr": "Maya artık şarkıyı sözlere bakmadan söylüyor, {name}. Her gün değişiyor. Dünkü çorba hakkındaydı."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sticky-documents",
+    "who": "greta",
+    "when": { "event": "promise-victor-honey", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor is in a good mood, and every form he signs sticks to me, {name}. What did you bring him?",
+          "tr": "Victor'un keyfi yerinde, imzaladığı her form da elime yapışıyor, {name}. Ona ne getirdin sen?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "umbrella-back",
+    "who": "pip",
+    "when": { "event": "promise-victor-umbrella", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "You got something back from Otto, {name}? He's had my pen since May. Would you like another job?",
+          "tr": "Otto'dan bir şey geri mi aldın, {name}? Kalemim mayıstan beri onda. Bir iş daha ister misin?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "umbrella-form",
+    "who": "greta",
+    "when": { "event": "promise-victor-umbrella", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor came to HR completely wet, {name}. There's a form for umbrellas now. I named it after you.",
+          "tr": "Victor İK'ya sırılsıklam geldi, {name}. Artık şemsiye için bir form var. Ona senin adını verdim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "stamp-is-back",
+    "who": "pip",
+    "when": { "event": "promise-helen-stamp", "how": ["kept"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen has that stamp back, {name}. I asked for a chair. Here's my paper. That isn't a chair.",
+          "tr": "Helen kaşesine kavuşmuş, {name}. Bir sandalye istemiştim. İşte kâğıdım. Bu bir sandalye değil."
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-by-hand",
+    "who": "otto",
+    "when": { "event": "promise-helen-stamp", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen has to write every 'no' by hand now, {name}. It takes longer, but there's more love in it.",
+          "tr": "Helen artık her 'hayır'ı elle yazıyor, {name}. Daha uzun sürüyor ama içinde daha çok sevgi var."
+        }
+      }
+    ]
+  },
+  {
+    "id": "receipts-in-person",
+    "who": "otto",
+    "when": { "event": "promise-helen-receipts", "how": ["broken"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Helen went for those receipts in person, {name}. Pip hid behind the mailbox. Under it, in the end.",
+          "tr": "Helen o fişleri almaya bizzat gitmiş, {name}. Pip posta kutusunun arkasına saklanmış. Sonunda altına."
+        }
+      }
+    ]
+  },
+  {
+    "id": "press-monday",
+    "who": "pip",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "A new invitation for the press, {name}. Monday, not Thursday. I hear you did that with one sentence.",
+          "tr": "Basına yeni davetiye taşıdım, {name}. Perşembe değil, pazartesi. Tek bir cümleyle sen başarmışsın."
+        }
+      }
+    ]
+  },
+  {
+    "id": "press-page-nine",
+    "who": "greta",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "half"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "An empty basket on page nine, {name}. HR is happy. Nobody fell out of it.",
+          "tr": "Dokuzuncu sayfada boş bir sepet, {name}. İK memnun. İçinden düşen olmadı."
+        }
+      }
+    ]
+  },
+  {
+    "id": "press-in-the-lake",
+    "who": "greta",
+    "when": {
+      "event": "floor-press-day",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "The whole forest has seen that photo, {name}. I hear you knew about the rope. Next time, tell them louder.",
+          "tr": "O fotoğrafı bütün orman gördü, {name}. İpi biliyormuşsun diye duydum. Bir dahakine daha yüksek sesle söyle."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bruno-carrot",
+    "who": "greta",
+    "when": {
+      "event": "floor-welcome-cake",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Bruno says you saved his breakfast, {name}. Nobody asked you, and you spoke up. I have no form for that.",
+          "tr": "Bruno kahvaltısını senin kurtardığını söylüyor, {name}. Kimse sormadan konuşmuşsun. Bunun için bir formum yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bruno-nurse",
+    "who": "pip",
+    "when": {
+      "event": "floor-welcome-cake",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I had to run for the nurse on Friday, {name}. Now they all ask who knew about the nuts. I only carry the post.",
+          "tr": "Hemşireye ben koştum, {name}. Şimdi herkes fındığı kim biliyordu diye soruyor. Ben sadece postacıyım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-walk",
+    "who": "otto",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "changed"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You all walked past on Saturday, {name}. I waved. I didn't get up. You know why.",
+          "tr": "Cumartesi hepiniz önümden yürüyüp geçtiniz, {name}. El salladım. Kalkmadım. Nedenini biliyorsun."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-buckets",
+    "who": "pip",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "half"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Four buckets for one boat trip, {name}? I didn't ask. I only delivered them.",
+          "tr": "Bir kayık gezisine dört kova mı, {name}? Sormadım. Sadece teslim ettim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "boat-stood-up",
+    "who": "otto",
+    "when": {
+      "event": "floor-ottos-boat",
+      "how": [
+        "without"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I only stood up to be polite, {name}. And you knew about the hole. The fish is still laughing.",
+          "tr": "Ayıp olmasın diye kalkmıştım, {name}. Sen de deliği biliyordun. Balık hâlâ gülüyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "greta-hums",
+    "who": "pip",
+    "when": { "event": "stroll-greta-stump", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Greta came back from your walk humming, {name}. I looked it up. HR is allowed to hum.",
+          "tr": "Greta yürüyüşünüzden mırıldanarak döndü, {name}. Baktım, İK'nın mırıldanması serbestmiş."
+        }
+      }
+    ]
+  },
+  {
+    "id": "greta-fast",
+    "who": "otto",
+    "when": { "event": "stroll-greta-stump", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Greta came back from your walk very fast, {name}. I've seen people run from HR. I've never seen HR run.",
+          "tr": "Greta yürüyüşünüzden çok hızlı döndü, {name}. İK'dan kaçanı gördüm. İK'nın kaçtığını ilk defa görüyorum."
+        }
+      }
+    ]
+  },
+  {
+    "id": "late-mail",
+    "who": "greta",
+    "when": { "event": "stroll-pip-boathouse", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "The mail was late today, {name}, because of a good talk. I've accepted that as a reason.",
+          "tr": "Posta bugün güzel bir sohbet yüzünden gecikti, {name}. Bunu mazeret olarak kabul ettim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "letters-know",
+    "who": "otto",
+    "when": { "event": "stroll-pip-boathouse", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Pip is telling the letters about your walk, {name}. Mine arrived a bit sad.",
+          "tr": "Pip yürüyüşünüzü mektuplara anlatıyor, {name}. Bana gelen biraz üzgündü."
+        }
+      }
+    ]
+  },
+  {
+    "id": "otto-on-land",
+    "who": "pip",
+    "when": { "event": "stroll-otto-bridge", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Otto left the boat for you, {name}! I've gone past every day since March, and I only ever got a wave.",
+          "tr": "Otto senin için kayıktan inmiş, {name}! Marttan beri her gün önünden geçiyorum, bir el sallamasını gördüm."
+        }
+      }
+    ]
+  },
+  {
+    "id": "accident-report",
+    "who": "greta",
+    "when": { "event": "stroll-otto-bridge", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Otto has sent me an accident report, {name}. Under 'type of accident' it says 'conversation'.",
+          "tr": "Otto bana bir kaza raporu yollamış, {name}. 'Kazanın türü' kısmında 'sohbet' yazıyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-both-names",
+    "who": "pip",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "kept"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor's name and Helen's acorns on one paper, {name}? I walked slowly. People wanted to see it.",
+          "tr": "Aynı kâğıtta Victor'un imzası, Helen'ın palamutları mı, {name}? Yavaş yürüdüm. Millet görmek istedi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-hot-water",
+    "who": "greta",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "paid"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Your team came to HR with empty cups, {name}. I have a form for everything. Not for coffee.",
+          "tr": "Ekibin İK'ya boş fincanlarla geldi, {name}. Bende her şeyin formu var. Kahvenin yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-half-yes",
+    "who": "otto",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "one"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "One yes and one no, I hear, {name}. The fish does that, too. First he nods, then he swims away.",
+          "tr": "Bir evet, bir hayır almışsın, {name}. Balık da öyle yapıyor. Önce başını sallıyor, sonra yüzüp gidiyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-knots",
+    "who": "pip",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "none"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "That rope has eleven knots now, {name}. I've stopped sending eggs.",
+          "tr": "O ipte artık on bir düğüm var, {name}. Yumurta göndermeyi bıraktım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-missed",
+    "who": "otto",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "kept"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You've found the squeak, {name}? I'll miss it. It was the only thing here that was always on time.",
+          "tr": "Gıcırtıyı bulmuşsun, {name}. Özleyeceğim. Buralarda hep vaktinde gelen tek şey oydu."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-if-course",
+    "who": "greta",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "paid"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You gave everything and asked for nothing, {name}? HR has a course for that. It's one word: 'if'.",
+          "tr": "Her şeyi verip hiçbir şey istememişsin, {name}. İK'da bunun bir kursu var. Tek kelime: 'if'."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-rude",
+    "who": "pip",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "none"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "The Express still squeaks, {name}. The mice say it's very rude, in their language.",
+          "tr": "Ekspres hâlâ gıcırdıyor, {name}. Fareler, kendi dillerinde bunun çok ayıp olduğunu söylüyor."
+        }
+      }
+    ]
   }
 ]

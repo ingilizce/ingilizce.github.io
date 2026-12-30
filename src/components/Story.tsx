@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { findFloor } from '../game/floor';
 import type { Bilingual } from '../game/schema';
 import { findEnding, findStory, onTable, tellEnding } from '../game/story';
+import { findTrade } from '../game/trade';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { Flip, T, Turkish } from './text';
@@ -17,7 +19,7 @@ const useLastEnding = (situationId: string) =>
   });
 
 /** What the meeting is called and what you want from it. */
-export const useSubject = (): { title: Bilingual; goal: Bilingual } => useGame((s) => (s.tale && findStory(s.situation!.id)) || s.situation!);
+export const useSubject = (): { title: Bilingual; goal: Bilingual } => useGame((s) => (s.tale && findStory(s.situation!.id)) || (s.floor && findFloor(s.situation!.id)) || (s.trade && findTrade(s.situation!.id)) || s.situation!);
 
 /** The title over the picture: the name of the story, and at the end how it went. Null in every other mode. */
 export function useStoryTitle(): Bilingual | null {
@@ -127,7 +129,7 @@ export function StoryBriefing() {
   );
 }
 
-function Phrases({ title, ids }: { title: Bilingual; ids: string[] }) {
+export function Phrases({ title, ids }: { title: Bilingual; ids: string[] }) {
   const { phrases } = useGame((s) => s.situation!);
   if (ids.length === 0) return null;
   return (

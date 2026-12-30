@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
+import { PHONE } from '../game/calls';
 import { folk } from '../game/content';
 import { findSpot } from '../game/overhear';
+import { useCalls } from '../stores/calls';
 import { isFor, isOpen, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { isForHere, isTalking, useMessages } from '../stores/messages';
 import { useName } from '../stores/name';
 import { useOverhear } from '../stores/overhear';
+import { isGift, isHandover, usePromises } from '../stores/promises';
+import { useStroll } from '../stores/stroll';
 import { useWords } from '../stores/words';
+import Call from './Call';
 import Errand, { Carried, GiveTo, JoinToo } from './Errand';
 import { WalkKeys } from './Help';
 import Found from './Found';
 import Icon from './Icon';
+import Message, { CarriedMessage, PassTo } from './Messages';
 import NameTag from './NameTag';
 import Overhear from './Overhear';
 import Practice from './Practice';
+import { CarriedPromise, FetchToo, GivePromised, Handover } from './Promises';
+import Stroll from './Stroll';
 import { Flip, T } from './text';
 import { Rack } from './Words';
 
@@ -138,21 +147,31 @@ function Walk() {
   // With the menu open, its own page shows these.
   const practice = useWords((s) => (s.practice?.who === near ? s.practice : null));
   const listening = useOverhear((s) => (s.now?.spot ? s.now : null));
+  const calling = useCalls((s) => (s.now?.isThere ? s.now : null));
   const isMenuOpen = useMenu((s) => s.page !== null);
   const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
   const one = folk.find(({ id }) => id === near);
   const said = helloLine(talk);
   const errand = useErrands((s) => s.errand);
-  const isAsking = isOpen(errand);
+  const promised = usePromises((s) => s.fetched);
+  const message = useMessages((s) => s.message);
+  const strolling = useStroll((s) => (s.now?.isThere ? s.now : null));
+  const isAsking = isOpen(errand) || isHandover(promised) || isTalking(message) || !!strolling;
   const isDelivery = isFor(errand, near);
+  const isPromised = isGift(promised, near);
+  const isAwaited = isForHere(message, near);
   return (
     <>
       <div className="walk">
         <div aria-live="polite" className="speech">
           {find && !isMenuOpen && <Found find={find} />}
           {listening && !isMenuOpen && <Overhear now={listening} />}
+          {calling && !isMenuOpen && <Call now={calling} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
-          {!find && !practice && isAsking && !isMenuOpen && <Errand errand={errand} />}
+          {!find && !practice && isOpen(errand) && !isMenuOpen && <Errand errand={errand} />}
+          {!find && !practice && strolling && !isMenuOpen && <Stroll now={strolling} />}
+          {!find && !practice && isHandover(promised) && !isMenuOpen && <Handover fetched={promised} />}
+          {!find && !practice && isTalking(message) && !isMenuOpen && <Message message={message} />}
           {!find && !practice && !isAsking && said && one && (
             <div key={talk!.line} className="bubble">
               <p className="who">
@@ -166,21 +185,28 @@ function Walk() {
           )}
         </div>
         {!near && !find && !hasWords && <Hint />}
-        {!find && !practice && isDelivery && near === MEETING && <JoinToo />}
+        {!find && !practice && (isDelivery || isPromised || isAwaited) && near === MEETING && <JoinToo />}
+        {!find && !practice && !isAsking && !said && one && <FetchToo near={one.id} />}
         {!find && !practice && !isAsking && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
             <T en="Practise your words" tr="Kelimelerini çalış" />
             <kbd aria-hidden="true">P</kbd>
           </button>
         )}
-        {near && !find && !practice && !listening && !isAsking && (
+        {near && !find && !practice && !listening && !calling && !isAsking && (
           <button type="button" className="primary act" onClick={act}>
             {isDelivery ? (
               <GiveTo errand={errand!} />
+            ) : isPromised ? (
+              <GivePromised fetched={promised!} />
+            ) : isAwaited ? (
+              <PassTo message={message!} />
             ) : near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />
             ) : findSpot(near) ? (
               <T en="Hide and listen" tr="Saklan ve dinle" />
+            ) : near === PHONE ? (
+              <T en="Pick up the tin can" tr="Teneke telefonu aç" />
             ) : !said ? (
               <T en={`Talk to ${one!.name}`} tr={`${one!.name} ile konuş`} />
             ) : said.isLast ? (
@@ -207,6 +233,8 @@ export default function Forest({ isWaiting }: { isWaiting: boolean }) {
     <main className="forest" inert={isWaiting}>
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
       {isWalking && <Carried />}
+      {isWalking && <CarriedPromise />}
+      {isWalking && <CarriedMessage />}
       {isWalking && <Rack />}
       {isWalking && (
         <button type="button" className="places-button" data-wood="light" onClick={openPlaces}>

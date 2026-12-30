@@ -12,15 +12,19 @@ import { modelUrl } from './body';
 import { Bushes } from './Bushes';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
+import { Company } from './Company';
 import { planBeats, planLine, seatHeard, talkingAt } from './director';
 import { ErrandMark } from './ErrandMark';
+import { MessageMark } from './MessageMark';
 import { Express } from './Express';
 import forest from './forest.json';
 import { Glow } from './Glow';
+import { Knots } from './Knots';
 import { Daylight, Land } from './Land';
 import { Leaves } from './Leaves';
 import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
+import { Phone } from './Phone';
 import { Player } from './Player';
 import { blendSky, time } from './shaders/light';
 import { Plain, Woodwork } from './Woodwork';
@@ -198,13 +202,17 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
           </group>
         );
       })}
+      <Company live={live} />
       {folk.map((one) => (
         <Neighbour key={one.id} one={one} live={live} />
       ))}
       <Leaves live={live} />
       <Bushes live={live} />
+      <Phone live={live} />
       <Beacon live={live} />
       <ErrandMark live={live} />
+      <MessageMark live={live} />
+      <Knots live={live} />
     </>
   );
 }

@@ -35,10 +35,38 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
     },
   },
   {
+    title: { en: 'Ask first', tr: 'Önce sor' },
+    text: {
+      en: 'Somebody wants a promise, but says it vaguely. Ask up to two questions, then decide what you can promise.',
+      tr: 'Biri senden söz istiyor ama ne istediği tam belli değil. En fazla iki soru sor, sonra neye söz vereceğine karar ver.',
+    },
+  },
+  {
+    title: { en: 'Soften or sharpen', tr: 'Yumuşat ya da keskinleştir' },
+    text: {
+      en: 'Switch small pieces like “a bit” on and off and watch the face. Trying costs nothing. The face shows how hard it sounds, but not whether every piece fits.',
+      tr: '“A bit” gibi küçük parçaları açıp kapat, karşındakinin yüzünü izle. Denemek bedava. Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını göstermez.',
+    },
+  },
+  {
     title: { en: 'Save the moment', tr: 'Durumu toparla' },
     text: {
       en: 'After a bad answer you can try to put it right, twice in a meeting. Short and calm works best.',
       tr: 'Kötü bir cevaptan sonra durumu düzeltmeyi deneyebilirsin, bir toplantıda iki kere. Kısa ve sakin olan işe yarar.',
+    },
+  },
+  {
+    title: { en: 'Take the floor', tr: 'Söz al' },
+    text: {
+      en: 'They talk to each other, and nobody asks you. Listen for the moment when the turn is free, then get in. You find these conversations under “Places”.',
+      tr: 'Kendi aralarında konuşurlar, sana soran olmaz. Sıranın boşaldığı anı yakala ve söze gir. Bu konuşmalar “Yerler” sayfasında.',
+    },
+  },
+  {
+    title: { en: 'Hidden interests', tr: 'Asıl mesele' },
+    text: {
+      en: 'Two colleagues say no, but not why. Ask what is behind it, then offer what helps, with an “if”. In “Places” this takes turns with “Take the floor”, and each leads to the other.',
+      tr: 'İki iş arkadaşın hayır diyor ama nedenini söylemiyor. Arkasında ne olduğunu sor, sonra işe yarayacak şeyi “if” ile teklif et. “Yerler” sayfasında “Söz al” ile dönüşümlü çıkar, birinden ötekine geçebilirsin.',
     },
   },
 ];
@@ -86,8 +114,32 @@ export default function Help() {
       </p>
       <p data-wood="light">
         <T
+          en="A tin can hangs on the rope post at the end of the bridge: a telephone with a bad line. Listen to a fast sentence without its words, and uncover only those you can't catch."
+          tr="Köprünün ucundaki halat direğinde bir teneke kutu asılı: hattı cızırtılı bir telefon. Hızlı söylenen bir cümleyi yazısını görmeden dinle, sadece yakalayamadığın kelimeleri aç."
+        />
+      </p>
+      <p data-wood="light">
+        <T
           en="A parcel in the air shows who has a favour to ask, or who gets what you carry. You can always say no."
           tr="Havadaki paket, kimin senden bir ricası olduğunu ya da taşıdığın şeyin kime gideceğini gösterir. Her zaman hayır diyebilirsin."
+        />
+      </p>
+      <p data-wood="light">
+        <T
+          en="An envelope in the air: somebody has a message for somebody else. The words are yours to choose. Keep every fact, leave the rudeness out, and later hear from the sender what came of it."
+          tr="Havadaki zarf, birinin başka birine iletilecek bir sözü olduğunu gösterir. Nasıl söyleyeceğin sana kalmış: Bilgileri eksiksiz ilet, kabalığı yolda bırak. Sonucunu da daha sonra mesajın sahibinden dinle."
+        />
+      </p>
+      <p data-wood="light">
+        <T
+          en="Now and then a neighbour asks you to walk with them. Answer, add something small and ask back, and the talk stays alive. When you have to go, give a reason and a kind word."
+          tr="Ara sıra bir komşu seni yürüyüşe çağırır. Cevap ver, küçük bir şey ekle, sen de bir şey sor: Sohbet böyle canlı kalır. Gitmen gerekince bir sebep göster, bir de güzel söz söyle."
+        />
+      </p>
+      <p data-wood="light">
+        <T
+          en="After a meeting, somebody may ask you for something. What you promise hangs on the rope beside the big stump: a tight knot for your word, a loose one for “I’ll try”. Get the thing from a neighbour and bring it to the stump, or say in good time that you need longer."
+          tr="Toplantıdan sonra biri senden bir şey isteyebilir. Verdiğin söz büyük kütüğün yanındaki ipte asılı durur: Kesin sözün düğümü sıkı, “denerim”inki gevşektir. İstenen şeyi komşudan alıp kütüğe götür ya da yetişmeyecekse bunu vaktinde söyle."
         />
       </p>
       <h3 data-wood="dark">

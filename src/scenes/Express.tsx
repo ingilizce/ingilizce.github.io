@@ -19,7 +19,7 @@ const RIDE = 26;
 const STUCK = 0.71;
 
 /** A point on the rope: 0 on the hill, 1 at the shore. */
-function onRope(at: Vector3, t: number) {
+export function onRope(at: Vector3, t: number) {
   at.lerpVectors(HILL, SHORE, t);
   at.y -= forest.rope.sag * 4 * t * (1 - t);
   return at;
@@ -61,14 +61,14 @@ function Baskets({ live, baskets, size }: Service & { live: Live }) {
 
 const tint = new Color();
 /** One colour for the whole piece: the painted materials read it from the points. */
-function dye(geometry: BufferGeometry, color: string) {
+export function dye(geometry: BufferGeometry, color: string) {
   const { count } = geometry.getAttribute('position');
   tint.set(color);
   geometry.setAttribute('color', new Float32BufferAttribute(Array.from({ length: count }, () => tint.toArray()).flat(), 3));
   return geometry;
 }
 /** One mesh is cheaper to draw than its pieces. */
-function join(pieces: BufferGeometry[]) {
+export function join(pieces: BufferGeometry[]) {
   const all = mergeGeometries(pieces);
   pieces.forEach((piece) => piece.dispose());
   return all;

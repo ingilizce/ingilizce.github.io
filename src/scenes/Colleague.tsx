@@ -5,9 +5,12 @@ import { useMemo, useState } from 'react';
 import { MathUtils, Quaternion, Vector3 } from 'three';
 import type { Animal } from '../game/schema';
 import { isPleased } from '../game/dream';
+import { floorGaze } from '../game/floor';
 import { lastAnswer } from '../game/repair';
 import { useGame } from '../stores/game';
+import { messageFeeling } from '../stores/messages';
 import { gazeNow, useOverhear } from '../stores/overhear';
+import { feelingNow } from '../stores/promises';
 import { tableSituation } from '../stores/world';
 import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs } from './body';
 import { moodOf, partner, type Seat } from './director';
@@ -42,6 +45,7 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
   const { scene } = useGLTF(modelUrl(animal), false, true);
   const rig = useMemo(() => rigOf(scene), [scene]);
   const habit = HABITS[seat];
+  const { id } = tableSituation.cast.find((one) => one.seat === seat)!;
   const { scale, belly } = BUILD[animal];
   const hipY = forest.stool / scale + 0.035;
   const [me] = useState(() => ({
@@ -76,7 +80,9 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
     };
 
     // Mood
-    const { mood, hint } = s.screen === 'map' ? { mood: 0, hint: 0 } : moodOf(s, seat);
+    // A promise kept or forgotten, or a message, counts more than how the meeting went.
+    const feeling = feelingNow(id) ?? messageFeeling(id);
+    const { mood, hint } = feeling !== null ? { mood: feeling, hint: 0 } : s.screen === 'map' ? { mood: 0, hint: 0 } : moodOf(s, seat);
     const answer = lastAnswer(s);
     if (answer !== me.answer) {
       me.answer = answer;
@@ -210,6 +216,15 @@ function lookTarget(out: Vector3, screen: string, ending: string | null, seat: S
   }
   if (screen === 'map') return Math.hypot(you.at.x - forest.clearing[0], you.at.z - forest.clearing[1]) < 4.5 ? out.copy(you.head) : gossip();
   if (screen === 'briefing') return out.copy(you.head);
+  const { floor, trade, feedback } = useGame.getState();
+  // Whoever has had enough of the negotiation has turned away from you.
+  if (screen === 'meeting' && trade?.left.includes(tableSituation.cast.find((one) => one.seat === seat)!.id) && !feedback) return gossip();
+  if (screen === 'meeting' && floor) {
+    // They talk to each other, and turn to you when you step in.
+    const { cast } = tableSituation;
+    const gaze = floorGaze(floor, cast.find((one) => one.seat === seat)!.id, !!feedback);
+    return out.copy(gaze === 'you' ? eye : heads[cast.find((one) => one.id === gaze)!.seat]);
+  }
   if (screen === 'result' && ending === 'bad' && seat !== 'middle') return gossip();
   if (screen === 'result') return out.copy(you.head);
   if (talking && talking !== 'you' && talking !== seat) return out.copy(heads[talking]);

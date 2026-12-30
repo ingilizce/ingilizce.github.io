@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { findKeyword, folk } from '../game/content';
 import { callsYou } from '../game/name';
 import { partsOf } from '../game/repair';
+import { ringing } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { linesAhead, useGossip } from '../stores/gossip';
 import { useName } from '../stores/name';
@@ -36,9 +37,9 @@ const wait = (seconds: number) => new Promise<null>((resolve) => setTimeout(reso
 const memberOf = (id: string) => (useGame.getState().situation ?? tableSituation).cast.find((member) => member.id === id);
 /** Lines that call you by your name are made for that name. */
 const named = (line: Line): Line => (callsYou(line.text) ? { ...line, name: useName.getState().name } : line);
-const lineOf = ({ text, voice }: Part): Line =>
-  named({ text, voice: (memberOf(voice) ?? folk.find((one) => one.id === voice))?.voice ?? YOU });
-const forDevice = ({ text, voice }: Part) => ({ text, name: useName.getState().name, ...(HELLO[voice] ?? { role: memberOf(voice)?.seat ?? YOU }) });
+const lineOf = ({ text, voice, isFast }: Part): Line =>
+  named({ text, isFast, voice: (memberOf(voice) ?? folk.find((one) => one.id === voice))?.voice ?? YOU });
+const forDevice = ({ text, voice, isFast }: Part) => ({ text, isFast, name: useName.getState().name, ...(HELLO[voice] ?? { role: memberOf(voice)?.seat ?? YOU }) });
 
 /** Loaded once per visit, and only if somebody is going to speak. */
 let kitten: Kitten | null = null;
@@ -134,7 +135,7 @@ export function useSpeech() {
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);
       if (one) kitten?.prepare(helloLines(one, linesAhead(one.id)).map(named));
-      const overheard = near === before.near ? [] : awaiting(near);
+      const overheard = near === before.near ? [] : [...awaiting(near), ...ringing(near)];
       if (overheard.length) kitten?.prepare(overheard.map(lineOf));
       if (talk === before.talk) return;
       const said = helloLine(talk);

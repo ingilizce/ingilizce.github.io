@@ -2,9 +2,10 @@
 import { address } from '../game/name';
 
 export type Role = 'left' | 'middle' | 'right' | 'you';
-export type DevicePart = { text: string; name: string; role: Role; pitch?: number };
+export type DevicePart = { text: string; name: string; role: Role; pitch?: number; isFast?: boolean };
 
 const RATE = 0.92;
+const FAST = 1.2;
 /** Letters per second, slower than any voice reads. */
 const SLOWEST = 7;
 
@@ -50,14 +51,14 @@ export function deviceSpeak(parts: DevicePart[], onOver: () => void, onPart: (in
   if (!hasDevice()) return onOver();
   speechSynthesis.cancel();
   const all = speechSynthesis.getVoices();
-  queue = parts.map(({ text, name, role, pitch }, i) => {
+  queue = parts.map(({ text, name, role, pitch, isFast }, i) => {
     const chosen = voiceFor(role, all);
     // Some voices run on a server, and your name must not leave this device.
     const line = new SpeechSynthesisUtterance(address(text, chosen?.localService ? name : ''));
     if (chosen) line.voice = chosen;
     line.lang = chosen?.lang.replace('_', '-') ?? 'en-US';
     line.pitch = pitch ?? CASTING[role].pitch;
-    line.rate = RATE;
+    line.rate = isFast ? FAST : RATE;
     line.onstart = () => onPart(i);
     return line;
   });

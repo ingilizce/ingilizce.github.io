@@ -5,6 +5,9 @@ import { folk } from '../game/content';
 import { findErrand, seatOf, spotOf } from '../game/errands';
 import { errandSpeech, offerOf, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
+import { messageSpeech } from '../stores/messages';
+import { handoverSpeech } from '../stores/promises';
+import { strollPartner } from '../stores/stroll';
 import { useWorld } from '../stores/world';
 import forest from './forest.json';
 import { seconds, wake, type Live } from './live';
@@ -12,7 +15,7 @@ import { placeOf } from './Neighbour';
 import { heightAt } from './walk';
 
 /** Where a neighbour or somebody at the table is, and how high a sign over their head hangs. */
-function overHead(id: string) {
+export function overHead(id: string) {
   const seat = seatOf(id);
   if (seat) {
     const [x, z] = forest.seats[{ left: 0, middle: 1, right: 2 }[seat]];
@@ -22,11 +25,12 @@ function overHead(id: string) {
   return { x, z, y: Math.max(0, heightAt(x, z)) + 1.6 };
 }
 
-/** Whoever talks to you about an errand, if you stand beside them. */
+/** Whoever talks to you about an errand or a message, hands you what you have promised or asks you for a walk, if you stand beside them. */
 export function errandPartner(near: string | null) {
-  const speech = errandSpeech(useErrands.getState().errand);
-  if (!speech || spotOf(speech.who) !== near) return null;
-  const { x, z } = overHead(speech.who);
+  const speech = errandSpeech(useErrands.getState().errand) ?? handoverSpeech() ?? messageSpeech();
+  const who = speech?.who ?? strollPartner();
+  if (!who || spotOf(who) !== near) return null;
+  const { x, z } = overHead(who);
   return { x, z };
 }
 
@@ -39,9 +43,10 @@ export function ErrandMark({ live }: { live: Live }) {
   const invalidate = useThree((s) => s.invalidate);
   const errand = useErrands((s) => s.errand);
   const away = useErrands((s) => s.away);
+  const isFull = useErrands((s) => s.isFull);
   const progress = useGame((s) => s.progress);
   const target = errand ? (errand.step === 'offered' ? null : findErrand(errand.id).to) : null;
-  const marks = useMemo(() => (errand ? (target ? [target] : []) : folk.map(({ id }) => id).filter(offerOf)), [errand, target, away, progress]);
+  const marks = useMemo(() => (errand ? (target ? [target] : []) : folk.map(({ id }) => id).filter(offerOf)), [errand, target, away, isFull, progress]);
 
   useEffect(
     () =>
@@ -58,12 +63,11 @@ export function ErrandMark({ live }: { live: Live }) {
       }),
     [live, invalidate],
   );
-  return marks.map((id) => <Parcel key={id} id={id} isYours={!!target} live={live} />);
+  return marks.map((id, i) => <Parcel key={id} id={id} index={i} isYours={!!target} live={live} />);
 }
 
-function Parcel({ id, isYours, live }: { id: string; isYours: boolean; live: Live }) {
+function Parcel({ id, index, isYours, live }: { id: string; index: number; isYours: boolean; live: Live }) {
   const group = useRef<Group>(null);
-  const { x, y, z } = useMemo(() => overHead(id), [id]);
   const paper = useMemo(() => PAPER.map((color) => new MeshBasicMaterial({ color })), []);
   const light = useMemo(() => {
     const result = new MeshBasicMaterial({ color: STRING });
@@ -74,11 +78,13 @@ function Parcel({ id, isYours, live }: { id: string; isYours: boolean; live: Liv
   useFrame(() => {
     const { near, mode } = useWorld.getState();
     group.current!.visible = mode === 'walking' && useGame.getState().screen === 'map' && near !== spotOf(id);
-    group.current!.position.y = y + (live.still ? 0 : Math.sin(live.now * 2 + x) * 0.06);
+    // The neighbours do not always stay where they live.
+    const { x, y, z } = overHead(id);
+    group.current!.position.set(x, y + (live.still ? 0 : Math.sin(live.now * 2 + index) * 0.06), z);
     group.current!.rotation.y = live.still ? 0.5 : live.now * 0.8;
   });
   return (
-    <group ref={group} position={[x, y, z]} scale={isYours ? 1 : 0.7}>
+    <group ref={group} scale={isYours ? 1 : 0.7}>
       <mesh material={paper}>
         <boxGeometry args={[0.3, 0.2, 0.24]} />
       </mesh>

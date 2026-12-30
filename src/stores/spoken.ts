@@ -1,8 +1,8 @@
 /** Lines said outside a meeting and a practice: set them here and they are heard, if there is sound. The words must also be on the screen. */
 import { create } from 'zustand';
 
-/** `voice` is a cast or folk id, or 'you'. */
-export type Part = { text: string; voice: string };
+/** `voice` is a cast or folk id, or 'you'. `isFast`: not slowed for learners. */
+export type Part = { text: string; voice: string; isFast?: boolean };
 
 type SpokenState = {
   /** Said one after another. Empty means silence. */

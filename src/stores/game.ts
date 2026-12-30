@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import puzzled from '../content/puzzled.json';
+import { howItWent, MAX_QUESTIONS } from '../game/ask';
 import { findSituation } from '../game/content';
 import { canNap, DREAM, isPleased, planDream, turnOver } from '../game/dream';
+import { addExtra, planExtra } from '../game/extra';
+import { beginFloor, findFloor, floorEvent, goOn, heardIn, listenOn, makePoint, MOOD_OF, stepIn, tryOpener } from '../game/floor';
+import type { FloorEnding } from '../game/floorSchema';
 import { matches } from '../game/judge';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import { isRemembered, judgeRecall, nextHint, NOTHING, silence } from '../game/recall';
@@ -10,7 +14,10 @@ import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import { answerStory, beginStory, endingOf, findStory } from '../game/story';
-import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
+import { beginTrade, findTrade, goOnTrade, sayTrade, TRADE_MOOD, tradeEvent, tradeOptions, turnTrade } from '../game/trade';
+import type { TradeEnding } from '../game/tradeSchema';
+import { landingOf, piecesOf, sentenceOf } from '../game/tune';
+import type { Ending, Feedback, Floor, GameState, Mood, PhraseRound, Progress, Round, Trade, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
 type RecallRound = Extract<Round, { kind: 'recall' }>;
@@ -61,10 +68,24 @@ export const useGame = create<GameState>((set, get) => {
     return round?.kind === 'recall' ? round : null;
   };
 
-  const phraseOf = (round: Round) => get().situation!.phrases.find((p) => p.id === round.phraseId)!;
+  const openAsk = () => {
+    const round = openRound();
+    return round?.kind === 'ask' ? round : null;
+  };
+  const openTune = () => {
+    const round = openRound();
+    return round?.kind === 'tune' ? round : null;
+  };
+  /** Everybody's mood after one of them has warmed or cooled by a step. */
+  const moodsAfter = (who: string, step: 1 | -1) => {
+    const { moods } = get();
+    return { ...moods, [who]: Math.max(-2, Math.min(2, moods[who] + step)) as Mood };
+  };
+
+  const phraseOf = (round: PhraseRound) => get().situation!.phrases.find((p) => p.id === round.phraseId)!;
 
   /** The line you needed, in your voice. */
-  const neededIn = (round: Round) => (round.kind === 'reply' && round.options.find((o) => o.correct)?.text) || phraseOf(round).text;
+  const neededIn = (round: PhraseRound) => (round.kind === 'reply' && round.options.find((o) => o.correct)?.text) || phraseOf(round).text;
 
   type Extra = {
     /** The known mistake in a wrong answer, if it was one. */
@@ -72,7 +93,7 @@ export const useGame = create<GameState>((set, get) => {
     /** False for a right answer that did not come from you: they are pleased, but the phrase has to come back. */
     isKnown?: boolean;
   };
-  const answer = (round: Round, result: Omit<Feedback, 'phraseId'>, { trap = null, isKnown = result.correct }: Extra = {}) => {
+  const answer = (round: PhraseRound, result: Omit<Feedback, 'phraseId'>, { trap = null, isKnown = result.correct }: Extra = {}) => {
     const { situation, mode, rounds, index, moods, missed, misread, offered, repairs, progress, utterance } = get();
     const { correct } = result;
     const phrase = phraseOf(round);
@@ -111,6 +132,52 @@ export const useGame = create<GameState>((set, get) => {
     });
   };
 
+  /** Shows the next line, or the choice you have now. Only new lines are said. */
+  const showFloor = (floor: Floor) => {
+    const { situation, floor: before, utterance } = get();
+    if (floor.ending) {
+      get().remember(floorEvent(findFloor(situation!.id)!), floor.ending);
+      return set({ screen: 'result', ending: MOOD_OF[floor.ending as FloorEnding], floor, feedback: null, utterance: null });
+    }
+    const { speaker, line } = heardIn(floor);
+    set({ floor, feedback: null, utterance: floor.line === before?.line ? utterance : speak(line.en, speaker) });
+  };
+  /** The floor while you may still choose something. */
+  const openFloor = () => {
+    const { screen, floor, feedback } = get();
+    return screen === 'meeting' && !feedback ? floor : null;
+  };
+
+  /** The next turn of a negotiation, or its end. Only new lines are said. */
+  const showTrade = (trade: Trade) => {
+    const { situation, trade: before, utterance } = get();
+    if (trade.ending) {
+      get().remember(tradeEvent(findTrade(situation!.id)!), trade.ending);
+      return set({ screen: 'result', ending: TRADE_MOOD[trade.ending as TradeEnding], trade, feedback: null, utterance: null });
+    }
+    const { speaker, line } = trade.heard;
+    set({ trade, feedback: null, utterance: trade.heard === before?.heard ? utterance : speak(line.en, speaker) });
+  };
+  /** The negotiation while you may still choose something. */
+  const openTrade = () => {
+    const { screen, trade, feedback } = get();
+    return screen === 'meeting' && !feedback ? trade : null;
+  };
+  const chooseInTrade = (now: Trade, id: string) => {
+    if (!tradeOptions(now).some((option) => option.id === id)) return;
+    const turned = turnTrade(now, id, Math.random);
+    if (turned) return showTrade(turned);
+    const { moods, missed, progress } = get();
+    const { said, proof, ...change } = sayTrade(now, moods, id);
+    if (proof) keep(recordAnswer(progress, proof.phrase, proof.isKnown, Date.now()));
+    const { speaker, line } = change.feedback.reaction!;
+    set({
+      ...change,
+      missed: !proof || proof.isKnown || missed.includes(proof.phrase) ? missed : [...missed, proof.phrase],
+      utterance: said === null ? speak(line.en, speaker) : speak(said, 'you'),
+    });
+  };
+
   /** What ends with a dream. */
   const awake = (): Partial<GameState> => (get().mode === 'dream' ? { mode: 'talk', ending: null } : {});
 
@@ -123,6 +190,8 @@ export const useGame = create<GameState>((set, get) => {
     moods: {},
     built: [],
     revealed: [],
+    asked: [],
+    pieces: [],
     feedback: null,
     missed: [],
     misread: [],
@@ -131,6 +200,8 @@ export const useGame = create<GameState>((set, get) => {
     repairs: 0,
     ending: null,
     tale: null,
+    floor: null,
+    trade: null,
     utterance: null,
     progress: emptyProgress(),
 
@@ -156,9 +227,15 @@ export const useGame = create<GameState>((set, get) => {
       const plan = () => {
         if (mode === 'dream') return planDream(situation, progress, Math.random);
         const usual = planMeeting(situation, progress, Date.now(), Math.random);
-        return mode === 'talk' ? mixRooms(usual, roomsFor(situation.id), Math.random) : usual;
+        if (mode !== 'talk') return usual;
+        return addExtra(mixRooms(usual, roomsFor(situation.id), Math.random), planExtra(situation.id, progress, Math.random), Math.random);
       };
-      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: plan(), tale: null };
+      const scene = mode === 'floor' ? findFloor(situation.id) : null;
+      const floor = scene && beginFloor(scene);
+      const deal = mode === 'trade' ? findTrade(situation.id) : null;
+      const trade = deal && beginTrade(deal);
+      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: floor || trade ? [] : plan(), tale: null };
+      const { speaker, line } = trade ? trade.heard : floor ? heardIn(floor) : rounds[0];
       set({
         screen: 'meeting',
         rounds,
@@ -166,6 +243,8 @@ export const useGame = create<GameState>((set, get) => {
         moods: Object.fromEntries(situation.cast.map((c) => [c.id, 0 as Mood])),
         built: [],
         revealed: [],
+        asked: [],
+        pieces: [],
         feedback: null,
         missed: [],
         misread: [],
@@ -174,11 +253,29 @@ export const useGame = create<GameState>((set, get) => {
         repairs: 0,
         ending: null,
         tale,
-        utterance: speak(rounds[0].line.en, rounds[0].speaker),
+        floor,
+        trade,
+        utterance: speak(line.en, speaker),
       });
     },
 
     choose: (optionId) => {
+      const negotiation = openTrade();
+      if (negotiation) return chooseInTrade(negotiation, optionId);
+      const now = openFloor();
+      if (now) {
+        if (now.step === 'listen' || !now.options.includes(optionId)) return;
+        const { moods, missed, progress } = get();
+        const { said, proof, ...change } = (now.step === 'open' ? tryOpener : makePoint)(now, moods, optionId);
+        if (proof) keep(recordAnswer(progress, proof.phrase, proof.isKnown, Date.now()));
+        const { speaker, line } = change.feedback.reaction!;
+        set({
+          ...change,
+          missed: !proof || proof.isKnown || missed.includes(proof.phrase) ? missed : [...missed, proof.phrase],
+          utterance: said === null ? speak(line.en, speaker) : speak(said, 'you'),
+        });
+        return;
+      }
       const round = openRound();
       if (!round || !('options' in round)) return;
       const option = round.options.find((o) => o.id === optionId);
@@ -197,6 +294,45 @@ export const useGame = create<GameState>((set, get) => {
       }, { trap: option.trap });
     },
 
+    ask: (questionId) => {
+      const round = openAsk();
+      const { asked, moods } = get();
+      const question = round?.questions.find((q) => q.id === questionId);
+      if (!round || !question || asked.includes(question) || asked.length >= MAX_QUESTIONS) return;
+      const { kind, correct, said, reaction } = question;
+      set({
+        asked: [...asked, question],
+        moods: correct ? moods : moodsAfter(round.speaker, -1),
+        // A mistake is not worth hearing, so there you only hear what they say to it.
+        utterance: kind === 'trap' ? speak(reaction.line.en, round.speaker) : speak(said[0], 'you'),
+      });
+    },
+
+    commit: (commitmentId) => {
+      const round = openAsk();
+      const commitment = round?.commitments.find((one) => one.id === commitmentId);
+      if (!round || !commitment) return;
+      const { text, correct, why, reaction } = commitment;
+      const { speaker } = round;
+      // The English is always right, so no phrase moves, and a promise that does not fit cannot be repaired.
+      get().remember(round.id, howItWent(round, get().asked, correct));
+      set({
+        feedback: { correct, answer: text, phraseId: null, why, reaction: { speaker, line: reaction } },
+        moods: moodsAfter(speaker, correct ? 1 : -1),
+        utterance: speak(text, 'you'),
+      });
+    },
+
+    keepListening: () => {
+      const floor = openFloor();
+      if (floor && floor.step !== 'point') showFloor(listenOn(floor));
+    },
+
+    stepIn: () => {
+      const floor = openFloor();
+      if (floor?.step === 'listen') showFloor(stepIn(floor, Math.random));
+    },
+
     placeTile: (tileId, at) => {
       if (!openBuild()?.tiles.some((t) => t.id === tileId)) return;
       const others = get().built.filter((id) => id !== tileId);
@@ -207,7 +343,30 @@ export const useGame = create<GameState>((set, get) => {
       if (openBuild()) set({ built: get().built.filter((id) => id !== tileId) });
     },
 
+    toggle: (pieceId) => {
+      const round = openTune();
+      const { pieces } = get();
+      if (!round || !piecesOf(round).some((piece) => piece.id === pieceId)) return;
+      set({ pieces: pieces.includes(pieceId) ? pieces.filter((id) => id !== pieceId) : [...pieces, pieceId] });
+    },
+
     say: () => {
+      const tune = openTune();
+      if (tune) {
+        const { speaker, lands, outcomes } = tune;
+        const answer = sentenceOf(tune, get().pieces);
+        const landing = landingOf(tune, get().pieces);
+        const { say, why } = outcomes[landing]!;
+        const correct = landing === 'lands';
+        // The English is always right, so no phrase moves, and there is nothing to repair.
+        get().remember(tune.id, landing);
+        return set({
+          feedback: { correct, answer, phraseId: null, why, reaction: { speaker, line: say } },
+          moods: moodsAfter(speaker, correct ? 1 : -1),
+          // One that does not land is not worth hearing: they react, and then you hear one that does.
+          utterance: speak(correct ? answer : lands[0], 'you'),
+        });
+      }
       const round = openBuild();
       const { built, index } = get();
       if (!round || built.length === 0) return;
@@ -279,11 +438,13 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     next: () => {
-      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale } = get();
+      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale, floor, trade } = get();
       if (screen !== 'meeting' || !feedback) return;
+      if (floor) return showFloor(goOn(floor, Math.random));
+      if (trade) return showTrade(goOnTrade(trade, Math.random));
       const round = rounds[index + 1];
       if (round) {
-        set({ index: index + 1, built: [], revealed: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
+        set({ index: index + 1, built: [], revealed: [], asked: [], pieces: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
         return;
       }
       if (mode === 'dream') {
@@ -306,6 +467,12 @@ export const useGame = create<GameState>((set, get) => {
 
     repeat: () => {
       const { utterance } = get();
+      const floor = openFloor();
+      const trade = openTrade();
+      if (floor || trade) {
+        const { speaker, line } = trade ? trade.heard : heardIn(floor!);
+        return set({ utterance: speak(line.en, speaker) });
+      }
       if (utterance) set({ utterance: speak(utterance.text, utterance.voice) });
     },
 

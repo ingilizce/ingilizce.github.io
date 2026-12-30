@@ -1,5 +1,7 @@
 /** A small situation for tests: ten phrases, three cues each. */
 import type { Phrase, Situation } from './schema';
+import { piecesOf } from './tune';
+import type { TuneRound } from './types';
 
 const both = (text: string) => ({ en: text, tr: `${text} (tr)` });
 const cast = ['ada', 'ben', 'cem'];
@@ -39,6 +41,12 @@ export const fixture: Situation = {
   phrases: Array.from({ length: 10 }, (_, i) => phrase(i)),
   endings: { great: both('Great'), okay: both('Okay'), bad: both('Bad') },
 };
+
+/** Every way to switch the pieces of a tune round, from none to all. */
+export function waysToSay(round: TuneRound): string[][] {
+  const ids = piecesOf(round).map((piece) => piece.id);
+  return Array.from({ length: 2 ** ids.length }, (_, n) => ids.filter((_, i) => n & (1 << i)));
+}
 
 /** Repeatable random numbers (mulberry32). */
 export function seeded(seed: number) {

@@ -4,17 +4,25 @@ import { metEvent, talkWith } from '../game/gossip';
 import type { Bilingual } from '../game/schema';
 import { offerOf } from './errands';
 import { useGame } from './game';
+import { messageFrom } from './messages';
+import { strollFor } from './stroll';
 
 type Chat = {
   /** Folk id. */
   who: string;
   lines: Bilingual[];
-  /** Afterwards they ask you for something. */
+  /** Afterwards they ask you for something, or to walk with them. */
   asks: boolean;
 };
 
 /** Fixed when a conversation starts, because hearing the news makes it old. */
 export const useGossip = create<{ chat: Chat | null }>(() => ({ chat: null }));
+
+/** What they would ask you now: to carry something, or to pass something on. */
+function favourOf(who: string): Bilingual[] | null {
+  const errand = offerOf(who);
+  return errand ? [errand.ask.say] : (messageFrom(who)?.message.map(({ say }) => say) ?? null);
+}
 
 /** What they would say if you talked to them now. With something to ask, they skip the usual hello after the first time. */
 function chatWith(who: string) {
@@ -22,7 +30,7 @@ function chatWith(who: string) {
   const { kind, lines, event } = talkWith(who, progress);
   const hasMet = !!progress.diary[metEvent(who)];
   // Nobody says thank you and asks for the next thing in one breath.
-  const asks = kind !== 'thanks' && offerOf(who) !== null;
+  const asks = kind !== 'thanks' && (favourOf(who) !== null || (kind === 'hello' && strollFor(who) !== null));
   return { chat: { who, lines: kind === 'hello' && hasMet && asks ? [] : lines, asks }, event };
 }
 
@@ -39,5 +47,5 @@ export function startChat(who: string): Chat {
 /** Everything they may say when you come near, to prepare the voice. */
 export function linesAhead(who: string): Bilingual[] {
   const { lines, asks } = chatWith(who).chat;
-  return asks ? [...lines, offerOf(who)!.ask.say] : lines;
+  return asks ? [...lines, ...(favourOf(who) ?? [strollFor(who)!.ask.say])] : lines;
 }

@@ -1,6 +1,8 @@
 import { isPleased } from '../game/dream';
+import { heardIn } from '../game/floor';
 import type { OverheardLine } from '../game/overhearSchema';
 import { lastAnswer, partsOf } from '../game/repair';
+import { trying, type Face } from '../game/tune';
 import type { GameState } from '../game/types';
 import { heardAt, type Heard } from '../stores/voice';
 import { tableSituation } from '../stores/world';
@@ -41,12 +43,17 @@ export function seatHeard(s: GameState, heard: Heard | null, now: number): Voice
   return (s.situation ?? tableSituation).cast.find((c) => c.id === id)?.seat ?? null;
 }
 
-/** The person this round is about. */
+/** The person this round is about, whom you turn to in a negotiation, or whoever spoke last while you look for a moment to get in. */
 export function partner(s: GameState): Seat | null {
   if (s.screen !== 'meeting') return null;
-  const seat = seatOf(s, s.rounds[s.index].speaker);
+  const { trade, floor, feedback } = s;
+  const id = trade ? (trade.who ?? trade.heard.speaker) : floor ? (feedback?.reaction ?? heardIn(floor)).speaker : s.rounds[s.index].speaker;
+  const seat = seatOf(s, id);
   return seat === 'you' ? null : seat;
 }
+
+/** The pose for what a sentence would do to them: arms folded, all ears, or a hand at the chin. */
+const POSE: Record<Face, number> = { hurt: -1.7, listening: 0.6, lost: -1 };
 
 /**
  * The mood a person shows, and a `hint` for the face alone.
@@ -60,6 +67,8 @@ export function moodOf(s: GameState, seat: Seat): { mood: number; hint: number }
   const bad = Math.min(mood, -1);
   // In a dream the best ending is the one that leaves them furious.
   if (s.screen === 'result') return { mood: s.ending === 'okay' ? mood : isPleased(s.mode, s.ending === 'great') ? good : bad, hint: 0 };
+  const now = trying(s);
+  if (now && now.who === id) return { mood: POSE[now.face], hint: 0 };
   const last = lastAnswer(s);
   if (s.screen !== 'meeting' || !last?.reaction) return { mood, hint: 0 };
   const { reaction } = last;

@@ -1,0 +1,807 @@
+{
+  "places": {
+    "greta": { "locative": "Greta'da", "ablative": "Greta'dan" },
+    "pip": { "locative": "Pip'te", "ablative": "Pip'ten" },
+    "otto": { "locative": "Otto'da", "ablative": "Otto'dan" }
+  },
+  "requests": [
+    {
+      "id": "maya-lantern",
+      "who": "maya",
+      "from": "otto",
+      "item": { "en": "Otto's boat lantern", "tr": "Otto'nun kayık feneri" },
+      "ask": {
+        "say": {
+          "en": "Could you get Otto's boat lantern for my photo, {name}? Everything needs more light!",
+          "tr": "Fotoğrafım için Otto'nun kayık fenerini alabilir misin, {name}? Her şeye biraz daha ışık lazım!"
+        }
+      },
+      "firm": {
+        "say": "Sure, I'll bring it to you today.",
+        "why": {
+          "en": "'I'll' and a day: that's a firm promise. From now on Maya doesn't think about the lantern. Maya thinks about you.",
+          "tr": "'I'll' artı bir gün: Bu kesin bir söz. Maya artık feneri düşünmüyor, seni düşünüyor."
+        },
+        "reaction": { "say": { "en": "You're a star! I'm telling everybody it's coming.", "tr": "Harikasın! Herkese geliyor diyorum." } }
+      },
+      "loose": {
+        "say": "I'll see what I can do.",
+        "why": {
+          "en": "You promise to try, not to bring it. But this is Maya, who hears a yes in everything, so a little hope is in the air.",
+          "tr": "Deneyeceğine söz verdin, getireceğine değil. Ama karşındaki Maya. O her lafı evet diye duyar, yani biraz umutlandı."
+        },
+        "reaction": { "say": { "en": "That's nearly a yes! I love nearly.", "tr": "Bu neredeyse evet! 'Neredeyse'ye bayılırım." } }
+      },
+      "no": {
+        "say": "I'm afraid I can't this week, but Pip goes past the boat every day.",
+        "why": {
+          "en": "A clear no, and another way to get it. You have promised nothing, and Maya can still plan.",
+          "tr": "Net bir hayır, yanında da başka bir yol. Hiçbir söz vermedin, Maya da planını yapabiliyor."
+        },
+        "reaction": { "say": { "en": "Oh, good idea! Pip loves carrying things. I think.", "tr": "Aa, iyi fikir! Pip bir şeyler taşımayı çok sever. Galiba." } }
+      },
+      "trap": {
+        "text": "Of course, of course!",
+        "means": "firm",
+        "why": {
+          "en": "You said yes twice. In Turkish, 'tabii tabii' can be a polite way out. In English, 'of course' is a promise.",
+          "tr": "İki kere evet dedin. Türkçede 'tabii tabii' diyerek kibarca geçiştirebilirsin. İngilizcede 'of course' düpedüz söz vermektir."
+        },
+        "reaction": { "say": { "en": "Two yeses! Usually I only get one.", "tr": "İki evet birden! Genelde bir tane alıyorum." } }
+      },
+      "hand": {
+        "say": {
+          "en": "Take the lantern, {name}. I'll eat in the dark. The fish says it's romantic.",
+          "tr": "Feneri al, {name}. Ben karanlıkta yerim. Balık bunu romantik buluyor."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "The lantern! You said it and you did it, {name}. Look, even Victor is glowing!",
+          "tr": "Fener! Dediğini yaptın, {name}. Baksana, Victor bile parlıyor!"
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "The lantern photo is on every tree, {name}. I tell everybody who brought the light.",
+          "tr": "Fenerli fotoğraf bütün ağaçlarda, {name}. Işığı kimin getirdiğini herkese anlatıyorum."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "You said you'd bring the lantern, {name}. I've been holding my photo smile since then.",
+            "tr": "Feneri getireceğim demiştin, {name}. O zamandan beri fotoğraf gülüşümü bozmadım."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "Any luck with the lantern, {name}? No stress. I took a photo of the dark. It's very dark.",
+            "tr": "Fenerden haber var mı, {name}? Acelesi yok. Karanlığın fotoğrafını çektim. Epey karanlık çıktı."
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "It's the new day for the lantern, {name}! Is it here? Shall I close my eyes?",
+            "tr": "Fener için dediğin yeni gün geldi, {name}! Getirdin mi? Gözlerimi kapatayım mı?"
+          }
+        }
+      },
+      "ask-time": {
+        "say": "Could I have one more day? I'll bring it tomorrow.",
+        "why": {
+          "en": "You ask for time clearly, and you give a new day. Now it's a firm promise, however it began.",
+          "tr": "Açıkça süre istedin ve yeni bir gün verdin. Başta ne demiş olursan ol, bu artık kesin bir söz."
+        },
+        "reaction": { "say": { "en": "One more day? Fine! My left cheek has gone to sleep anyway.", "tr": "Bir gün daha mı? Olur! Sol yanağım uyuştu zaten." } }
+      },
+      "honest": {
+        "say": "I haven't got to it yet. I can do it by tomorrow.",
+        "why": {
+          "en": "'I haven't got to it yet' means you haven't started. No story, no excuse, and then a date. That's all anybody needs.",
+          "tr": "'I haven't got to it yet', 'henüz sıra gelmedi' demek. Masal yok, bahane yok, arkasından da bir tarih var. Kimse fazlasını istemez."
+        },
+        "reaction": { "say": { "en": "Thank you for being honest! I'll tell the sun we need it tomorrow.", "tr": "Dürüst olduğun için sağ ol! Güneşe söylerim, yarın yine gelsin." } }
+      },
+      "bad": {
+        "kind": "word-for-word",
+        "text": "Sorry, I couldn't find an opportunity.",
+        "why": {
+          "en": "'Fırsat bulamadım' is not about an 'opportunity'. That's a lucky chance, like a new job. Say 'I haven't got to it yet', and give a date.",
+          "tr": "'Fırsat bulamadım' derken 'opportunity' kullanılmaz. O, yeni bir iş gibi büyük bir fırsat. 'I haven't got to it yet' de, bir de tarih ver."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "An opportunity? It's a lantern, {name}, not a career! I'll ask Pip.", "tr": "Fırsat mı? Bu bir fener, {name}, kariyer değil! Pip'ten rica ederim." } },
+          "loose": { "say": { "en": "No opportunity? Never mind. I'll draw a lantern. With glitter.", "tr": "Fırsat çıkmadı mı? Boş ver. Ben bir fener çizerim. Simli." } }
+        }
+      },
+      "admit": {
+        "say": "I gave you a new day and I missed it. I'm sorry, please don't wait for me.",
+        "why": {
+          "en": "You own it in one breath, and Maya can plan without you. That's worth more than a third date.",
+          "tr": "Tek nefeste üstlendin, Maya da artık planını sensiz yapabilir. Üçüncü bir tarihten daha değerli."
+        },
+        "reaction": { "say": { "en": "Thank you for telling me. The moon has offered to help.", "tr": "Söylediğin için sağ ol. Ay yardım etmeyi teklif etti." } }
+      },
+      "again": {
+        "say": "Could I have one more day, please?",
+        "why": {
+          "en": "A date can move once. The second time it isn't a date any more, just a habit. Bring the thing, or admit it.",
+          "tr": "Bir tarih bir kere ertelenir. İkincisinde artık tarih değil, alışkanlıktır. Ya getir ya da olmadığını söyle."
+        },
+        "reaction": { "say": { "en": "You said that last time! With the same face! I'll use a candle.", "tr": "Geçen sefer de böyle demiştin! Aynı yüzle! Ben mum kullanırım." } }
+      },
+      "late": {
+        "say": {
+          "en": "You're back, {name}! The lantern? I used a firefly. Now he has an agent.",
+          "tr": "Dönmüşsün, {name}! Fener mi? Ateş böceği kullandım. Şimdi menajeri var."
+        }
+      }
+    },
+    {
+      "id": "maya-song-sheets",
+      "who": "maya",
+      "from": "greta",
+      "item": { "en": "Words of the launch song", "tr": "Açılış şarkısının sözleri" },
+      "ask": {
+        "say": {
+          "en": "Greta has locked away my launch song, {name}! Could you get the words back? All nine verses?",
+          "tr": "Greta açılış şarkımı kilit altına almış, {name}! Sözlerini geri alır mısın? Dokuz kıtanın hepsini?"
+        }
+      },
+      "firm": {
+        "say": "Leave it with me. You'll have them today.",
+        "why": {
+          "en": "'Leave it with me' takes the job off Maya's list and puts it on yours. With a day in it, it's as firm as a promise gets.",
+          "tr": "'Leave it with me' işi Maya'nın listesinden alıp seninkine yazar. Yanında bir gün de varsa sözün bundan kesini olmaz."
+        },
+        "reaction": { "say": { "en": "Today! I'm warming up my voice already.", "tr": "Bugün! Sesimi şimdiden açıyorum." } }
+      },
+      "loose": {
+        "say": "I'll ask Greta, but I can't promise anything.",
+        "why": {
+          "en": "You promise one small step: to ask. The rest isn't in your hands, and you say so.",
+          "tr": "Tek bir küçük adıma söz verdin: sormaya. Gerisi senin elinde değil, bunu da söyledin."
+        },
+        "reaction": { "say": { "en": "You'll ask! All great songs begin like that.", "tr": "Soracaksın! Bütün büyük şarkılar böyle başlar." } }
+      },
+      "no": {
+        "say": "I'm sorry, I can't take that on right now.",
+        "why": {
+          "en": "To 'take something on' is to accept a job. The no is clear, and 'right now' keeps the door open for next time.",
+          "tr": "'Take on', bir işi üstlenmek demek. Hayır net, 'right now' da kapıyı bir dahaki sefere açık bırakıyor."
+        },
+        "reaction": { "say": { "en": "That's all right. I'll sing outside HR until the door opens.", "tr": "Sorun değil. Kapı açılana kadar İK'nın önünde şarkı söylerim." } }
+      },
+      "trap": {
+        "text": "We'll see.",
+        "means": "declined",
+        "why": {
+          "en": "'Bakarız' is a soft no between friends. 'We'll see' is what parents tell children, so to a colleague it sounds cold.",
+          "tr": "'Bakarız' arkadaşlar arasında yumuşak bir hayırdır. 'We'll see' ise anne babaların çocuğa dediği laf, iş arkadaşına soğuk gelir."
+        },
+        "reaction": { "say": { "en": "My mother said that about the pony.", "tr": "Annem de midilli için böyle demişti." } }
+      },
+      "hand": {
+        "say": {
+          "en": "The song? Take it, {name}. Oh dear. And please tell Maya: no verses before nine o'clock.",
+          "tr": "Şarkı mı? Al, {name}. Eyvah eyvah. Maya'ya da söyle: Saat dokuzdan önce kıta yok."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "My verses! You kept your word, {name}, so the solo is yours. No? Then I'll take it.",
+          "tr": "Kıtalarım! Sözünü tuttun, {name}, o yüzden solo senin. İstemez misin? O zaman ben söylerim."
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "Everybody knows verse seven by now, {name}. Thanks to you! Helen has asked for earplugs.",
+          "tr": "Artık herkes yedinci kıtayı biliyor, {name}. Sayende! Helen kulak tıkacı istedi."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "You said you'd bring my song, {name}. I've been humming since then. People are moving away.",
+            "tr": "Şarkımı getireceğim demiştin, {name}. O zamandan beri mırıldanıyorum. Millet yanımdan kaçıyor."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "Did Greta say anything about my song, {name}? I'm only asking. And humming a little.",
+            "tr": "Greta şarkım için bir şey dedi mi, {name}? Sadece soruyorum. Bir de azıcık mırıldanıyorum."
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "The new day is here, {name}! And my song? I've kept a little silence free for it.",
+            "tr": "Yeni gün geldi, {name}! Peki şarkım? Ona küçük bir sessizlik ayırdım."
+          }
+        }
+      },
+      "ask-time": {
+        "say": "I need a little more time. Is tomorrow all right?",
+        "why": {
+          "en": "You say it clearly and ask if the new day works. So Maya can decide, and not only wait. 'Tomorrow' is a firm promise now.",
+          "tr": "Açıkça söyledin, yeni gün uyuyor mu diye de sordun. Maya beklemekle kalmıyor, karar da veriyor. 'Tomorrow' artık kesin bir söz."
+        },
+        "reaction": { "say": { "en": "Tomorrow, then! Today I'll sing verse one from memory. Twice.", "tr": "Yarın olsun! Bugün birinci kıtayı ezberden söylerim. İki kere." } }
+      },
+      "honest": {
+        "say": "I haven't been to Greta's yet. I can do it by tomorrow.",
+        "why": {
+          "en": "First what is true, then when it will be done. Two short sentences, and nobody has to guess.",
+          "tr": "Önce işin doğrusu, sonra ne zaman biteceği. İki kısa cümle, kimse tahmin yürütmek zorunda kalmıyor."
+        },
+        "reaction": { "say": { "en": "Honest and on key! Tomorrow it is.", "tr": "Dürüst, üstelik detone değil! Yarın o zaman." } }
+      },
+      "bad": {
+        "kind": "sorry",
+        "text": "I'm so sorry, I'm terrible, I'm so ashamed, please don't be angry with me!",
+        "why": {
+          "en": "Maya asked about a song and now has to look after you. One 'sorry' and a date would do.",
+          "tr": "Maya bir şarkı sordu, şimdi seni teselli etmesi gerekiyor. Tek bir 'sorry' ve bir tarih yeterdi."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "Now I have to sing to calm you down. Without the words! I'll go to Greta.", "tr": "Şimdi seni şarkıyla sakinleştirmem lazım. Hem de sözsüz! Greta'ya ben giderim." } },
+          "loose": { "say": { "en": "Oh no, breathe! It's only nine verses. I'll write a tenth about this.", "tr": "Aman, nefes al! Alt tarafı dokuz kıta. Bunun için onuncuyu yazarım." } }
+        }
+      },
+      "admit": {
+        "say": "I missed the new day too, and I won't manage it. I'm sorry.",
+        "why": {
+          "en": "'I won't manage it' means it will not happen. It isn't nice to say, but it's the last bad news about this.",
+          "tr": "'I won't manage it', 'yetiştiremeyeceğim' demek. Söylemesi hoş değil ama bu konudaki son kötü haber bu."
+        },
+        "reaction": { "say": { "en": "That was brave. It's going into verse ten.", "tr": "Bunu söylemek cesaret ister. Onuncu kıtaya koyuyorum." } }
+      },
+      "again": {
+        "say": "Can we say tomorrow again?",
+        "why": {
+          "en": "You have moved this once. Now 'tomorrow' has lost its meaning. Bring the song, or admit that you won't.",
+          "tr": "Bunu bir kere erteledin. Artık 'tomorrow' sözünün anlamı kalmadı. Ya şarkıyı getir ya da getiremeyeceğini söyle."
+        },
+        "reaction": { "say": { "en": "'Again' belongs in a chorus, {name}, not in a calendar.", "tr": "'Bir daha' nakarata yakışır, {name}, takvime değil." } }
+      },
+      "late": {
+        "say": {
+          "en": "There you are, {name}! I've learned all nine verses by heart. Everybody is very unhappy.",
+          "tr": "Nihayet geldin, {name}! Dokuz kıtanın hepsini ezberledim. Herkes çok mutsuz."
+        }
+      }
+    },
+    {
+      "id": "victor-honey",
+      "who": "victor",
+      "from": "pip",
+      "item": { "en": "Victor's honey jar", "tr": "Victor'un bal kavanozu" },
+      "ask": {
+        "say": {
+          "en": "Can you pick up my jar from Pip, {name}? It's honey. If anybody asks, it's documents.",
+          "tr": "Pip'ten kavanozumu alabilir misin, {name}? İçinde bal var. Soran olursa evrak."
+        }
+      },
+      "firm": {
+        "say": "Yes, I'll have it on your table today.",
+        "why": {
+          "en": "A yes, an 'I'll' and a day. Victor won't write it down. He'll just remember it.",
+          "tr": "Bir evet, bir 'I'll', bir de gün. Victor bunu bir yere yazmaz. Sadece unutmaz."
+        },
+        "reaction": { "say": { "en": "Good. That's a sentence I can work with.", "tr": "Güzel. İşte bununla iş yapılır." } }
+      },
+      "loose": {
+        "say": "I'll try to get to it today.",
+        "why": {
+          "en": "'Try' leaves you a way out. It's honest, but for Victor 'try' is already half a no.",
+          "tr": "'Try' sana açık bir kapı bırakır. Dürüst bir cevap ama Victor için 'try' zaten yarım bir hayır."
+        },
+        "reaction": { "say": { "en": "Try. Hm. I tried to be patient once.", "tr": "Denersin. Hm. Ben de bir kere sabırlı olmayı denemiştim." } }
+      },
+      "no": {
+        "say": "I'm afraid I can't today. My day is full.",
+        "why": {
+          "en": "Short, polite, and with a reason. Victor likes a clear no better than a weak yes.",
+          "tr": "Kısa, kibar ve sebebi belli. Victor net bir hayırı zayıf bir evete tercih eder."
+        },
+        "reaction": { "say": { "en": "Clear. Fine. I'll walk. I'm told it's healthy.", "tr": "Net. Tamam. Ben yürürüm. Sağlıklıymış, öyle diyorlar." } }
+      },
+      "trap": {
+        "text": "No problem, it's on me.",
+        "means": "firm",
+        "why": {
+          "en": "'O iş bende' is not 'it's on me'. In English that means 'I'm paying'. Now you bring the honey and the bill is yours too.",
+          "tr": "'O iş bende' demek için 'it's on me' denmez. O, 'ben ısmarlıyorum' demek. Yani hem balı getiriyorsun hem hesabı ödüyorsun."
+        },
+        "reaction": { "say": { "en": "You're paying too? I should ask you more often.", "tr": "Parasını da mı sen veriyorsun? Senden daha sık bir şey istemeliyim." } }
+      },
+      "hand": {
+        "say": {
+          "en": "Victor's documents? They're dripping a bit, {name}. I've been stuck to this jar since breakfast.",
+          "tr": "Victor'un evrakı mı? Biraz akıtıyor, {name}. Kahvaltıdan beri bu kavanoza yapışık geziyorum."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "There it is. You said it, you did it. That's rare here, {name}.",
+          "tr": "İşte geldi. Dedin ve yaptın. Burada az bulunur, {name}."
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "Those documents were excellent, {name}. I read them with a spoon.",
+          "tr": "O evrak çok iyiydi, {name}. Kaşıkla okudum."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "You said I'd have my jar, {name}. I have a spoon. I don't have a jar.",
+            "tr": "Kavanozun gelecek demiştin, {name}. Kaşığım var. Kavanozum yok."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "You wanted to try, {name}. The jar. How is the trying going?",
+            "tr": "Deneyecektin, {name}. Kavanozu. Deneme nasıl gidiyor?"
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "You gave me a new date, {name}. That was then. This is the date. Jar?",
+            "tr": "Bana yeni bir tarih vermiştin, {name}. İşte o tarih geldi. Kavanoz?"
+          }
+        }
+      },
+      "ask-time": {
+        "say": "Can I bring it tomorrow instead?",
+        "why": {
+          "en": "One question with a new day in it. For Victor that's long enough. And it's a firm promise now, however it began.",
+          "tr": "İçinde yeni bir gün olan tek bir soru. Victor için bu kadarı yeter. Başta ne demiş olursan ol, bu artık kesin bir söz."
+        },
+        "reaction": { "say": { "en": "Tomorrow. The spoon can wait.", "tr": "Yarın. Kaşık bekler." } }
+      },
+      "honest": {
+        "say": "I haven't got to it yet. You'll have it tomorrow.",
+        "why": {
+          "en": "What is true now, and when it will change. 'Get to something' means to find the time for it.",
+          "tr": "Önce şimdiki durum, sonra ne zaman değişeceği. 'Get to something', bir işe sıra gelmesi demek."
+        },
+        "reaction": { "say": { "en": "Not yet, but tomorrow. That's an answer.", "tr": "Henüz değil ama yarın. İşte buna cevap denir." } }
+      },
+      "bad": {
+        "kind": "excuse",
+        "text": "It's not my fault, Pip was slow and everybody wants something from me.",
+        "why": {
+          "en": "Victor asked for a jar, not for somebody to blame. And after all these words he still has no date.",
+          "tr": "Victor kavanozu sordu, suçluyu değil. Üstelik bunca laftan sonra hâlâ bir tarih yok."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "I asked for honey, not for a story. Forget it. I'll go.", "tr": "Ben bal istedim, hikâye değil. Boş ver. Kendim giderim." } },
+          "loose": { "say": { "en": "Long story, small jar. You only said you'd try. Leave it.", "tr": "Uzun hikâye, küçük kavanoz. Denerim demiştin sadece. Kalsın." } }
+        }
+      },
+      "admit": {
+        "say": "I missed the new date too. I'm sorry. Please send somebody else.",
+        "why": {
+          "en": "Three short sentences: what happened, 'sorry' once, and what to do next. Even Victor has no questions.",
+          "tr": "Üç kısa cümle: ne oldu, bir kere 'sorry', bundan sonra ne yapılmalı. Victor'un bile sorusu kalmıyor."
+        },
+        "reaction": { "say": { "en": "Straight. I respect that. I'll send Helen. No. I'll go myself.", "tr": "Dürüst. Buna saygı duyarım. Helen'ı gönderirim. Yok. Kendim giderim." } }
+      },
+      "again": {
+        "say": "Can we move it by one more day?",
+        "why": {
+          "en": "You have moved it once already. After that, only two things help: the jar, or the truth.",
+          "tr": "Zaten bir kere erteledin. Bundan sonra yalnızca iki şey işe yarar: ya kavanoz ya da gerçek."
+        },
+        "reaction": { "say": { "en": "It's a jar. We moved the whole launch faster than this.", "tr": "Bu bir kavanoz. Koca açılışı bile daha çabuk erteledik." } }
+      },
+      "late": {
+        "say": {
+          "en": "The jar, {name}? I've slept since then. For three weeks. I'm a bear, it's in my contract.",
+          "tr": "Kavanoz mu, {name}? O günden beri üç hafta uyudum. Ayıyım ben, sözleşmemde yazıyor."
+        }
+      }
+    },
+    {
+      "id": "victor-umbrella",
+      "who": "victor",
+      "from": "otto",
+      "item": { "en": "Victor's umbrella", "tr": "Victor'un şemsiyesi" },
+      "ask": {
+        "say": {
+          "en": "Otto has had my umbrella since March. Can you get it back, {name}? Be quick. He floats away.",
+          "tr": "Şemsiyem marttan beri Otto'da. Geri alabilir misin, {name}? Elini çabuk tut. Yüzüp gidiyor."
+        }
+      },
+      "firm": {
+        "say": "Yes, I'll get it back for you today.",
+        "why": {
+          "en": "You didn't say you would ask. You said you'd get it. If Otto says no, that's now your problem.",
+          "tr": "Sorarım demedin, alırım dedin. Otto hayır derse bu artık senin derdin."
+        },
+        "reaction": { "say": { "en": "Today. Good. I'll tell the rain.", "tr": "Bugün. Güzel. Yağmura haber veririm." } }
+      },
+      "loose": {
+        "say": "I'll have a word with Otto and see what I can do.",
+        "why": {
+          "en": "'Have a word' is a short talk. You promise the talk, not the umbrella.",
+          "tr": "'Have a word', kısaca konuşmak demek. Konuşmaya söz verdin, şemsiyeye değil."
+        },
+        "reaction": { "say": { "en": "He'll say 'after lunch'. But fine. Have your word.", "tr": "'Öğleden sonra' diyecek. Ama peki. Konuş bakalım." } }
+      },
+      "no": {
+        "say": "I'd rather not get involved in that, if that's all right.",
+        "why": {
+          "en": "'I'd rather not' is a real no that still sounds polite. 'If that's all right' shows respect, not doubt.",
+          "tr": "'I'd rather not' gerçek bir hayırdır ama kibar durur. 'If that's all right' da saygı gösterir, kararsızlık değil."
+        },
+        "reaction": { "say": { "en": "Hm. Wise. I'd rather not either.", "tr": "Hm. Akıllıca. Ben de karışmak istemezdim." } }
+      },
+      "trap": {
+        "text": "It's impossible.",
+        "means": "declined",
+        "why": {
+          "en": "In Turkish, 'mümkün değil' can be a normal no. In English, 'It's impossible' sounds rude here, as if the question were silly. Say 'I'm afraid I can't'.",
+          "tr": "Türkçede 'mümkün değil' sıradan bir hayır olabilir. İngilizcede 'It's impossible' burada kaba kaçar, sanki soru saçmaymış gibi. 'I'm afraid I can't' de."
+        },
+        "reaction": { "say": { "en": "It's an umbrella. We're building a flying basket.", "tr": "Bu bir şemsiye. Biz uçan sepet yapıyoruz." } }
+      },
+      "hand": {
+        "say": {
+          "en": "Back already, {name}? I've only had it since March. Well, take it. The fish will miss the shade.",
+          "tr": "Hemen mi, {name}? Daha marttan beri bende. Neyse, al. Balık gölgesini özleyecek."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "My umbrella. It smells of soup. But you said you'd bring it, {name}, and here it is.",
+          "tr": "Şemsiyem. Çorba kokuyor. Ama getireceğim dedin, {name}, işte burada."
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "It rained, {name}. I stayed dry and thought of you. Don't tell anybody.",
+          "tr": "Yağmur yağdı, {name}. Islanmadım, aklıma da sen geldin. Kimseye söyleme."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "You said you'd bring my umbrella, {name}. It has rained twice. I counted on you, and then the drops.",
+            "tr": "Şemsiyemi getireceğim demiştin, {name}. İki kere yağmur yağdı. Önce sana güvendim, sonra damlaları saydım."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "Did you have that word with Otto, {name}? I'm a little damp. Only a little.",
+            "tr": "Otto'yla konuşabildin mi, {name}? Biraz nemliyim. Çok değil."
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "The new date is here, {name}. So is the rain. Where is the umbrella?",
+            "tr": "Yeni tarih geldi, {name}. Yağmur da geldi. Şemsiye nerede?"
+          }
+        }
+      },
+      "ask-time": {
+        "say": "Could you give me until tomorrow?",
+        "why": {
+          "en": "Clear and short, with a new end. 'Give me until tomorrow' means tomorrow is the last day. It's a firm promise now.",
+          "tr": "Net, kısa ve yeni bir sonu var. 'Give me until tomorrow' deyince son gün yarındır. Bu artık kesin bir söz."
+        },
+        "reaction": { "say": { "en": "Until tomorrow. I'll stand under one of Maya's posters.", "tr": "Yarına kadar. Maya'nın afişlerinden birinin altında dururum." } }
+      },
+      "honest": {
+        "say": "I haven't spoken to Otto yet. I'll do it by tomorrow.",
+        "why": {
+          "en": "You say what is missing and when you will do it. Victor can live with 'not yet'. He can't live with silence.",
+          "tr": "Neyin eksik olduğunu ve ne zaman yapacağını söyledin. Victor 'henüz değil'e katlanır. Sessizliğe katlanamaz."
+        },
+        "reaction": { "say": { "en": "Not yet. Fine. Tomorrow. I'll buy a hat.", "tr": "Henüz değil. Peki. Yarın. Bir şapka alırım." } }
+      },
+      "bad": {
+        "kind": "word-for-word",
+        "text": "Sorry, it went out of my mind.",
+        "why": {
+          "en": "'Aklımdan çıktı' is 'It slipped my mind'. 'Out of my mind' means crazy. And there is still no date in your answer.",
+          "tr": "'Aklımdan çıktı' için 'It slipped my mind' denir. 'Out of my mind' delirmek demek. Üstelik cevabında hâlâ bir tarih yok."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "Out of your mind? I see that. I'll talk to Otto myself.", "tr": "Aklını mı kaçırdın? Görüyorum. Otto'yla kendim konuşurum." } },
+          "loose": { "say": { "en": "Out of your mind? That happens here. Leave the umbrella.", "tr": "Aklını mı kaçırdın? Burada olur öyle şeyler. Şemsiye kalsın." } }
+        }
+      },
+      "admit": {
+        "say": "I gave you a new date and I didn't keep it. That's my fault, and I'm sorry.",
+        "why": {
+          "en": "You name the mistake before Victor has to. No story, one 'sorry', and it's over.",
+          "tr": "Hatayı Victor'dan önce sen söyledin. Hikâye yok, tek bir 'sorry' var, konu kapandı."
+        },
+        "reaction": { "say": { "en": "Right. No story. I like that. Bears dry quickly.", "tr": "Tamam. Hikâye yok. Bunu sevdim. Ayılar çabuk kurur." } }
+      },
+      "again": {
+        "say": "I need one more day for the umbrella.",
+        "why": {
+          "en": "You had one more day. A second one costs you more than saying 'I'm sorry, I haven't done it'.",
+          "tr": "Bir gün daha almıştın zaten. İkincisini istemek, 'I'm sorry, I haven't done it' demekten pahalıya patlar."
+        },
+        "reaction": { "say": { "en": "That's what Otto says. Since March.", "tr": "Otto da böyle diyor. Marttan beri." } }
+      },
+      "late": {
+        "say": {
+          "en": "The umbrella, {name}? That was a whole weather ago. I'm dry now. Sit down.",
+          "tr": "Şemsiye mi, {name}? O, bir önceki havaydı. Artık kurudum. Otur."
+        }
+      }
+    },
+    {
+      "id": "helen-stamp",
+      "who": "helen",
+      "from": "greta",
+      "item": { "en": "Helen's 'NO' stamp", "tr": "Helen'ın 'HAYIR' kaşesi" },
+      "ask": {
+        "say": {
+          "en": "Greta borrowed my 'NO' stamp. Could you bring it back, {name}? I've had to say it myself all day.",
+          "tr": "Greta 'HAYIR' kaşemi ödünç aldı. Geri getirir misin, {name}? Bütün gün kendi ağzımla söyledim."
+        }
+      },
+      "firm": {
+        "say": "Yes, I'll get it to you by the end of the day.",
+        "why": {
+          "en": "Helen writes down who, what and when, and you have given all three. 'By' means then or earlier. That's a firm promise.",
+          "tr": "Helen kim, ne, ne zaman diye not alır. Üçünü de verdin. 'By', en geç o zaman demek. Bu kesin bir söz."
+        },
+        "reaction": { "say": { "en": "By the end of the day. I've written it down. In ink.", "tr": "Gün sonuna kadar. Not aldım. Mürekkeple." } }
+      },
+      "loose": {
+        "say": "I might see Greta later. If I do, I'll ask.",
+        "why": {
+          "en": "'Might' and 'if' are two ways out. It's a friendly maybe, and Helen knows it.",
+          "tr": "'Might' ve 'if', iki ayrı açık kapı. Bu dostça bir belki, Helen da bunun farkında."
+        },
+        "reaction": { "say": { "en": "'Might' and 'if'. I'll write that in pencil.", "tr": "'Belki' ve 'eğer'. Bunu kurşun kalemle yazarım." } }
+      },
+      "no": {
+        "say": "Sorry, I can't today. I have a report to finish.",
+        "why": {
+          "en": "A short no with a real reason. For Helen the reason counts more than the 'sorry'.",
+          "tr": "Gerçek bir sebebi olan kısa bir hayır. Helen için sebep, 'sorry'den daha önemli."
+        },
+        "reaction": { "say": { "en": "Reports go first. That's a proper reason.", "tr": "Rapor önce gelir. İşte bu geçerli bir sebep." } }
+      },
+      "trap": {
+        "text": "Okay, I do it today.",
+        "means": "firm",
+        "why": {
+          "en": "'Bugün yaparım' is not 'I do it today'. For a promise you make now, English needs 'I'll': 'I'll do it today.' Helen understood you, so it counts.",
+          "tr": "'Bugün yaparım', 'I do it today' olmaz. O anda verdiğin söz için 'I'll' gerekir: 'I'll do it today.' Helen seni anladı, yani söz sözdür."
+        },
+        "reaction": { "say": { "en": "'I do' is for weddings. But I've written it down.", "tr": "'I do' düğünde denir. Ama not aldım." } }
+      },
+      "hand": {
+        "say": {
+          "en": "The 'NO' stamp? Take it quickly, {name}. I've said no to four people today. I enjoyed it.",
+          "tr": "'HAYIR' kaşesi mi? Çabuk al, {name}. Bugün dört kişiye hayır dedim. Hoşuma da gitti."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "You said you'd bring it, and you did. I'd stamp your work, {name}, but I only have 'NO'.",
+          "tr": "Getireceğim dedin, getirdin. İşine bir kaşe basardım, {name}, ama elimde sadece 'HAYIR' var."
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "Since you brought my stamp back, {name}, I've used it forty times. Lovely days.",
+          "tr": "Kaşemi geri getirdiğinden beri tam kırk kere bastım, {name}. Çok güzel günler."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "Line six, {name}: 'one stamp'. I have your name, I have your promise, and I have no stamp.",
+            "tr": "Altıncı satır, {name}: 'Bir kaşe'. Adın var, sözün var, kaşe yok."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "I have a line here in pencil, {name}: 'stamp, maybe'. Shall I keep it, or rub it out?",
+            "tr": "Burada kurşun kalemle bir satır var, {name}: 'Kaşe, belki'. Dursun mu, sileyim mi?"
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "Line six, {name}, second date. I've never had to write a third one.",
+            "tr": "Altıncı satır, {name}, ikinci tarih. Üçüncüsünü yazmak zorunda hiç kalmadım."
+          }
+        }
+      },
+      "ask-time": {
+        "say": "Could I have one more day? I'll bring it by tomorrow.",
+        "why": {
+          "en": "You ask, and you name the new day yourself. Helen can write that down, in ink this time.",
+          "tr": "Hem sordun hem de yeni günü kendin söyledin. Helen bunu yazabilir, bu sefer mürekkeple."
+        },
+        "reaction": { "say": { "en": "Tomorrow. Approved. Once.", "tr": "Yarın. Onaylandı. Bir kereliğine." } }
+      },
+      "honest": {
+        "say": "I haven't picked it up yet. I can do that by tomorrow.",
+        "why": {
+          "en": "A fact and a date. 'I haven't … yet' says that it will still happen. 'I didn't' would close the door.",
+          "tr": "Bir gerçek, bir tarih. 'I haven't … yet' işin hâlâ olacağını söyler. 'I didn't' deseydin kapı kapanırdı."
+        },
+        "reaction": { "say": { "en": "A fact and a date. My two favourite things.", "tr": "Bir gerçek, bir de tarih. En sevdiğim iki şey." } }
+      },
+      "bad": {
+        "kind": "sorry",
+        "text": "I'm really so sorry, I'm so embarrassed, sorry, I don't know what to say, sorry!",
+        "why": {
+          "en": "You spent all your words on being sorry, and none on the stamp. Say it once, then say when.",
+          "tr": "Bütün sözlerini özre harcadın, kaşeye hiç kalmadı. Bir kere özür dile, sonra ne zaman getireceğini söyle."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "Three sorries and no stamp. That's a loss. I'll go to Greta myself.", "tr": "Üç özür, sıfır kaşe. Bu zarar demek. Greta'ya kendim giderim." } },
+          "loose": { "say": { "en": "That's a lot of sorry for a line in pencil. I've rubbed it out.", "tr": "Kurşun kalemle yazılmış bir satır için ne çok özür. Sildim gitti." } }
+        }
+      },
+      "admit": {
+        "say": "I missed the second date too. I'm sorry. Please take me off the list.",
+        "why": {
+          "en": "Clear, once, and with a next step. An honest 'no' is easier to plan with than another 'soon'.",
+          "tr": "Net, tek seferlik ve bir sonraki adımı da belli. Dürüst bir 'hayır' ile plan yapmak, yeni bir 'yakında' ile yapmaktan kolay."
+        },
+        "reaction": { "say": { "en": "Line six, closed. I prefer an honest minus to a false plus.", "tr": "Altıncı satır kapandı. Dürüst bir eksiyi sahte bir artıya tercih ederim." } }
+      },
+      "again": {
+        "say": "Can we make it the day after tomorrow?",
+        "why": {
+          "en": "This would be the third date for one stamp. After the second one, only the stamp helps, or an honest 'I haven't done it'.",
+          "tr": "Bu, tek bir kaşe için üçüncü tarih olurdu. İkincisinden sonra ya kaşe işe yarar ya da dürüst bir 'I haven't done it'."
+        },
+        "reaction": { "say": { "en": "No. You see? I can still do it without the stamp.", "tr": "Hayır. Gördün mü? Kaşesiz de yapabiliyorum." } }
+      },
+      "late": {
+        "say": {
+          "en": "Welcome back, {name}. I've carved a new stamp. It says 'NO, THANK YOU'. I've grown.",
+          "tr": "Tekrar hoş geldin, {name}. Yeni bir kaşe oydum. 'HAYIR, TEŞEKKÜRLER' yazıyor. Kendimi geliştirdim."
+        }
+      }
+    },
+    {
+      "id": "helen-receipts",
+      "who": "helen",
+      "from": "pip",
+      "item": { "en": "Sixty rope receipts", "tr": "Altmış halat fişi" },
+      "ask": {
+        "say": {
+          "en": "The rope receipts are still with Pip, all sixty. Could you bring them, {name}? I sleep badly without them.",
+          "tr": "Halatın fişleri hâlâ Pip'te, altmışı da. Getirir misin, {name}? Onlar yokken iyi uyuyamıyorum."
+        }
+      },
+      "firm": {
+        "say": "You can count on me. I'll bring them today.",
+        "why": {
+          "en": "'You can count on me' is a big sentence. Use it only if you mean it. Helen really does count.",
+          "tr": "'You can count on me', 'bana güvenebilirsin' demek. Büyük laf, ancak ciddiysen söyle. Helen gerçekten hesabını tutar."
+        },
+        "reaction": { "say": { "en": "I count on everything. Sixty receipts, today. Noted.", "tr": "Ben her şeyin hesabını tutarım. Altmış fiş, bugün. Not aldım." } }
+      },
+      "loose": {
+        "say": "Let me see if I can fit it in.",
+        "why": {
+          "en": "You'll look for a free place in your day, and that's all you promise. It's a friendly maybe.",
+          "tr": "Gününde boş bir yer arayacaksın, verdiğin söz bu kadar. Dostça bir belki."
+        },
+        "reaction": { "say": { "en": "A maybe. That goes in the margin, not in the book.", "tr": "Bir belki. Bu deftere değil, kenarına yazılır." } }
+      },
+      "no": {
+        "say": "I'd love to help, but I can't fit it in this week.",
+        "why": {
+          "en": "Friendly at the front, clear at the back. 'This week' tells Helen that she may ask again.",
+          "tr": "Başı dostça, sonu net. 'This week' de Helen'a yine sorabileceğini söylüyor."
+        },
+        "reaction": { "say": { "en": "Understood. Next week has its own page.", "tr": "Anlaşıldı. Gelecek haftanın kendi sayfası var." } }
+      },
+      "trap": {
+        "text": "Okay, I understood.",
+        "means": "firm",
+        "why": {
+          "en": "'Tamam, anladım' only says that you heard it. In English, 'okay' after a request is a yes. And say 'I understand' or 'Got it', not 'I understood'.",
+          "tr": "'Tamam, anladım' yalnızca duyduğunu söyler. İngilizcede bir ricaya 'okay' dersen kabul etmiş olursun. Ayrıca 'I understood' değil, 'I understand' ya da 'Got it' denir."
+        },
+        "reaction": { "say": { "en": "Good, so you're bringing them. Agreed.", "tr": "Güzel, demek getiriyorsun. Anlaştık." } }
+      },
+      "hand": {
+        "say": {
+          "en": "Sixty receipts, {name}. I carried the rope, and I carried the paper. The paper was heavier.",
+          "tr": "Altmış fiş, {name}. Halatı da ben taşıdım, kâğıdını da. Kâğıdı daha ağırdı."
+        }
+      },
+      "kept": {
+        "say": {
+          "en": "Fifty-nine, sixty. All here, as you said. You may sit down, {name}. Next to me, if you like.",
+          "tr": "Elli dokuz, altmış. Dediğin gibi hepsi burada. Oturabilirsin, {name}. İstersen yanıma."
+        }
+      },
+      "warm": {
+        "say": {
+          "en": "I sorted your receipts by size, {name}. Then by smell. It was a perfect evening.",
+          "tr": "Getirdiğin fişleri boyuna göre dizdim, {name}. Sonra kokusuna göre. Kusursuz bir akşamdı."
+        }
+      },
+      "due": {
+        "firm": {
+          "say": {
+            "en": "You said you'd bring sixty receipts, {name}. I've counted zero. I counted twice.",
+            "tr": "Altmış fiş getireceğim demiştin, {name}. Sıfır saydım. İki kere saydım."
+          }
+        },
+        "loose": {
+          "say": {
+            "en": "Did the receipts fit into your day, {name}? If not, I can count something else. Leaves, maybe.",
+            "tr": "Fişler gününe sığdı mı, {name}? Sığmadıysa başka bir şey sayarım. Yaprak mesela."
+          }
+        },
+        "moved": {
+          "say": {
+            "en": "The new date is here, {name}. The pencil is sharp. The receipts are missing.",
+            "tr": "Yeni tarih geldi, {name}. Kalemin ucu sivri. Fişler ortada yok."
+          }
+        }
+      },
+      "ask-time": {
+        "say": "I need a bit more time. Would tomorrow still be all right?",
+        "why": {
+          "en": "You ask, you give a day, and you leave the decision to Helen. After her yes, 'tomorrow' is a firm promise.",
+          "tr": "Sordun, bir gün söyledin, kararı da Helen'a bıraktın. Helen evet deyince 'tomorrow' artık kesin bir söz."
+        },
+        "reaction": { "say": { "en": "Tomorrow is all right. Thank you for asking and not hiding.", "tr": "Yarın olur. Saklanmayıp sorduğun için sağ ol." } }
+      },
+      "honest": {
+        "say": "I haven't collected them yet. You'll have them by tomorrow.",
+        "why": {
+          "en": "You say 'not yet' before Helen has to dig for it, and then a date. Bad news with a date is almost good news.",
+          "tr": "Helen lafı ağzından almadan 'henüz değil' dedin, ardından tarih verdin. Tarihi olan kötü haber, neredeyse iyi haberdir."
+        },
+        "reaction": { "say": { "en": "Zero today, sixty tomorrow. I can work with that.", "tr": "Bugün sıfır, yarın altmış. Bununla çalışabilirim." } }
+      },
+      "bad": {
+        "kind": "excuse",
+        "text": "I was very busy, you know how it is here.",
+        "why": {
+          "en": "Everybody is busy, and Helen has the numbers. An excuse only looks back. She wants to know when.",
+          "tr": "Herkes meşgul, rakamlar da Helen'da. Bahane geçmişe bakar. Helen'ın bilmek istediği ise ne zaman."
+        },
+        "reaction": {
+          "firm": { "say": { "en": "I know exactly how it is. I have a table of it. I'll get them myself.", "tr": "Nasıl olduğunu gayet iyi biliyorum. Tablosu bende. Fişleri kendim alırım." } },
+          "loose": { "say": { "en": "Everybody is. It was only in the margin. I've crossed it out.", "tr": "Herkes öyle. Zaten sadece kenara yazmıştım. Üstünü çizdim." } }
+        }
+      },
+      "admit": {
+        "say": "I haven't done it, and I should have told you sooner. I'm sorry.",
+        "why": {
+          "en": "'I should have told you sooner' shows that you know what the real problem was: not the paper, but the silence.",
+          "tr": "'I should have told you sooner', 'daha önce söylemeliydim' demek. Asıl sorunun kâğıt değil sessizlik olduğunu bildiğini gösterir."
+        },
+        "reaction": { "say": { "en": "Yes, you should have. But now you have. Closed.", "tr": "Evet, söylemeliydin. Ama şimdi söyledin. Konu kapandı." } }
+      },
+      "again": {
+        "say": "Just one more day, please. This is really the last one.",
+        "why": {
+          "en": "That's what the first new date was for. A second one makes the next ones worth nothing too.",
+          "tr": "İlk ek süre zaten bunun içindi. İkincisini istersen bundan sonra vereceğin tarihlerin de değeri kalmaz."
+        },
+        "reaction": { "say": { "en": "'Really the last one' isn't a date. I've checked.", "tr": "'Bu gerçekten son' diye bir tarih yok. Baktım." } }
+      },
+      "late": {
+        "say": {
+          "en": "The receipts, {name}? The mice brought them, one by one. It took weeks. I've never been happier.",
+          "tr": "Fişler mi, {name}? Fareler getirdi, birer birer. Haftalar sürdü. Hiç bu kadar mutlu olmamıştım."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+# slogan-too-long
+hard    The slogan is too long.
+lands   I love the idea, but the slogan is too long.
+missing I wonder if the slogan is too long.
+lands   I love the idea, but I wonder if the slogan is too long.
+missing The slogan is a bit too long.
+lands   I love the idea, but the slogan is a bit too long.
+missing I wonder if the slogan is a bit too long.
+soft    I love the idea, but I wonder if the slogan is a bit too long.
+hard    The slogan is too long again.
+spoilt  I love the idea, but the slogan is too long again.
+spoilt  I wonder if the slogan is too long again.
+spoilt  I love the idea, but I wonder if the slogan is too long again.
+hard    The slogan is a bit too long again.
+spoilt  I love the idea, but the slogan is a bit too long again.
+spoilt  I wonder if the slogan is a bit too long again.
+spoilt  I love the idea, but I wonder if the slogan is a bit too long again.
+missing The slogan is too long. It's up to you.
+lands   I love the idea, but the slogan is too long. It's up to you.
+missing I wonder if the slogan is too long. It's up to you.
+soft    I love the idea, but I wonder if the slogan is too long. It's up to you.
+missing The slogan is a bit too long. It's up to you.
+soft    I love the idea, but the slogan is a bit too long. It's up to you.
+soft    I wonder if the slogan is a bit too long. It's up to you.
+soft    I love the idea, but I wonder if the slogan is a bit too long. It's up to you.
+spoilt  The slogan is too long again. It's up to you.
+spoilt  I love the idea, but the slogan is too long again. It's up to you.
+spoilt  I wonder if the slogan is too long again. It's up to you.
+soft    I love the idea, but I wonder if the slogan is too long again. It's up to you.
+spoilt  The slogan is a bit too long again. It's up to you.
+spoilt  I love the idea, but the slogan is a bit too long again. It's up to you.
+spoilt  I wonder if the slogan is a bit too long again. It's up to you.
+soft    I love the idea, but I wonder if the slogan is a bit too long again. It's up to you.
+
+# brake-in-your-hand
+soft    There's a problem with the brake.
+lands   Stop. There's a problem with the brake.
+soft    I'm afraid there's a problem with the brake.
+lands   Stop. I'm afraid there's a problem with the brake.
+soft    There's possibly a problem with the brake.
+spoilt  Stop. There's possibly a problem with the brake.
+soft    I'm afraid there's possibly a problem with the brake.
+spoilt  Stop. I'm afraid there's possibly a problem with the brake.
+lands   There's a serious problem with the brake.
+lands   Stop. There's a serious problem with the brake.
+lands   I'm afraid there's a serious problem with the brake.
+lands   Stop. I'm afraid there's a serious problem with the brake.
+spoilt  There's possibly a serious problem with the brake.
+spoilt  Stop. There's possibly a serious problem with the brake.
+spoilt  I'm afraid there's possibly a serious problem with the brake.
+spoilt  Stop. I'm afraid there's possibly a serious problem with the brake.
+
+# contract-zero
+missing There's one mistake.
+missing Sorry to be difficult, but there's one mistake.
+missing I'm afraid there's one mistake.
+soft    Sorry to be difficult, but I'm afraid there's one mistake.
+spoilt  There's just one mistake.
+spoilt  Sorry to be difficult, but there's just one mistake.
+spoilt  I'm afraid there's just one mistake.
+soft    Sorry to be difficult, but I'm afraid there's just one mistake.
+hard    There's one big mistake.
+missing Sorry to be difficult, but there's one big mistake.
+missing I'm afraid there's one big mistake.
+missing Sorry to be difficult, but I'm afraid there's one big mistake.
+spoilt  There's just one big mistake.
+spoilt  Sorry to be difficult, but there's just one big mistake.
+spoilt  I'm afraid there's just one big mistake.
+spoilt  Sorry to be difficult, but I'm afraid there's just one big mistake.
+lands   There's one mistake: a zero is missing.
+lands   Sorry to be difficult, but there's one mistake: a zero is missing.
+lands   I'm afraid there's one mistake: a zero is missing.
+lands   Sorry to be difficult, but I'm afraid there's one mistake: a zero is missing.
+spoilt  There's just one mistake: a zero is missing.
+spoilt  Sorry to be difficult, but there's just one mistake: a zero is missing.
+spoilt  I'm afraid there's just one mistake: a zero is missing.
+soft    Sorry to be difficult, but I'm afraid there's just one mistake: a zero is missing.
+hard    There's one big mistake: a zero is missing.
+lands   Sorry to be difficult, but there's one big mistake: a zero is missing.
+lands   I'm afraid there's one big mistake: a zero is missing.
+lands   Sorry to be difficult, but I'm afraid there's one big mistake: a zero is missing.
+hard    There's just one big mistake: a zero is missing.
+spoilt  Sorry to be difficult, but there's just one big mistake: a zero is missing.
+spoilt  I'm afraid there's just one big mistake: a zero is missing.
+spoilt  Sorry to be difficult, but I'm afraid there's just one big mistake: a zero is missing.
+
+# on-your-foot
+hard    You're on my foot.
+lands   Sorry, but you're on my foot.
+lands   I think you're on my foot.
+lands   Sorry, but I think you're on my foot.
+hard    You're actually on my foot.
+spoilt  Sorry, but you're actually on my foot.
+spoilt  I think you're actually on my foot.
+spoilt  Sorry, but I think you're actually on my foot.
+soft    You're kind of on my foot.
+soft    Sorry, but you're kind of on my foot.
+soft    I think you're kind of on my foot.
+soft    Sorry, but I think you're kind of on my foot.
+spoilt  You're actually kind of on my foot.
+soft    Sorry, but you're actually kind of on my foot.
+soft    I think you're actually kind of on my foot.
+soft    Sorry, but I think you're actually kind of on my foot.
+hard    You're on my foot, and it hurts.
+lands   Sorry, but you're on my foot, and it hurts.
+lands   I think you're on my foot, and it hurts.
+lands   Sorry, but I think you're on my foot, and it hurts.
+hard    You're actually on my foot, and it hurts.
+hard    Sorry, but you're actually on my foot, and it hurts.
+hard    I think you're actually on my foot, and it hurts.
+spoilt  Sorry, but I think you're actually on my foot, and it hurts.
+lands   You're kind of on my foot, and it hurts.
+soft    Sorry, but you're kind of on my foot, and it hurts.
+soft    I think you're kind of on my foot, and it hurts.
+soft    Sorry, but I think you're kind of on my foot, and it hurts.
+spoilt  You're actually kind of on my foot, and it hurts.
+soft    Sorry, but you're actually kind of on my foot, and it hurts.
+soft    I think you're actually kind of on my foot, and it hurts.
+soft    Sorry, but I think you're actually kind of on my foot, and it hurts.
+
+# comedy-tonight
+hard    I can't come tonight.
+lands   I'd love to, but I can't come tonight.
+missing I'm afraid I can't come tonight.
+lands   I'd love to, but I'm afraid I can't come tonight.
+soft    I probably can't come tonight.
+soft    I'd love to, but I probably can't come tonight.
+soft    I'm afraid I probably can't come tonight.
+soft    I'd love to, but I'm afraid I probably can't come tonight.
+hard    I can't come tonight anyway.
+spoilt  I'd love to, but I can't come tonight anyway.
+spoilt  I'm afraid I can't come tonight anyway.
+spoilt  I'd love to, but I'm afraid I can't come tonight anyway.
+soft    I probably can't come tonight anyway.
+soft    I'd love to, but I probably can't come tonight anyway.
+soft    I'm afraid I probably can't come tonight anyway.
+soft    I'd love to, but I'm afraid I probably can't come tonight anyway.
+lands   I can't come tonight. When's the next one?
+lands   I'd love to, but I can't come tonight. When's the next one?
+lands   I'm afraid I can't come tonight. When's the next one?
+lands   I'd love to, but I'm afraid I can't come tonight. When's the next one?
+soft    I probably can't come tonight. When's the next one?
+soft    I'd love to, but I probably can't come tonight. When's the next one?
+soft    I'm afraid I probably can't come tonight. When's the next one?
+soft    I'd love to, but I'm afraid I probably can't come tonight. When's the next one?
+spoilt  I can't come tonight anyway. When's the next one?
+spoilt  I'd love to, but I can't come tonight anyway. When's the next one?
+spoilt  I'm afraid I can't come tonight anyway. When's the next one?
+spoilt  I'd love to, but I'm afraid I can't come tonight anyway. When's the next one?
+soft    I probably can't come tonight anyway. When's the next one?
+soft    I'd love to, but I probably can't come tonight anyway. When's the next one?
+soft    I'm afraid I probably can't come tonight anyway. When's the next one?
+soft    I'd love to, but I'm afraid I probably can't come tonight anyway. When's the next one?
+
+# leaves-on-the-oak
+hard    I don't have time.
+missing Sorry, but I don't have time.
+hard    Of course I don't have time.
+spoilt  Sorry, but of course I don't have time.
+soft    I don't really have time.
+soft    Sorry, but I don't really have time.
+spoilt  Of course I don't really have time.
+soft    Sorry, but of course I don't really have time.
+missing I don't have time now.
+missing Sorry, but I don't have time now.
+hard    Of course I don't have time now.
+spoilt  Sorry, but of course I don't have time now.
+soft    I don't really have time now.
+soft    Sorry, but I don't really have time now.
+soft    Of course I don't really have time now.
+soft    Sorry, but of course I don't really have time now.
+lands   I don't have time, because the baskets leave at three.
+lands   Sorry, but I don't have time, because the baskets leave at three.
+hard    Of course I don't have time, because the baskets leave at three.
+spoilt  Sorry, but of course I don't have time, because the baskets leave at three.
+soft    I don't really have time, because the baskets leave at three.
+soft    Sorry, but I don't really have time, because the baskets leave at three.
+soft    Of course I don't really have time, because the baskets leave at three.
+soft    Sorry, but of course I don't really have time, because the baskets leave at three.
+lands   I don't have time now, because the baskets leave at three.
+lands   Sorry, but I don't have time now, because the baskets leave at three.
+spoilt  Of course I don't have time now, because the baskets leave at three.
+spoilt  Sorry, but of course I don't have time now, because the baskets leave at three.
+soft    I don't really have time now, because the baskets leave at three.
+soft    Sorry, but I don't really have time now, because the baskets leave at three.
+soft    Of course I don't really have time now, because the baskets leave at three.
+soft    Sorry, but of course I don't really have time now, because the baskets leave at three.

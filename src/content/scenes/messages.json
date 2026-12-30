@@ -1,0 +1,955 @@
+{
+  "ablative": {
+    "greta": "Greta'dan",
+    "pip": "Pip'ten",
+    "otto": "Otto'dan",
+    "maya": "Maya'dan",
+    "victor": "Victor'dan",
+    "helen": "Helen'dan"
+  },
+  "messages": [
+    {
+      "id": "choir-at-eight",
+      "from": "otto",
+      "to": "maya",
+      "message": [
+        {
+          "say": {
+            "en": "If you see Maya, {name}: the launch song is nice. From far away.",
+            "tr": "Maya'yı görürsen, {name}: Açılış şarkısı güzel. Uzaktan."
+          }
+        },
+        {
+          "say": {
+            "en": "But at eight tonight the lake belongs to the frog choir. At six it's free. No hurry. Well, a little.",
+            "tr": "Ama bu akşam sekizde göl kurbağa korosunun. Altıda boş. Acelesi yok. Yani, azıcık var."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "The lake is taken at eight",
+          "tr": "Göl sekizde dolu"
+        },
+        {
+          "en": "It's free at six",
+          "tr": "Altıda boş"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "Hi, {name}! I'm singing my song by the lake at eight tonight! Are you coming?",
+          "tr": "Selam, {name}! Bu akşam sekizde göl kenarında şarkımı söylüyorum! Geliyor musun?"
+        }
+      },
+      "whole": {
+        "say": "Otto likes your song! At eight the lake belongs to the frog choir, but at six it's all yours.",
+        "why": {
+          "en": "Both times are in it, and it starts with something nice. Maya doesn't need to know how far away Otto likes the song best.",
+          "tr": "İki saat de yerinde, üstelik güzel bir sözle başlıyor. Otto'nun şarkıyı en çok ne kadar uzaktan sevdiğini Maya'nın bilmesine gerek yok."
+        },
+        "reaction": {
+          "say": {
+            "en": "Six! Even better! Then the sun can listen too!",
+            "tr": "Altı mı? Daha da iyi! Güneş de dinler!"
+          }
+        }
+      },
+      "raw": {
+        "say": "Otto says your song is nice from far away. At eight the lake is for the frog choir, so come at six.",
+        "why": {
+          "en": "Every fact has arrived, and so has the insult. 'From far away' was for you, not for Maya. You may leave that part out.",
+          "tr": "Bütün bilgiler yerinde, iğnesi de. 'Uzaktan' lafı sanaydı, Maya'ya değil. O kısmı iletmesen de olur."
+        },
+        "reaction": {
+          "say": {
+            "en": "From far away? How far? I can sing louder!",
+            "tr": "Uzaktan mı? Ne kadar uzaktan? Daha yüksek sesle de söylerim!"
+          }
+        }
+      },
+      "soft": {
+        "say": "Otto likes your song, and at eight tonight the frog choir is singing on the lake!",
+        "loses": [
+          0,
+          1
+        ],
+        "why": {
+          "en": "Friendly, but 'at six' is missing, and nothing says 'not at eight'. Maya hears an invitation. Say clearly what isn't possible, and then what is.",
+          "tr": "Sıcak bir cümle ama 'altıda' yok, 'sekizde olmaz' da yok. Maya bunu davet sanıyor. Önce neyin olmayacağını açıkça söyle, sonra neyin olacağını."
+        },
+        "reaction": {
+          "say": {
+            "en": "With a choir? For me? I'll be there at eight, right in the middle!",
+            "tr": "Koroyla mı? Benim için mi? Sekizde oradayım, tam ortada!"
+          }
+        }
+      },
+      "slip": {
+        "kind": "mistake",
+        "text": "Otto asked that can you sing at six. At eight the lake belongs to the frog choir.",
+        "why": {
+          "en": "'Söyleyebilir mi diye sordu' has no 'that' in English. Use 'if', and then the word order of a normal sentence: 'Otto asked if you could sing at six.'",
+          "tr": "'Söyleyebilir mi diye sordu' İngilizcede 'that' ile kurulmaz. 'If' de, sonra düz cümle sırasıyla devam et: 'Otto asked if you could sing at six.'"
+        },
+        "reaction": {
+          "say": {
+            "en": "Can I? Of course I can! I can sing at any time!",
+            "tr": "Söyleyebilir miyim? Tabii ki! Ben her saatte söylerim!"
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "Maya sang at six, {name}, and the choir at eight. Both think the other one was the warm-up. Everybody is happy.",
+            "tr": "Maya altıda söyledi, {name}, koro sekizde. İkisi de öbürünü ön grup sanıyor. Herkes mutlu."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Maya wanted to know how far 'far away' is, {name}. We tested it with the boat. I've only just come back.",
+            "tr": "Maya 'uzaktan' derken ne kadar uzağı kastettiğimi sordu, {name}. Kayıkla denedik. Daha yeni döndüm."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Maya came at eight, {name}, and stood in the middle of the choir. All nine verses. The frogs have moved away. I'm the choir now.",
+            "tr": "Maya sekizde geldi, {name}, koronun tam ortasına geçti. Dokuz kıtanın hepsi. Kurbağalar taşındı. Artık koro benim."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "Maya shouted 'Yes, I can!' across the lake, {name}. I don't know what I'd asked. Then the singing started. At seven.",
+            "tr": "Maya gölün karşısından 'Evet, söylerim!' diye bağırdı, {name}. Ne sormuşum, bilmiyorum. Sonra şarkı başladı. Yedide."
+          }
+        }
+      }
+    },
+    {
+      "id": "health-check",
+      "from": "greta",
+      "to": "victor",
+      "message": [
+        {
+          "say": {
+            "en": "Victor has a health check here at three today, {name}, and he mustn't eat before it.",
+            "tr": "Victor'un bugün üçte burada sağlık kontrolü var, {name}, öncesinde de bir şey yememeli."
+          }
+        },
+        {
+          "say": {
+            "en": "Not even honey! Last time he growled like a broken tractor. Could you tell him? I'll be under my desk.",
+            "tr": "Bal bile! Geçen sefer bozuk traktör gibi homurdandı. Ona söyler misin? Ben masanın altındayım."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "Health check at three today",
+          "tr": "Sağlık kontrolü bugün üçte"
+        },
+        {
+          "en": "Nothing to eat before it",
+          "tr": "Öncesinde yemek yok"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "You have that careful look again, {name}. What is it?",
+          "tr": "Yine o temkinli bakış, {name}. Ne var?"
+        }
+      },
+      "whole": {
+        "say": "Your health check is at three today, at the HR hut. Please don't eat before it, not even honey.",
+        "why": {
+          "en": "Short, clear and complete: that's how Victor likes it. And the tractor stayed with Greta.",
+          "tr": "Kısa, açık, eksiksiz: tam Victor'un sevdiği gibi. Traktör de Greta'da kaldı."
+        },
+        "reaction": {
+          "say": {
+            "en": "Not even honey. Hm. Hard, but clear.",
+            "tr": "Bal bile yok. Hm. Acı ama açık."
+          }
+        }
+      },
+      "raw": {
+        "say": "Greta says you growled like a broken tractor last time. The health check is at three, and you mustn't eat before it.",
+        "why": {
+          "en": "The time and the rule are there, but Victor will only remember the tractor. Pass on what people need, not what somebody said in a weak moment.",
+          "tr": "Saat de kural da yerinde ama Victor'un aklında bir tek traktör kalacak. Karşındakine lazım olanı ilet, dert yanarken ağızdan kaçanı değil."
+        },
+        "reaction": {
+          "say": {
+            "en": "I didn't growl. I said good morning.",
+            "tr": "Homurdanmadım. Günaydın dedim."
+          }
+        }
+      },
+      "soft": {
+        "say": "Greta would love to see you at three today for a little health check. It's nothing to worry about.",
+        "loses": [
+          1
+        ],
+        "why": {
+          "en": "Kind, and nothing rude in it. But the one thing Victor had to know is missing: don't eat. Bad news doesn't go away when you leave it out.",
+          "tr": "Nazik, kaba bir yanı da yok. Ama Victor'un asıl bilmesi gereken şey eksik: aç gelmesi. Kötü haber, söylemeyince ortadan kalkmıyor."
+        },
+        "reaction": {
+          "say": {
+            "en": "At three. Good. That leaves time for a proper lunch.",
+            "tr": "Üçte. Güzel. Demek doğru dürüst bir öğle yemeğine vakit var."
+          }
+        }
+      },
+      "slip": {
+        "kind": "mistake",
+        "text": "The health check is at three today. Greta said that don't eat anything before it.",
+        "why": {
+          "en": "After 'said that' comes a whole sentence, not an order. 'Yemesin dedi' is 'Greta said you mustn't eat' or 'Greta told you not to eat'.",
+          "tr": "'Said that' tam bir cümle ister, arkasından emir gelmez. 'Yemesin dedi' için 'Greta said you mustn't eat' ya da 'Greta told you not to eat' de."
+        },
+        "reaction": {
+          "say": {
+            "en": "That's an order. Who is it for? You or me?",
+            "tr": "Bu bir emir. Kime? Sana mı, bana mı?"
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "Victor came at three, {name}, hungry and polite. Only his stomach growled. The nurse calls it progress.",
+            "tr": "Victor üçte geldi, {name}, aç ama kibar. Bir tek karnı guruldadı. Hemşire buna ilerleme diyor."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Victor came at three, {name}, and said 'good morning' eleven times. Very slowly. Then he asked what I know about tractors.",
+            "tr": "Victor üçte geldi, {name}, on bir kere 'günaydın' dedi. Tane tane. Sonra da traktörlerden ne kadar anladığımı sordu."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Victor came full of honey, {name}. The nurse took his paw once, and now they can't let go. We've sent for a second nurse.",
+            "tr": "Victor karnı bal dolu geldi, {name}. Hemşire patisini bir tuttu, bir daha ayrılamadılar. İkinci bir hemşire çağırdık."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "Victor thought the order was for me, {name}. So he had lunch, and he made sure that I didn't. I'm very hungry.",
+            "tr": "Victor emri bana sanmış, {name}. O yemeğini yedi, benim yemediğimden de emin oldu. Çok açım."
+          }
+        }
+      }
+    },
+    {
+      "id": "mothers-cheese",
+      "from": "pip",
+      "to": "helen",
+      "message": [
+        {
+          "say": {
+            "en": "Helen has a parcel from her mother, {name}! It's cheese. It smells like old socks!",
+            "tr": "Helen'a annesinden paket var, {name}! Peynir. Eski çorap gibi kokuyor!"
+          }
+        },
+        {
+          "say": {
+            "en": "She has to get it by four, or I'll faint. And not on the short path, there are wasps! By the water is fine.",
+            "tr": "Dörde kadar almazsa bayılacağım. Bir de kısa yoldan gelmesin, yaban arıları var! Su kenarı olur."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "Get the parcel by four",
+          "tr": "Paketi dörde kadar almalı"
+        },
+        {
+          "en": "Wasps on the short path",
+          "tr": "Kısa yolda yaban arıları var"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "You have until the end of this page, {name}. I read fast.",
+          "tr": "Bu sayfa bitene kadar vaktin var, {name}. Hızlı okurum."
+        }
+      },
+      "whole": {
+        "say": "There's a parcel from your mother at the mailbox. Please collect it by four, and go by the water: there are wasps on the short path.",
+        "why": {
+          "en": "What, when, which way and why: Helen can write it straight into the calendar. You put a long story in order, and the socks fell out on the way.",
+          "tr": "Ne, ne zaman, hangi yoldan, neden: Helen bunu olduğu gibi takvimine yazar. Uzun hikâyeyi toparladın, çoraplar da yolda düştü."
+        },
+        "reaction": {
+          "say": {
+            "en": "By four, by the water. Complete. Thank you.",
+            "tr": "Dörde kadar, su kenarından. Eksiksiz. Teşekkürler."
+          }
+        }
+      },
+      "raw": {
+        "say": "Pip says your mother's cheese smells like old socks. Collect it by four, and not by the short path: there are wasps.",
+        "why": {
+          "en": "The time, the path and the wasps have all arrived. But this is a present from Helen's mother. Say that it's there, and leave the rest to Helen's nose.",
+          "tr": "Saat, yol, arılar, hepsi tamam. Ama bu, annesinden gelen bir hediye. Geldiğini söyle, gerisini Helen'ın burnuna bırak."
+        },
+        "reaction": {
+          "say": {
+            "en": "That isn't a smell. That's character. My mother has it too.",
+            "tr": "O koku değil, karakter. Annemde de var."
+          }
+        }
+      },
+      "soft": {
+        "say": "There's a nice parcel from your mother at the mailbox. Pip would be glad if you collected it by four.",
+        "loses": [
+          1
+        ],
+        "why": {
+          "en": "The parcel and the time are there, and the tone is right. But the wasps are missing. Keeping bad news to yourself protects nobody.",
+          "tr": "Paket de saat de var, tonu da yerinde. Ama arılar eksik. Kötü haberi kendine saklamak kimseyi korumuyor."
+        },
+        "reaction": {
+          "say": {
+            "en": "By four. Then I'll take the short path. It saves six minutes.",
+            "tr": "Dörde kadar. O zaman kısa yoldan giderim. Altı dakika kazandırır."
+          }
+        }
+      },
+      "slip": {
+        "kind": "blame",
+        "text": "There's a parcel from your mother. Get it by four, and mind the wasps on the short path. Really, Pip should have brought it.",
+        "why": {
+          "en": "The facts are complete, but the last sentence is yours. Nobody asked you whose job it was. Now there's a guilty hedgehog in the story.",
+          "tr": "Bilgiler tamam ama son cümle senin. Bunun kimin işi olduğunu sana soran olmadı. Şimdi hikâyede bir de suçlu kirpi var."
+        },
+        "reaction": {
+          "say": {
+            "en": "Should have. Yes. I'll write that down.",
+            "tr": "Getirmeliydi. Evet. Bunu yazıyorum."
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "Helen came by the water, {name}, at five to four. The cheese is gone, and I can smell flowers. I didn't know we had flowers!",
+            "tr": "Helen su kenarından geldi, {name}, dörde beş kala. Peynir gitti, çiçek kokusu alıyorum. Meğer burada çiçek varmış!"
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Helen gave me a piece of the cheese, {name}. A big one. Then she sat down and watched until I'd finished it.",
+            "tr": "Helen bana peynirden bir parça verdi, {name}. Kocaman. Sonra karşıma oturdu, bitirene kadar izledi."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Helen took the short path, {name}. There are nineteen wasps on it. She counted them. While she was running.",
+            "tr": "Helen kısa yoldan geldi, {name}. Orada on dokuz yaban arısı varmış. Kendisi saymış. Koşarken."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "There was a letter from Helen, {name}: 'Why was my parcel not delivered?' I had to deliver it to myself.",
+            "tr": "Helen'dan bir mektup vardı, {name}: 'Paketim neden teslim edilmedi?' Onu da kendime kendim teslim ettim."
+          }
+        }
+      }
+    },
+    {
+      "id": "leaning-post",
+      "from": "otto",
+      "to": "victor",
+      "message": [
+        {
+          "say": {
+            "en": "When you see Victor, {name}: the rope post by the water is leaning. Only a little. A little more than at breakfast.",
+            "tr": "Victor'u görürsen, {name}: Su kenarındaki halat direği eğiliyor. Azıcık. Kahvaltıdakinden azıcık fazla."
+          }
+        },
+        {
+          "say": {
+            "en": "So better no basket today. He built it himself, so I'm not surprised.",
+            "tr": "O yüzden bugün sepete binilmese iyi olur. Direği kendi dikti, hiç şaşırmadım."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "The rope post is leaning",
+          "tr": "Halat direği eğiliyor"
+        },
+        {
+          "en": "No basket today",
+          "tr": "Bugün sepet yok"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "Make it quick, {name}. In ten minutes I'm taking the basket across the lake.",
+          "tr": "Kısa kes, {name}. On dakika sonra sepetle gölün karşısına geçiyorum."
+        }
+      },
+      "whole": {
+        "say": "Please don't take the basket today. The rope post by the water is leaning, and it's getting worse.",
+        "why": {
+          "en": "Otto whispered it, and you made it loud enough. First what to do, then why. When somebody could get hurt, don't copy a calm voice.",
+          "tr": "Otto fısıldadı, sen duyulacak hale getirdin. Önce ne yapılacağı, sonra nedeni. Birinin canı yanabilecekse sakin tonu aynen taşıma."
+        },
+        "reaction": {
+          "say": {
+            "en": "Then no basket. Good that you said it first, not last.",
+            "tr": "O zaman sepet yok. İyi ki bunu sona değil başa koydun."
+          }
+        }
+      },
+      "raw": {
+        "say": "The post you built is leaning, and Otto isn't even surprised. So no basket today.",
+        "why": {
+          "en": "The warning is complete, but it begins with whose fault it is. So Victor defends the post first, and only then hears 'no basket'.",
+          "tr": "Uyarı eksiksiz ama suçluyla başlıyor. Victor önce direğini savunur, 'sepet yok' kısmını ancak ondan sonra duyar."
+        },
+        "reaction": {
+          "say": {
+            "en": "Not surprised? That post is straight. The lake is leaning.",
+            "tr": "Şaşırmamış mı? O direk dümdüz. Eğri olan göl."
+          }
+        }
+      },
+      "soft": {
+        "say": "Otto says hello. The rope post looks a little tired today, but it's nothing dramatic.",
+        "loses": [
+          0,
+          1
+        ],
+        "why": {
+          "en": "A leaning post is only 'tired' now, and 'no basket today' is missing completely. If somebody could fall, be clear first and nice second.",
+          "tr": "Eğilen direk sadece 'yorgun' oldu, 'bugün sepet yok' ise hiç geçmiyor. Biri düşebilecekse önce açık ol, sonra kibar."
+        },
+        "reaction": {
+          "say": {
+            "en": "Tired? So am I. We both go to work.",
+            "tr": "Yorgun mu? Ben de yorgunum. İkimiz de işe gidiyoruz."
+          }
+        }
+      },
+      "slip": {
+        "kind": "blame",
+        "text": "Please don't take the basket today, the rope post is leaning. Otto saw it this morning and told nobody.",
+        "why": {
+          "en": "The warning is perfect, and then you add a guilty frog. Otto did tell somebody: you. Now Victor thinks about Otto and not about the post.",
+          "tr": "Uyarı dört dörtlük, sonra bir de suçlu kurbağa eklemişsin. Oysa Otto birine söyledi: sana. Şimdi Victor direği değil, Otto'yu düşünüyor."
+        },
+        "reaction": {
+          "say": {
+            "en": "Told nobody? I'd like a word with that frog.",
+            "tr": "Kimseye söylememiş mi? Ben o kurbağayla bir konuşayım."
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "The basket stayed where it was, {name}, and the post is straight again. They hammered all through my lunch. That takes talent.",
+            "tr": "Sepet yerinde kaldı, {name}, direk de düzeldi. Bütün öğle molam boyunca çekiç salladılar. Kolay iş değil, uzun mola."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Victor repaired the post himself, {name}. Now it leans the other way. He looked at me the whole time.",
+            "tr": "Victor direği kendi eliyle onardı, {name}. Şimdi öbür yana eğik. Çalışırken gözünü benden ayırmadı."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Victor had lunch with me today, {name}. It wasn't planned. He came from above.",
+            "tr": "Victor bugün öğle yemeğine bana geldi, {name}. Planlı değildi. Yukarıdan geldi."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "Victor was here, {name}. I'm Head of Posts now. I look at a post all day. So nothing has changed, but now it's work.",
+            "tr": "Victor uğradı, {name}. Artık Direk Müdürüyüm. Bütün gün bir direğe bakıyorum. Yani değişen bir şey yok ama şimdi adı iş oldu."
+          }
+        }
+      }
+    },
+    {
+      "id": "hungry-pigeon",
+      "from": "pip",
+      "to": "greta",
+      "message": [
+        {
+          "say": {
+            "en": "I'm away on Monday, {name}! My aunt is turning eighty, there's a huge cake! So no mail.",
+            "tr": "Pazartesi yokum, {name}! Teyzem seksenine basıyor, kocaman pasta var! Yani posta yok."
+          }
+        },
+        {
+          "say": {
+            "en": "And the pigeon eats at nine, or he gets angry. Could you tell Greta? I'm not going in there. There's a form for every sneeze!",
+            "tr": "Güvercin de dokuzda yer, yoksa sinirlenir. Greta'ya söyler misin? Ben oraya girmem. Her hapşırığa bir form var!"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "No mail on Monday",
+          "tr": "Pazartesi posta yok"
+        },
+        {
+          "en": "The pigeon eats at nine",
+          "tr": "Güvercin dokuzda yiyor"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "Come in, {name}! Is this just a hello, or does it need paper?",
+          "tr": "Gel, {name}! Sadece selam mı, yoksa kâğıt gerektiren bir iş mi?"
+        }
+      },
+      "whole": {
+        "say": "Pip is away on Monday, so there's no mail that day. Could somebody feed the pigeon at nine, please?",
+        "why": {
+          "en": "You left out the aunt and the cake, and kept what Greta can do something about. A good message is often shorter than the original.",
+          "tr": "Teyzeyle pastayı çıkarıp Greta'nın işine yarayanı bıraktın. İyi bir mesaj çoğu zaman aslından kısadır."
+        },
+        "reaction": {
+          "say": {
+            "en": "No mail, pigeon at nine. I'll feed him myself! I'll need a spoon.",
+            "tr": "Posta yok, güvercin dokuzda. Onu kendim beslerim! Bana bir kaşık lazım."
+          }
+        }
+      },
+      "raw": {
+        "say": "Pip is away on Monday: no mail, and the pigeon eats at nine. Pip didn't want to come in, because you have a form for every sneeze.",
+        "why": {
+          "en": "Both facts are there. But why Pip didn't come was only for your ears. Even if it's true, it isn't part of the message.",
+          "tr": "İki bilgi de yerinde. Ama Pip'in neden gelmediği aranızda kalacak bir şeydi. Doğru bile olsa mesajın parçası değil."
+        },
+        "reaction": {
+          "say": {
+            "en": "For every sneeze? That's not true! For a sneeze there are two.",
+            "tr": "Her hapşırığa mı? Hiç de değil! Hapşırık için iki tane var."
+          }
+        }
+      },
+      "soft": {
+        "say": "Pip is away on Monday for a family birthday, so there's no mail that day. Isn't that lovely?",
+        "loses": [
+          1
+        ],
+        "why": {
+          "en": "Warm, correct and one fact short: Greta knows nothing about the pigeon. Before you go, ask yourself: what does this person have to do now?",
+          "tr": "Sıcak, doğru ama bir eksiği var: Greta'nın güvercinden haberi yok. Ayrılmadan önce kendine sor: Bu kişinin şimdi ne yapması gerekiyor?"
+        },
+        "reaction": {
+          "say": {
+            "en": "How lovely! And there's nothing for me to do? Even lovelier!",
+            "tr": "Ne güzel! Bana düşen bir şey de yok, öyle mi? Daha da güzel!"
+          }
+        }
+      },
+      "slip": {
+        "kind": "mistake",
+        "text": "Pip said me that there's no mail on Monday. And somebody has to feed the pigeon at nine.",
+        "why": {
+          "en": "'Bana söyledi' is 'told me', never 'said me'. So: 'Pip told me that there's no mail on Monday.'",
+          "tr": "'Bana söyledi' İngilizcede 'said me' olmaz, 'told me' olur: 'Pip told me that there's no mail on Monday.'"
+        },
+        "reaction": {
+          "say": {
+            "en": "Pip said you? And what did you say? I'm lost, {name}.",
+            "tr": "Pip seni mi söylemiş? Peki sen ne söyledin? Ben koptum, {name}."
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "Greta and the pigeon have already practised for Monday, {name}! He eats with a spoon now. He doesn't look at me any more.",
+            "tr": "Greta'yla güvercin pazartesinin provasını yaptı bile, {name}! Artık kaşıkla yiyor. Bana dönüp bakmıyor."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Greta sent me a form, {name}: 'My Monday, and why'. Nine pages. One box says: 'Sneezing? Please explain.'",
+            "tr": "Greta bana form göndermiş, {name}: 'Pazartesim ve Gerekçesi'. Dokuz sayfa. Bir kutuda 'Hapşırdınız mı? Açıklayınız' yazıyor."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Nobody knows about the pigeon, {name}. But the pigeon knows about the cake. He's coming with me, and he's bringing his brothers.",
+            "tr": "Güvercinden kimsenin haberi yok, {name}. Ama güvercinin pastadan haberi var. Benimle geliyor, kardeşlerini de getiriyor."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "Greta wanted to know who said whom, {name}. We drew a map. The pigeon gets breakfast. But nobody knows who I am any more.",
+            "tr": "Greta kim kimi söylemiş, onu sordu, {name}. Şemasını çizdik. Güvercinin kahvaltısı tamam. Ama benim kim olduğumu artık kimse bilmiyor."
+          }
+        }
+      }
+    },
+    {
+      "id": "boat-in-the-view",
+      "from": "victor",
+      "to": "otto",
+      "message": [
+        {
+          "say": {
+            "en": "For Otto, {name}. Visitors are coming at twelve.",
+            "tr": "Otto'ya söyle, {name}. On ikide misafir geliyor."
+          }
+        },
+        {
+          "say": {
+            "en": "His boat looks like rubbish. I want it under the bridge before that.",
+            "tr": "Kayığı çöp gibi duruyor. O saatten önce köprünün altında olacak."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "The boat goes under the bridge",
+          "tr": "Kayık köprünün altına"
+        },
+        {
+          "en": "Before twelve",
+          "tr": "On ikiden önce"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "You're walking fast, {name}. That's never good news.",
+          "tr": "Hızlı yürüyorsun, {name}. Bundan hiç hayır gelmez."
+        }
+      },
+      "whole": {
+        "say": "Victor has visitors at twelve. Could you move the boat under the bridge before then, please?",
+        "why": {
+          "en": "The same place and the same time, but as a question, and with the reason. An order only makes Otto sleepy.",
+          "tr": "Yer aynı, saat aynı ama bu sefer rica olarak, nedeniyle birlikte. Emir duyunca Otto'nun sadece uykusu geliyor."
+        },
+        "reaction": {
+          "say": {
+            "en": "Before twelve. I'll start now, then. It's nearly four metres.",
+            "tr": "On ikiden önce. O zaman hemen başlayayım. Neredeyse dört metre."
+          }
+        }
+      },
+      "raw": {
+        "say": "Victor says your boat looks like rubbish. He wants it under the bridge before twelve.",
+        "why": {
+          "en": "Nothing is missing, not even the rubbish. That was Victor's tone, and now it's yours too: people are angry with the one who says it.",
+          "tr": "Eksik bir şey yok, çöp bile yerinde. Bu Victor'un tonuydu, artık senin de tonun: İnsan lafı kimden duyduysa ona kızar."
+        },
+        "reaction": {
+          "say": {
+            "en": "Rubbish? The fish chose those colours, {name}.",
+            "tr": "Çöp mü? O renkleri balık seçti, {name}."
+          }
+        }
+      },
+      "soft": {
+        "say": "Victor would be glad if you moved the boat under the bridge some time. There's no rush.",
+        "loses": [
+          1
+        ],
+        "why": {
+          "en": "'Some time' and 'no rush' sound kind, but they are new facts, and wrong ones. The boat has to move before twelve, and Otto can't know it.",
+          "tr": "'Some time' ile 'no rush' kulağa hoş geliyor ama ikisi de yeni bilgi, üstelik yanlış. Kayık on ikiden önce gitmeli, Otto bunu nereden bilsin?"
+        },
+        "reaction": {
+          "say": {
+            "en": "Some time? That's my favourite time, {name}.",
+            "tr": "Bir ara mı? En sevdiğim saat, {name}."
+          }
+        }
+      },
+      "slip": {
+        "kind": "mistake",
+        "text": "Victor has visitors. He wants that you move the boat under the bridge before twelve.",
+        "why": {
+          "en": "'Taşımanı istiyor' has no 'that' in English. After 'want' comes the person, and then 'to': 'He wants you to move the boat.'",
+          "tr": "'Taşımanı istiyor' derken 'want that' olmaz. 'Want'tan sonra önce kişi, sonra 'to' gelir: 'He wants you to move the boat.'"
+        },
+        "reaction": {
+          "say": {
+            "en": "Wants that I... Lunch first, {name}. Then the sentence.",
+            "tr": "İstiyor ki ben... Önce yemek, {name}. Cümleye sonra bakarım."
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "The boat was gone before twelve, {name}. I thought my watch was broken. It isn't.",
+            "tr": "Kayık on ikiden önce gitmişti, {name}. Saatim bozuldu sandım. Bozulmamış."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "The boat is under the bridge, {name}. With a sign on it: 'Rubbish. By Victor.' The visitors wanted to buy it.",
+            "tr": "Kayık köprünün altında, {name}. Üstünde bir tabela: 'Çöp. İmza: Victor.' Misafirler satın almak istedi."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "The visitors came at twelve, {name}. The first thing they saw was Otto, asleep in the boat. They thought it was a statue. They left coins.",
+            "tr": "Misafirler on ikide geldi, {name}. İlk gördükleri şey, kayıkta uyuyan Otto oldu. Heykel sanmışlar. Önüne para bıraktılar."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "The boat moved at five past twelve, {name}. Otto says he was still working on your sentence.",
+            "tr": "Kayık on ikiyi beş geçe yola çıktı, {name}. Otto o saate kadar senin cümleni çözüyormuş."
+          }
+        }
+      }
+    },
+    {
+      "id": "confetti-mail",
+      "from": "maya",
+      "to": "pip",
+      "message": [
+        {
+          "say": {
+            "en": "Tell Pip it's going to be magical, {name}! A hundred blue invitations, and they go out tonight!",
+            "tr": "Pip'e söyle, {name}, büyülü bir şey olacak! Yüz tane mavi davetiye, bu akşam yola çıkıyor!"
+          }
+        },
+        {
+          "say": {
+            "en": "But nobody may shake them, they're full of confetti! Pip is such a snail sometimes! But a sweet one!",
+            "tr": "Ama kimse sallamasın, içleri konfeti dolu! Pip bazen tam bir salyangoz! Ama tatlı bir salyangoz!"
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "A hundred invitations",
+          "tr": "Yüz davetiye"
+        },
+        {
+          "en": "They go out tonight",
+          "tr": "Bu akşam yola çıkacak"
+        },
+        {
+          "en": "Don't shake them",
+          "tr": "Sallamak yok"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "Hi, {name}! Just words today, nothing heavy? My back says thank you!",
+          "tr": "Selam, {name}! Bugün sadece laf mı var, ağır bir şey yok mu? Sırtım teşekkür ediyor!"
+        }
+      },
+      "whole": {
+        "say": "Maya has a hundred invitations for you. They have to go out tonight. And please don't shake them: there's confetti inside.",
+        "why": {
+          "en": "How many, when, and what to be careful with. There were three facts under all those exclamation marks, and you found every one.",
+          "tr": "Kaç tane, ne zaman, neye dikkat edilecek. Onca ünlemin altında üç bilgi vardı, üçünü de buldun."
+        },
+        "reaction": {
+          "say": {
+            "en": "A hundred, tonight, no shaking. I'll walk as if I were a cake.",
+            "tr": "Yüz tane, bu akşam, sallamak yok. Kendimi pasta sanıp öyle yürürüm."
+          }
+        }
+      },
+      "raw": {
+        "say": "Maya has a hundred invitations for tonight. Don't shake them, there's confetti inside. And Maya says you're a snail sometimes.",
+        "why": {
+          "en": "Three facts and one snail. Maya said it with love, but the love gets lost on the way. From you it's only an insult.",
+          "tr": "Üç bilgi, bir de salyangoz. Maya bunu sevgiyle söyledi ama o sevgi yolda kayboluyor. Senden duyunca geriye hakaret kalıyor."
+        },
+        "reaction": {
+          "say": {
+            "en": "A snail? Snails only carry their own house, {name}!",
+            "tr": "Salyangoz mu? O sadece kendi evini taşıyor, {name}!"
+          }
+        }
+      },
+      "soft": {
+        "say": "Maya has a hundred beautiful invitations for you. It would be lovely if they could go out tonight.",
+        "loses": [
+          2
+        ],
+        "why": {
+          "en": "Two facts and a lot of love. But the confetti is missing, and nobody can guess that. The strange detail is often the one people need.",
+          "tr": "İki bilgi, bol sevgi. Ama konfeti eksik, bunu da kimse tahmin edemez. Çoğu zaman asıl lazım olan, o tuhaf ayrıntıdır."
+        },
+        "reaction": {
+          "say": {
+            "en": "Tonight, fine! First I shake them all. You hear so much that way!",
+            "tr": "Bu akşam, tamam! Önce hepsini bir sallarım. İçinde ne var, sesinden anlaşılıyor!"
+          }
+        }
+      },
+      "slip": {
+        "kind": "sides",
+        "text": "A hundred invitations for tonight, full of confetti, so no shaking. I think it's too much for you, but you know Maya.",
+        "why": {
+          "en": "All three facts, and then you take sides. 'You know Maya' sounds friendly, but now two people have a problem that wasn't there before.",
+          "tr": "Üç bilgi de tamam, sonra taraf tutmuşsun. 'Maya'yı bilirsin' samimi duruyor ama sen gelene kadar bu ikisinin böyle bir derdi yoktu."
+        },
+        "reaction": {
+          "say": {
+            "en": "Too much for me? Do you two talk about my back?",
+            "tr": "Bana fazla mı? Siz sırtımı mı konuşuyorsunuz?"
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "All hundred arrived, {name}! Everybody opened one at the same time! Victor still has confetti in his ear!",
+            "tr": "Yüzü de yerine ulaştı, {name}! Herkes aynı anda açmış! Victor'un kulağında hâlâ konfeti var!"
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "Pip delivered them one by one, {name}! A hundred walks! And at every door: 'Snail mail!' Where did Pip get that from?",
+            "tr": "Pip hepsini tek tek dağıttı, {name}! Yüz sefer! Her kapıda da: 'Salyangoz postası!' Nereden duydu ki bunu?"
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "There was a bang at the mailbox, {name}! It was beautiful! Pip is blue all over, and nobody is invited!",
+            "tr": "Posta kutusunun orada bir patlama oldu, {name}! Muhteşemdi! Pip tepeden tırnağa mavi, davetli olan da yok!"
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "Pip asked what I have against that back, {name}! Nothing! I love that back! Now we're both sad, and full of confetti!",
+            "tr": "Pip sırtıyla ne alıp veremediğim olduğunu sordu, {name}! Hiçbir şey! O sırta bayılırım! Şimdi ikimiz de üzgünüz, üstümüz başımız konfeti!"
+          }
+        }
+      }
+    },
+    {
+      "id": "balloon-bill",
+      "from": "helen",
+      "to": "greta",
+      "message": [
+        {
+          "say": {
+            "en": "For Greta, {name}. The HR party: one hundred and fifty balloons. I need the bill by five today.",
+            "tr": "Greta'ya, {name}. İK partisi: yüz elli balon. Faturası bugün beşe kadar lazım."
+          }
+        },
+        {
+          "say": {
+            "en": "Without it, Greta pays. I'm not surprised. HR never surprises me.",
+            "tr": "Gelmezse Greta öder. Şaşırmadım. İK beni hiç şaşırtmıyor."
+          }
+        }
+      ],
+      "facts": [
+        {
+          "en": "The bill by five today",
+          "tr": "Fatura bugün beşe kadar"
+        },
+        {
+          "en": "Without it, Greta pays",
+          "tr": "Gelmezse Greta öder"
+        }
+      ],
+      "line": {
+        "say": {
+          "en": "You come from the big stump, {name}. It's about the balloons, isn't it? It's always the balloons.",
+          "tr": "Büyük kütükten geliyorsun, {name}. Balonlar, değil mi? Konu hep balonlar."
+        }
+      },
+      "whole": {
+        "say": "Helen needs the bill for the balloons by five today, please. After that, you'd have to pay for them yourself.",
+        "why": {
+          "en": "The time, what happens after it, and a 'please'. It's still bad news, but now Greta can do something about it.",
+          "tr": "Saat, sonrasında ne olacağı, bir de 'please'. Haber yine kötü ama artık Greta'nın yapabileceği bir şey var."
+        },
+        "reaction": {
+          "say": {
+            "en": "By five! Oh dear. Thank you for saying it so calmly, {name}.",
+            "tr": "Beşe kadar! Eyvah. Bu kadar sakin söylediğin için sağ ol, {name}."
+          }
+        }
+      },
+      "raw": {
+        "say": "Helen wants the bill for the balloons by five, or you pay. And she says HR never surprises her.",
+        "why": {
+          "en": "Both facts are there, and so is the sting at the end. People answer the last thing they hear, and that isn't the bill.",
+          "tr": "İki bilgi de var, sondaki iğne de. İnsan en son duyduğu şeye cevap verir, o da fatura değil."
+        },
+        "reaction": {
+          "say": {
+            "en": "Never surprises her? We'll see about that.",
+            "tr": "Hiç mi şaşırtmıyormuşuz? Göreceğiz."
+          }
+        }
+      },
+      "soft": {
+        "say": "Helen hopes you enjoyed the party! She'd like to see the bill for the balloons when you have a moment.",
+        "loses": [
+          0,
+          1
+        ],
+        "why": {
+          "en": "'When you have a moment' isn't 'by five', and Greta doesn't know what it will cost. The kind words are yours too: Helen never said them.",
+          "tr": "'When you have a moment', 'beşe kadar' demek değil, işin ucunda para olduğu da belli değil. İyi dilek de senden: Helen öyle bir şey demedi."
+        },
+        "reaction": {
+          "say": {
+            "en": "How sweet of Helen! I'll look for it after the weekend.",
+            "tr": "Helen ne kadar tatlı! Hafta sonundan sonra bir ararım."
+          }
+        }
+      },
+      "slip": {
+        "kind": "mistake",
+        "text": "Helen told that she needs the bill for the balloons by five today. Without it, you pay.",
+        "why": {
+          "en": "'Tell' needs a person: 'Helen told me that...' Without a person, use 'say': 'Helen said that she needs the bill.'",
+          "tr": "'Tell' kime söylendiğini de ister: 'Helen told me that...' Kişi yoksa 'say' kullan: 'Helen said that she needs the bill.'"
+        },
+        "reaction": {
+          "say": {
+            "en": "Helen told whom? Everybody? Oh dear.",
+            "tr": "Helen kime söylemiş? Herkese mi? Eyvah."
+          }
+        }
+      },
+      "later": {
+        "whole": {
+          "say": {
+            "en": "The bill came at two minutes to five, {name}. Folded exactly in the middle. I had to sit down for a moment.",
+            "tr": "Fatura beşe iki kala geldi, {name}. Tam ortadan katlanmış. Bir süre oturmam gerekti."
+          }
+        },
+        "raw": {
+          "say": {
+            "en": "The bill came at five, {name}. Then came a surprise party. For me. With a hundred and fifty new balloons.",
+            "tr": "Fatura beşte geldi, {name}. Arkasından sürpriz parti geldi. Bana. Yüz elli yeni balonla."
+          }
+        },
+        "soft": {
+          "say": {
+            "en": "Five o'clock and no bill, {name}. So the balloons belong to Greta now. They're all in the HR hut. It has started to lift.",
+            "tr": "Saat beş oldu, fatura yok, {name}. Balonlar artık Greta'nın. Hepsi İK kulübesinde. Kulübe yerden kalkmaya başladı."
+          }
+        },
+        "slip": {
+          "say": {
+            "en": "The bill came before five, {name}. With a note: 'Who else knows?' I have the same question.",
+            "tr": "Fatura beşten önce geldi, {name}. Yanında bir not: 'Başka kim biliyor?' Aynı soru bende de var."
+          }
+        }
+      }
+    }
+  ]
+}

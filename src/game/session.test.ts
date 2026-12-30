@@ -11,7 +11,7 @@ const SEEDS = Array.from({ length: 200 }, (_, i) => i);
 
 const at = (box: number, daysAgo: number): PhraseProgress => ({ box, seen: 5, missed: 1, lastSeen: NOW - daysAgo * DAY });
 const withPhrases = (phrases: Progress['phrases']): Progress => ({ ...emptyProgress(), phrases });
-const idsIn = (rounds: Round[]) => [...new Set(rounds.map((r) => r.phraseId))].sort();
+const idsIn = (rounds: Round[]) => [...new Set(rounds.map((r) => r.phraseId!))].sort();
 const kindsOf = (rounds: Round[], id: string) => rounds.filter((r) => r.phraseId === id).map((r) => r.kind);
 
 test('a first meeting: four phrases from the top of the file, easy to hard, never twice in a row', () => {

@@ -1,16 +1,22 @@
 import { findSituation, roadmap } from '../game/content';
 import { KNOWN } from '../game/practice';
+import { isTradeNext } from '../game/trade';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
+import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useOverhear } from '../stores/overhear';
+import Call, { PhonePlace } from './Call';
 import { NapPlace } from './Dream';
+import { FloorStop } from './Floor';
 import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
+import { Handover, PromiseList, useHandover } from './Promises';
 import Saves from './Saves';
 import { StoryStop } from './Story';
 import { T } from './text';
+import { TradeStop } from './Trade';
 
 type Stop = Roadmap['tracks'][number]['stops'][number];
 
@@ -66,6 +72,12 @@ function ReadyStop({ stop, number }: { stop: Stop; number: number }) {
   );
 }
 
+/** One place for two conversations: they take turns, and each leads to the other. */
+function Side({ situationId }: { situationId: string }) {
+  const isTrade = useGame((s) => isTradeNext(situationId, s.progress));
+  return isTrade ? <TradeStop situationId={situationId} /> : <FloorStop situationId={situationId} />;
+}
+
 function Track({ title, stops }: Roadmap['tracks'][number]) {
   const firstLater = stops.findIndex((stop) => !stop.situation);
   return (
@@ -80,6 +92,7 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
               <>
                 <ReadyStop stop={stop} number={i + 1} />
                 <StoryStop situationId={stop.situation} />
+                <Side situationId={stop.situation} />
                 <NapPlace situationId={stop.situation} />
               </>
             ) : (
@@ -103,16 +116,22 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
 export default function Places() {
   const listening = useOverhear((s) => s.now);
+  const calling = useCalls((s) => s.now);
   const isVisiting = useVisit();
+  const handover = useHandover();
   if (listening) return <Overhear now={listening} inMenu />;
+  if (calling) return <Call now={calling} inMenu />;
   if (isVisiting) return <Visit />;
+  if (handover) return <Handover fetched={handover} inMenu />;
   return (
     <>
       <Neighbours />
+      <PromiseList />
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}
       <HidingPlaces />
+      <PhonePlace />
       <Saves />
     </>
   );

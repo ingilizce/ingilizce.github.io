@@ -8,6 +8,7 @@ export const overheard = overheardJson as unknown as Overheard;
 
 export const findScene = (id: string): OverheardScene => overheard.scenes.find((scene) => scene.id === id)!;
 export const scenesAt = (place: string) => overheard.scenes.filter((scene) => scene.place === place);
+export const peopleAt = (place: string) => overheard.places.find(({ id }) => id === place)!.people;
 export const diaryKey = (scene: OverheardScene) => `overheard-${scene.id}`;
 
 /** How close to a hiding place you have to stand, in metres. */

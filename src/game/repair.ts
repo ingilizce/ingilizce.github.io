@@ -63,10 +63,10 @@ export function offerRepair({ slip, speaker, needed, before, offered }: Slipped,
   return { id: set.id, options, before, chosen: null };
 }
 
-type Answered = Pick<GameState, 'feedback' | 'repair'>;
+type Answered = Pick<GameState, 'feedback' | 'repair'> & Partial<Pick<GameState, 'asked'>>;
 
-/** The last thing somebody at the table reacted to: a repair comes after the answer it saves. */
-export const lastAnswer = ({ feedback, repair }: Answered) => repair?.chosen ?? feedback;
+/** The last thing somebody at the table reacted to: questions come before the answer, and a repair after the one it saves. */
+export const lastAnswer = ({ feedback, repair, asked }: Answered) => repair?.chosen ?? feedback ?? asked?.at(-1) ?? null;
 
 type Part = { text: string; voice: string };
 
@@ -75,10 +75,11 @@ export function partsOf(now: Pick<GameState, 'utterance'> & Answered, before: An
   const { utterance, feedback, repair } = now;
   if (!utterance) return [];
   const last = lastAnswer(now);
-  if (!last?.reaction || (before && last === lastAnswer(before))) return [utterance];
+  // Somebody else's words are never a new answer of yours: a reaction alone, or a new line.
+  if (utterance.voice !== 'you' || !last?.reaction || (before && last === lastAnswer(before))) return [utterance];
   const reply = { text: last.reaction.line.en, voice: last.reaction.speaker };
   // The last part of a repair is the utterance itself.
   if (repair?.chosen) return [...repair.chosen.said.slice(0, -1).map((text) => ({ text, voice: 'you' })), utterance, reply];
   // After a miss, `utterance` is the phrase you needed, so it comes last. In a room it is what you said.
-  return feedback!.correct || utterance.text === feedback!.answer ? [utterance, reply] : [reply, utterance];
+  return !feedback || feedback.correct || utterance.text === feedback.answer ? [utterance, reply] : [reply, utterance];
 }

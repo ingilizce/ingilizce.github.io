@@ -1,6 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { dream } from '../game/dream';
 import { useGame } from '../stores/game';
+import { useMessages } from '../stores/messages';
+import { usePromises } from '../stores/promises';
+import { MessageScene } from './Messages';
+import { PromiseScene } from './Promises';
 import { Listeners } from './Room';
 import { StoryOffer } from './Story';
 import { Flip, T } from './text';
@@ -10,9 +14,14 @@ export default function Briefing() {
   const start = useGame((s) => s.start);
   const mode = useGame((s) => s.mode);
   const button = useRef<HTMLButtonElement>(null);
-  useEffect(() => button.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    // Somebody who has something to say to you comes first.
+    if (!usePromises.getState().scene && !useMessages.getState().scene) button.current?.focus({ preventScroll: true });
+  }, []);
   return (
     <div className="briefing">
+      <PromiseScene />
+      <MessageScene />
       <Flip text={brief} />
       <div className="goal">
         <h2>

@@ -3,6 +3,8 @@ import { animate, motionValue } from 'motion';
 import { useState } from 'react';
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three';
 import { useGame } from '../stores/game';
+import { isTalking, useMessages } from '../stores/messages';
+import { useStroll } from '../stores/stroll';
 import { useWorld } from '../stores/world';
 import { partner } from './director';
 import forest from './forest.json';
@@ -55,6 +57,14 @@ const blend = (a: Shot, b: Shot, t: number) => {
 /** Field of view that shows `tall` metres at the target. */
 const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(tall / 2 / shot.from.distanceTo(shot.at)));
 
+/** How much of the height the picture moves up, so that faces that tell you something stay above the replies. */
+function raiseNow(aspect: number) {
+  const { now } = useStroll.getState();
+  const isReading = now?.isThere ? now.talk && !now.isMoving : isTalking(useMessages.getState().message);
+  // Almost square, the words take the most of it.
+  return isReading ? (aspect < 0.8 ? 0.24 : aspect < 1.1 ? 0.32 : 0.2) : now?.isThere ? 0.08 : 0;
+}
+
 const probe = new Vector3();
 const ahead = new Vector3();
 const heading = new Vector3();
@@ -90,9 +100,11 @@ export function CameraRig({ live }: { live: Live }) {
     turn: glide(0),
     pace: glide(0),
     lift: glide(0),
+    raise: glide(0),
     slip: { x: glide(0), z: glide(0) },
     focus: { x: glide(live.you.at.x), y: glide(live.you.at.y), z: glide(live.you.at.z) },
     lead: { x: glide(0), z: glide(0) },
+    beside: { x: glide(0), z: glide(0) },
     before: new Vector3(),
     shot: newShot(),
     other: newShot(),
@@ -123,6 +135,8 @@ export function CameraRig({ live }: { live: Live }) {
 
     // Behind the rabbit
     const { you, view, partner: listener } = live;
+    // On a walk with somebody it looks between you. Whoever prefers less movement keeps the usual view.
+    const beside = listener || live.still ? null : live.company;
     const isFree = live.now - view.touchedAt > 1.2;
     const pace = glideTo(rig.pace, Math.min(1, you.speed / 2.5), 0.7, live);
     const follow = glideTo(rig.follow, isFree && you.speed > 0.4 && !listener ? 1 : 0, 0.8, live);
@@ -167,9 +181,9 @@ export function CameraRig({ live }: { live: Live }) {
     const mid = listener ? 0.45 : 0;
     const soft = listener || talk > 0.05 ? 0.5 : 0.16;
     shot.at.set(
-      glideTo(focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, soft, live) + leadX,
+      glideTo(focus.x, you.at.x + ((listener?.x ?? 0) - you.at.x) * mid, soft, live) + leadX + glideTo(rig.beside.x, beside ? (beside.x - you.at.x) * 0.45 : 0, 0.8, live),
       glideTo(focus.y, you.at.y, 0.35, live) + 0.85 - talk * 0.12,
-      glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ,
+      glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ + glideTo(rig.beside.z, beside ? (beside.z - you.at.z) * 0.45 : 0, 0.8, live),
     );
     // It sees obstacles a moment before you pass them, so there is time to come closer gently.
     const wanted = full + talk * (live.hides && aspect < 0.8 ? 1.2 : -0.6);
@@ -236,12 +250,15 @@ export function CameraRig({ live }: { live: Live }) {
 
     shot.from.y = Math.max(shot.from.y, heightAt(shot.from.x, shot.from.z) + 0.3);
     // Draw every frame until the walking camera has come to rest.
-    if (isMap && p < 0.001 && !live.still && shot.from.distanceTo(rig.before) > 0.02 * live.delta) wake(live, 0.2);
+    if (isMap && p < 0.001 && !live.still && (shot.from.distanceTo(rig.before) > 0.02 * live.delta || (rig.raise.at > 0.001 && Math.abs(rig.raise.at - raiseNow(aspect)) > 0.001))) wake(live, 0.2);
     rig.before.copy(shot.from);
     camera.position.copy(shot.from);
     camera.lookAt(shot.at);
     camera.fov = shot.fov;
     camera.aspect = aspect;
+    const raise = glideTo(rig.raise, isMap && !postcard ? raiseNow(aspect) : 0, 0.7, live);
+    if (raise > 0.001) camera.setViewOffset(size.width, size.height, 0, raise * size.height, size.width, size.height);
+    else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
   });
   return null;

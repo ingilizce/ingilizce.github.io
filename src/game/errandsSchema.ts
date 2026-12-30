@@ -41,7 +41,7 @@ export const gossipSchema = z.array(
     /** Folk id: who tells it. */
     who: id,
     when: z.strictObject({
-      /** An event in `progress.diary`: a situation, `errand-<id>`, `errands`, `met-<folk id>`, `dream`, `story-launch`. */
+      /** An event in `progress.diary`: a situation, `errand-<id>`, `errands`, `met-<folk id>`, `dream`, `story-launch`, `promise-<id>`, `floor-<id>`, `stroll-<id>`, `trade-<id>`. */
       event: id,
       /** How it ended last. Without it, any ending will do, also one we do not know. */
       how: z.array(id).min(1).optional(),
