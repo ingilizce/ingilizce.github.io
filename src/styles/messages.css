@@ -1,0 +1,114 @@
+/* Messages: words you carry from one person to another. Bubbles, options and the label are those of an errand. */
+.message-again {
+  justify-self: start;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 18px 9px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: 22px;
+  background: rgb(255 253 246 / 0.92);
+  box-shadow: var(--lift);
+  font-size: 16px;
+  font-weight: 650;
+}
+.page--wooden .menu .message-again {
+  padding: 8px 26px;
+  color: #fff1d3;
+}
+.bubble.message-original {
+  background: #efe6cf;
+  font-size: 17px;
+}
+.walk .practice > .message-original {
+  flex: 0 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+}
+.message-facts {
+  display: grid;
+  gap: 2px;
+}
+.message-facts li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 650;
+}
+.message-facts .icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.6;
+}
+.message-facts [data-lost] {
+  color: #9a3320;
+}
+
+/* The label: opened, it shows the original */
+.carried--message > div {
+  flex: 1;
+  min-width: 0;
+}
+.carried--message p {
+  padding-bottom: 0;
+}
+.carried-words {
+  padding: 6px 0 0 14px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.carried--message .carried-words .flip {
+  width: auto;
+  height: auto;
+  display: inline;
+}
+.carried--message .message-again {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 6px 14px 8px;
+  background: none;
+  box-shadow: none;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.message-again kbd {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgb(50 43 61 / 0.12);
+  font: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+@media (pointer: coarse) {
+  .message-again kbd {
+    display: none;
+  }
+}
+
+/* Around a meeting */
+.message-report {
+  display: grid;
+  gap: 8px;
+}
+.message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.promise p[tabindex='-1'] {
+  font-size: 17px;
+}
+/* Low and wide */
+@media (max-height: 520px) and (min-width: 640px) {
+  .message-again {
+    min-height: 44px;
+    padding-block: 5px 6px;
+    font-size: 15px;
+  }
+}

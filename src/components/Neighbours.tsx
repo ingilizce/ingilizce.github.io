@@ -3,9 +3,11 @@ import { folk } from '../game/content';
 import { findErrand, people, personOf } from '../game/errands';
 import { isOpen, offerOf, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
+import { isTalking, messageFrom, useMessages } from '../stores/messages';
 import { helloLine, useWorld } from '../stores/world';
 import Errand, { GiveTo } from './Errand';
 import Icon from './Icon';
+import Message, { MessageInHand } from './Messages';
 import { Flip, T } from './text';
 
 /** True while a neighbour talks to you in the menu, or somebody gets what you carry. */
@@ -15,23 +17,27 @@ export function useVisit() {
     const end = () => {
       useWorld.setState({ talk: null });
       useErrands.getState().leave();
+      useMessages.getState().leave();
     };
     end();
     return end;
   }, []);
-  const isTalking = useWorld((s) => s.talk !== null);
-  return useErrands((s) => isOpen(s.errand)) || isTalking;
+  const hasTalk = useWorld((s) => s.talk !== null);
+  const hasMessage = useMessages((s) => isTalking(s.message));
+  return useErrands((s) => isOpen(s.errand)) || hasMessage || hasTalk;
 }
 
 export function Visit() {
   const talk = useWorld((s) => s.talk);
   const errand = useErrands((s) => s.errand);
+  const message = useMessages((s) => s.message);
   const said = helloLine(talk);
   const who = talk?.id;
   const heading = useRef<HTMLParagraphElement>(null);
   // The pressed button is gone by then, so keyboards and screen readers go on from the words.
   useEffect(() => heading.current?.focus({ preventScroll: true }), [who]);
   if (isOpen(errand)) return <Errand errand={errand} inMenu />;
+  if (isTalking(message)) return <Message message={message} inMenu />;
   if (!talk || !said) return null;
   const { name, role } = personOf(talk.id);
   return (
@@ -59,9 +65,11 @@ export default function Neighbours() {
   const errand = useErrands((s) => s.errand);
   const { talkTo } = useWorld.getState();
   const { deliver, drop } = useErrands.getState();
-  // Their errands depend on what you know and on what you have turned down.
+  // Their errands and messages depend on what you know, carry and have turned down.
   useGame((s) => s.progress);
   useErrands((s) => s.away);
+  useErrands((s) => s.isFull);
+  useMessages((s) => s.away);
   const one = errand && findErrand(errand.id);
   return (
     <section className="track">
@@ -85,14 +93,15 @@ export default function Neighbours() {
           </button>
         </div>
       )}
+      <MessageInHand />
       <ul>
         {folk.map(({ id, name, role }) => (
           <li key={id}>
             <button type="button" className="menu-item" data-wood="light" onClick={() => talkTo(id)}>
-              <Icon name={offerOf(id) ? 'tag' : 'tree'} />
+              <Icon name={offerOf(id) ? 'tag' : messageFrom(id) ? 'letter' : 'tree'} />
               <span>
                 {name}
-                <small>{offerOf(id) ? <T en="Has a favour to ask" tr="Senden bir ricası var" /> : <T {...role} />}</small>
+                <small>{offerOf(id) ? <T en="Has a favour to ask" tr="Senden bir ricası var" /> : messageFrom(id) ? <T en="Has something to pass on" tr="Birine iletilecek bir sözü var" /> : <T {...role} />}</small>
               </span>
             </button>
           </li>

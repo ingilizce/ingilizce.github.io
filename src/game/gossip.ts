@@ -3,6 +3,7 @@ import gossipJson from '../content/scenes/gossip.json';
 import { folk } from './content';
 import { errandEvent, errands } from './errands';
 import type { Gossip } from './errandsSchema';
+import { heardEvent, reportFrom } from './messages';
 import type { Bilingual } from './schema';
 import type { Memory, Progress } from './types';
 
@@ -31,6 +32,12 @@ function thanksFrom(who: string, { diary }: Progress): Talk | null {
   return { kind: 'thanks', lines: [last.thanks[how].say], event: thanksEvent(last.id) };
 }
 
+/** What came of a message you passed on for them. */
+function outcomeFrom(who: string, progress: Progress): Talk | null {
+  const report = reportFrom(progress, [who]);
+  return report && { kind: 'thanks', lines: [report.message.later[report.how].say], event: heardEvent(report.message.id) };
+}
+
 /** The newest first. How often something happened is no news, so it comes last and is told once. */
 function newsFrom(who: string, { diary }: Progress): Talk | null {
   const fits = ({ id, when: { event, how, times } }: Gossip) => {
@@ -48,5 +55,5 @@ function newsFrom(who: string, { diary }: Progress): Talk | null {
 export function talkWith(who: string, progress: Progress): Talk {
   const hello: Talk = { kind: 'hello', lines: folk.find(({ id }) => id === who)!.lines, event: null };
   if (!progress.diary[metEvent(who)]) return hello;
-  return thanksFrom(who, progress) ?? newsFrom(who, progress) ?? hello;
+  return thanksFrom(who, progress) ?? outcomeFrom(who, progress) ?? newsFrom(who, progress) ?? hello;
 }

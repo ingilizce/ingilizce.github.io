@@ -5,6 +5,7 @@ import { folk } from '../game/content';
 import { findErrand, seatOf, spotOf } from '../game/errands';
 import { errandSpeech, offerOf, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
+import { messageSpeech } from '../stores/messages';
 import { handoverSpeech } from '../stores/promises';
 import { useWorld } from '../stores/world';
 import forest from './forest.json';
@@ -13,7 +14,7 @@ import { placeOf } from './Neighbour';
 import { heightAt } from './walk';
 
 /** Where a neighbour or somebody at the table is, and how high a sign over their head hangs. */
-function overHead(id: string) {
+export function overHead(id: string) {
   const seat = seatOf(id);
   if (seat) {
     const [x, z] = forest.seats[{ left: 0, middle: 1, right: 2 }[seat]];
@@ -23,9 +24,9 @@ function overHead(id: string) {
   return { x, z, y: Math.max(0, heightAt(x, z)) + 1.6 };
 }
 
-/** Whoever talks to you about an errand or hands you what you have promised, if you stand beside them. */
+/** Whoever talks to you about an errand or a message, or hands you what you have promised, if you stand beside them. */
 export function errandPartner(near: string | null) {
-  const speech = errandSpeech(useErrands.getState().errand) ?? handoverSpeech();
+  const speech = errandSpeech(useErrands.getState().errand) ?? handoverSpeech() ?? messageSpeech();
   if (!speech || spotOf(speech.who) !== near) return null;
   const { x, z } = overHead(speech.who);
   return { x, z };

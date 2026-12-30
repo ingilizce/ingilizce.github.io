@@ -75,7 +75,7 @@ export const usePromises = create<PromisesState>((set, get) => {
       tell(partsOf(way, findRequest(scene.id).who));
     },
     fetch: (id) => {
-      if (get().fetched || useErrands.getState().errand || !knotOf(progressNow(), id)) return;
+      if (get().fetched || useErrands.getState().errand || useErrands.getState().isFull || !knotOf(progressNow(), id)) return;
       const { hand, kept, from, who } = findRequest(id);
       hold({ id, step: 'handed' });
       tell([{ text: hand.say.en, voice: from }], [{ text: kept.say.en, voice: who }]);
@@ -158,8 +158,8 @@ export const isHandover = (fetched: Fetched | null): fetched is Fetched => !!fet
 
 /** What you could fetch here, if your hands are free. */
 export function thingFor(near: string) {
-  const { errand } = useErrands.getState();
-  return errand || usePromises.getState().fetched ? null : thingAt(progressNow(), near);
+  const { errand, isFull } = useErrands.getState();
+  return errand || isFull || usePromises.getState().fetched ? null : thingAt(progressNow(), near);
 }
 
 /** What is said when the thing changes hands, and by whom. */

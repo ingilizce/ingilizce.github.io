@@ -8,6 +8,7 @@ import { isPleased } from '../game/dream';
 import { floorGaze } from '../game/floor';
 import { lastAnswer } from '../game/repair';
 import { useGame } from '../stores/game';
+import { messageFeeling } from '../stores/messages';
 import { gazeNow, useOverhear } from '../stores/overhear';
 import { feelingNow } from '../stores/promises';
 import { tableSituation } from '../stores/world';
@@ -79,8 +80,8 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
     };
 
     // Mood
-    // A promise kept or forgotten counts more than how the meeting went.
-    const feeling = feelingNow(id);
+    // A promise kept or forgotten, or a message, counts more than how the meeting went.
+    const feeling = feelingNow(id) ?? messageFeeling(id);
     const { mood, hint } = feeling !== null ? { mood: feeling, hint: 0 } : s.screen === 'map' ? { mood: 0, hint: 0 } : moodOf(s, seat);
     const answer = lastAnswer(s);
     if (answer !== me.answer) {

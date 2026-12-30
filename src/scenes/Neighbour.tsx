@@ -6,6 +6,7 @@ import { folk } from '../game/content';
 import type { Folk } from '../game/schema';
 import { errandSpeech, useErrands } from '../stores/errands';
 import { gazeNow, saidNow, useOverhear } from '../stores/overhear';
+import { messageSpeech } from '../stores/messages';
 import { handoverSpeech } from '../stores/promises';
 import { sceneOf, useWords } from '../stores/words';
 import { helloLine, useWorld } from '../stores/world';
@@ -67,7 +68,7 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
     }
     me.wasNear = isNear;
     const { practice } = useWords.getState();
-    const errand = errandSpeech(useErrands.getState().errand) ?? handoverSpeech();
+    const errand = errandSpeech(useErrands.getState().errand) ?? handoverSpeech() ?? messageSpeech();
     const overheard = saidNow(listening);
     const line = errand?.who === one.id ? errand.text : talk?.id === one.id ? helloLine(talk)!.line.en : practice && isNear && practice.who === one.id ? (practice.answer ? sceneOf(practice).reaction : sceneOf(practice).use.line).en : overheard?.who === one.id ? overheard.say.en : '';
     if (line !== me.line) {
