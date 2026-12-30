@@ -3,13 +3,12 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { Color, Fog, InstancedMesh, Matrix4, Mesh, Quaternion, Vector3, type DirectionalLight, type HemisphereLight } from 'three';
 import forest from './forest.json';
-import type { Live } from './live';
 import { light } from './shaders/light';
 import { paintScene, paints } from './shaders/paint';
 import { makeSky } from './shaders/sky';
 import { makeWater } from './shaders/water';
 
-const LAND = '/models/forest.glb';
+export const LAND = '/models/forest.glb';
 const PLANTS = '/models/plants.glb';
 useGLTF.preload(LAND, false, true);
 useGLTF.preload(PLANTS, false, true);
@@ -78,29 +77,6 @@ export function Land() {
       </mesh>
     </>
   );
-}
-
-const [HILL, SHORE] = forest.rope.ends.map(([x, y, z]) => new Vector3(x, y, z));
-const RIDE = 26;
-
-/** The Nut Express on a test run: up and down the rope, with a pause at each end. */
-export function Rope({ live }: { live: Live }) {
-  const land = useGLTF(LAND, false, true).scene;
-  const basket = useMemo(() => {
-    const copy = (land.getObjectByName('basket') as Mesh).clone();
-    copy.material = paints.wood;
-    copy.visible = copy.castShadow = true;
-    copy.rotation.y = Math.atan2(HILL.z - SHORE.z, SHORE.x - HILL.x);
-    return copy;
-  }, [land]);
-  useFrame(() => {
-    const beat = live.still ? 0.3 : Math.abs(((live.now / RIDE) % 2) - 1);
-    const t = 0.05 + 0.9 * Math.min(1, Math.max(0, beat * 1.2 - 0.1)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, beat * 1.2 - 0.1)));
-    basket.position.lerpVectors(HILL, SHORE, t);
-    basket.position.y -= forest.rope.sag * 4 * t * (1 - t);
-    basket.rotation.z = live.still ? 0 : Math.sin(live.now * 1.6) * 0.06;
-  });
-  return <primitive object={basket} />;
 }
 
 const SUN = new Vector3(-6.5, 9, 6);

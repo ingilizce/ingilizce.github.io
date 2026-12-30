@@ -8,6 +8,7 @@ import { useName } from '../stores/name';
 import Build from './Build';
 import Icon from './Icon';
 import Speak from './Speak';
+import { useSubject } from './Story';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -82,7 +83,7 @@ export function Announcer() {
 
 /** The goal stays in sight: some answers are good English and still give it up. */
 export function Goal() {
-  const { title, goal } = useGame((s) => s.situation!);
+  const { title, goal } = useSubject();
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="aim">
@@ -156,8 +157,11 @@ const TRAP: Record<TrapKind, Bilingual> = {
   'off-topic': { en: 'Beside the point', tr: 'Konu dışı' },
 };
 
+const AT_A_PRICE: Bilingual = { en: 'It works, but it costs you', tr: 'İşe yarıyor ama bedeli var' };
+
 const verdictOn = (round: Round, feedback: Feedback): Bilingual => {
   const isDecode = round.kind === 'decode';
+  if (round.kind === 'reply' && round.options.some((o) => o.isCostly && o.text === feedback.answer)) return AT_A_PRICE;
   if (feedback.correct) return isDecode ? { en: 'Exactly', tr: 'Aynen öyle' } : { en: 'That works', tr: 'Tam yerinde' };
   const trap = round.kind !== 'build' && round.options.find((o) => o.text === feedback.answer)?.trap;
   if (trap) return TRAP[trap];

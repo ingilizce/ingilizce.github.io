@@ -5,6 +5,7 @@ import { matches } from '../game/judge';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import type { Bilingual } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
+import { answerStory, beginStory, endingOf, findStory } from '../game/story';
 import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
@@ -75,6 +76,7 @@ export const useGame = create<GameState>((set, get) => {
     feedback: null,
     missed: [],
     ending: null,
+    tale: null,
     utterance: null,
     progress: emptyProgress(),
 
@@ -92,9 +94,12 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     start: () => {
-      const { screen, situation, progress } = get();
+      const { screen, situation, mode, progress } = get();
       if (!situation || (screen !== 'briefing' && screen !== 'result')) return;
-      const rounds = planMeeting(situation, progress, Date.now(), Math.random);
+      const story = mode === 'story' ? findStory(situation.id) : null;
+      const { rounds, tale } = story
+        ? beginStory(story, situation, Math.random)
+        : { rounds: planMeeting(situation, progress, Date.now(), Math.random), tale: null };
       set({
         screen: 'meeting',
         rounds,
@@ -104,6 +109,7 @@ export const useGame = create<GameState>((set, get) => {
         feedback: null,
         missed: [],
         ending: null,
+        tale,
         utterance: speak(rounds[0].line.en, rounds[0].speaker),
       });
     },
@@ -113,6 +119,12 @@ export const useGame = create<GameState>((set, get) => {
       if (!round || round.kind === 'build') return;
       const option = round.options.find((o) => o.id === optionId);
       if (!option) return;
+      if (get().tale) {
+        const { progress, said, change } = answerStory(get(), optionId, Date.now(), Math.random);
+        if (progress !== get().progress) keep(progress);
+        set({ ...change, utterance: speak(said, 'you') });
+        return;
+      }
       answer(round, {
         correct: option.correct,
         answer: option.text,
@@ -152,11 +164,19 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     next: () => {
-      const { screen, situation, rounds, index, moods, feedback, progress } = get();
+      const { screen, situation, rounds, index, moods, feedback, progress, tale } = get();
       if (screen !== 'meeting' || !feedback) return;
       const round = rounds[index + 1];
       if (round) {
         set({ index: index + 1, built: [], feedback: null, utterance: speak(round.line.en, round.speaker) });
+        return;
+      }
+      if (tale) {
+        // It has its own place in the diary: the best ending of the situation is about practice.
+        const story = findStory(situation!.id)!;
+        const { id, mood } = endingOf(story, tale.facts, moods);
+        get().remember(story.id, id);
+        set({ screen: 'result', ending: mood, tale: { ...tale, ending: id }, utterance: null });
         return;
       }
       const ending = endingFor(moods);

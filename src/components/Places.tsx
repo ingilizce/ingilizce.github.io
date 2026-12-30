@@ -4,6 +4,7 @@ import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
 import Saves from './Saves';
+import { StoryStop } from './Story';
 import { T } from './text';
 
 type Stop = Roadmap['tracks'][number]['stops'][number];
@@ -67,7 +68,10 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
         {stops.map((stop, i) => (
           <li key={stop.id}>
             {stop.situation ? (
-              <ReadyStop stop={stop} number={i + 1} />
+              <>
+                <ReadyStop stop={stop} number={i + 1} />
+                <StoryStop situationId={stop.situation} />
+              </>
             ) : (
               <span className="later" data-wood="pale">
                 <span className="number">{i + 1}</span>

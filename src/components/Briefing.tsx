@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useGame } from '../stores/game';
+import { StoryOffer } from './Story';
 import { Flip, T } from './text';
 
 export default function Briefing() {
@@ -20,6 +21,7 @@ export default function Briefing() {
         <button ref={button} type="button" className="primary" onClick={start}>
           <T en="Start" tr="Başla" />
         </button>
+        <StoryOffer />
       </div>
     </div>
   );

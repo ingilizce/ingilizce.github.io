@@ -8,6 +8,8 @@ export type Option = {
   text: string;
   correct: boolean;
   trap: TrapKind | null;
+  /** Works, but has a price: only in a story. */
+  isCostly?: boolean;
   /** Why it works or fails. */
   why: Bilingual;
   /** What the other person says back; null where nobody answers. */
@@ -73,6 +75,15 @@ export type Progress = {
 /** How a situation is played: the usual practice, one connected story, or a dream where everything is upside down. */
 export type Mode = 'talk' | 'story' | 'dream';
 
+/** A story as it is being told. `facts` hold what stands on the table and what people remember. */
+export type Tale = {
+  facts: Record<string, string>;
+  /** Phrase ids said well. */
+  used: string[];
+  /** Id of the ending, once it is over. */
+  ending: string | null;
+};
+
 export type GameState = {
   screen: Screen;
   situation: Situation | null;
@@ -88,6 +99,8 @@ export type GameState = {
   /** Phrase ids missed in this meeting. */
   missed: string[];
   ending: Ending | null;
+  /** Set while a story is played and on its result; null in every other mode. */
+  tale: Tale | null;
   utterance: Utterance | null;
   progress: Progress;
 

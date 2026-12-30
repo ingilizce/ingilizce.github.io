@@ -31,6 +31,10 @@ texts = set()
 for path in (root / "src/content/situations").glob("*.json"):
     for phrase in json.loads(path.read_text(encoding="utf-8"))["phrases"]:
         texts |= {phrase["text"], *(trap["text"] for trap in phrase["traps"])}
+# A story has answers of its own; its other ones are phrases of the situation.
+for path in (root / "src/content/scenes").glob("story-*.json"):
+    for turn in json.loads(path.read_text(encoding="utf-8"))["turns"]:
+        texts |= {option.get("say") or option["text"] for option in turn["options"] if "phrase" not in option}
 
 repo = Path(snapshot_download(MODEL, revision=REVISION, allow_patterns=[
     "tokenizer.json", "onnx/encoder_model_int8.onnx", "onnx/decoder_model_int8.onnx"]))

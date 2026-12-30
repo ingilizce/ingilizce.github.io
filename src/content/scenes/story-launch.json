@@ -1,0 +1,906 @@
+{
+  "id": "story-launch",
+  "situation": "meeting-disagree",
+  "title": { "en": "The launch meeting", "tr": "Açılış toplantısı" },
+  "brief": {
+    "en": "This is one meeting from start to finish, and your answers decide where it goes: when the Nut Express opens, how many baskets fly and how many acorns it costs. Some good answers have a price. The three of them remember what you said, and the result stays on the rope in the forest.",
+    "tr": "Bu, başından sonuna tek bir toplantı ve gidişatını senin cevapların belirliyor: Fındık Ekspresi ne zaman açılacak, kaç sepet uçacak, kaç palamut harcanacak. Bazı iyi cevapların da bir bedeli var. Üçü de ne dediğini unutmuyor, sonuç da ormandaki ipte kalıyor."
+  },
+  "goal": {
+    "en": "You lead the builders. You want to open in May, start small and keep the safety net. Win what you can, and don't lose the others on the way.",
+    "tr": "Ustaların başında sen varsın. Mayısta açmak, küçük başlamak ve güvenlik ağını korumak istiyorsun. Koparabildiğini kopar ama ötekileri küstürme."
+  },
+  "table": {
+    "date": {
+      "may": { "en": "May", "tr": "mayıs" },
+      "show": { "en": "May, a show basket in April", "tr": "mayıs, nisanda gösteri sepeti" },
+      "first-may": { "en": "the first of May", "tr": "1 Mayıs" },
+      "april": { "en": "the tenth of April", "tr": "10 Nisan" }
+    },
+    "baskets": {
+      "six": { "en": "six baskets", "tr": "altı sepet" },
+      "group": { "en": "six baskets, few users at first", "tr": "altı sepet, önce az kişiyle" },
+      "twelve": { "en": "twelve baskets", "tr": "on iki sepet" },
+      "one": { "en": "one basket", "tr": "tek sepet" }
+    },
+    "acorns": {
+      "full": { "en": "8,000 acorns", "tr": "8.000 palamut" },
+      "more": { "en": "10,000 acorns", "tr": "10.000 palamut" },
+      "less": { "en": "6,000 acorns, no band", "tr": "6.000 palamut, orkestra yok" },
+      "small": { "en": "4,000 acorns", "tr": "4.000 palamut" },
+      "half": { "en": "4,000 acorns, no net", "tr": "4.000 palamut, ağ yok" },
+      "bare": { "en": "8,000 acorns, no net", "tr": "8.000 palamut, ağ yok" }
+    }
+  },
+  "start": { "turn": "fair", "facts": { "date": "may", "baskets": "six", "acorns": "full" } },
+  "turns": [
+    {
+      "id": "fair",
+      "speaker": "maya",
+      "lines": [
+        {
+          "say": {
+            "en": "The Blossom Fair is on the tenth of April, {name}. Forget May, let's open there!",
+            "tr": "Çiçek Şenliği 10 Nisan'da, {name}. Mayısı boş ver, açılışı orada yapalım!"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "see-your-point",
+          "why": {
+            "en": "You showed that you listened, and you gave one clear worry. Now she has to ask about it.",
+            "tr": "Önce dinlediğini gösterdin, sonra tek ve net bir endişe söyledin. Şimdi sormak zorunda."
+          },
+          "reaction": { "say": { "en": "Hmm. What's wrong with the timing?", "tr": "Hmm. Nesi varmış zamanlamanın?" } },
+          "next": "friday"
+        },
+        {
+          "text": "It's a little difficult, but we will look at it.",
+          "trap": "too-weak",
+          "why": {
+            "en": "In Turkish 'bakarız' can be a polite no. In English 'we will look at it' sounds like the beginning of a yes.",
+            "tr": "Türkçede 'bakarız' çoğu zaman kibar bir 'hayır'dır. İngilizcede 'we will look at it' ise 'evet'in ilk adımı gibi duyulur."
+          },
+          "reaction": { "say": { "en": "Great, that's a yes! I'm calling the band.", "tr": "Harika, bu bir 'evet'! Orkestrayı arıyorum." } },
+          "changes": { "date": "april" },
+          "next": "april-fixed"
+        },
+        {
+          "text": "April? Come on, be serious.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "'Be serious' sounds rude here. It says that she is silly, not that April is early. Talk about the date.",
+            "tr": "'Be serious' burada kaba kaçıyor. Nisanın erken olduğunu değil, onun ciddiyetsiz olduğunu söylüyor. Sen tarihi konuş."
+          },
+          "reaction": { "say": { "en": "I am serious. I've already bought a hat for it.", "tr": "Gayet ciddiyim. Şapkamı bile aldım." } },
+          "changes": { "maya": "hat" },
+          "next": "dig-in"
+        }
+      ]
+    },
+    {
+      "id": "dig-in",
+      "speaker": "maya",
+      "lines": [
+        {
+          "say": {
+            "en": "Everybody loves the Fair, and nobody remembers May. A late launch is a dead launch.",
+            "tr": "Şenliği herkes sever, mayısı kimse hatırlamaz. Geç açılış, ölü açılıştır."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "not-sure-i-agree",
+          "why": {
+            "en": "After a hard start, this is a calm step back. You disagree with her sentence, not with her.",
+            "tr": "Sert başlangıçtan sonra ortalığı sakinleştirdin. Ona değil, söylediği söze karşı çıkıyorsun."
+          },
+          "reaction": { "say": { "en": "That sounds better. Fine, keep your May.", "tr": "Bak bu daha iyi. Peki, mayıs senin olsun." } },
+          "next": "whole-forest"
+        },
+        {
+          "say": "Sorry, that came out wrong. You can have a show basket at the Fair.",
+          "why": {
+            "en": "A quick apology repairs a lot, and May is safe. But you paid with a gift: your team must now build a show basket by April.",
+            "tr": "Hemen özür dilemek çok şeyi düzeltir, mayıs da kurtuldu. Ama bunu bir hediyeyle ödedin: ekibin nisana bir gösteri sepeti yetiştirecek."
+          },
+          "reaction": { "say": { "en": "Apology accepted. I'll put ribbons on it.", "tr": "Özrün kabul edildi. Sepete kurdele takacağım." } },
+          "changes": { "date": "show", "fair": "ribbons" },
+          "moods": { "maya": 1 },
+          "next": "whole-forest"
+        },
+        {
+          "text": "OK, OK, don't be angry. April is fine.",
+          "trap": "too-weak",
+          "why": {
+            "en": "First too hard, now too soft. And 'don't be angry' makes her the problem. Keep your opinion and change only your tone.",
+            "tr": "Önce fazla sert, şimdi fazla yumuşak. Üstelik 'don't be angry' sorunu ona yüklüyor. Fikrini değil, sadece tonunu değiştir."
+          },
+          "reaction": { "say": { "en": "I'm not angry. I'm right. April it is!", "tr": "Kızgın değilim. Haklıyım. Nisanda açıyoruz!" } },
+          "changes": { "date": "april" },
+          "next": "april-fixed"
+        }
+      ]
+    },
+    {
+      "id": "friday",
+      "speaker": "victor",
+      "lines": [
+        {
+          "say": {
+            "en": "I like April too. You finish on Friday, and we open on Monday. What's the problem?",
+            "tr": "Nisan benim de hoşuma gitti. Cuma bitirirsiniz, pazartesi açarız. Sorun ne?"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "enough-time-for-testing",
+          "why": {
+            "en": "He asked for the problem, and you gave him a fact. It is hard to argue with a calendar.",
+            "tr": "Sorunu sordu, sen de somut bir şey söyledin. Takvimle tartışmak zordur."
+          },
+          "reaction": { "say": { "en": "No test, no launch. All right, May stays.", "tr": "Test yoksa açılış da yok. Tamam, mayıs kalıyor." } },
+          "next": "whole-forest"
+        },
+        {
+          "say": "May is safer, but we can show one basket at the Fair.",
+          "why": {
+            "en": "A real trade: he gets something in April, and you keep May. The price is extra work for your team.",
+            "tr": "Gerçek bir pazarlık: O nisanda bir şey alıyor, sen mayısı koruyorsun. Bedeli de ekibine çıkan ek iş."
+          },
+          "reaction": { "say": { "en": "So the pigeons can see it, too. Good.", "tr": "Güvercinler de görmüş olur. Güzel." } },
+          "changes": { "date": "show", "fair": "ribbons" },
+          "next": "whole-forest"
+        },
+        {
+          "text": "It is not enough time. We cannot catch it.",
+          "trap": "word-for-word",
+          "why": {
+            "en": "'Yetiştiremeyiz' is not 'catch' in English. You catch a bus or a ball. For a date, say 'we can't finish in time'.",
+            "tr": "'Yetiştiremeyiz' İngilizcede 'catch' ile söylenmez. 'Catch' otobüs ya da top içindir. Tarih için 'we can't finish in time' de."
+          },
+          "reaction": { "say": { "en": "Catch what? Never mind. Catch it by April.", "tr": "Neyi yakalayamazsınız? Neyse. Nisana kadar yakalayın." } },
+          "changes": { "date": "april" },
+          "next": "promise"
+        }
+      ]
+    },
+    {
+      "id": "april-fixed",
+      "speaker": "victor",
+      "lines": [
+        {
+          "say": {
+            "en": "So it's April, with all six baskets. I'm writing it in the big book. In ink.",
+            "tr": "Demek nisan, hem de altı sepetle. Büyük deftere yazıyorum. Mürekkeple."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "take-another-look",
+          "why": {
+            "en": "You open the question again without saying that the answer was bad. That makes it easy for him to change his mind.",
+            "tr": "Kararın kötü olduğunu söylemeden konuyu yeniden açıyorsun. Böylece fikrini değiştirmesi kolaylaşıyor."
+          },
+          "reaction": { "say": { "en": "Well, the ink is still wet. Back to May, then.", "tr": "Eh, mürekkep daha kurumadı. Mayısa dönelim o zaman." } },
+          "changes": { "date": "may" },
+          "next": "whole-forest"
+        },
+        {
+          "say": "April is possible, but only with one basket.",
+          "why": {
+            "en": "He keeps his date, and you make the job small enough for it. The price: most of the forest will not fly in April.",
+            "tr": "O tarihini koruyor, sen de işi o tarihe sığacak kadar küçültüyorsun. Bedeli şu: Ormanın çoğu nisanda uçamayacak."
+          },
+          "reaction": { "say": { "en": "Small, but it's April. I'll write a small one.", "tr": "Küçük ama nisanda. Ben de küçük harfle yazarım." } },
+          "changes": { "baskets": "one" },
+          "next": "small-doubt"
+        },
+        {
+          "text": "You always decide everything without us anyway.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "'Always' and 'anyway' turn it into a complaint about him, and April stays. Ask for the change that you want.",
+            "tr": "'Always' ve 'anyway' yüzünden sözün ondan şikâyete dönüşüyor, nisan da olduğu yerde kalıyor. İstediğin değişikliği iste."
+          },
+          "reaction": { "say": { "en": "Somebody has to. April.", "tr": "Birinin karar vermesi lazım. Nisan." } },
+          "changes": { "victor": "decides" },
+          "next": "promise"
+        }
+      ]
+    },
+    {
+      "id": "whole-forest",
+      "speaker": "maya",
+      "lines": [
+        {
+          "when": { "date": "show" },
+          "say": {
+            "en": "After my show basket, everyone will want to fly! Twelve baskets, the whole forest!",
+            "tr": "Gösteri sepetinden sonra herkes uçmak isteyecek! On iki sepet, bütün orman!"
+          }
+        },
+        {
+          "say": {
+            "en": "Then May has to be huge! Twelve baskets, and the whole forest on day one!",
+            "tr": "O zaman mayıs dev gibi olmalı! On iki sepet, ilk günden bütün orman!"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "what-if-we-started",
+          "why": {
+            "en": "You don't take her big day away. You offer a smaller first step, and she can make it her own.",
+            "tr": "Büyük gününü elinden almıyorsun. Daha küçük bir ilk adım öneriyorsun, o da bunu kendi fikri gibi sahipleniyor."
+          },
+          "reaction": { "say": { "en": "Invitation only? Ooh. Everybody will want one.", "tr": "Sadece davetle mi? Ooo. Herkes davetiye ister." } },
+          "changes": { "baskets": "group" },
+          "next": "net"
+        },
+        {
+          "say": "Twelve is too many. We can do one, and do it well.",
+          "why": {
+            "en": "Clear and honest, and your team can really do it. But she hears only what she loses: from twelve down to one.",
+            "tr": "Net ve dürüst, ekibin de bunu gerçekten yapabilir. Ama onun duyduğu tek şey kaybettiği: on ikiden bire."
+          },
+          "reaction": { "say": { "en": "One? My poster says 'the whole forest'!", "tr": "Bir mi? Afişimde 'bütün orman' yazıyor!" } },
+          "changes": { "baskets": "one" },
+          "next": "net"
+        },
+        {
+          "text": "Twelve is a lot, but we will do something.",
+          "trap": "too-weak",
+          "why": {
+            "en": "'Bir şeyler yaparız' sounds brave in Turkish. In English it promises nothing clear, so she takes it as a yes to twelve.",
+            "tr": "'Bir şeyler yaparız' Türkçede cesaret verir. İngilizcede ise ne söz verdiğin belli olmaz, o da bunu on ikiye 'evet' sayar."
+          },
+          "reaction": { "say": { "en": "I love it when you do something. Twelve!", "tr": "Bir şeyler yapmana bayılıyorum. On iki!" } },
+          "changes": { "baskets": "twelve" },
+          "next": "bill"
+        }
+      ]
+    },
+    {
+      "id": "small-doubt",
+      "speaker": "maya",
+      "lines": [
+        {
+          "say": {
+            "en": "One basket? Animals want a big story, not one little basket!",
+            "tr": "Tek sepet mi? Hayvanlar büyük hikâye ister, ufacık bir sepet değil!"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "up-to-a-point",
+          "why": {
+            "en": "She is half right, and you say so. She stops fighting and starts to think.",
+            "tr": "Yarı yarıya haklı, sen de bunu söylüyorsun. O da tartışmayı bırakıp düşünmeye başlıyor."
+          },
+          "reaction": { "say": { "en": "Fine. A small story, with a very long queue.", "tr": "Peki. Küçük bir hikâye ama upuzun bir kuyrukla." } },
+          "next": "net"
+        },
+        {
+          "say": "Then let's make it beautiful. But I'll need two more builders.",
+          "why": {
+            "en": "She gets something to show, and you get help. But you have just spent two thousand acorns, and nobody asked Helen.",
+            "tr": "O gösterecek bir şey kazanıyor, sen de yardım alıyorsun. Ama az önce Helen'a sormadan iki bin palamut harcadın."
+          },
+          "reaction": { "say": { "en": "Beautiful! Two builders! Helen, breathe.", "tr": "Güzel olsun! İki usta! Helen, nefes al." } },
+          "changes": { "acorns": "more" },
+          "moods": { "maya": 1, "helen": -1 },
+          "next": "net"
+        },
+        {
+          "text": "That's just marketing talk.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "'Just' makes her whole job look small. Answer the idea: say which part of it is true and which part is not.",
+            "tr": "'Just' onun bütün işini küçümsüyor. Fikre cevap ver: Hangi kısmı doğru, hangi kısmı değil, onu söyle."
+          },
+          "reaction": { "say": { "en": "'Just'? Then I want all six. Victor said six.", "tr": "'Pazarlama lafı' mı? Altısını da istiyorum. Victor altı dedi." } },
+          "changes": { "baskets": "six" },
+          "next": "net"
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "speaker": "victor",
+      "lines": [
+        {
+          "say": {
+            "en": "April, then. Now promise me that all six baskets will fly.",
+            "tr": "Nisan o zaman. Şimdi bana söz ver: Altı sepetin altısı da uçacak."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "rather-not-commit",
+          "why": {
+            "en": "You don't say no, and you don't promise what you can't know. So he makes the question smaller himself.",
+            "tr": "'Hayır' demiyorsun ama bilemeyeceğin bir şeyin sözünü de vermiyorsun. O da isteğini kendisi küçültüyor."
+          },
+          "reaction": { "say": { "en": "At least that's honest. One basket, then.", "tr": "En azından dürüstsün. Tek sepet olsun o zaman." } },
+          "changes": { "baskets": "one" },
+          "next": "net"
+        },
+        {
+          "say": "My team can do it, but it will cost two thousand acorns more.",
+          "why": {
+            "en": "You put a price on the hurry, and that is fair. But acorns don't test a rope: the date is still April.",
+            "tr": "Acelenin fiyatını söylüyorsun, bu hakkın. Ama ipi palamut test etmez: Tarih hâlâ nisan."
+          },
+          "reaction": { "say": { "en": "Done. Helen, don't look at me like that.", "tr": "Anlaştık. Helen, bana öyle bakma." } },
+          "changes": { "acorns": "more" },
+          "moods": { "victor": 1, "helen": -1 },
+          "next": "net"
+        },
+        {
+          "text": "Don't worry, we will handle it somehow.",
+          "trap": "too-weak",
+          "why": {
+            "en": "'Bir şekilde hallederiz' calms people down in Turkish. In English 'somehow' says that you have no plan, but it is still a promise.",
+            "tr": "'Bir şekilde hallederiz' Türkçede içini rahatlatır. İngilizcede 'somehow' planın olmadığını söyler ama yine de söz yerine geçer."
+          },
+          "reaction": { "say": { "en": "The last builder said that, too. But fine: six.", "tr": "Geçen usta da öyle demişti. Ama peki: altı." } },
+          "changes": { "victor": "somehow" },
+          "next": "net"
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "speaker": "helen",
+      "lines": [
+        {
+          "when": { "acorns": "more" },
+          "say": {
+            "en": "Two thousand more? Then I'm cutting the safety net. Nobody has fallen yet.",
+            "tr": "İki bin daha mı? O zaman güvenlik ağını iptal ediyorum. Daha düşen olmadı."
+          }
+        },
+        {
+          "when": { "baskets": ["one", "group"] },
+          "say": {
+            "en": "A small start needs a small budget. No safety net, then. Nobody has fallen yet.",
+            "tr": "Küçük başlangıca küçük bütçe. Güvenlik ağı olmasın o zaman. Daha düşen olmadı."
+          }
+        },
+        {
+          "say": {
+            "en": "While you talk, I'm cutting the safety net. It's half the budget, and nobody has fallen.",
+            "tr": "Siz konuşurken ben güvenlik ağını siliyorum. Bütçenin yarısı o, düşen de olmadı."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "thought-about-what-could-go-wrong",
+          "why": {
+            "en": "'We' puts you all on the same side of the problem. She can answer it without losing face.",
+            "tr": "'We' deyince hepiniz sorunun aynı tarafındasınız. O da kendini savunmak zorunda kalmadan cevap verebiliyor."
+          },
+          "reaction": { "say": { "en": "Well, nobody has flown yet, either. The net stays.", "tr": "Doğru, daha uçan da olmadı. Ağ kalıyor." } },
+          "next": "weekends"
+        },
+        {
+          "say": "The net is important. Can we cut Maya's band instead?",
+          "why": {
+            "en": "The net is safe, and Helen saves her acorns. But you paid with Maya's band, and Maya is sitting right here.",
+            "tr": "Ağ kurtuldu, Helen da palamudunu kurtardı. Ama bunu Maya'nın orkestrasıyla ödedin, Maya da tam karşında oturuyor."
+          },
+          "reaction": { "say": { "en": "No band. I never liked the trumpet.", "tr": "Orkestra yok. Trompeti zaten hiç sevmezdim." } },
+          "changes": { "acorns": "less" },
+          "moods": { "helen": 1, "maya": -1 },
+          "next": "band"
+        },
+        {
+          "text": "We can't make economy from safety.",
+          "trap": "word-for-word",
+          "why": {
+            "en": "'Tasarruf etmek' is 'save money' or 'cut costs', not 'make economy'. Say 'Let's not cut costs on safety.'",
+            "tr": "'Tasarruf etmek' 'make economy' değil, 'save money' ya da 'cut costs' demek. 'Let's not cut costs on safety.' diyebilirsin."
+          },
+          "reaction": { "say": { "en": "Make an economy? I only make budgets. No net.", "tr": "Ekonomi mi yapacağız? Ben sadece bütçe yaparım. Ağ yok." } },
+          "changes": { "acorns": "half" },
+          "next": "first-ride"
+        }
+      ]
+    },
+    {
+      "id": "bill",
+      "speaker": "helen",
+      "lines": [
+        {
+          "say": {
+            "en": "Twelve baskets for the price of six? Then I'm cutting the safety net.",
+            "tr": "Altı sepet parasına on iki sepet mi? O zaman güvenlik ağını iptal ediyorum."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "mind-if-i-push-back",
+          "why": {
+            "en": "You ask before you disagree. She stops writing and listens, and that is half of the work.",
+            "tr": "Karşı çıkmadan önce soruyorsun. O da yazmayı bırakıp dinliyor; işin yarısı bu zaten."
+          },
+          "reaction": { "say": { "en": "Go ahead. Hmm. Fine, six baskets and a net.", "tr": "Buyur. Hmm. Tamam, altı sepet, bir de ağ." } },
+          "changes": { "baskets": "six" },
+          "next": "weekends"
+        },
+        {
+          "say": "Then let's cut the baskets, not the net. One is enough.",
+          "why": {
+            "en": "Safety first, and Helen is happy. But you gave away eleven baskets in one sentence, and Maya was counting.",
+            "tr": "Önce güvenlik, Helen da memnun. Ama tek cümlede on bir sepetten vazgeçtin, Maya da sayıyordu."
+          },
+          "reaction": { "say": { "en": "One. My favourite number after zero.", "tr": "Bir. Sıfırdan sonra en sevdiğim sayı." } },
+          "changes": { "baskets": "one", "acorns": "small" },
+          "moods": { "helen": 1, "maya": -1 },
+          "next": "band"
+        },
+        {
+          "text": "OK, no problem. We will be careful.",
+          "trap": "too-weak",
+          "why": {
+            "en": "'Dikkat ederiz' is not a plan. You have just agreed to twelve baskets without a net.",
+            "tr": "'Dikkat ederiz' bir plan değil. Az önce ağsız on iki sepete 'evet' dedin."
+          },
+          "reaction": { "say": { "en": "Careful is free. I like free. No net, then.", "tr": "Dikkat bedava. Bedavayı severim. Ağ yok o zaman." } },
+          "changes": { "acorns": "bare" },
+          "next": "first-ride"
+        }
+      ]
+    },
+    {
+      "id": "weekends",
+      "speaker": "victor",
+      "lines": [
+        {
+          "when": { "victor": "somehow" },
+          "say": {
+            "en": "You said 'somehow'. I know how: your team works every weekend until April.",
+            "tr": "'Bir şekilde' demiştin. Şeklini buldum: Ekibin nisana kadar her hafta sonu çalışır."
+          }
+        },
+        {
+          "when": { "date": "show" },
+          "say": {
+            "en": "Good. And your team can build that show basket at the weekends, I suppose.",
+            "tr": "Güzel. O gösteri sepetini de ekibin hafta sonları yapar herhalde."
+          }
+        },
+        {
+          "say": {
+            "en": "Good. A net has a lot of knots, so your team will work every weekend. Yes?",
+            "tr": "Güzel. Ağda düğüm çok, o yüzden ekibin her hafta sonu çalışacak. Tamam mı?"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "afraid-that-wont-work",
+          "why": {
+            "en": "A clear no, without anger. You protect your team, and he can still respect you.",
+            "tr": "Net bir 'hayır' ama kızgın değil. Ekibini koruyorsun, onun da sana saygısı azalmıyor."
+          },
+          "reaction": { "say": { "en": "Fair. Nobody ties a good knot on a Sunday.", "tr": "Haklısın. Pazar günü kimse düzgün düğüm atmaz." } }
+        },
+        {
+          "say": "We can do two weekends, if they get the days back later.",
+          "why": {
+            "en": "You give a little and get a little back. But it is your team's Sunday that you gave, and they are not in the room.",
+            "tr": "Biraz veriyor, biraz alıyorsun. Ama verdiğin şey ekibinin pazar günü, onlar da bu odada değil."
+          },
+          "reaction": { "say": { "en": "Two weekends. I'll bring the honey.", "tr": "İki hafta sonu. Bal benden." } },
+          "changes": { "team": "tired" },
+          "moods": { "victor": 1 }
+        },
+        {
+          "text": "No. They have a life, you know.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "You are right about the weekend. But a bare 'no' with 'you know' sounds like you are telling him off.",
+            "tr": "Hafta sonu konusunda haklısın. Ama kuru bir 'no' ile 'you know' yan yana gelince onu azarlıyor gibi oluyorsun."
+          },
+          "reaction": { "say": { "en": "So do I. It's in this meeting, apparently.", "tr": "Benim de var. Belli ki bu toplantıda geçiyor." } }
+        }
+      ],
+      "next": [
+        { "when": { "baskets": "one" }, "turn": "gold" },
+        { "when": { "date": "april" }, "turn": "april-end" },
+        { "turn": "last-push" }
+      ]
+    },
+    {
+      "id": "band",
+      "speaker": "maya",
+      "lines": [
+        {
+          "when": { "acorns": "small" },
+          "say": {
+            "en": "Only one basket? Then we need a show. Your builders will sing. In costumes.",
+            "tr": "Tek sepet mi? O zaman bize gösteri lazım. Ustaların şarkı söyleyecek. Kostümle."
+          }
+        },
+        {
+          "say": {
+            "en": "No band? Then we need another show. Your builders will sing. In costumes.",
+            "tr": "Orkestra yok mu? O zaman başka gösteri lazım. Ustaların şarkı söyleyecek. Kostümle."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "afraid-that-wont-work",
+          "why": {
+            "en": "Kind and final. You say no to the plan, and you don't laugh at it.",
+            "tr": "Nazik ama kesin. Plana 'hayır' diyorsun ama onunla dalga geçmiyorsun."
+          },
+          "reaction": { "say": { "en": "What a pity. The costumes are already here.", "tr": "Çok yazık. Kostümler gelmişti bile." } }
+        },
+        {
+          "say": "My team can't, but I can welcome the guests in a costume.",
+          "why": {
+            "en": "You protect your team and still give her something. The price is your dignity, but only for one day.",
+            "tr": "Ekibini koruyor, ona da bir şey veriyorsun. Bedeli karizman, o da sadece bir günlüğüne."
+          },
+          "reaction": { "say": { "en": "You, as a hazelnut? Deal!", "tr": "Sen, fındık kılığında mı? Anlaştık!" } },
+          "changes": { "you": "costume" },
+          "moods": { "maya": 1 }
+        },
+        {
+          "text": "My team is not suitable for this.",
+          "trap": "word-for-word",
+          "why": {
+            "en": "You meant 'bize uygun değil', but this says that your people are not good enough. Say 'that won't work for my team'.",
+            "tr": "'Bize uygun değil' demek istedin ama bu, 'ekibim bunu yapacak kapasitede değil' gibi duyuluyor. 'That won't work for my team' de."
+          },
+          "reaction": { "say": { "en": "Don't be so hard on them! They start on Monday.", "tr": "Onlara haksızlık etme! Pazartesi başlıyorlar." } },
+          "changes": { "team": "singing" }
+        }
+      ],
+      "next": [
+        { "when": { "baskets": "one" }, "turn": "gold" },
+        { "when": { "date": "april" }, "turn": "april-end" },
+        { "turn": "last-push" }
+      ]
+    },
+    {
+      "id": "first-ride",
+      "speaker": "victor",
+      "lines": [
+        {
+          "say": {
+            "en": "No net? Then your team takes the first ride. To show everybody that it's safe.",
+            "tr": "Ağ yok mu? O zaman ilk sefere senin ekibin biner. Güvenli olduğunu herkes görsün."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "afraid-that-wont-work",
+          "why": {
+            "en": "You say no for your team, calmly. And the question behind it is now on the table: if they won't ride, who will?",
+            "tr": "Ekibin adına, sakince 'hayır' diyorsun. Asıl soru da böylece ortaya çıkıyor: Onlar binmiyorsa kim binecek?"
+          },
+          "reaction": { "say": { "en": "Smart team. Helen, the net stays after all.", "tr": "Akıllı ekip. Helen, ağ kalıyor, vazgeçtik." } },
+          "changes": { "acorns": "full" }
+        },
+        {
+          "say": "Not my team. But I'll take the first ride myself.",
+          "why": {
+            "en": "Brave, and he will not forget it. But now everybody thinks that no net is fine, and you are in the basket.",
+            "tr": "Cesurca, bunu unutmaz. Ama artık herkes ağsız da olur sanıyor, sepetteki de sensin."
+          },
+          "reaction": { "say": { "en": "That's the spirit. Bring a cushion.", "tr": "İşte böyle! Yanına minder al." } },
+          "changes": { "you": "pilot" },
+          "moods": { "victor": 1 }
+        },
+        {
+          "text": "Why don't you go first, then?",
+          "trap": "too-blunt",
+          "why": {
+            "en": "It is a good question in the wrong tone. To your boss, this sounds like a dare. Say what won't work, and why.",
+            "tr": "Soru haklı, tonu yanlış. Patronuna böyle söyleyince 'sıkıysa sen bin' demiş oluyorsun. Neyin olmayacağını ve nedenini söyle."
+          },
+          "reaction": { "say": { "en": "I'm a bear. The rope has a limit. So do I.", "tr": "Ben ayıyım. İpin bir sınırı var. Benim de." } }
+        }
+      ],
+      "next": [
+        { "when": { "baskets": "one" }, "turn": "gold" },
+        { "when": { "date": "april" }, "turn": "april-end" },
+        { "turn": "last-push" }
+      ]
+    },
+    {
+      "id": "last-push",
+      "speaker": "helen",
+      "lines": [
+        {
+          "when": { "acorns": "less" },
+          "say": {
+            "en": "You saved me a band, {name}. Now save me a month. Why not open in April?",
+            "tr": "Orkestradan kurtardın beni, {name}. Bir aydan da kurtar. Niye nisanda açmıyoruz?"
+          }
+        },
+        {
+          "say": {
+            "en": "One last thing. Every week costs us 800 acorns. Why don't we just open in April?",
+            "tr": "Son bir şey. Her hafta 800 palamut gidiyor. Neden doğrudan nisanda açmıyoruz?"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "i-hear-you-but",
+          "why": {
+            "en": "At the end everybody is tired, and old ideas come back. You say it once more, calmly, and that is enough.",
+            "tr": "Toplantının sonunda herkes yorulur, eski fikirler geri gelir. Sen bir kez daha, sakince söylüyorsun; o kadarı yetiyor."
+          },
+          "reaction": { "say": { "en": "You really mean it. I'll find the acorns.", "tr": "Gerçekten ciddisin. Palamudu bulurum." } }
+        },
+        {
+          "say": "What about the first of May? That saves you three weeks.",
+          "why": {
+            "en": "You keep the month and give her some weeks. But those were the weeks when your team repairs things.",
+            "tr": "Ayı koruyor, ona birkaç hafta veriyorsun. Ama ekibin eksikleri tam da o haftalarda tamamlayacaktı."
+          },
+          "reaction": { "say": { "en": "Three weeks! That's nearly a birthday present.", "tr": "Üç hafta! Bu neredeyse doğum günü hediyesi." } },
+          "changes": { "date": "first-may" },
+          "moods": { "helen": 1 }
+        },
+        {
+          "text": "OK, let it be as you want.",
+          "trap": "too-weak",
+          "why": {
+            "en": "'Senin istediğin gibi olsun' is a kind sentence in Turkish. Here, it gives away in one second what you won in the whole meeting.",
+            "tr": "'Senin istediğin gibi olsun' Türkçede güzel bir jesttir. Burada ise bütün toplantıda kazandığını bir saniyede geri veriyor."
+          },
+          "reaction": { "say": { "en": "Then it's April. That was easy.", "tr": "Nisan o zaman. Kolay oldu." } },
+          "changes": { "date": "april" }
+        }
+      ]
+    },
+    {
+      "id": "april-end",
+      "speaker": "victor",
+      "lines": [
+        {
+          "when": { "victor": "decides" },
+          "say": {
+            "en": "You said I decide everything, {name}. So: April, and then lunch. Any objections?",
+            "tr": "Her kararı ben veriyormuşum, {name}. Peki: Nisan, sonra yemek. İtirazı olan?"
+          }
+        },
+        {
+          "say": {
+            "en": "It's nearly lunch, and I'm a hungry bear. We open in April. Are we done?",
+            "tr": "Neredeyse öğle oldu, ben de aç bir ayıyım. Nisanda açıyoruz. Bitti mi?"
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "i-hear-you-but",
+          "why": {
+            "en": "The last chance, and you took it: one calm sentence between a bear and his lunch.",
+            "tr": "Son şanstı, kaçırmadın: aç bir ayı ile yemeğinin arasında tek, sakin bir cümle."
+          },
+          "reaction": { "say": { "en": "You're brave before lunch. All right: May.", "tr": "Yemekten önce cesursun. Peki: mayıs." } },
+          "changes": { "date": "may" }
+        },
+        {
+          "phrase": "differently-but-your-call",
+          "costly": true,
+          "why": {
+            "en": "Honest and professional: he knows your opinion, and he decides. But he decides for April.",
+            "tr": "Dürüst ve profesyonelce: Fikrini biliyor, kararı o veriyor. Ama kararı nisan."
+          },
+          "reaction": { "say": { "en": "It is. April. But thank you for telling me.", "tr": "Evet, benim. Nisan. Ama söylediğin için sağ ol." } }
+        },
+        {
+          "text": "Fine, but I don't accept any responsibility.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "'Sorumluluk kabul etmiyorum' belongs on a sign in a car park. In a team, it sounds like you have already left.",
+            "tr": "'Sorumluluk kabul edilmez' otopark tabelasına yakışır. Ekip içinde ise çoktan çekip gitmişsin gibi duyulur."
+          },
+          "reaction": { "say": { "en": "Then who leads your team? The rope?", "tr": "Ekibini kim yönetiyor o zaman? İp mi?" } }
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "speaker": "maya",
+      "lines": [
+        {
+          "when": { "maya": "hat" },
+          "say": {
+            "en": "And since I'm not serious: I'm painting the basket gold. With my face on it.",
+            "tr": "Madem ciddi değilim: Sepeti altın rengine boyuyorum. Üstünde de benim yüzüm olacak."
+          }
+        },
+        {
+          "say": {
+            "en": "Last point. It's only one basket, so I'm painting it gold. With my face on it.",
+            "tr": "Son konu. Madem tek sepet, onu altın rengine boyuyorum. Üstünde de benim yüzüm olacak."
+          }
+        }
+      ],
+      "options": [
+        {
+          "phrase": "differently-but-your-call",
+          "why": {
+            "en": "Paint is her job, not yours. You say your opinion once and save your energy for the big things.",
+            "tr": "Boya onun işi, senin değil. Fikrini bir kez söylüyor, enerjini önemli konulara saklıyorsun."
+          },
+          "reaction": { "say": { "en": "It is! And you'll get used to my face.", "tr": "Öyle! Yüzüme de alışırsın." } },
+          "changes": { "paint": "gold" }
+        },
+        {
+          "say": "I'm not sure about the face. Victor, what do you think?",
+          "why": {
+            "en": "You may ask the boss, of course. But for a pot of paint it costs a lot: she feels small, and he wants his lunch.",
+            "tr": "Patrona sormak elbette hakkın. Ama bir kutu boya için pahalı: O kendini küçük hissediyor, patronun da karnı aç."
+          },
+          "reaction": { "say": { "en": "Victor? He once painted a door with honey.", "tr": "Victor mı? Bir keresinde kapıyı balla boyamıştı." } },
+          "changes": { "paint": "gold" },
+          "moods": { "victor": -1 }
+        },
+        {
+          "text": "Nobody wants to see your face up there.",
+          "trap": "too-blunt",
+          "why": {
+            "en": "Maybe it's a joke, but it lands on her, not on the paint. If you don't like the idea, talk about the basket.",
+            "tr": "Şaka olabilir ama boyaya değil, ona dokunuyor. Fikri beğenmediysen sepeti konuş."
+          },
+          "reaction": { "say": { "en": "My mother does. Now it goes on both sides.", "tr": "Annem istiyor. Şimdi iki tarafına da koyuyorum." } },
+          "changes": { "paint": "faces" }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "cancelled",
+      "when": { "room": "angry" },
+      "mood": "bad",
+      "headline": { "en": "Cancelled over lunch.", "tr": "Yemekte iptal oldu." },
+      "story": {
+        "en": "At the table everybody nodded. Over the soup, nobody wanted to work with anybody. By dessert, the Nut Express was 'an idea for next year'.",
+        "tr": "Masada herkes başını salladı. Çorba gelince kimse kimseyle çalışmak istemedi. Tatlıya geçildiğinde Fındık Ekspresi artık 'seneye bakarız' denen bir işti."
+      },
+      "place": {
+        "en": "On the rope in the forest: no baskets, only a sign that says CLOSED.",
+        "tr": "Ormandaki ipte: Sepet yok, sadece CLOSED (kapalı) yazan bir tabela var."
+      },
+      "notes": [
+        {
+          "en": "Only Helen smiled. The cheapest project is the one you don't do.",
+          "tr": "Bir tek Helen gülümsedi. En ucuz proje, yapılmayan projedir."
+        }
+      ]
+    },
+    {
+      "id": "tiny",
+      "when": { "baskets": "one" },
+      "mood": "okay",
+      "headline": { "en": "Tiny, but it works.", "tr": "Minicik ama çalışıyor." },
+      "story": {
+        "en": "One small basket goes from tree to tree, all day long. Nobody can fall out of it, because nobody fits in. There is already a waiting list.",
+        "tr": "Küçük bir sepet bütün gün ağaçtan ağaca gidip geliyor. İçinden kimse düşemiyor, çünkü içine kimse sığmıyor. Şimdiden bekleme listesi var."
+      },
+      "place": {
+        "en": "On the rope in the forest: one tiny basket, always on time.",
+        "tr": "Ormandaki ipte: Minicik bir sepet, hiç gecikmiyor."
+      },
+      "notes": []
+    },
+    {
+      "id": "crooked",
+      "when": [{ "date": "april" }, { "baskets": "twelve" }, { "acorns": ["half", "bare"] }],
+      "mood": "okay",
+      "headline": { "en": "Open, but crooked.", "tr": "Açıldı ama yamuk." },
+      "story": {
+        "en": "The Nut Express opens, and the whole forest comes to look. Halfway along the rope, a basket stops, leans over and drops its nuts on a snail. The snail is fine. The snail has a lawyer.",
+        "tr": "Fındık Ekspresi açılıyor, bütün orman görmeye geliyor. Sepetin biri ipin ortasında duruyor, yan yatıyor ve fındıkları bir salyangozun üstüne döküyor. Salyangoz iyi. Avukatı da var."
+      },
+      "place": {
+        "en": "On the rope in the forest: one basket, stuck and crooked, with its nuts on the ground.",
+        "tr": "Ormandaki ipte: Yarı yolda kalmış yamuk bir sepet, fındıkları da yerde."
+      },
+      "notes": [
+        {
+          "when": { "date": "april" },
+          "en": "It was early, and there was no time to test the rope.",
+          "tr": "Erken açıldı, ipi test etmeye vakit kalmamıştı."
+        },
+        {
+          "when": { "baskets": "twelve" },
+          "en": "Twelve baskets were too many for one rope.",
+          "tr": "On iki sepet tek bir ipe fazla geldi."
+        },
+        {
+          "en": "It opened in May, as you wanted, but without a safety net.",
+          "tr": "İstediğin gibi mayısta açıldı ama güvenlik ağı yoktu."
+        }
+      ]
+    },
+    {
+      "id": "on-time",
+      "mood": "great",
+      "headline": { "en": "On time and safe.", "tr": "Tam zamanında, sapasağlam." },
+      "story": {
+        "en": "On a warm morning in May the baskets start to move, and they don't stop. Nobody falls, and nobody shouts. Victor tells everybody that it was his idea, so it must be good.",
+        "tr": "Mayısta ılık bir sabah sepetler yola çıkıyor ve bir daha durmuyor. Düşen yok, bağıran yok. Victor herkese bunun kendi fikri olduğunu anlatıyor; demek ki iyi bir fikir."
+      },
+      "place": {
+        "en": "On the rope in the forest: three baskets, one after the other, nice and smooth.",
+        "tr": "Ormandaki ipte: Arka arkaya üç sepet, yağ gibi gidiyor."
+      },
+      "notes": []
+    }
+  ],
+  "echoes": [
+    {
+      "when": { "room": "angry" },
+      "en": "The rope is still up there. Nobody could agree who should take it down.",
+      "tr": "İp hâlâ yukarıda. Kimin indireceği konusunda da anlaşamadılar."
+    },
+    {
+      "when": { "you": "costume" },
+      "en": "You welcomed the guests as a hazelnut. Maya still has the photos.",
+      "tr": "Misafirleri fındık kılığında sen karşıladın. Fotoğraflar hâlâ Maya'da."
+    },
+    {
+      "when": { "you": "pilot", "baskets": "one" },
+      "en": "You took the first ride, as you had promised. Only your left foot fitted in.",
+      "tr": "Söz verdiğin gibi ilk sefere sen bindin. Sadece sol ayağın sığdı."
+    },
+    {
+      "when": { "you": "pilot" },
+      "en": "You took the first ride. You smiled all the way, with your eyes closed.",
+      "tr": "İlk sefere sen bindin. Yol boyunca gülümsedin, gözlerin kapalıydı."
+    },
+    {
+      "when": { "team": "singing" },
+      "en": "Your builders sang at the opening. Nobody asked for a second song.",
+      "tr": "Açılışta ustaların şarkı söyledi. İkinci şarkıyı isteyen olmadı."
+    },
+    {
+      "when": { "paint": "faces" },
+      "en": "Maya's face is on both sides of the basket. Nobody can escape it.",
+      "tr": "Maya'nın yüzü sepetin iki tarafında da var. Kaçış yok."
+    },
+    {
+      "when": { "paint": "gold" },
+      "en": "The basket has Maya's face on it. Strangely, it helps.",
+      "tr": "Sepetin üstünde Maya'nın yüzü var. Tuhaf ama işe yarıyor."
+    },
+    {
+      "when": { "team": "tired" },
+      "en": "Your team slept for two days after the opening, as you had promised.",
+      "tr": "Ekibin açılıştan sonra iki gün uyudu. Söz verdiğin gibi."
+    },
+    {
+      "when": { "fair": "ribbons" },
+      "en": "The show basket from the Fair still has its ribbons.",
+      "tr": "Şenlikteki gösteri sepetinin kurdeleleri hâlâ üstünde."
+    },
+    {
+      "when": { "maya": "hat" },
+      "en": "Maya wore her hat, and she looked at you the whole time. Seriously.",
+      "tr": "Maya şapkasını taktı ve bütün gün sana baktı. Gayet ciddiydi."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import { findSituation, roadmap } from '../game/content';
+import { findStory } from '../game/story';
 import { createEar } from './ear';
 import data from './lines.json';
 import { likelihood, pick } from './pick';
@@ -9,7 +10,8 @@ import { createSilence } from './silence';
 test('every answer of a reply round can be heard', () => {
   const situations = roadmap.tracks.flatMap((t) => t.stops).flatMap((s) => (s.situation ? [findSituation(s.situation)!] : []));
   const answers = situations.flatMap((s) => s.phrases.flatMap((p) => [p.text, ...p.traps.map((trap) => trap.text)]));
-  expect(Object.keys(data).sort(), 'run: uv run assets/voice/build_hearing.py').toEqual([...new Set(answers)].sort());
+  const own = situations.flatMap((s) => findStory(s.id)?.turns ?? []).flatMap((turn) => turn.options.flatMap((o) => ('phrase' in o ? [] : ['say' in o ? o.say : o.text])));
+  expect(Object.keys(data).sort(), 'run: uv run assets/voice/build_hearing.py').toEqual([...new Set([...answers, ...own])].sort());
 });
 
 test('the progress of the download knows the size of the models', () => {

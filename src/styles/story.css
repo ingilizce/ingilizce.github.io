@@ -1,0 +1,84 @@
+/* A meeting told as one story: what stands on the table, and the second button next to "Start" */
+.set:has(> .on-table) {
+  grid-template-rows: var(--stage-height) auto auto 1fr;
+}
+.on-table {
+  position: relative;
+  padding: 2px max(var(--edge), calc(50% - 548px)) 6px;
+  background: var(--stage);
+  font-size: 15px;
+  text-align: center;
+  text-wrap: balance;
+}
+.on-table b {
+  margin-right: 5px;
+  font-weight: 750;
+}
+.on-table-item + .on-table-item::before {
+  content: ' · ';
+}
+/* What has just changed is marked for a moment, after the reaction has appeared */
+.on-table-item > span {
+  border-radius: 4px;
+  animation: mark 2.4s 500ms;
+}
+@keyframes mark {
+  0%,
+  60% {
+    background: rgb(224 165 38 / 0.45);
+  }
+}
+
+.actions:has(> .second-way) {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.actions > .primary:has(+ .second-way),
+.actions > .second-way {
+  min-width: 0;
+  padding-inline: 12px;
+}
+.last-time {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+.story-end {
+  display: grid;
+  gap: 10px;
+}
+
+.menu .track .ready--story {
+  margin-top: 7px;
+}
+
+@media (min-width: 820px) {
+  .actions:has(> .second-way) {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 12px;
+  }
+  .actions > .primary:has(+ .second-way),
+  .actions > .second-way {
+    min-width: 220px;
+    padding-inline: 28px;
+  }
+}
+
+/* Phones on their side: over the answers, where there is room */
+@media (max-height: 520px) and (min-width: 640px) {
+  .set:has(> .on-table) {
+    grid-template-rows: var(--stage-height) 1fr;
+  }
+  .on-table {
+    grid-area: 1 / 2;
+    z-index: 1;
+    align-self: start;
+    padding-inline: var(--edge);
+    font-size: 14px;
+    text-align: left;
+    text-wrap: wrap;
+  }
+  .on-table + .panel {
+    padding-top: 46px;
+  }
+}

@@ -11,9 +11,10 @@ import { modelUrl } from './body';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
 import { planBeats, seatHeard, talkingAt } from './director';
+import { Express } from './Express';
 import forest from './forest.json';
 import { Glow } from './Glow';
-import { Daylight, Land, Rope } from './Land';
+import { Daylight, Land } from './Land';
 import { Leaves } from './Leaves';
 import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
@@ -178,7 +179,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
   return (
     <>
       <Land />
-      <Rope live={live} />
+      <Express live={live} />
       <Player live={live} />
       {tableSituation.cast.map(({ id, seat, animal }) => {
         const spot = forest.seats[{ left: 0, middle: 1, right: 2 }[seat]];

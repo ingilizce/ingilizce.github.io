@@ -1,14 +1,17 @@
 import puzzled from '../content/puzzled.json';
 import type { Folk } from '../game/schema';
+import { storyLines } from '../game/story';
 import type { GameState } from '../game/types';
 
 /** `voice` is a voice of Kitten TTS, or 'you'. `name` is yours, if the line calls you by it. */
 export type Line = { text: string; voice: string; name?: string };
 
 /** What may be said next in a meeting, the likeliest first, so it can be made while you think. */
-export function upcoming({ screen, situation, rounds, index, feedback }: GameState): Line[] {
+export function upcoming(state: GameState): Line[] {
+  const { screen, situation, rounds, index, feedback } = state;
   if (screen !== 'meeting' || !situation) return [];
   const voiceOf = (id: string) => situation.cast.find((member) => member.id === id)!.voice;
+  if (state.tale && !feedback) return storyLines(state).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
   const round = rounds[index];
   const next = rounds[index + 1];
   const lines: Line[] = [];
