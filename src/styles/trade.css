@@ -73,3 +73,10 @@
     font-size: 18px;
   }
 }
+/* A phone has room for the choices only without the other person, what you hold, and the excuse once the reason is known */
+@media (max-width: 639px), (max-height: 520px) {
+  .trade-notes [data-aside],
+  .trade-notes .was {
+    display: none;
+  }
+}

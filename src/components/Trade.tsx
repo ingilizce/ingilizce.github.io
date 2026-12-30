@@ -134,18 +134,22 @@ const STATE: Record<'agreed' | 'left', Bilingual> = {
 };
 
 /** What they said, what you know, and what you still have. It stays in sight, because the picture shows only the last exchange. */
-function Notes({ trade }: { trade: State }) {
+function Notes({ trade, isChoosing = false }: { trade: State; isChoosing?: boolean }) {
   const cast = useCast();
+  // Small screens leave out what does not matter while you speak to one of them.
+  const partner = isChoosing && (trade.step === 'ask' || trade.step === 'offer' || trade.step === 'word') ? trade.who : null;
   const { people, items } = notesOf(trade);
   return (
     <ul className="notes trade-notes">
       {people.map(({ who, position, learned, state }) => {
         const { name, seat } = cast.find((member) => member.id === who)!;
         return (
-          <li key={who} data-seat={seat}>
+          <li key={who} data-seat={seat} data-aside={partner && partner !== who ? true : undefined}>
             <b>{name}:</b>
             <div>
-              <Flip text={position} />
+              <div className={learned.length > 0 ? 'was' : undefined}>
+                <Flip text={position} />
+              </div>
               {learned.map((note) => (
                 <div key={note.en} className="learned">
                   <Icon name="right" />
@@ -161,7 +165,7 @@ function Notes({ trade }: { trade: State }) {
           </li>
         );
       })}
-      <li>
+      <li data-aside={partner ? true : undefined}>
         <b>
           <T en="You have:" tr="Elindekiler:" />
         </b>
@@ -199,7 +203,7 @@ function Choices({ trade }: { trade: State }) {
       <h2 ref={heading} tabIndex={-1} className="question">
         <T {...questionOf(trade, nameOf(trade.who))} />
       </h2>
-      <Notes trade={trade} />
+      <Notes trade={trade} isChoosing />
       <ol className={trade.step === 'choose' || trade.step === 'offer' ? 'choices choices--short' : 'choices'}>
         {tradeOptions(trade).map(({ id, text }, i) => (
           <li key={id}>
