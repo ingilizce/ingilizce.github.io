@@ -18,7 +18,7 @@ export default function Briefing() {
       </div>
       <div className="actions">
         <button ref={button} type="button" className="primary" onClick={start}>
-          <T en="Start the meeting" tr="Toplantıyı başlat" />
+          <T en="Start" tr="Başla" />
         </button>
       </div>
     </div>

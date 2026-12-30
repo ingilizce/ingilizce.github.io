@@ -1,0 +1,1251 @@
+{
+  "id": "greetings",
+  "title": { "en": "Greet people and introduce yourself", "tr": "Selamlaş ve kendini tanıt" },
+  "brief": {
+    "en": "It's your first week at the company that is building the Nut Express, a rope-and-basket delivery line between the trees. Every morning, people gather at the big stump before work. Some have never seen you, some met you yesterday, and one is sure you remember their name.",
+    "tr": "Ağaçların arasında, ipte giden sepetlerle teslimat yapacak Fındık Ekspresi'ni kuran şirkette ilk haftan. Herkes sabahları işten önce büyük kütüğün başında toplanıyor. Kimi seni hiç görmedi, kimiyle dün tanıştın, biri de adını hatırladığından çok emin."
+  },
+  "goal": {
+    "en": "Say hello, introduce yourself and make them glad you came. Too cold, and they keep their distance. Too shy, and nobody learns who you are.",
+    "tr": "Selam ver, kendini tanıt, geldiğine sevinsinler. Fazla soğuk olursan mesafe koyarlar, fazla çekingen kalırsan kim olduğunu kimse öğrenemez."
+  },
+  "cast": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "animal": "fox",
+      "voice": "grace",
+      "role": { "en": "Head of Marketing", "tr": "Pazarlama Müdürü" },
+      "seat": "left"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "animal": "bear",
+      "voice": "otis",
+      "role": { "en": "Managing Director", "tr": "Genel Müdür" },
+      "seat": "middle"
+    },
+    {
+      "id": "helen",
+      "name": "Helen",
+      "animal": "squirrel",
+      "voice": "martha",
+      "role": { "en": "Finance Manager", "tr": "Finans Müdürü" },
+      "seat": "right"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "greet-dont-think-weve-met",
+      "text": "I don't think we've met before.",
+      "tr": "Daha önce tanışmadık sanırım.",
+      "tone": "neutral",
+      "use": {
+        "en": "The easiest way to start with a stranger at work. Say your name right after it, and the other person will say theirs.",
+        "tr": "İş yerinde tanımadığın biriyle söze başlamanın en kolay yolu. Hemen ardından adını söyle, karşındaki de kendi adını söyler."
+      },
+      "chunks": [ "I don't think", "we've", "met before." ],
+      "decoys": [ "I think not", "we're" ],
+      "meaning": {
+        "text": "You're new to me. Let's introduce ourselves.",
+        "wrong": [
+          {
+            "text": "You look familiar. Where do I know you from?",
+            "why": {
+              "en": "It's the opposite. The speaker believes this is the first time you two talk.",
+              "tr": "Tam tersi. Konuşan, ilk kez karşılaştığınızı düşünüyor."
+            }
+          },
+          {
+            "text": "We've never had a meeting together.",
+            "why": {
+              "en": "'Met' comes from 'meet', but this is about knowing each other, not about a meeting in the calendar.",
+              "tr": "'Met', 'meet' fiilinden geliyor ama konu takvimdeki bir toplantı değil, tanışmak."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Good morning. I know everyone here, but I don't know that tie.",
+            "tr": "Günaydın. Buradaki herkesi tanırım ama bu kravatı tanımıyorum."
+          },
+          "reaction": {
+            "en": "We haven't. I'm Victor. I run the place.",
+            "tr": "Tanışmadık. Ben Victor. Buranın başındayım."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Morning. There is one more rabbit here than on my list.",
+            "tr": "Günaydın. Burada listemdekinden bir tavşan fazla var."
+          },
+          "reaction": {
+            "en": "We haven't. Helen, Finance. I'll add you to the list.",
+            "tr": "Tanışmadık. Helen, Finans. Seni listeye ekleyeyim."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Ooh, a new face! And nobody told Marketing!",
+            "tr": "Ooo, yeni bir yüz! Pazarlamaya haber veren yok tabii!"
+          },
+          "reaction": {
+            "en": "We haven't! I'm Maya. I love the tie.",
+            "tr": "Tanışmadık! Ben Maya. Kravata bayıldım."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I don't think we meet before.",
+          "kind": "grammar",
+          "why": {
+            "en": "For something that has or hasn't happened up to now, say 'we've met', not 'we meet'.",
+            "tr": "Bugüne kadar olmuş ya da olmamış bir şey için 'we meet' değil, 'we've met' denir."
+          },
+          "reaction": {
+            "en": "Meet before what? Before coffee?",
+            "tr": "Neyden önce tanışalım? Kahveden önce mi?"
+          }
+        },
+        {
+          "text": "Who are you?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "The grammar is fine, but it sounds rude here, like a guard at a gate. Say you haven't met, then give your own name first.",
+            "tr": "Dil bilgisi doğru ama burada kaba kaçıyor, kapıdaki bekçi gibi. Tanışmadığınızı söyle, sonra önce sen adını ver."
+          },
+          "reaction": {
+            "en": "I was going to ask you the same thing.",
+            "tr": "Ben de sana aynısını soracaktım."
+          }
+        },
+        {
+          "text": "Sorry, I couldn't recognize you.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Recognize' is for someone you already know. With a stranger, say 'I don't think we've met'.",
+            "tr": "'Tanıyamadım' burada 'recognize' ile söylenmez; o, zaten bildiğin birini tanımaktır. Yabancı birine 'I don't think we've met' de."
+          },
+          "reaction": {
+            "en": "Should you have? We've never met.",
+            "tr": "Tanıman mı gerekiyordu? Hiç tanışmadık ki."
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-didnt-catch-your-name",
+      "text": "Sorry, I didn't quite catch your name.",
+      "tr": "Pardon, adını tam duyamadım.",
+      "tone": "neutral",
+      "use": {
+        "en": "Use it right away, when a name was too quick or too quiet. The longer you wait, the harder it gets.",
+        "tr": "İsim hızlı ya da kısık sesle söylendiyse hemen kullan. Bekledikçe sormak zorlaşır."
+      },
+      "chunks": [ "Sorry, I didn't", "quite catch", "your name." ],
+      "decoys": [ "quite caught", "Sorry, I wasn't" ],
+      "meaning": {
+        "text": "I didn't hear your name. Please say it again.",
+        "wrong": [
+          {
+            "text": "I used to know your name, but I've forgotten it.",
+            "why": {
+              "en": "To 'catch' a name is to hear it clearly. The speaker didn't forget it; it never arrived.",
+              "tr": "'Catch' burada ismi net duymak demek. Konuşan adını unutmadı, hiç duyamadı."
+            }
+          },
+          {
+            "text": "I tried to guess your name, but I got it wrong.",
+            "why": {
+              "en": "Nobody is guessing. 'Didn't catch' is about hearing.",
+              "tr": "Tahmin yürüten yok. 'Didn't catch' duymakla ilgili."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Hello, I'm from Finance. I said my name, but the woodpecker was louder.",
+            "tr": "Merhaba, Finans'tanım. Adımı söyledim ama ağaçkakan daha gürültülüydü."
+          },
+          "reaction": {
+            "en": "Helen. Forget the woodpecker, he's temporary.",
+            "tr": "Helen. Ağaçkakanı boş ver, o geçici eleman."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I told you my name outside, but the wind was very strong.",
+            "tr": "Dışarıda sana adımı söyledim ama rüzgâr çok sertti."
+          },
+          "reaction": {
+            "en": "Victor. The wind usually listens to me.",
+            "tr": "Victor. Rüzgâr genelde beni dinler."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Sorry, my mouth was full of cake. Anyway, that was my name!",
+            "tr": "Pardon, ağzım pasta doluydu. Neyse, adım buydu işte!"
+          },
+          "reaction": {
+            "en": "Maya! It sounds much better without cake.",
+            "tr": "Maya! Pastasız çok daha güzel duyuluyor."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Sorry, I didn't heard your name.",
+          "kind": "grammar",
+          "why": {
+            "en": "After 'didn't', use 'hear', not 'heard'. 'Didn't' already shows the past.",
+            "tr": "'Didn't'ten sonra 'heard' değil 'hear' gelir. Geçmişi zaten 'didn't' gösteriyor."
+          },
+          "reaction": { "en": "You didn't what my name?", "tr": "Adımı ne yapmadın?" }
+        },
+        {
+          "text": "What? Say it again.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, like an order. A 'sorry' and 'I didn't catch' ask for the same thing nicely.",
+            "tr": "Burada emir gibi, kaba kaçıyor. 'Sorry' ve 'I didn't catch' ile aynı şeyi kibarca istersin."
+          },
+          "reaction": {
+            "en": "I think there was a 'please' missing there.",
+            "tr": "Orada bir 'lütfen' eksik kaldı sanki."
+          }
+        },
+        {
+          "text": "What a strange name! What does it mean?",
+          "kind": "off-topic",
+          "why": {
+            "en": "You didn't hear the name, so ask for it first. And calling a name 'strange' is not a good start with anyone.",
+            "tr": "Adı duymadın ki; önce onu sor. Hem birinin adına 'strange' demek kimseyle iyi bir başlangıç değildir."
+          },
+          "reaction": {
+            "en": "Strange? You didn't even hear it.",
+            "tr": "Tuhaf mı? Daha duymadın bile."
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-not-too-bad",
+      "text": "Not too bad, thanks. How about you?",
+      "tr": "Fena değil, sağ ol. Sen nasılsın?",
+      "tone": "neutral",
+      "use": {
+        "en": "A relaxed answer to 'How's it going?' or 'How are you?'. Keep it short and give the question back.",
+        "tr": "'How's it going?' ya da 'How are you?' için rahat bir cevap. Kısa tut ve soruyu geri gönder."
+      },
+      "chunks": [ "Not too bad,", "thanks. How about", "you?" ],
+      "decoys": [ "Too bad,", "yours?" ],
+      "meaning": {
+        "text": "I'm fine. And how are you?",
+        "wrong": [
+          {
+            "text": "I'm having a bad day, but I don't want to talk about it.",
+            "why": {
+              "en": "You hear 'bad', but 'not too bad' means 'quite good'. It's a normal, friendly answer.",
+              "tr": "'Bad' geçiyor ama 'not too bad' 'gayet iyi' demek. Sıradan, dostça bir cevap."
+            }
+          },
+          {
+            "text": "I'm better than yesterday. Were you ill too?",
+            "why": {
+              "en": "Nobody was ill. 'How about you?' just gives the same question back.",
+              "tr": "Hasta olan yok. 'How about you?' sadece aynı soruyu sana geri soruyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": { "en": "Good morning. How's it going?", "tr": "Günaydın. Nasıl gidiyor?" },
+          "reaction": {
+            "en": "Fine. Every acorn is still where I left it.",
+            "tr": "İyi. Bütün palamutlar bıraktığım yerde."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": { "en": "Morning. How are things?", "tr": "Günaydın. İşler nasıl?" },
+          "reaction": {
+            "en": "Busy. But thank you for asking. Nobody does.",
+            "tr": "Yoğun. Ama sorduğun için sağ ol. Kimse sormuyor."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": { "en": "Hey, you! How are you doing today?", "tr": "Selam! Bugün nasılsın?" },
+          "reaction": {
+            "en": "Amazing! I've been awake since four!",
+            "tr": "Harika! Dörtten beri ayaktayım!"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Terrible. I can't sleep, my back hurts, and my rent went up.",
+          "kind": "off-topic",
+          "why": {
+            "en": "Between colleagues this question is mostly a hello. Save the full report for a friend.",
+            "tr": "İş arkadaşları arasında bu soru çoğunlukla bir selamdır. Ayrıntılı raporu yakın bir arkadaşına sakla."
+          },
+          "reaction": {
+            "en": "Oh. I only wanted to say good morning.",
+            "tr": "Hmm. Ben sadece günaydın demek istemiştim."
+          }
+        },
+        {
+          "text": "Why do you ask?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds cold here, as if the question hides something. It's only a greeting, so give a short, friendly answer.",
+            "tr": "Burada soğuk kaçıyor, sanki sorunun altında bir şey arıyorsun. Bu sadece bir selam; kısa ve sıcak bir cevap ver."
+          },
+          "reaction": {
+            "en": "Because it's morning, and you're here.",
+            "tr": "Çünkü sabah oldu ve sen de buradasın."
+          }
+        },
+        {
+          "text": "How can I be? We are struggling.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Nasıl olsun, uğraşıyoruz' is a normal answer in Turkish. In English, this sounds like a real crisis.",
+            "tr": "'Nasıl olsun, uğraşıyoruz' Türkçede sıradan bir cevaptır. İngilizcede ise ortada gerçek bir kriz varmış gibi duyulur."
+          },
+          "reaction": {
+            "en": "We? Is there something I should know?",
+            "tr": "Uğraşıyoruz mu? Bilmem gereken bir şey mi var?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-hows-it-going",
+      "text": "Morning! How's it going?",
+      "tr": "Günaydın! Nasıl gidiyor?",
+      "tone": "neutral",
+      "use": {
+        "en": "An easy hello for colleagues, also for people you hardly know. Expect a short answer, not a story.",
+        "tr": "İş arkadaşları için rahat bir selam; az tanıdıklarına da söyleyebilirsin. Uzun bir hikâye değil, kısa bir cevap bekle."
+      },
+      "chunks": [ "Morning! How's", "it", "going?" ],
+      "decoys": [ "you", "goes?" ],
+      "meaning": {
+        "text": "Hello! Nice to see you.",
+        "wrong": [
+          {
+            "text": "Tell me how far you are with your work.",
+            "why": {
+              "en": "It looks like a question about work, but it's a hello. 'Fine, thanks' is enough.",
+              "tr": "İşle ilgili bir soru gibi duruyor ama bu bir selam. 'Fine, thanks' demen yeter."
+            }
+          },
+          {
+            "text": "Where are you going this early?",
+            "why": {
+              "en": "Nobody is going anywhere. 'It' means life in general, like 'nasıl gidiyor?'.",
+              "tr": "Kimsenin bir yere gittiği yok. Buradaki 'it' genel olarak hayat; aynı 'nasıl gidiyor?' gibi."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": { "en": "Good morning. You're early.", "tr": "Günaydın. Erkencisin." },
+          "reaction": {
+            "en": "It's going. Don't ask me where.",
+            "tr": "Gidiyor işte. Nereye diye sorma."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": { "en": "There you are! Good morning!", "tr": "İşte geldin! Günaydın!" },
+          "reaction": { "en": "Great! This is my third coffee!", "tr": "Harika! Bu üçüncü kahvem!" }
+        },
+        {
+          "speaker": "helen",
+          "line": { "en": "Oh, hello. Good morning.", "tr": "Aa, merhaba. Günaydın." },
+          "reaction": {
+            "en": "Fine, thanks. Nobody has asked me for money yet.",
+            "tr": "İyi, sağ ol. Henüz kimse benden para istemedi."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Good morning! What are you doing?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Ne yapıyorsun?' can be a hello in Turkish. In English, this asks what the person is doing right now.",
+            "tr": "'Ne yapıyorsun?' Türkçede selam yerine geçer. İngilizcede ise karşındakinin o an ne yaptığını sorar."
+          },
+          "reaction": {
+            "en": "Drinking coffee. Is that a problem?",
+            "tr": "Kahve içiyorum. Bir sorun mu var?"
+          }
+        },
+        {
+          "text": "Good morning! How it is going?",
+          "kind": "grammar",
+          "why": {
+            "en": "In a question, 'is' comes before 'it': 'How is it going?' or, shorter, 'How's it going?'",
+            "tr": "Soruda 'is', 'it'ten önce gelir: 'How is it going?' ya da kısaca 'How's it going?'"
+          },
+          "reaction": {
+            "en": "Sorry, are you asking me or telling me?",
+            "tr": "Pardon, soruyor musun, anlatıyor musun?"
+          }
+        },
+        {
+          "text": "Yes. What do you want?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. The other person only wants to greet you, so greet them back.",
+            "tr": "Burada kaba kaçıyor. Karşındaki sadece selam veriyor, sen de selamını al."
+          },
+          "reaction": {
+            "en": "Nothing. I was only saying hello.",
+            "tr": "Hiçbir şey. Sadece selam veriyordum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-thanks-for-having-me",
+      "text": "Thanks for having me. It's good to be here.",
+      "tr": "Beni aranıza aldığınız için teşekkürler. Burada olmak güzel.",
+      "tone": "neutral",
+      "use": {
+        "en": "Say it when a group welcomes you or someone introduces you: a new team, a meeting, a dinner.",
+        "tr": "Bir grup seni karşıladığında ya da biri seni tanıttığında söyle: yeni bir ekip, bir toplantı, bir akşam yemeği."
+      },
+      "chunks": [ "Thanks for", "having me. It's", "good to", "be here." ],
+      "decoys": [ "have me. It's", "good for" ],
+      "meaning": {
+        "text": "Thank you for the welcome. I'm happy to join you.",
+        "wrong": [
+          {
+            "text": "Thanks, but I already have everything I need.",
+            "why": {
+              "en": "Nobody is offering you things. To 'have' a person is to welcome them as a guest or a new member.",
+              "tr": "Ortada bir ikram yok. Birini 'have' etmek, onu misafir ya da yeni üye olarak ağırlamak demek."
+            }
+          },
+          {
+            "text": "Thanks for helping me find this place.",
+            "why": {
+              "en": "This is not about the way. The speaker thanks you for the welcome.",
+              "tr": "Konu yol tarifi değil. Konuşan, onu aranıza aldığınız için teşekkür ediyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Everyone, this is the rabbit who will build the Nut Express.",
+            "tr": "Arkadaşlar, Fındık Ekspresi'ni kuracak tavşan bu."
+          },
+          "reaction": {
+            "en": "Good manners. The last builder only waved.",
+            "tr": "Kibarmış. Önceki usta sadece el sallamıştı."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Welcome to our table. I've already counted you in.",
+            "tr": "Masamıza hoş geldin. Seni hesaba kattım bile."
+          },
+          "reaction": {
+            "en": "Let's see if you still say that on Friday.",
+            "tr": "Bakalım cuma günü de böyle diyecek misin."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Welcome to the team! We made you a card. It's mostly my photo!",
+            "tr": "Ekibe hoş geldin! Sana kart yaptık. Çoğu benim fotoğrafım!"
+          },
+          "reaction": {
+            "en": "Lovely! Now say that again for my poster.",
+            "tr": "Çok tatlı! Bunu afişim için bir daha söyle."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "You're welcome.",
+          "kind": "off-topic",
+          "why": {
+            "en": "'You're welcome' answers 'thank you'. When people welcome you, you are the one who says thanks.",
+            "tr": "'You're welcome' 'rica ederim' demek, teşekküre cevaptır. Seni karşıladıklarında teşekkür etmesi gereken sensin."
+          },
+          "reaction": {
+            "en": "For what? Nobody thanked you.",
+            "tr": "Ne için? Kimse teşekkür etmedi ki."
+          }
+        },
+        {
+          "text": "We found it pleasant.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "English has no fixed answer like 'hoş bulduk'. Just say thank you.",
+            "tr": "İngilizcede 'hoş bulduk' gibi kalıp bir cevap yok. Teşekkür etmen yeter."
+          },
+          "reaction": {
+            "en": "We? How many of you are there?",
+            "tr": "Bulduk mu? Siz kaç kişisiniz?"
+          }
+        },
+        {
+          "text": "Oh no, please, I don't deserve this.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You want to be modest, but now people have to comfort you. Take the welcome and say thanks.",
+            "tr": "Alçak gönüllü olmak istiyorsun ama şimdi seni teselli etmeleri gerekiyor. Teşekkür et, yeter."
+          },
+          "reaction": { "en": "Should we take it back, then?", "tr": "Geri mi alalım o zaman?" }
+        }
+      ]
+    },
+    {
+      "id": "greet-heading-off",
+      "text": "I'm heading off now, so I'll see you tomorrow.",
+      "tr": "Ben artık çıkıyorum, yarın görüşürüz.",
+      "tone": "neutral",
+      "use": {
+        "en": "A friendly goodbye at the end of the day. You don't need to explain why you are leaving.",
+        "tr": "Gün sonunda sıcak bir veda. Neden çıktığını açıklaman gerekmez."
+      },
+      "chunks": [ "I'm heading off", "now, so I'll", "see you", "tomorrow." ],
+      "decoys": [ "now, so I'm", "to tomorrow." ],
+      "meaning": {
+        "text": "My work is finished for today. Goodbye.",
+        "wrong": [
+          {
+            "text": "I have a day off tomorrow.",
+            "why": {
+              "en": "'A day off' is a free day, but 'head off' means 'leave'. The speaker will be here tomorrow.",
+              "tr": "'A day off' izin günüdür ama 'head off' 'çıkmak, ayrılmak' demek. Konuşan yarın burada olacak."
+            }
+          },
+          {
+            "text": "I'm leaving the company, so tomorrow is my last day.",
+            "why": {
+              "en": "'Head off' is only about leaving for now. It has nothing to do with quitting a job.",
+              "tr": "'Head off' sadece şimdilik ayrılmaktır. İşten ayrılmakla ilgisi yok."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "It's six o'clock. Why are you still here?",
+            "tr": "Saat altı oldu. Sen neden hâlâ buradasın?"
+          },
+          "reaction": {
+            "en": "Good. Go, before I find you a task.",
+            "tr": "İyi. Ben sana bir iş bulmadan git."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I'm putting out the lamps. Light costs acorns.",
+            "tr": "Lambaları söndürüyorum. Işık palamut yakıyor."
+          },
+          "reaction": {
+            "en": "Good night. You've just saved us half an acorn.",
+            "tr": "İyi akşamlar. Bize yarım palamut kazandırdın."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Is it dark already? I'm staying a bit longer!",
+            "tr": "Hava karardı mı ya? Ben biraz daha kalıyorum!"
+          },
+          "reaction": {
+            "en": "Bye! If I'm still here tomorrow, bring coffee.",
+            "tr": "Güle güle! Yarın hâlâ buradaysam kahve getir."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I'm getting up slowly.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Yavaş yavaş kalkayım' is a goodbye in Turkish. In English, this only says that you're standing up slowly. Say 'I should get going'.",
+            "tr": "'Yavaş yavaş kalkayım' Türkçede vedadır. İngilizcede ise sadece ağır ağır ayağa kalktığını söylemiş olursun. 'I should get going' de."
+          },
+          "reaction": { "en": "Slowly? Is it your knees?", "tr": "Yavaş mı? Dizlerin mi ağrıyor?" }
+        },
+        {
+          "text": "OK, I go to home now.",
+          "kind": "grammar",
+          "why": {
+            "en": "Say 'go home', without 'to'. And for something you're doing now, say 'I'm going home'.",
+            "tr": "'Home'dan önce 'to' gelmez: 'go home'. Şu an yaptığın bir şey için de 'I'm going home' de."
+          },
+          "reaction": {
+            "en": "To Home? Is that a new restaurant?",
+            "tr": "Home'a mı? Yeni açılan bir lokanta mı o?"
+          }
+        },
+        {
+          "text": "Finally! I can't stand this place.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. The other person works in 'this place' too. Say goodbye and keep the rest for home.",
+            "tr": "Burada kaba kaçıyor. Karşındaki de 'this place' dediğin yerde çalışıyor. Vedalaş, gerisini eve sakla."
+          },
+          "reaction": { "en": "It's only your first week.", "tr": "Daha ilk haftan." }
+        }
+      ]
+    },
+    {
+      "id": "greet-terrible-with-names",
+      "text": "Sorry, I'm terrible with names. What was yours again?",
+      "tr": "Kusura bakma, isim hafızam berbat. Adın neydi?",
+      "tone": "soft",
+      "use": {
+        "en": "For a name you heard and lost. You blame your memory, not the other person, so nobody feels forgotten.",
+        "tr": "Duyup unuttuğun isimler için. Suçu karşındakine değil hafızana atıyorsun, o yüzden kimse alınmaz."
+      },
+      "chunks": [ "Sorry, I'm terrible", "with names. What", "was yours", "again?" ],
+      "decoys": [ "Sorry, I'm terribly", "was your" ],
+      "meaning": {
+        "text": "I've forgotten your name. Please tell me once more.",
+        "wrong": [
+          {
+            "text": "I don't like my name. Do you like yours?",
+            "why": {
+              "en": "'Terrible with names' means bad at remembering them. The speaker's own name is fine.",
+              "tr": "'Terrible with names' isimleri aklında tutamamak demek. Konuşanın kendi adıyla bir derdi yok."
+            }
+          },
+          {
+            "text": "You had a different name before. What was it?",
+            "why": {
+              "en": "'Was' looks like the past, but here it only means 'you told me once'. It's like 'adın neydi?'.",
+              "tr": "'Was' geçmiş gibi duruyor ama burada 'bir kere söylemiştin' havası veriyor. Aynı 'adın neydi?' gibi."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Good morning again. You do remember my name, don't you?",
+            "tr": "Yine günaydın. Adımı hatırlıyorsun, değil mi?"
+          },
+          "reaction": {
+            "en": "Helen. You'll see it on every form.",
+            "tr": "Helen. Her formda göreceksin."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "We met yesterday. Don't tell me you've forgotten my name.",
+            "tr": "Dün tanıştık. Sakın adımı unuttum deme."
+          },
+          "reaction": {
+            "en": "Victor. It's on the big sign behind you.",
+            "tr": "Victor. Arkandaki büyük tabelada yazıyor."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Hi again! Quick test: what's my name?",
+            "tr": "Yine merhaba! Küçük bir sınav: Adım ne?"
+          },
+          "reaction": {
+            "en": "Maya! Only four letters. I kept it short for you.",
+            "tr": "Maya! Topu topu dört harf. Senin için kısa tuttum."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Your name didn't stay in my mind.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "This is 'aklımda kalmadı' word for word. It sounds strange, as if the name wasn't worth keeping. Say 'I'm terrible with names'.",
+            "tr": "'Aklımda kalmadı'nın kelimesi kelimesine çevirisi. Tuhaf duruyor, sanki adı akılda tutmaya değmezmiş gibi. 'I'm terrible with names' de."
+          },
+          "reaction": { "en": "Oh. Where did it go?", "tr": "Hmm. Nereye gitti?" }
+        },
+        {
+          "text": "Honestly, I don't remember you at all.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. You only lost the name, but you say the whole person left no mark.",
+            "tr": "Burada kaba kaçıyor. Unuttuğun sadece adı ama ona 'bende hiç iz bırakmadın' demiş oluyorsun."
+          },
+          "reaction": {
+            "en": "Thanks. I remember you perfectly.",
+            "tr": "Sağ ol. Ben seni gayet iyi hatırlıyorum."
+          }
+        },
+        {
+          "text": "Yes, yes, of course I remember! How are you, my friend?",
+          "kind": "too-weak",
+          "why": {
+            "en": "'My friend' hides the problem for ten seconds. Say now that you forgot; next week it will be worse.",
+            "tr": "'My friend' durumu on saniye kurtarır. Unuttuğunu şimdi söyle; haftaya daha zor olur."
+          },
+          "reaction": {
+            "en": "I'm fine. So, what's my name?",
+            "tr": "İyiyim. Söyle bakalım, adım ne?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-looking-forward-to-working",
+      "text": "I'm looking forward to working with you.",
+      "tr": "Seninle çalışmayı dört gözle bekliyorum.",
+      "tone": "neutral",
+      "use": {
+        "en": "A warm way to end an introduction, when you know you'll work together. Safe with your boss too.",
+        "tr": "Birlikte çalışacağınız belliyse tanışmayı bununla bitir. Sıcak bir cümle, patronuna da rahatça söyleyebilirsin."
+      },
+      "chunks": [ "I'm looking", "forward to", "working", "with you." ],
+      "decoys": [ "forward for", "work" ],
+      "meaning": {
+        "text": "I'm happy that we'll be doing this together.",
+        "wrong": [
+          {
+            "text": "I'm looking for a job in your team.",
+            "why": {
+              "en": "'Look for' is to search. 'Look forward to' is to wait for something with pleasure.",
+              "tr": "'Look for' aramak demek. 'Look forward to' ise bir şeyi keyifle beklemek."
+            }
+          },
+          {
+            "text": "I'll be watching your work closely.",
+            "why": {
+              "en": "Nobody is watching anybody. 'Look forward to' is about a happy feeling, not about eyes.",
+              "tr": "Kimse kimseyi izlemiyor. 'Look forward to' gözle değil, güzel bir beklentiyle ilgili."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Welcome. You and I will build the Nut Express together.",
+            "tr": "Hoş geldin. Fındık Ekspresi'ni seninle birlikte kuracağız."
+          },
+          "reaction": {
+            "en": "Good. Tell me that again in May.",
+            "tr": "Güzel. Bunu bana mayısta bir daha söyle."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I'm Helen. We'll go through your costs together every week.",
+            "tr": "Ben Helen. Her hafta masraflarının üzerinden birlikte geçeceğiz."
+          },
+          "reaction": {
+            "en": "Really? People don't usually say that to me.",
+            "tr": "Gerçekten mi? Bana pek öyle demezler."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I'm Maya! You'll build it, and I'll make it famous!",
+            "tr": "Ben Maya! Sen kuracaksın, ben meşhur edeceğim!"
+          },
+          "reaction": {
+            "en": "Me too! I have forty ideas already!",
+            "tr": "Ben de! Şimdiden kırk fikrim var!"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I'm looking forward to work together.",
+          "kind": "grammar",
+          "why": {
+            "en": "After 'look forward to', the verb takes '-ing': 'looking forward to working together'.",
+            "tr": "'Look forward to'dan sonra fiil '-ing' alır: 'looking forward to working together'."
+          },
+          "reaction": {
+            "en": "You're looking for work? You've just started!",
+            "tr": "İş mi arıyorsun? Daha yeni başladın!"
+          }
+        },
+        {
+          "text": "We'll see. I work better alone.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds cold here and closes the door on the first day. Start friendly, and ask for quiet time later.",
+            "tr": "Burada soğuk kaçıyor, daha ilk günden kapıyı kapatıyorsun. Sıcak başla, sessiz çalışma vaktini sonra istersin."
+          },
+          "reaction": {
+            "en": "Then joining a team was a brave choice.",
+            "tr": "O zaman bir ekibe girmen cesur bir karar olmuş."
+          }
+        },
+        {
+          "text": "I hope I won't disappoint you too much.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You're trying to be modest, but now they expect problems. Show that you're glad to start.",
+            "tr": "Alçak gönüllü olmaya çalışıyorsun ama şimdi senden sorun bekliyorlar. Başladığına sevindiğini göster."
+          },
+          "reaction": {
+            "en": "Too much? How much are you planning?",
+            "tr": "Çok mu? Ne kadarını planlıyorsun?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-mind-if-i-join",
+      "text": "Mind if I join you for a minute?",
+      "tr": "Size bir dakikalığına katılsam olur mu?",
+      "tone": "soft",
+      "use": {
+        "en": "Ask this before you sit down with people. It's short for 'Do you mind if...?', so the friendly answer is 'Not at all'.",
+        "tr": "Birilerinin yanına oturmadan önce sor. 'Do you mind if...?' cümlesinin kısası; olumlu cevabı da 'Not at all'."
+      },
+      "chunks": [ "Mind if", "I join", "you for", "a minute?" ],
+      "decoys": [ "Mind that", "I join to" ],
+      "meaning": {
+        "text": "Can I sit with you for a bit?",
+        "wrong": [
+          {
+            "text": "I need you to come with me for a minute.",
+            "why": {
+              "en": "Look who moves: 'I join you' means the speaker comes to you, not the other way round.",
+              "tr": "Kim kime geliyor, ona bak: 'I join you' deyince konuşan senin yanına geliyor, sen onun yanına değil."
+            }
+          },
+          {
+            "text": "Be careful. I'm coming through.",
+            "why": {
+              "en": "'Mind' can mean 'be careful', as in 'Mind the step'. But 'Mind if I...?' asks if something is okay.",
+              "tr": "'Mind', 'Mind the step' derken 'dikkat et' demek. Ama 'Mind if I...?' 'sakıncası var mı?' diye sorar."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Oh, hi! We're just having coffee before work.",
+            "tr": "Aa, selam! İşten önce kahve içiyoruz."
+          },
+          "reaction": {
+            "en": "Not at all! Please save me from the budget.",
+            "tr": "Ne demek, gel! Beni bütçe sohbetinden kurtar."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Morning. Helen and I are watching the sunrise. She likes it. It's free.",
+            "tr": "Günaydın. Helen'le gün doğumunu izliyoruz. Seviyor, çünkü bedava."
+          },
+          "reaction": {
+            "en": "Not at all. Sit. But no work before nine.",
+            "tr": "Buyur, otur. Ama dokuzdan önce iş konuşmak yok."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Hello. We're trying the new acorn coffee. It's better than it sounds.",
+            "tr": "Merhaba. Yeni palamut kahvesini deniyoruz. Adından daha güzel."
+          },
+          "reaction": {
+            "en": "Go ahead. That seat is free. I checked the price.",
+            "tr": "Buyur. O yer hem boş hem bedava. Fiyatına baktım."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Can I join to you?",
+          "kind": "grammar",
+          "why": {
+            "en": "'Join' takes no 'to' before a person or a group: 'Can I join you?'",
+            "tr": "Türkçede 'size' katılırız ama 'join' kişiden ya da gruptan önce 'to' almaz: 'Can I join you?'"
+          },
+          "reaction": { "en": "Join to me? With glue?", "tr": "Bana mı? Tutkalla mı?" }
+        },
+        {
+          "text": "Move a little. I want to sit there.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, like an order. Ask first, and people will make room for you.",
+            "tr": "Burada emir gibi, kaba kaçıyor. Önce sor, sana zaten yer açarlar."
+          },
+          "reaction": { "en": "It's a big forest, you know.", "tr": "Orman büyük, biliyorsun." }
+        },
+        {
+          "text": "Sorry, sorry, I'm disturbing you. I'm going.",
+          "kind": "too-weak",
+          "why": {
+            "en": "Nobody said you were a problem. If you want to sit with them, just ask.",
+            "tr": "Kimse rahatsız olduğunu söylemedi. Yanlarına oturmak istiyorsan sor, yeter."
+          },
+          "reaction": { "en": "Oh. Okay. Bye, then.", "tr": "Hmm. Peki. Güle güle o zaman." }
+        }
+      ]
+    },
+    {
+      "id": "greet-face-to-the-name",
+      "text": "It's good to finally put a face to the name.",
+      "tr": "Nihayet yüz yüze tanıştığımıza sevindim.",
+      "tone": "neutral",
+      "use": {
+        "en": "For the first time you see someone you only know from messages or calls.",
+        "tr": "Sadece mesajlardan ya da telefondan tanıdığın biriyle ilk kez karşılaşınca kullan."
+      },
+      "chunks": [ "It's good", "to finally put", "a face", "to the name." ],
+      "decoys": [ "It's well", "on the name." ],
+      "meaning": {
+        "text": "I only knew you from messages. I'm glad to see you in person.",
+        "wrong": [
+          {
+            "text": "I know your face, but I've forgotten your name.",
+            "why": {
+              "en": "It's the other way round. The name was known, and the face is new.",
+              "tr": "Tam tersi. İsim zaten biliniyordu, yeni olan yüz."
+            }
+          },
+          {
+            "text": "You should add a photo to your messages.",
+            "why": {
+              "en": "Nobody needs a photo now. The speaker can finally see you.",
+              "tr": "Artık fotoğrafa gerek yok. Konuşan sonunda seni karşısında görüyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "So you're the rabbit from my messages! It's me, Maya!",
+            "tr": "Mesajlaştığım tavşan sensin demek! Benim, Maya!"
+          },
+          "reaction": {
+            "en": "Same here! I thought you'd be taller, sorry!",
+            "tr": "Ben de sevindim! Seni daha uzun boylu sanıyordum, pardon!"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I'm Helen. I sent you nine messages about one form.",
+            "tr": "Ben Helen. Tek bir form için sana dokuz mesaj attım."
+          },
+          "reaction": {
+            "en": "And now you know the face behind the form.",
+            "tr": "Artık formun arkasındaki yüzü de biliyorsun."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I'm Victor. We wrote to each other before you started.",
+            "tr": "Ben Victor. Sen başlamadan önce yazışmıştık."
+          },
+          "reaction": {
+            "en": "Likewise. People say I look smaller in writing.",
+            "tr": "Ben de memnun oldum. Yazıda daha küçük duruyormuşum."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I'm very pleased to know your face.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "You 'meet' a person, not a face. Say 'It's good to meet you in person'.",
+            "tr": "Yüzle değil, kişiyle tanışılır. 'It's good to meet you in person' de."
+          },
+          "reaction": {
+            "en": "Only my face? What about the rest of me?",
+            "tr": "Sadece yüzüm mü? Geri kalanım ne olacak?"
+          }
+        },
+        {
+          "text": "Oh. I thought you were younger.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, even as a joke. Keep surprises about age to yourself.",
+            "tr": "Şaka da olsa burada kaba kaçıyor. Yaşla ilgili şaşkınlığını kendine sakla."
+          },
+          "reaction": { "en": "I was, once.", "tr": "Bir zamanlar öyleydim." }
+        },
+        {
+          "text": "I'm waiting for this moment since a long time.",
+          "kind": "grammar",
+          "why": {
+            "en": "The waiting started in the past, so say 'I've been waiting'. And use 'for' with a length of time: 'for a long time'.",
+            "tr": "Bekleyiş geçmişte başladı, o yüzden 'I've been waiting' de. Süre söylerken de 'since' değil 'for' gelir: 'for a long time'."
+          },
+          "reaction": {
+            "en": "This moment? The coffee isn't even ready.",
+            "tr": "Bu anı mı? Daha kahve bile hazır değil."
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-finding-my-feet",
+      "text": "I'm still finding my feet, so please bear with me.",
+      "tr": "Daha yeni alışıyorum, biraz sabır rica edeceğim.",
+      "tone": "soft",
+      "use": {
+        "en": "Ask for patience in a new job without calling yourself bad at it. It works for the first weeks, not the first years.",
+        "tr": "Yeni bir işte, kendini kötülemeden sabır iste. İlk haftalarda işe yarar, ilk yıllarda değil."
+      },
+      "chunks": [ "I'm still", "finding my feet, so", "please bear", "with me." ],
+      "decoys": [ "looking my feet, so", "to me." ],
+      "meaning": {
+        "text": "I'm new and still learning. Please be patient.",
+        "wrong": [
+          {
+            "text": "I've lost something. Please help me look for it.",
+            "why": {
+              "en": "Nothing is lost. To 'find your feet' is to get used to a new place or job.",
+              "tr": "Kaybolan bir şey yok. 'Find your feet' yeni bir yere ya da işe alışmak demek."
+            }
+          },
+          {
+            "text": "My feet hurt, so please walk slowly.",
+            "why": {
+              "en": "It's not about feet. 'Bear with me' means 'be patient with me'.",
+              "tr": "Konu ayaklar değil. 'Bear with me' 'bana biraz sabret' demek."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "This is your third day. You went to the wrong tree again.",
+            "tr": "Bugün üçüncü günün. Yine yanlış ağaca gitmişsin."
+          },
+          "reaction": {
+            "en": "I'm a bear. I'm with you. Take your time.",
+            "tr": "'Bear' benim zaten. Yanındayım. Acele etme."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "This form takes five minutes. You've had it for two days.",
+            "tr": "Bu form beş dakikalık iş. İki gündür sende."
+          },
+          "reaction": {
+            "en": "All right. Nobody understands that form. I wrote it.",
+            "tr": "Peki. O formu kimse anlamıyor. Ben yazdım."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "You sent the lunch order to the whole forest! It's fine, but wow!",
+            "tr": "Öğle siparişini bütün ormana göndermişsin! Olur böyle şeyler ama pes!"
+          },
+          "reaction": {
+            "en": "Take your time! It was our best message this year.",
+            "tr": "Acele etme! Bu yılın en iyi mesajımızdı."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Please have patience to me.",
+          "kind": "grammar",
+          "why": {
+            "en": "You are patient 'with' someone, not 'to' someone: 'Please be patient with me.'",
+            "tr": "Türkçede 'bana' sabret deriz ama İngilizcede 'with' gelir: 'Please be patient with me.'"
+          },
+          "reaction": {
+            "en": "And patience to you too, I suppose.",
+            "tr": "Sana da sabırlar o zaman."
+          }
+        },
+        {
+          "text": "That's not my fault. Nobody tells me anything.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, because it blames the people around you. Say you're still learning, and they'll help.",
+            "tr": "Burada kaba kaçıyor, çünkü çevrendekileri suçluyorsun. Daha öğrendiğini söyle, yardım ederler."
+          },
+          "reaction": { "en": "Well, I'm telling you now.", "tr": "Eh, işte ben söylüyorum." }
+        },
+        {
+          "text": "I'm so sorry. I'm really bad at everything.",
+          "kind": "too-weak",
+          "why": {
+            "en": "One mistake became 'everything'. Say you're new; don't say you're bad.",
+            "tr": "Tek bir hata 'her şey' oldu. 'Yeniyim' de, 'kötüyüm' deme."
+          },
+          "reaction": {
+            "en": "You didn't say that in the job interview.",
+            "tr": "İş görüşmesinde bundan hiç söz etmemiştin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "greet-already-met-briefly",
+      "text": "I think we've already met, but only briefly.",
+      "tr": "Sanırım tanışmıştık ama ayaküstü.",
+      "tone": "soft",
+      "use": {
+        "en": "For when someone introduces themselves a second time. 'I think' and 'only briefly' save them from feeling bad.",
+        "tr": "Biri kendini sana ikinci kez tanıtıyorsa kullan. 'I think' ve 'only briefly' onu mahcup olmaktan kurtarır."
+      },
+      "chunks": [ "I think we've", "already met,", "but only", "briefly." ],
+      "decoys": [ "already meet,", "shortly." ],
+      "meaning": {
+        "text": "This isn't the first time we've talked, but it was very short.",
+        "wrong": [
+          {
+            "text": "I'm in a hurry, so let's keep this short.",
+            "why": {
+              "en": "'Briefly' is about the first meeting, not about this one. The speaker has time.",
+              "tr": "'Briefly' şimdiki sohbeti değil, ilk tanışmayı anlatıyor. Konuşanın acelesi yok."
+            }
+          },
+          {
+            "text": "We know each other very well.",
+            "why": {
+              "en": "'Only briefly' says the opposite: a hello, a name, and not much more.",
+              "tr": "'Only briefly' tam tersini söylüyor: bir selam, bir isim, o kadar."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Hello, I'm Helen from Finance. I don't think I know you.",
+            "tr": "Merhaba, ben Finans'tan Helen. Seni tanımıyorum galiba."
+          },
+          "reaction": {
+            "en": "Of course, the tie! Sorry, I was counting.",
+            "tr": "Tabii ya, kravat! Pardon, sayım yapıyordum."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Good morning. I'm Victor. You must be new.",
+            "tr": "Günaydın. Ben Victor. Sen yeni olmalısın."
+          },
+          "reaction": {
+            "en": "Have we? Forgive me. I meet a lot of rabbits.",
+            "tr": "Öyle mi? Kusura bakma. Çok tavşanla tanışıyorum."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Hi, stranger! I'm Maya. Nice to meet you!",
+            "tr": "Merhaba yabancı! Ben Maya. Tanıştığımıza sevindim!"
+          },
+          "reaction": {
+            "en": "Oh no, the tie! Of course! Hello again!",
+            "tr": "Eyvah, kravat! Tabii ya! Yeniden merhaba!"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I recognized you yesterday.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "To get to know someone for the first time is to 'meet' them. 'Recognize' means you see someone and know who it is.",
+            "tr": "'Tanışmak' 'meet' ile söylenir. 'Recognize' ise gördüğün kişinin kim olduğunu çıkarmaktır."
+          },
+          "reaction": {
+            "en": "You recognized me and said nothing?",
+            "tr": "Tanıdın da bir şey demedin mi?"
+          }
+        },
+        {
+          "text": "How could you forget me? We met yesterday!",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here and makes the other person feel guilty. Give them an easy way out.",
+            "tr": "Burada kaba kaçıyor, karşındakini suçlu hissettiriyor. Ona kolay bir çıkış yolu bırak."
+          },
+          "reaction": {
+            "en": "Easily. It was a very long day.",
+            "tr": "Kolayca. Çok uzun bir gündü."
+          }
+        },
+        {
+          "text": "We have met yesterday, but shortly.",
+          "kind": "grammar",
+          "why": {
+            "en": "With 'yesterday', say 'we met'. And 'shortly' means 'soon'; for a short time, say 'briefly'.",
+            "tr": "'Yesterday' varsa 'we met' denir. 'Shortly' de 'birazdan' demek; 'kısa süreliğine' için 'briefly' de."
+          },
+          "reaction": {
+            "en": "Shortly? So was it yesterday, or is it soon?",
+            "tr": "Birazdan mı? Dün müydü, birazdan mı yani?"
+          }
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "great": {
+      "en": "By Friday, people greet you first and Maya saves you a seat. Victor even knows your name. He still calls half of the company 'you there'.",
+      "tr": "Cumaya geldiğinde önce onlar sana selam veriyor, Maya da sana yer ayırıyor. Victor adını bile biliyor. Şirketin yarısına hâlâ 'sen, oradaki' diyor."
+    },
+    "okay": {
+      "en": "By Friday, most people know who you are. Victor introduces you as 'the rabbit from Accounting'. There is no Accounting, but he says it kindly.",
+      "tr": "Cumaya geldiğinde çoğu kişi kim olduğunu biliyor. Victor seni 'muhasebedeki tavşan' diye tanıtıyor. Muhasebe diye bir bölüm yok ama bunu içtenlikle söylüyor."
+    },
+    "bad": {
+      "en": "By Friday, there is a flower pot on your seat at the stump, and nobody knows whose seat it was. Luckily, there is another morning on Monday.",
+      "tr": "Cumaya geldiğinde kütükteki yerinde bir saksı duruyor, orada kimin oturduğunu da bilen yok. Neyse ki pazartesi yeni bir sabah."
+    }
+  }
+}

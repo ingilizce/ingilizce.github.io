@@ -6,7 +6,8 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 
 ## Current state
 
-- One situation is playable: "Disagree politely in a meeting", 12 phrases, about 4 per meeting. The other stops on the roadmap are placeholders.
+- Three situations are playable, each with 12 phrases, about 4 per round of play: "Disagree politely in a meeting", "Greet people and introduce yourself" and "Make small talk". The other stops on the roadmap are placeholders.
+- The table in the forest opens the first playable stop on the roadmap (the meeting). The other situations open from "Places". All use the same three people, because the table is drawn once with one cast; a test checks this.
 - Each phrase is met three ways: **decode** (what do they really mean?), **build** (put the pieces in order) and **reply** (choose a line and live with the consequence).
 - Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
@@ -55,7 +56,7 @@ public/models/      exported .glb files
 ## Content
 
 - `src/game/schema.ts` defines the shape and `content.test.ts` checks every file. zod runs in tests only; the site imports its types.
-- **A phrase id is permanent.** Saved progress refers to it.
+- **A phrase id is permanent**, and unique across all situations. Saved progress refers to it.
 - Rounds are drawn in random order, so every line must make sense alone, and the phrase must be the clearly best reply to each of its cues.
 - Traps are real mistakes of Turkish speakers. If a competent speaker could defend one, it is not a trap. Say "sounds rude here" when that is the truth, not "wrong".
 - Keywords: an id is permanent too. Each has one `uses` entry for every neighbour, and its two `rivals` must be clearly impossible in that gap, by grammar or meaning. `at` is its place in the forest; a test checks that one can walk there. Levels are our estimate.

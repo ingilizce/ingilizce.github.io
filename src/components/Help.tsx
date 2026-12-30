@@ -58,7 +58,7 @@ export default function Help() {
         />
       </p>
       <h3 data-wood="dark">
-        <T en="In a meeting" tr="Toplantıda" />
+        <T en="In a conversation" tr="Konuşurken" />
       </h3>
       <dl>
         {MEETING.map(({ title, text }) => (

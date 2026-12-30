@@ -62,7 +62,7 @@ function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
       <ul>
         {screen === 'meeting' && (
           <Item icon="back" onClick={openMap}>
-            <T en="Leave the meeting" tr="Toplantıdan çık" />
+            <T en="Leave the conversation" tr="Konuşmadan çık" />
             <small>
               <T en="What you have learned is saved." tr="Öğrendiklerin kayıtlı kalır." />
             </small>

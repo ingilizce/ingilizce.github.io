@@ -10,9 +10,14 @@
           "situation": "meeting-disagree"
         },
         {
+          "id": "greetings",
+          "title": { "en": "Greet people and introduce yourself", "tr": "Selamlaş ve kendini tanıt" },
+          "situation": "greetings"
+        },
+        {
           "id": "small-talk",
           "title": { "en": "Make small talk", "tr": "Ayaküstü sohbet et" },
-          "situation": null
+          "situation": "small-talk"
         },
         {
           "id": "ask-for-help",

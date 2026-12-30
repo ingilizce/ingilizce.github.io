@@ -77,6 +77,18 @@ describe.each(situations)('situation $file', ({ file, data }) => {
   });
 });
 
+describe('all situations together', () => {
+  const all = situations.map(({ data }) => situationSchema.parse(data));
+
+  it('never share a phrase id, because saved progress is kept by phrase', () => {
+    expectUnique(all.flatMap((situation) => situation.phrases.map((phrase) => phrase.id)));
+  });
+
+  it('seat the same people, because the forest has one table', () => {
+    for (const { cast } of all) expect(cast).toEqual(all[0].cast);
+  });
+});
+
 describe('forest folk', () => {
   const folk = folkSchema.parse(folkJson);
 

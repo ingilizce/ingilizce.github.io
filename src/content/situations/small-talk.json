@@ -1,0 +1,1269 @@
+{
+  "id": "small-talk",
+  "title": { "en": "Make small talk", "tr": "Ayaküstü sohbet et" },
+  "brief": {
+    "en": "Acorn coffee at the big tree stump. For once there is no agenda, so nobody knows what to do. Maya can't stand silence, Victor thinks silence is a management style, and Helen is timing the break.",
+    "tr": "Büyük ağaç kütüğünde palamut kahvesi. İlk defa gündem yok, o yüzden kimse ne yapacağını bilmiyor. Maya sessizliğe dayanamıyor, Victor sessizliği yönetim tarzı sanıyor, Helen ise molanın süresini tutuyor."
+  },
+  "goal": {
+    "en": "Keep the chat alive until the cups are empty, then leave kindly. Say too little, and the silence comes back. Ask too much, and it becomes an interview.",
+    "tr": "Fincanlar boşalana kadar sohbeti yaşat, sonra nazikçe kalk. Az konuşursan sessizlik geri gelir, fazla kurcalarsan sohbet sorguya döner."
+  },
+  "cast": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "animal": "fox",
+      "voice": "grace",
+      "role": { "en": "Head of Marketing", "tr": "Pazarlama Müdürü" },
+      "seat": "left"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "animal": "bear",
+      "voice": "otis",
+      "role": { "en": "Managing Director", "tr": "Genel Müdür" },
+      "seat": "middle"
+    },
+    {
+      "id": "helen",
+      "name": "Helen",
+      "animal": "squirrel",
+      "voice": "martha",
+      "role": { "en": "Finance Manager", "tr": "Finans Müdürü" },
+      "seat": "right"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "chat-how-did-that-go",
+      "text": "So, how did that go?",
+      "tr": "Eee, nasıl geçti peki?",
+      "tone": "neutral",
+      "use": {
+        "en": "When someone mentions something they did, ask this. It shows you listened, and they do the talking.",
+        "tr": "Biri yaptığı bir şeyden söz edince bunu sor. Hem dinlediğini gösterir hem de sözü ona bırakır."
+      },
+      "chunks": [ "So, how", "did that", "go?" ],
+      "decoys": [ "pass?", "went?" ],
+      "meaning": {
+        "text": "Tell me about it. Was it good or bad?",
+        "wrong": [
+          {
+            "text": "I can't find that thing. Where did it go?",
+            "why": {
+              "en": "'How did it go?' asks about the result. To look for something, you ask 'Where did it go?'",
+              "tr": "'How did it go?' sonucu sorar. Kaybolan bir şeyi arıyorsan 'Where did it go?' dersin."
+            }
+          },
+          {
+            "text": "How did you travel there?",
+            "why": {
+              "en": "Nobody is asking about the road. Here 'go' means 'turn out': did it end well or badly?",
+              "tr": "Yolu soran yok. Buradaki 'go' 'gitmek' değil, 'geçmek' demek: iyi mi geçti, kötü mü?"
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I had lunch with the head pigeon yesterday. Just the two of us.",
+            "tr": "Dün baş güvercinle öğle yemeği yedim. Baş başa."
+          },
+          "reaction": {
+            "en": "He talked, I paid. So, as expected.",
+            "tr": "O konuştu, ben ödedim. Yani beklediğim gibi."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I sang our launch song to the woodpeckers last night!",
+            "tr": "Dün gece ağaçkakanlara açılış şarkımızı söyledim!"
+          },
+          "reaction": {
+            "en": "They kept knocking. I'm calling it applause.",
+            "tr": "Durmadan tıklattılar. Ben bunu alkış sayıyorum."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I finally asked Victor for a new calculator this morning.",
+            "tr": "Bu sabah nihayet Victor'dan yeni bir hesap makinesi istedim."
+          },
+          "reaction": {
+            "en": "He said he'd think about it. So, badly.",
+            "tr": "'Bir düşüneyim' dedi. Yani kötü."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "How did that pass?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Nasıl geçti?' is not 'pass' in English. An event 'goes' well or badly: 'How did it go?'",
+            "tr": "'Nasıl geçti?' derken 'pass' kullanılmaz. İngilizcede bir iş iyi ya da kötü 'gider': 'How did it go?'"
+          },
+          "reaction": { "en": "Pass? Was there an exam?", "tr": "Geçmek mi? Sınav mı vardı?" }
+        },
+        {
+          "text": "How it was?",
+          "kind": "grammar",
+          "why": {
+            "en": "In a question, 'was' comes before 'it': 'How was it?'",
+            "tr": "Soruda 'was', 'it'ten önce gelir. Doğrusu: 'How was it?'"
+          },
+          "reaction": {
+            "en": "How it was... what? I'm waiting for the rest.",
+            "tr": "Nasıl olduğu... ne? Devamını bekliyorum."
+          }
+        },
+        {
+          "text": "Hmm. Okay.",
+          "kind": "too-weak",
+          "why": {
+            "en": "The other person opened a door, and you closed it. Ask one short question, and the chat lives on.",
+            "tr": "Karşındaki sana bir kapı açtı, sen kapattın. Kısacık bir soru sor, sohbet devam etsin."
+          },
+          "reaction": {
+            "en": "Okay. Yes. Well... nice cup.",
+            "tr": "Tamam. Evet. Şey... Fincan güzelmiş."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-and-how-was-yours",
+      "text": "Great, but too short. And how was yours?",
+      "tr": "Harikaydı ama çabuk bitti. Seninki nasıldı?",
+      "tone": "neutral",
+      "use": {
+        "en": "Answer, add one small detail, then return the question. Works for a weekend, a holiday or an evening.",
+        "tr": "Cevap ver, küçük bir ayrıntı ekle, sonra soruyu geri gönder. Hafta sonu, tatil, akşam, hepsine uyar."
+      },
+      "chunks": [ "Great,", "but too short.", "And how", "was yours?" ],
+      "decoys": [ "was your?", "but too shortly." ],
+      "meaning": {
+        "text": "I enjoyed it. Now I'd like to hear about you.",
+        "wrong": [
+          {
+            "text": "It was too short, so I didn't enjoy it.",
+            "why": {
+              "en": "'Too short' is praise here. The only complaint is that it ended.",
+              "tr": "Buradaki 'too short' aslında övgü, 'tadı damağımda kaldı' gibi. Tek şikâyet, bitmiş olması."
+            }
+          },
+          {
+            "text": "Mine was shorter than yours.",
+            "why": {
+              "en": "Nobody is comparing. 'How was yours?' simply gives you a turn to talk.",
+              "tr": "Kıyaslama yok. 'How was yours?' sadece sözü sana veriyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "How was your weekend? People never tell me anything.",
+            "tr": "Hafta sonun nasıldı? Bana kimse bir şey anlatmıyor."
+          },
+          "reaction": {
+            "en": "Quiet. I came to the office to be alone.",
+            "tr": "Sessiz. Yalnız kalmak için ofise geldim."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "How was your holiday? Tell me everything!",
+            "tr": "Tatilin nasıldı? Her şeyi anlat!"
+          },
+          "reaction": {
+            "en": "Amazing! I'm not allowed back at the hotel!",
+            "tr": "Muhteşemdi! O otele bir daha giremiyorum!"
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "How was your evening? You left at five. I noticed.",
+            "tr": "Akşamın nasıldı? Beşte çıktın. Fark ettim."
+          },
+          "reaction": {
+            "en": "I found two missing acorns. A perfect evening.",
+            "tr": "İki kayıp palamut buldum. Kusursuz bir akşamdı."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "Normal.",
+          "kind": "too-weak",
+          "why": {
+            "en": "One word gives the other person nothing to work with. Add a detail and ask back.",
+            "tr": "Tek kelimeyle karşındakine tutunacak bir şey bırakmıyorsun. Bir ayrıntı ekle, soruyu geri sor."
+          },
+          "reaction": {
+            "en": "Normal. Right. I'll just look at my coffee, then.",
+            "tr": "Normal. Peki. Ben de kahveme bakayım bari."
+          }
+        },
+        {
+          "text": "It passed good. And your?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "Weekends 'go' well in English; they don't 'pass good'. And 'your' can't stand alone: say 'yours'.",
+            "tr": "'İyi geçti' için 'it went well' denir, 'it passed good' değil. 'Your' da tek başına durmaz: 'yours' de."
+          },
+          "reaction": { "en": "And my what?", "tr": "Benim neyim?" }
+        },
+        {
+          "text": "Why do you want to know?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, as if a friendly question were a trap. A short, harmless answer is enough.",
+            "tr": "Burada kaba kaçıyor, dostça bir soruyu sorguya çeviriyor. Kısa, zararsız bir cevap yeter."
+          },
+          "reaction": {
+            "en": "I don't, really. I was being friendly.",
+            "tr": "Merak ettiğimden değil. Laf olsun diye sordum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-how-did-you-get-into-that",
+      "text": "How did you get into that?",
+      "tr": "Buna nasıl merak sardın?",
+      "tone": "neutral",
+      "use": {
+        "en": "The best question about a hobby or a job. People love telling this story.",
+        "tr": "Hobi ve meslek konuşurken sorabileceğin en iyi soru. Herkes bu hikâyeyi anlatmaya bayılır."
+      },
+      "chunks": [ "How did you", "get into", "that?" ],
+      "decoys": [ "got into", "enter to" ],
+      "meaning": {
+        "text": "That's interesting. How did you start doing it?",
+        "wrong": [
+          {
+            "text": "The door was locked. How did you get inside?",
+            "why": {
+              "en": "You can 'get into' a building, but also into a hobby. Then it means 'start and enjoy it'.",
+              "tr": "'Get into' bir binaya girmek de olur, bir hobiye merak sarmak da. Burada ikincisi."
+            }
+          },
+          {
+            "text": "That's a strange thing to do. You should stop.",
+            "why": {
+              "en": "There is no criticism here. The speaker is curious and wants the story.",
+              "tr": "Burada eleştiri yok. Konuşan merak ediyor, hikâyeyi dinlemek istiyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I teach tango on Thursdays. Don't look so surprised.",
+            "tr": "Perşembeleri tango dersi veriyorum. Öyle şaşkın bakma."
+          },
+          "reaction": {
+            "en": "It's just counting to eight. I was already good at that.",
+            "tr": "Sekize kadar saymaktan ibaret. Onu zaten iyi yapıyordum."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I knit in the evenings. Small hats, mostly.",
+            "tr": "Akşamları örgü örüyorum. Çoğunlukla küçük şapkalar."
+          },
+          "reaction": {
+            "en": "My doctor said fishing made me too angry.",
+            "tr": "Doktorum balık tutmanın beni fazla sinirlendirdiğini söyledi."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I do stand-up comedy on Tuesdays. Nobody has laughed yet!",
+            "tr": "Salıları stand-up yapıyorum. Henüz gülen olmadı!"
+          },
+          "reaction": {
+            "en": "I lost a bet. Then I lost my fear.",
+            "tr": "Bir iddiayı kaybettim. Sonra da korkumu."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "From where did it come to your mind?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "This is 'nereden aklına geldi?' word for word. In English, ask 'What gave you the idea?' or 'How did you get into that?'",
+            "tr": "'Nereden aklına geldi?' böyle çevrilmez. 'What gave you the idea?' ya da 'How did you get into that?' de."
+          },
+          "reaction": {
+            "en": "From where? From the usual place, I think.",
+            "tr": "Nereden mi? Her zamanki yerden herhâlde."
+          }
+        },
+        {
+          "text": "Do you really have nothing better to do?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, as if the hobby were a waste of time. Ask how it began instead.",
+            "tr": "Burada kaba kaçıyor, 'boş işlerle uğraşıyorsun' der gibi. Onun yerine nasıl başladığını sor."
+          },
+          "reaction": {
+            "en": "I do now. Enjoy your coffee.",
+            "tr": "Artık var. Sana afiyet olsun."
+          }
+        },
+        {
+          "text": "Hmm. Interesting.",
+          "kind": "too-weak",
+          "why": {
+            "en": "Alone and without a question, 'interesting' often sounds like 'I'm not interested'. Ask something.",
+            "tr": "Arkasından soru gelmeyince 'interesting' çoğu zaman 'hiç ilgimi çekmedi' gibi duyulur. Bir şey sor."
+          },
+          "reaction": {
+            "en": "Is it? You don't look very interested.",
+            "tr": "Öyle mi? Pek ilgilenmiş gibi durmuyorsun."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-must-have-been-tough",
+      "text": "That must have been tough.",
+      "tr": "Zor olmuştur.",
+      "tone": "soft",
+      "use": {
+        "en": "Someone tells you about a bad time. You don't need advice or a solution; this is enough.",
+        "tr": "Biri yaşadığı zor bir şeyi anlatınca söyle. Akıl vermene ya da çözüm bulmana gerek yok, bu yeter."
+      },
+      "chunks": [ "That must", "have been", "tough." ],
+      "decoys": [ "has been", "toughly." ],
+      "meaning": {
+        "text": "I can imagine how hard that was for you.",
+        "wrong": [
+          {
+            "text": "You had no choice. It was your duty.",
+            "why": {
+              "en": "'Must' is often about duty, but 'must have been' is a guess about the past: 'I'm sure it was'.",
+              "tr": "'Must' çoğu zaman zorunluluk anlatır ama 'must have been' geçmişe dair bir tahmindir: 'olmuştur'."
+            }
+          },
+          {
+            "text": "You're strong, so it was easy for you.",
+            "why": {
+              "en": "A person can be 'tough' too, but here 'that' is the situation. It was hard, not easy.",
+              "tr": "İnsan da 'tough' olabilir ama buradaki 'that' yaşanan olay. Kolay değil, zor olmuş."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I had to tell my own mother she can't ride for free.",
+            "tr": "Öz anneme bedava binemeyeceğini söylemek zorunda kaldım."
+          },
+          "reaction": {
+            "en": "It was. She paid, and she hasn't called since.",
+            "tr": "Öyleydi. Parayı ödedi, o gün bugündür aramıyor."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Last winter I counted every acorn by hand. Twice.",
+            "tr": "Geçen kış bütün palamutları elle saydım. İki kere."
+          },
+          "reaction": {
+            "en": "It was. The second number was different.",
+            "tr": "Öyleydi. İkinci sayı farklı çıktı."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "The rope got stuck last week. I spent all night in a basket!",
+            "tr": "Geçen hafta ip takıldı. Bütün gece sepette kaldım!"
+          },
+          "reaction": {
+            "en": "It was! I sang to stay calm. The owls moved out.",
+            "tr": "Öyleydi! Sakinleşmek için şarkı söyledim. Baykuşlar taşındı."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "May it be past.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Geçmiş olsun' has no direct English twin. Say 'That must have been tough' or 'I'm sorry to hear that'.",
+            "tr": "'Geçmiş olsun'un İngilizcede birebir karşılığı yok. 'That must have been tough' ya da 'I'm sorry to hear that' de."
+          },
+          "reaction": {
+            "en": "It is past. That's why I can talk about it.",
+            "tr": "Geçti zaten. O yüzden anlatabiliyorum."
+          }
+        },
+        {
+          "text": "It must be very hardly for you.",
+          "kind": "grammar",
+          "why": {
+            "en": "'Hardly' means 'almost not'. You need 'hard'. And it is over, so say 'must have been'.",
+            "tr": "'Hardly' 'neredeyse hiç' demek, sana 'hard' lazım. Olay da bitmiş, yani 'must have been' de."
+          },
+          "reaction": {
+            "en": "Hardly? No, it was quite a lot, actually.",
+            "tr": "Neredeyse hiç mi? Yok, epey fazlaydı aslında."
+          }
+        },
+        {
+          "text": "That's nothing. Listen to what happened to me.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds cold here. You make their problem small and take the stage. Stay with their story first.",
+            "tr": "Burada soğuk kaçıyor. Derdini küçümseyip sahneyi kapıyorsun. Önce onun hikâyesinde kal."
+          },
+          "reaction": {
+            "en": "Sorry, I didn't know it was a competition.",
+            "tr": "Pardon, yarışma olduğunu bilmiyordum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-what-do-you-get-up-to",
+      "text": "What do you get up to at the weekend?",
+      "tr": "Hafta sonları neler yaparsın?",
+      "tone": "neutral",
+      "use": {
+        "en": "A friendly question for people you don't know well. They choose how much to tell. Americans say 'on the weekend'.",
+        "tr": "Az tanıdığın birine rahatça sorabilirsin, ne kadar anlatacağına o karar verir. Amerikalılar 'on the weekend' der."
+      },
+      "chunks": [ "What do you", "get up to", "at the weekend?" ],
+      "decoys": [ "getting up to", "in the weekend?" ],
+      "meaning": {
+        "text": "How do you usually spend your free days?",
+        "wrong": [
+          {
+            "text": "What time do you get out of bed on Saturday?",
+            "why": {
+              "en": "'Get up' is leaving your bed, but 'get up to' something means 'do' it.",
+              "tr": "'Get up' yataktan kalkmak ama 'get up to' bir şeyler yapmak, bir şeylerle uğraşmak demek."
+            }
+          },
+          {
+            "text": "Are you free this weekend? Let's meet.",
+            "why": {
+              "en": "This is not an invitation. 'What do you' asks about your usual weekends.",
+              "tr": "Bu bir davet değil. 'What do you' her zamanki hafta sonlarını soruyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Weekends are too short. I've always said so.",
+            "tr": "Hafta sonları çok kısa. Hep söylerim."
+          },
+          "reaction": {
+            "en": "I sit in the river. Nobody brings me papers there.",
+            "tr": "Nehirde otururum. Orada kimse önüme evrak koymuyor."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Honestly, I only work to pay for my weekends!",
+            "tr": "Açıkçası sırf hafta sonlarımın parasını çıkarmak için çalışıyorum!"
+          },
+          "reaction": {
+            "en": "Flea markets, mostly! I own eleven lamps and no chairs.",
+            "tr": "Genelde bitpazarı gezerim! On bir lambam var, sandalyem yok."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I never do budgets on a Saturday. I have strict rules.",
+            "tr": "Cumartesi asla bütçe yapmam. Katı kurallarım var."
+          },
+          "reaction": {
+            "en": "I count things. But for fun.",
+            "tr": "Bir şeyler sayarım. Ama keyfine."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "How do you evaluate your weekends?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Hafta sonunu değerlendirmek' is 'spend' the weekend. 'Evaluate' means giving it a mark, like a report.",
+            "tr": "'Hafta sonunu değerlendirmek' derken 'spend' gerekir. 'Evaluate' not vermek, rapor yazmak gibidir."
+          },
+          "reaction": {
+            "en": "Evaluate? Seven out of ten, I suppose.",
+            "tr": "Değerlendirmek mi? On üzerinden yedi herhâlde."
+          }
+        },
+        {
+          "text": "What are you doing usually in weekends?",
+          "kind": "grammar",
+          "why": {
+            "en": "For habits, use 'do you do', not 'are you doing'. And it is 'at weekends', not 'in': 'What do you usually do at weekends?'",
+            "tr": "Alışkanlık sorarken 'are you doing' değil 'do you do' gerekir. 'In' değil, 'at weekends' denir: 'What do you usually do at weekends?'"
+          },
+          "reaction": {
+            "en": "What am I doing? I'm drinking coffee.",
+            "tr": "Ne mi yapıyorum? Kahve içiyorum."
+          }
+        },
+        {
+          "text": "Are you married? Do you have children?",
+          "kind": "off-topic",
+          "why": {
+            "en": "These are normal questions in Turkey, but they feel too personal here. Ask about free time; people mention family if they want to.",
+            "tr": "Türkiye'de olağan sorular ama burada fazla özel kaçıyor. Boş zamanını sor, isterse ailesinden kendi söz eder."
+          },
+          "reaction": { "en": "Is this a chat or a form?", "tr": "Bu sohbet mi, form mu?" }
+        }
+      ]
+    },
+    {
+      "id": "chat-neither-do-i",
+      "text": "Neither do I. And I thought I was the only one.",
+      "tr": "Ben de. Bir tek ben öyleyim sanıyordum.",
+      "tone": "soft",
+      "use": {
+        "en": "Someone says 'I don't...', and you feel the same. Nothing starts a friendship faster.",
+        "tr": "Biri 'I don't...' diye bir şey söylediğinde sen de öyleysen kullan. İnsanları bundan hızlı yakınlaştıran şey az."
+      },
+      "chunks": [ "Neither do", "I. And I thought", "I was", "the only one." ],
+      "decoys": [ "Neither don't", "the one only." ],
+      "meaning": {
+        "text": "It's the same for me, and I'm glad I'm not alone.",
+        "wrong": [
+          {
+            "text": "I don't agree with you about that.",
+            "why": {
+              "en": "'Neither' looks negative, but it agrees with a 'not' sentence. The speaker is on your side.",
+              "tr": "'Neither' olumsuz duruyor ama olumsuz bir cümleye katılmaya yarar. Konuşan senin tarafında."
+            }
+          },
+          {
+            "text": "I think I'm better than everyone else.",
+            "why": {
+              "en": "'The only one' is about being alone with a feeling, not about being special.",
+              "tr": "'The only one' burada 'eşsizim' demek değil, 'bir ben böyleyim sanıyordum' demek."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I don't understand our new logo. Is it a nut or a cloud?",
+            "tr": "Yeni logomuzu anlamıyorum. Fındık mı bu, bulut mu?"
+          },
+          "reaction": {
+            "en": "Good. Then my eyes are fine.",
+            "tr": "İyi. Demek gözlerimde bir şey yok."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I don't actually like acorn coffee. I just love breaks!",
+            "tr": "Aslında palamut kahvesini sevmiyorum. Mola vermeye bayılıyorum!"
+          },
+          "reaction": {
+            "en": "Ha! Not so loud. Victor makes it himself.",
+            "tr": "Ha! Yavaş söyle. Victor kendi eliyle yapıyor."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I don't enjoy office parties. I only go because I pay for them.",
+            "tr": "Ofis partilerini sevmem. Sırf parasını ben veriyorum diye giderim."
+          },
+          "reaction": {
+            "en": "Two of us, then. Let's not celebrate.",
+            "tr": "Demek iki kişiyiz. Kutlamayalım."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "I don't too, to be honest.",
+          "kind": "grammar",
+          "why": {
+            "en": "After a 'not' sentence, 'too' doesn't work. Say 'I don't either' or 'Neither do I'.",
+            "tr": "Olumsuz cümlede 'too' olmaz. 'I don't either' ya da 'Neither do I' de."
+          },
+          "reaction": {
+            "en": "You don't too? Say that again, slowly.",
+            "tr": "Sen de mi ne? Bir daha söyle, yavaşça."
+          }
+        },
+        {
+          "text": "Yes, you don't.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "In Turkish you can agree with 'Evet'. Here 'yes' and 'don't' fight, and you say nothing about yourself. Say 'Neither do I'.",
+            "tr": "Türkçede 'Evet' diye onaylayabilirsin. Burada 'yes' ile 'don't' çelişiyor, üstelik kendinden de söz etmiyorsun. 'Neither do I' de."
+          },
+          "reaction": {
+            "en": "Yes, I know I don't. I just told you.",
+            "tr": "Evet, biliyorum. Az önce ben söyledim."
+          }
+        },
+        {
+          "text": "Really? What's wrong with you?",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. The other person shared something small and honest, and you made it a fault.",
+            "tr": "Burada kaba kaçıyor. Karşındaki küçük bir itirafta bulundu, sen kusur gibi gösterdin."
+          },
+          "reaction": { "en": "How long is this break?", "tr": "Bu mola kaç dakikaydı?" }
+        }
+      ]
+    },
+    {
+      "id": "chat-better-get-back-to-it",
+      "text": "I'd love to, but I'd better get back to it.",
+      "tr": "Çok isterdim ama işin başına dönsem iyi olacak.",
+      "tone": "neutral",
+      "use": {
+        "en": "Leave a break without hurting anyone. First the warm part, then the work. You don't need to explain which work.",
+        "tr": "Moladan kimseyi kırmadan kalk. Önce gönül al, sonra işi söyle. Hangi iş olduğunu anlatman gerekmez."
+      },
+      "chunks": [ "I'd love to,", "but I'd better", "get back", "to it." ],
+      "decoys": [ "to get back", "but I must to" ],
+      "meaning": {
+        "text": "Thanks, but I have to go and work now.",
+        "wrong": [
+          {
+            "text": "I'll come back for more in a few minutes.",
+            "why": {
+              "en": "'Get back to it' means going back to work, not back to the coffee.",
+              "tr": "'Get back to it' kahveye değil, işe dönmek demek."
+            }
+          },
+          {
+            "text": "I feel better now, so I can work again.",
+            "why": {
+              "en": "'I'd better' is not about health. It means 'I should'.",
+              "tr": "'I'd better'ın sağlıkla ilgisi yok. 'Yapsam iyi olur' demek."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Stay for one more coffee! I have news about the owls.",
+            "tr": "Bir kahve daha iç! Baykuşlardan haberlerim var."
+          },
+          "reaction": {
+            "en": "Your loss. It involves a lawyer.",
+            "tr": "Sen kaybedersin. İşin içinde avukat var."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Sit down. Do you want to hear about my first bridge?",
+            "tr": "Otur. İlk köprümün hikâyesini dinlemek ister misin?"
+          },
+          "reaction": {
+            "en": "Next time, then. It's a long bridge.",
+            "tr": "Bir dahaki sefere o zaman. Uzun köprüdür."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Do you want to stay for another cup? It's free, for once.",
+            "tr": "Kalıp bir fincan daha içmek ister misin? İlk defa bedava."
+          },
+          "reaction": {
+            "en": "Good. I'll write that down as a saving.",
+            "tr": "Güzel. Bunu tasarruf diye yazıyorum."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "No. Some of us have real work to do.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, as if the others were lazy. 'I'd love to, but...' says no and stays friendly.",
+            "tr": "Burada kaba kaçıyor, ötekiler boş oturuyormuş gibi. 'I'd love to, but...' ile aynı hayırı dostça dersin."
+          },
+          "reaction": {
+            "en": "And what are we? Garden furniture?",
+            "tr": "Biz neyiz peki? Bahçe mobilyası mı?"
+          }
+        },
+        {
+          "text": "I can't, my works are waiting me.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "For your job, 'work' has no plural; 'works' are things like paintings. And people or things wait 'for' you.",
+            "tr": "İş anlamındaki 'work' çoğul olmaz, 'works' sanat eserleri gibi şeylerdir. Ayrıca 'wait for me' denir."
+          },
+          "reaction": {
+            "en": "Your works? Are you a painter now?",
+            "tr": "Eserlerin mi? Ressam mı oldun?"
+          }
+        },
+        {
+          "text": "I'm already very late, but okay, if you insist.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You needed to leave, and now you are staying. 'I'd better get back to it' is polite enough. Say it and stand up.",
+            "tr": "Kalkman gerekiyordu ama kaldın. 'I'd better get back to it' yeterince kibar. Söyle ve kalk."
+          },
+          "reaction": {
+            "en": "I do insist. This will take an hour.",
+            "tr": "Ediyorum tabii. Bir saat sürer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-is-it-just-me",
+      "text": "Is it just me, or is this coffee stronger than usual?",
+      "tr": "Bana mı öyle geliyor, yoksa bu kahve her zamankinden sert mi?",
+      "tone": "soft",
+      "use": {
+        "en": "Break a silence with something you all share: the coffee, the weather, the room. 'Is it just me, or...?' invites people in.",
+        "tr": "Sessizliği hepinizin ortak olduğu bir şeyle boz: kahve, hava, oda. 'Is it just me, or...?' herkesi sohbete çağırır."
+      },
+      "chunks": [ "Is it just me,", "or is this coffee", "stronger", "than usual?" ],
+      "decoys": [ "strong", "from usual?" ],
+      "meaning": {
+        "text": "I've noticed something small. Have you noticed it too?",
+        "wrong": [
+          {
+            "text": "Is this coffee only for me, or can we share it?",
+            "why": {
+              "en": "'Is it just me' is not about who gets the coffee. It means 'am I the only one who thinks this?'",
+              "tr": "'Is it just me' kahvenin kime ait olduğunu sormuyor. 'Bir tek bana mı öyle geliyor?' demek."
+            }
+          },
+          {
+            "text": "This is terrible. Please make a new pot.",
+            "why": {
+              "en": "It is not a complaint or a request. The speaker just wants to start a chat.",
+              "tr": "Bu bir şikâyet ya da istek değil. Konuşan sadece sohbet açmak istiyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Well. Here we all are. With coffee.",
+            "tr": "Evet. Hepimiz buradayız. Kahvemiz de var."
+          },
+          "reaction": {
+            "en": "It is stronger. I stirred it with a spade.",
+            "tr": "Sert, evet. Kürekle karıştırdım."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Nobody ever knows what to say at these coffee breaks.",
+            "tr": "Bu kahve molalarında kimse ne diyeceğini bilemiyor."
+          },
+          "reaction": {
+            "en": "It's not just you. My tail won't lie down.",
+            "tr": "Sadece sana öyle gelmiyor. Kuyruğum bir türlü inmiyor."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "Somebody talk about something! I can't stand silence!",
+            "tr": "Biri bir şeyden bahsetsin! Sessizliğe dayanamıyorum!"
+          },
+          "reaction": {
+            "en": "Yes! Thank you! I can hear my own fur!",
+            "tr": "Evet! Sağ ol! Tüylerimin sesini duyuyorum!"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "What is there, what is not there?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "This is 'ne var ne yok?' word for word, and nobody will understand it. Try 'How's it going?' or talk about the coffee.",
+            "tr": "'Ne var ne yok?' böyle çevrilince kimse anlamaz. 'How's it going?' de ya da kahveden söz aç."
+          },
+          "reaction": { "en": "Where? In the cup?", "tr": "Nerede? Fincanda mı?" }
+        },
+        {
+          "text": "So, how much do you earn?",
+          "kind": "off-topic",
+          "why": {
+            "en": "The grammar is fine, but salary is far too private for a coffee break. Start with something everyone can see.",
+            "tr": "Dil bilgisi doğru ama maaş, kahve molası için fazla özel. Herkesin gördüğü bir şeyle başla."
+          },
+          "reaction": {
+            "en": "Not enough for this conversation.",
+            "tr": "Bu sohbete yetecek kadar değil."
+          }
+        },
+        {
+          "text": "Yes. It is so.",
+          "kind": "too-weak",
+          "why": {
+            "en": "This is 'Evet, öyle' word for word. It sounds strange, and the silence comes right back. Offer a topic.",
+            "tr": "'Evet, öyle'nin kelimesi kelimesine çevirisi. Kulağa tuhaf geliyor, sessizlik de hemen geri dönüyor. Ortaya bir konu at."
+          },
+          "reaction": { "en": "It is so. Good. Lovely talk.", "tr": "Öyle. Güzel. Ne hoş sohbet." }
+        }
+      ]
+    },
+    {
+      "id": "chat-speaking-of-holidays",
+      "text": "Speaking of holidays, are you going anywhere this summer?",
+      "tr": "Tatil demişken, bu yaz bir yere gidiyor musun?",
+      "tone": "neutral",
+      "use": {
+        "en": "Take one word they said and turn the chat with it. It works with any topic: 'Speaking of food...'",
+        "tr": "Karşındakinin bir kelimesini yakala, sohbeti oradan çevir. Her konuya uyar: 'Speaking of food...'"
+      },
+      "chunks": [ "Speaking of", "holidays, are you", "going anywhere", "this summer?" ],
+      "decoys": [ "Talking from", "in this summer?" ],
+      "meaning": {
+        "text": "You said 'holiday', so let me ask about your plans.",
+        "wrong": [
+          {
+            "text": "I heard people talking about your holiday.",
+            "why": {
+              "en": "Nobody was gossiping. 'Speaking of' links your words to a new question, like 'demişken'.",
+              "tr": "Dedikodu yok. 'Speaking of', 'demişken' gibi, senin sözünü yeni bir soruya bağlıyor."
+            }
+          },
+          {
+            "text": "I'm going away this summer. Come with me.",
+            "why": {
+              "en": "It is only a question about your plans. Don't pack yet.",
+              "tr": "Sadece planını soruyor. Bavulunu hemen toplama."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "I've just signed nineteen holiday forms. Everyone wants August.",
+            "tr": "Az önce on dokuz izin formu imzaladım. Herkes ağustosu istiyor."
+          },
+          "reaction": {
+            "en": "Yes, to the cellar. It's cool, quiet and full of acorns.",
+            "tr": "Evet, kilere. Serin, sessiz ve palamut dolu."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "I tried a summer holiday once. It rained.",
+            "tr": "Bir kere yaz tatiline çıkmayı denedim. Yağmur yağdı."
+          },
+          "reaction": {
+            "en": "No. I take my holiday in winter. All of it.",
+            "tr": "Hayır. Ben iznimi kışın kullanırım. Hepsini."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I'm just back from my holiday, and I need another one!",
+            "tr": "Tatilden yeni döndüm, bana bir tatil daha lazım!"
+          },
+          "reaction": {
+            "en": "The seaside! Nobody there knows what a deadline is.",
+            "tr": "Deniz kenarına! Orada kimse 'son teslim tarihi' nedir bilmez."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "The holiday topic opened, so where will you go?",
+          "kind": "word-for-word",
+          "why": {
+            "en": "This is 'tatil konusu açılmışken' word for word. In English, a topic 'comes up'. Say 'Speaking of holidays...'",
+            "tr": "'Tatil konusu açılmışken' böyle çevrilmez; İngilizcede konu 'open' değil, 'come up' olur. 'Speaking of holidays...' de."
+          },
+          "reaction": {
+            "en": "It opened? Was it closed before?",
+            "tr": "Açıldı mı? Önceden kapalı mıydı?"
+          }
+        },
+        {
+          "text": "How much money do you spend on holidays?",
+          "kind": "off-topic",
+          "why": {
+            "en": "Money questions feel too private here. Ask where people go, not what it costs them.",
+            "tr": "Para soruları burada fazla özel kaçıyor. Kaça gittiğini değil, nereye gittiğini sor."
+          },
+          "reaction": { "en": "Are you from the tax office?", "tr": "Vergi dairesinden misin?" }
+        },
+        {
+          "text": "This is boring. Let's change the subject.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. You can change the subject without saying that theirs was bad.",
+            "tr": "Burada kaba kaçıyor. Karşındakinin anlattığını kötülemeden de başka konuya geçebilirsin."
+          },
+          "reaction": {
+            "en": "Sorry. I'll try to have a more exciting life.",
+            "tr": "Kusura bakma. Daha heyecanlı bir hayat yaşamaya çalışırım."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-let-you-get-back-to-it",
+      "text": "Anyway, I'll let you get back to it.",
+      "tr": "Neyse, ben seni işinden alıkoymayayım.",
+      "tone": "soft",
+      "use": {
+        "en": "End a chat as if you were doing the other person a favour. Perfect when they start talking about their work.",
+        "tr": "Sohbeti karşındakine iyilik yapar gibi bitir. İşinin çokluğundan söz etmeye başladıysa tam sırası."
+      },
+      "chunks": [ "Anyway, I'll let", "you get", "back to it." ],
+      "decoys": [ "you to get", "you getting" ],
+      "meaning": {
+        "text": "Let's end our chat here. I know you're busy.",
+        "wrong": [
+          {
+            "text": "Stop talking and do your job.",
+            "why": {
+              "en": "It is not an order. 'I'll let you' shows respect for the other person's time.",
+              "tr": "Bu bir emir değil. 'I'll let you' karşındakinin zamanına saygı gösterir."
+            }
+          },
+          {
+            "text": "Let's go back to our first topic.",
+            "why": {
+              "en": "Here 'it' is the work, not the topic. The chat is ending, not starting again.",
+              "tr": "Buradaki 'it' konu değil, iş. Sohbet başa dönmüyor, bitiyor."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "This was nice. I still have forty bills to pay today, though.",
+            "tr": "Güzel oldu bu. Ama bugün ödenecek kırk faturam daha var."
+          },
+          "reaction": {
+            "en": "Thank you. They won't pay themselves. I've checked.",
+            "tr": "Sağ ol. Kendi kendilerine ödenmiyorlar. Denedim."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Good coffee. Now I have a speech to finish by two o'clock.",
+            "tr": "Kahve güzeldi. Şimdi ikiye kadar bitirmem gereken bir konuşma metni var."
+          },
+          "reaction": {
+            "en": "Yes. So far it says 'Dear all'.",
+            "tr": "Evet. Şimdilik sadece 'Değerli arkadaşlar' yazıyor."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "This was fun! But my poster is only half painted.",
+            "tr": "Çok eğlendim! Ama afişimin daha yarısı boyandı."
+          },
+          "reaction": {
+            "en": "Good idea. Right now the bear has no face.",
+            "tr": "İyi olur. Şu an ayının yüzü yok."
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "May it come easy.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Kolay gelsin' has no direct English twin. Say 'I'll let you get back to it' or 'Good luck with it'.",
+            "tr": "'Kolay gelsin'in İngilizcede birebir karşılığı yok. 'I'll let you get back to it' ya da 'Good luck with it' de."
+          },
+          "reaction": { "en": "May what come where?", "tr": "Ne, nereye gelsin?" }
+        },
+        {
+          "text": "Okay, you can go now.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here, like a boss sending someone out. 'I'll let you get back to it' ends the chat kindly.",
+            "tr": "Burada kaba kaçıyor, müdür birini odasından gönderiyor gibi. 'I'll let you get back to it' sohbeti nazikçe bitirir."
+          },
+          "reaction": { "en": "Can I? How generous.", "tr": "Öyle mi? Ne kadar cömertsin." }
+        },
+        {
+          "text": "I don't want to take your head more.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Kafanı ütülemek' or 'başını ağrıtmak' doesn't work with 'take your head'. Say 'I won't keep you'.",
+            "tr": "'Başını ağrıtmayayım' 'take your head' ile söylenmez. 'I won't keep you' de."
+          },
+          "reaction": {
+            "en": "Take my head? Please leave it where it is.",
+            "tr": "Kafamı almak mı? Yerinde kalsın lütfen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-over-the-moon",
+      "text": "Wow, you must be over the moon!",
+      "tr": "Vay, havalara uçuyorsundur!",
+      "tone": "neutral",
+      "use": {
+        "en": "React to big good news with energy. A flat 'good' can sound like you don't care.",
+        "tr": "Büyük ve güzel bir habere coşkuyla karşılık ver. Düz bir 'good', umurunda değilmiş gibi duyulabilir."
+      },
+      "chunks": [ "Wow, you must", "be over", "the moon!" ],
+      "decoys": [ "to be over" ],
+      "meaning": {
+        "text": "I'm sure you're extremely happy about that.",
+        "wrong": [
+          {
+            "text": "You're dreaming. That can't be true.",
+            "why": {
+              "en": "The moon is not about dreams here. 'Over the moon' means 'very, very happy'.",
+              "tr": "Buradaki ay hayalperestlikle ilgili değil. 'Over the moon' 'çok mutlu, havalara uçuyor' demek."
+            }
+          },
+          {
+            "text": "You have to go somewhere very far away.",
+            "why": {
+              "en": "'Must' is a guess here, not a duty, and nobody is travelling.",
+              "tr": "Buradaki 'must' zorunluluk değil, tahmin. Yolculuğa çıkan da yok."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "My son passed his fishing exam. On the sixth try.",
+            "tr": "Oğlum balıkçılık sınavını geçti. Altıncı denemede."
+          },
+          "reaction": {
+            "en": "I am. This is my happy face.",
+            "tr": "Uçuyorum. Bu benim mutlu yüzüm."
+          }
+        },
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "Every single acorn matches the books. For the first time ever!",
+            "tr": "Palamutlar son tanesine kadar deftere uyuyor. Tarihte ilk kez!"
+          },
+          "reaction": {
+            "en": "I am. I may even take a lunch break.",
+            "tr": "Uçuyorum. Belki öğle molasına bile çıkarım."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "I won the Golden Leaf for the best poster in the forest!",
+            "tr": "Ormanın en iyi afişi dalında Altın Yaprak'ı ben kazandım!"
+          },
+          "reaction": {
+            "en": "I am! I've only told everybody twice!",
+            "tr": "Hem de nasıl! Herkese topu topu iki kere anlattım!"
+          }
+        }
+      ],
+      "traps": [
+        {
+          "text": "You must be very exciting!",
+          "kind": "grammar",
+          "why": {
+            "en": "'Exciting' is the news; 'excited' is how the person feels. Say 'You must be very excited!'",
+            "tr": "'Exciting' haberin kendisi, 'excited' ise kişinin hissettiği. 'You must be very excited!' de."
+          },
+          "reaction": {
+            "en": "Exciting? Me? My team would disagree.",
+            "tr": "Heyecan verici mi? Ben mi? Ekibim öyle düşünmüyor."
+          }
+        },
+        {
+          "text": "Light to your eyes!",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Gözün aydın' makes no sense word for word. Say 'Congratulations!' or 'I'm so happy for you!'",
+            "tr": "'Gözün aydın' kelimesi kelimesine çevrilince anlaşılmaz. 'Congratulations!' ya da 'I'm so happy for you!' de."
+          },
+          "reaction": {
+            "en": "My eyes? What's wrong with my eyes?",
+            "tr": "Gözlerim mi? Ne varmış gözlerimde?"
+          }
+        },
+        {
+          "text": "It was probably just luck.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It sounds rude here. You take their success away from them. Be happy with them first.",
+            "tr": "Burada kaba kaçıyor, başarısını küçümsemiş oluyorsun. Önce sevincine ortak ol."
+          },
+          "reaction": {
+            "en": "Luck. I see. Thank you for your support.",
+            "tr": "Şans. Anladım. Desteğin için sağ ol."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat-keeping-that-one-to-myself",
+      "text": "Nice try, but I'm keeping that one to myself.",
+      "tr": "İyi denemeydi ama o bende kalsın.",
+      "tone": "firm",
+      "use": {
+        "en": "Dodge a question that is too personal, and smile while you do it. The answer is no, but nobody is embarrassed.",
+        "tr": "Fazla özel bir soruyu gülümseyerek geçiştir. Cevap 'hayır' ama kimse mahcup olmaz."
+      },
+      "chunks": [ "Nice try, but", "I'm keeping", "that one", "to myself." ],
+      "decoys": [ "I'm keep", "to me." ],
+      "meaning": {
+        "text": "I won't tell you that, but I'm not angry.",
+        "wrong": [
+          {
+            "text": "Well done. Your guess was almost right.",
+            "why": {
+              "en": "'Nice try' sounds like praise, but here it means 'you won't get an answer from me'.",
+              "tr": "'Nice try' övgü gibi duruyor ama burada 'benden laf alamazsın' demek."
+            }
+          },
+          {
+            "text": "I don't know yet. I'll tell you later.",
+            "why": {
+              "en": "The speaker knows the answer. To 'keep something to yourself' is not to tell anyone.",
+              "tr": "Konuşan cevabı biliyor. 'Keep something to yourself' bir şeyi kimseye söylememek demek."
+            }
+          }
+        ]
+      },
+      "cues": [
+        {
+          "speaker": "helen",
+          "line": {
+            "en": "How old are you, exactly? You never celebrate your birthday.",
+            "tr": "Tam olarak kaç yaşındasın? Doğum gününü hiç kutlamıyorsun."
+          },
+          "reaction": {
+            "en": "Fine. It saves us a cake.",
+            "tr": "Peki. Bir pastadan tasarruf ettik."
+          }
+        },
+        {
+          "speaker": "victor",
+          "line": {
+            "en": "Who did you vote for, the owl or the hedgehog?",
+            "tr": "Kime oy verdin, baykuşa mı kirpiye mi?"
+          },
+          "reaction": {
+            "en": "Fair enough. I voted for myself.",
+            "tr": "Haklısın. Ben kendime verdim."
+          }
+        },
+        {
+          "speaker": "maya",
+          "line": {
+            "en": "So, who do you like more, me or Helen? Be honest!",
+            "tr": "Söyle bakalım, beni mi daha çok seviyorsun, Helen'ı mı? Dürüst ol!"
+          },
+          "reaction": { "en": "Ha! So it's me. I knew it.", "tr": "Ha! Demek ki beni. Biliyordum." }
+        }
+      ],
+      "traps": [
+        {
+          "text": "That's my special life.",
+          "kind": "word-for-word",
+          "why": {
+            "en": "'Özel hayat' is 'private life'. 'Special' means wonderful or unusual, so people get more curious.",
+            "tr": "'Özel hayat' 'private life' demek. 'Special' ise harika ya da sıra dışı demek, karşındaki daha da meraklanır."
+          },
+          "reaction": {
+            "en": "Special? Now I really want to know.",
+            "tr": "Özel mi? Şimdi iyice merak ettim."
+          }
+        },
+        {
+          "text": "That's none of your business.",
+          "kind": "too-blunt",
+          "why": {
+            "en": "It may be true, but it sounds rude here and freezes the table. Say no with a smile.",
+            "tr": "Doğru olabilir ama burada kaba kaçıyor, masada buz gibi bir hava estiriyor. Gülümseyerek hayır de."
+          },
+          "reaction": { "en": "Wow. I only asked.", "tr": "Vay. Sadece sordum." }
+        },
+        {
+          "text": "I don't want to say it, but okay, I'll tell you.",
+          "kind": "too-weak",
+          "why": {
+            "en": "You don't owe anyone a private answer. If you don't want to tell, a light 'nice try' is enough.",
+            "tr": "Özel bir soruya cevap borcun yok. Söylemek istemiyorsan hafif bir 'nice try' yeter."
+          },
+          "reaction": {
+            "en": "Lovely. Speak slowly, I'm taking notes.",
+            "tr": "Harika. Yavaş konuş, not alıyorum."
+          }
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "great": {
+      "en": "The break ran ten minutes over, and Helen didn't write it down. Victor laughed once. Nobody knew he could.",
+      "tr": "Mola on dakika uzadı, Helen bunu bir yere yazmadı bile. Victor bir kere güldü. Gülebildiğini kimse bilmiyordu."
+    },
+    "okay": {
+      "en": "The coffee and the conversation ran out at about the same time. There were three silences, and Maya sang through only one of them.",
+      "tr": "Kahve de sohbet de aşağı yukarı aynı anda bitti. Üç kere sessizlik oldu, Maya yalnızca birini şarkıyla doldurdu."
+    },
+    "bad": {
+      "en": "Everybody suddenly remembered something urgent. You are alone at the stump with four cups. Luckily, there is coffee again tomorrow.",
+      "tr": "Herkesin aklına birden acil bir iş geldi. Kütüğün başında dört fincanla baş başasın. Neyse ki yarın yine kahve var."
+    }
+  }
+}
