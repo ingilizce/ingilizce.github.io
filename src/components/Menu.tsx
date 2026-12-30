@@ -1,0 +1,167 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import type { Bilingual } from '../game/schema';
+import { useGame } from '../stores/game';
+import { isMenuOpen, useMenu, type MenuPage } from '../stores/menu';
+import { tableSituation, useWorld } from '../stores/world';
+import Help from './Help';
+import Icon from './Icon';
+import Places from './Places';
+import { T } from './text';
+import { hush } from './useSpeech';
+
+const TITLE: Record<MenuPage, Bilingual> = {
+  home: { en: 'Menu', tr: 'Menü' },
+  places: { en: 'Places in the forest', tr: 'Ormandaki yerler' },
+  help: { en: 'How to play', tr: 'Nasıl oynanır?' },
+};
+
+type Settings = {
+  sound: { available: boolean; muted: boolean; setMuted: (muted: boolean) => void };
+  turkish: boolean;
+  setTurkish: (turkish: boolean) => void;
+};
+type ItemProps = { icon: Parameters<typeof Icon>[0]['name']; onClick: () => void; children: ReactNode };
+
+function Item({ icon, onClick, children }: ItemProps) {
+  return (
+    <li>
+      <button type="button" className="menu-item" onClick={onClick}>
+        <Icon name={icon} />
+        <span>{children}</span>
+      </button>
+    </li>
+  );
+}
+
+function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }) {
+  return (
+    <li>
+      <button type="button" role="switch" aria-checked={isOn} className="menu-item" onClick={onClick}>
+        <Icon name={icon} />
+        <span>{children}</span>
+        <span className="switch" aria-hidden="true" />
+      </button>
+    </li>
+  );
+}
+
+function Home({ sound, turkish, setTurkish }: Settings) {
+  const screen = useGame((s) => s.screen);
+  const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
+  const { openMap, openBriefing } = useGame.getState();
+  const { open, close } = useMenu.getState();
+  return (
+    <>
+      <button type="button" className="primary menu-continue" onClick={close}>
+        <T en="Continue" tr="Devam et" />
+      </button>
+      <ul>
+        {screen === 'meeting' && (
+          <Item icon="back" onClick={openMap}>
+            <T en="Leave the meeting" tr="Toplantıdan çık" />
+            <small>
+              <T en="What you have learned is saved." tr="Öğrendiklerin kayıtlı kalır." />
+            </small>
+          </Item>
+        )}
+        {(screen === 'briefing' || screen === 'result') && (
+          <Item icon="back" onClick={openMap}>
+            <T en="Back to the forest" tr="Ormana dön" />
+          </Item>
+        )}
+        {screen === 'map' && isWalking && (
+          <Item icon="go" onClick={() => openBriefing(tableSituation.id)}>
+            <T en="Go straight to the meeting" tr="Doğrudan toplantıya geç" />
+          </Item>
+        )}
+        {/* A meeting must be left first: a place would start another one. */}
+        {screen !== 'meeting' && (
+          <Item icon="map" onClick={() => open('places')}>
+            <T en="Places and your progress" tr="Yerler ve ilerlemen" />
+          </Item>
+        )}
+        <Item icon="help" onClick={() => open('help')}>
+          <T {...TITLE.help} />
+        </Item>
+        {sound.available && (
+          <Switch icon={sound.muted ? 'muted' : 'sound'} isOn={!sound.muted} onClick={() => sound.setMuted(!sound.muted)}>
+            <T en="Sound" tr="Ses" />
+          </Switch>
+        )}
+        <Switch icon="language" isOn={turkish} onClick={() => setTurkish(!turkish)}>
+          <span lang="tr">Türkçe</span>
+        </Switch>
+      </ul>
+    </>
+  );
+}
+
+/** One menu for the whole game, on every screen. Escape opens and closes it. */
+export default function Menu(settings: Settings) {
+  const page = useMenu((s) => s.page);
+  const { open, close } = useMenu.getState();
+  const screen = useGame((s) => s.screen);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isOpen = page !== null;
+
+  useEffect(() => {
+    if (!isOpen) return dialog.current?.close();
+    hush();
+    dialog.current?.showModal();
+  }, [isOpen]);
+  // A new page starts at its title for keyboards and screen readers.
+  useEffect(() => {
+    if (!page) return;
+    heading.current?.focus();
+    dialog.current?.scrollTo(0, 0);
+  }, [page]);
+  // Whatever moved the game on, also the Back button, is done with the menu.
+  useEffect(() => close(), [screen]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      // With the menu open, the dialog itself listens to Escape. A tile in the hand is put down first.
+      if (e.key !== 'Escape' || e.repeat || isMenuOpen() || document.querySelector('.tile--flying')) return;
+      e.preventDefault();
+      open();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open]);
+
+  return (
+    <dialog
+      ref={dialog}
+      className={page === 'home' ? 'menu menu--home' : 'menu'}
+      aria-labelledby="menu-title"
+      onClose={close}
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
+      {page && (
+        <div className="menu-page">
+          <div className="menu-head">
+            {page !== 'home' && (
+              <button type="button" className="tool" onClick={() => open()}>
+                <Icon name="back" />
+                <span className="sr-only">
+                  <T {...TITLE.home} />
+                </span>
+              </button>
+            )}
+            <h2 id="menu-title" ref={heading} tabIndex={-1}>
+              <T {...TITLE[page]} />
+            </h2>
+            <button type="button" className="tool" onClick={close}>
+              <Icon name="wrong" />
+              <span className="sr-only">
+                <T en="Close" tr="Kapat" />
+              </span>
+            </button>
+          </div>
+          {page === 'home' ? <Home {...settings} /> : page === 'places' ? <Places /> : <Help />}
+        </div>
+      )}
+    </dialog>
+  );
+}

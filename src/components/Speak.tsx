@@ -4,6 +4,7 @@ import { canRecord, record, type Recording } from '../hearing/record';
 import type { Bilingual } from '../game/schema';
 import type { Round } from '../game/types';
 import { useGame } from '../stores/game';
+import { useMenu } from '../stores/menu';
 import Icon from './Icon';
 import { T } from './text';
 import { hush } from './useSpeech';
@@ -58,6 +59,7 @@ function wakeEar() {
 export default function Speak({ round }: { round: ReplyRound }) {
   const choose = useGame((s) => s.choose);
   const isAnswered = useGame((s) => s.feedback !== null);
+  const isPaused = useMenu((s) => s.page !== null);
   const [state, setState] = useState<State>(isBroken ? 'broken' : 'idle');
   const [progress, setProgress] = useState(loaded);
   const button = useRef<HTMLButtonElement>(null);
@@ -72,15 +74,15 @@ export default function Speak({ round }: { round: ReplyRound }) {
     };
   }, []);
 
-  // Leaving, or tapping an answer, closes the microphone.
+  // Leaving, tapping an answer or opening the menu closes the microphone.
   useEffect(() => {
-    if (isAnswered) return;
+    if (isAnswered || isPaused) return;
     return () => {
       attempt.current++;
       recording.current?.cancel();
-      setState('idle');
+      setState(isBroken ? 'broken' : 'idle');
     };
-  }, [isAnswered]);
+  }, [isAnswered, isPaused]);
 
   const listen = async () => {
     const mine = ++attempt.current;

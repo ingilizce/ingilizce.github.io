@@ -933,8 +933,8 @@ h2:focus-visible,
   }
 }
 
-/* Every place as a list */
-.places {
+/* The menu and its pages */
+.menu {
   width: min(100% - 24px, 620px);
   max-height: calc(100svh - 24px);
   padding: 0;
@@ -942,24 +942,107 @@ h2:focus-visible,
   border-radius: 24px;
   color: inherit;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.places::backdrop {
+.menu--home {
+  width: min(100% - 24px, 420px);
+}
+.menu[open] {
+  animation: speak 200ms var(--settle);
+}
+.menu::backdrop {
   background: rgb(50 43 61 / 0.45);
 }
-.schedule-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 3px solid var(--ink);
-}
-.schedule {
+.menu-page {
   padding: 18px var(--edge) 28px;
   background: #fff;
 }
-.schedule h2 {
+.menu-head {
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid var(--ink);
+}
+.menu-head h2 {
+  flex: 1;
   font-size: 24px;
   font-weight: 750;
   letter-spacing: -0.015em;
+}
+.menu-head .tool:first-child {
+  justify-content: start;
+}
+.menu-head .tool:last-child {
+  justify-content: end;
+}
+.menu-continue {
+  width: 100%;
+  margin: 14px 0 6px;
+}
+.menu-page li + li .menu-item {
+  border-top: 1px solid var(--line);
+}
+.menu-item {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.menu-item > span:nth-child(2) {
+  flex: 1;
+}
+.menu-item small {
+  display: block;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 450;
+}
+.switch {
+  flex: none;
+  width: 46px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.switch::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 160ms var(--settle);
+}
+[aria-checked='true'] > .switch {
+  background: var(--ink);
+}
+[aria-checked='true'] > .switch::before {
+  background: #fff;
+  transform: translateX(18px);
+}
+.help {
+  display: grid;
+  gap: 8px;
+}
+.help h3 {
+  padding-top: 10px;
+  font-weight: 750;
+}
+.help dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.help dt {
+  font-weight: 650;
+}
+.help dd {
+  margin: 0;
 }
 .track h3 {
   padding: 16px 0 6px;
@@ -976,7 +1059,7 @@ h2:focus-visible,
   gap: 12px;
   color: var(--quiet);
 }
-.schedule .number {
+.menu .number {
   min-width: 2ch;
 }
 .when {
@@ -1076,6 +1159,7 @@ h2:focus-visible,
     color: inherit;
   }
   .ready:hover .ready-title,
+  .menu-item:hover > span:nth-child(2),
   .primary:hover:not([aria-disabled='true']),
   .tool:hover > span,
   .flip:hover > :first-child {
@@ -1087,6 +1171,16 @@ h2:focus-visible,
   }
 }
 
+/* The ticks of a meeting need the room */
+@media (max-width: 479px) {
+  .page--set .tool-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 @media (max-width: 379px) {
   .choice,
   .tile {
@@ -1255,7 +1349,7 @@ h2:focus-visible,
     grid-column: 1 / -1;
     justify-self: start;
   }
-  .schedule {
+  .menu-page {
     padding: 20px 28px;
   }
 }

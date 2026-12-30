@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
+import { isMenuOpen } from '../stores/menu';
 import { MEETING, stick, useWorld } from '../stores/world';
 import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
@@ -21,7 +22,7 @@ const KEYS: Record<string, [number, number]> = {
 };
 const ZOOM = { min: 0.55, max: 1.7 };
 const ZOOM_KEYS: Record<string, number> = { Equal: 0.85, NumpadAdd: 0.85, Minus: 1.18, NumpadSubtract: 1.18 };
-const isTyping = () => !!document.activeElement?.closest('input, textarea, select, dialog[open]');
+const isTyping = () => isMenuOpen() || !!document.activeElement?.closest('input, textarea, select');
 const isOnControl = () => !!document.activeElement?.closest('button, a, summary');
 const isWalking = () => useWorld.getState().mode === 'walking' && useGame.getState().screen === 'map';
 

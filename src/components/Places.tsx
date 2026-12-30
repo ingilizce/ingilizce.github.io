@@ -2,7 +2,6 @@ import { findSituation, roadmap } from '../game/content';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
-import Icon from './Icon';
 import Saves from './Saves';
 import { T } from './text';
 
@@ -90,22 +89,13 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 }
 
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
-export default function Places({ onClose }: { onClose: () => void }) {
+export default function Places() {
   return (
-    <div className="schedule">
-      <div className="schedule-head">
-        <h2 id="places-title">
-          <T en="Places in the forest" tr="Ormandaki yerler" />
-        </h2>
-        <button type="button" className="tool" onClick={onClose}>
-          <Icon name="wrong" />
-          <T en="Close" tr="Kapat" />
-        </button>
-      </div>
+    <>
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}
       <Saves />
-    </div>
+    </>
   );
 }

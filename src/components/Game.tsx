@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useGame } from '../stores/game';
+import { useMenu } from '../stores/menu';
 import { useWorld } from '../stores/world';
 import Backdrop from './Backdrop';
 import Briefing from './Briefing';
 import Cast from './Cast';
 import Forest from './Forest';
 import Icon from './Icon';
+import Menu from './Menu';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
 import { T, Turkish } from './text';
@@ -67,7 +69,9 @@ export default function Game() {
           ) : (
             <button type="button" className="tool" onClick={openMap}>
               <Icon name="back" />
-              {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
+              <span className="tool-name">
+                {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
+              </span>
             </button>
           )}
           {round && (
@@ -95,6 +99,12 @@ export default function Game() {
                 <Icon name={speech.muted ? 'muted' : 'sound'} />
               </button>
             )}
+            <button type="button" className="tool" aria-haspopup="dialog" onClick={() => useMenu.getState().open()}>
+              <Icon name="menu" />
+              <span className="sr-only">
+                <T en="Menu" tr="Menü" />
+              </span>
+            </button>
           </div>
         </header>
 
@@ -128,6 +138,7 @@ export default function Game() {
             <Announcer />
           </main>
         )}
+        <Menu sound={speech} turkish={turkish} setTurkish={setTurkish} />
       </div>
     </Turkish>
   );

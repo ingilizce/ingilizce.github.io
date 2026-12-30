@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import type { Bilingual, TrapKind } from '../game/schema';
 import type { Feedback, Round } from '../game/types';
 import { useGame } from '../stores/game';
+import { isMenuOpen } from '../stores/menu';
 import Build from './Build';
 import Icon from './Icon';
 import Speak from './Speak';
@@ -202,6 +203,7 @@ export default function Meeting({ round }: { round: Round }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (isMenuOpen()) return;
       // A held Enter would answer and move on in one go.
       if (e.key === 'Enter' && e.repeat) e.preventDefault();
       if (round.kind === 'build' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;

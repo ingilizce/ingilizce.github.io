@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
+import { useMenu } from '../stores/menu';
+import { WalkKeys } from './Help';
 import Icon from './Icon';
-import Places from './Places';
 import { Flip, T } from './text';
 
 /** The title over the forest, before you walk in. */
@@ -104,12 +105,7 @@ function Hint() {
   if (!isShown) return null;
   return (
     <p className="walk-hint">
-      <span className="for-keys">
-        <T en="Walk with W A S D or the arrow keys, or click where you want to go. Drag to look around, scroll to zoom." tr="W A S D ya da ok tuşlarıyla yürü veya gitmek istediğin yere tıkla. Etrafa bakmak için sürükle, yakınlaşmak için kaydır." />
-      </span>
-      <span className="for-thumbs">
-        <T en="Tap where you want to go, or use the stick. Drag to look around, pinch to zoom." tr="Gitmek istediğin yere dokun ya da çubuğu kullan. Etrafa bakmak için sürükle, yakınlaşmak için iki parmağını aç." />
-      </span>{' '}
+      <WalkKeys />{' '}
       <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
     </p>
   );
@@ -163,8 +159,7 @@ function Walk() {
 export default function Forest() {
   const mode = useWorld((s) => s.mode);
   const hasFailed = useWorld((s) => s.hasFailed);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const openPlaces = () => dialog.current?.showModal();
+  const openPlaces = () => useMenu.getState().open('places');
   const isWalking = mode === 'walking' && !hasFailed;
   return (
     <main className="forest">
@@ -175,14 +170,6 @@ export default function Forest() {
           <T en="Places" tr="Yerler" />
         </button>
       )}
-      <dialog
-        ref={dialog}
-        className="places"
-        aria-labelledby="places-title"
-        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-      >
-        <Places onClose={() => dialog.current?.close()} />
-      </dialog>
     </main>
   );
 }

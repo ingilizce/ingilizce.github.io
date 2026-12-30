@@ -42,6 +42,7 @@ src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and sh
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
 src/voice/          Kitten TTS in a web worker, and the browser's own voices as a fallback
 src/hearing/        Moonshine in a web worker: tells which answer the learner said
+src/stores/menu.ts  which page of the game menu is open
 src/stores/voice.ts what is being heard right now, for the mouths
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
@@ -67,6 +68,7 @@ public/models/      exported .glb files
 
 - Scene and interface never talk directly: both read and call the stores in `src/stores/`. Rules belong there or in `src/game/`, with tests.
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
+- One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
