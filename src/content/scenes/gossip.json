@@ -1,0 +1,367 @@
+[
+  {
+    "id": "flower-pot",
+    "who": "greta",
+    "when": {
+      "event": "greetings",
+      "how": [
+        "bad"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I heard about the flower pot on your seat, {name}. Nothing personal. It's a very good pot.",
+          "tr": "Yerindeki saksıyı duydum, {name}. Üstüne alınma. Çok iyi bir saksı."
+        }
+      },
+      {
+        "say": {
+          "en": "If it's there again on Monday, water it. People respect that.",
+          "tr": "Pazartesi yine oradaysa sula. Buna saygı duyarlar."
+        }
+      }
+    ]
+  },
+  {
+    "id": "free-seat",
+    "who": "otto",
+    "when": {
+      "event": "greetings",
+      "how": [
+        "bad"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "A flower pot has your seat, I hear. You can always sit here, {name}. Ask the fish first.",
+          "tr": "Yerini bir saksı kapmış diye duydum. Burada her zaman oturabilirsin, {name}. Önce balığa sor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "accounting",
+    "who": "pip",
+    "when": {
+      "event": "greetings",
+      "how": [
+        "okay"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I have a letter for 'the rabbit from Accounting'. That's you, {name}. We don't have Accounting.",
+          "tr": "'Muhasebedeki tavşana' bir mektup var. O sensin, {name}. Bizde muhasebe yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "knows-your-name",
+    "who": "greta",
+    "when": {
+      "event": "greetings",
+      "how": [
+        "great"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor knows your name, {name}! I've been here for six years. He calls me 'you with the forms'.",
+          "tr": "Victor adını biliyormuş, {name}! Ben altı yıldır buradayım. Bana 'sen, formlu olan' diyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "april",
+    "who": "pip",
+    "when": {
+      "event": "meeting-disagree",
+      "how": [
+        "bad"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "So the launch is in April now, {name}. I've told my back. It didn't take it well.",
+          "tr": "Demek açılış artık nisanda, {name}. Sırtıma söyledim. Pek iyi karşılamadı."
+        }
+      }
+    ]
+  },
+  {
+    "id": "quiet-table",
+    "who": "greta",
+    "when": {
+      "event": "meeting-disagree",
+      "how": [
+        "bad"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "They say the table went quiet when you spoke, {name}. In HR we call that a full day.",
+          "tr": "Sen konuşunca masa sessizleşmiş, {name}. Biz İK'da buna dolu dolu bir gün diyoruz."
+        }
+      }
+    ]
+  },
+  {
+    "id": "two-weeks",
+    "who": "greta",
+    "when": {
+      "event": "meeting-disagree",
+      "how": [
+        "okay"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Two weeks earlier, not four. Half of the table says you won, {name}. The other half wasn't listening.",
+          "tr": "Dört değil, iki hafta erken. Masanın yarısı sen kazandın diyor, {name}. Öbür yarısı dinlemiyormuş."
+        }
+      }
+    ]
+  },
+  {
+    "id": "still-may",
+    "who": "otto",
+    "when": {
+      "event": "meeting-disagree",
+      "how": [
+        "great"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "The launch stays in May, I hear. Well done, {name}. That's right after my lunch.",
+          "tr": "Açılış mayısta kalmış diye duydum. Aferin sana, {name}. Tam öğle molamdan sonra."
+        }
+      }
+    ]
+  },
+  {
+    "id": "four-cups",
+    "who": "pip",
+    "when": {
+      "event": "small-talk",
+      "how": [
+        "bad"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Everybody left the coffee break for something urgent? I bring the urgent mail, {name}. There was none.",
+          "tr": "Kahve molasında herkesin acil işi mi çıktı? Acil postayı ben getiriyorum, {name}. Öyle bir şey yoktu."
+        }
+      },
+      {
+        "say": {
+          "en": "And you had all four cups? That explains why you're walking so fast.",
+          "tr": "Dört fincanı da sen mi içtin? Neden bu kadar hızlı yürüdüğün belli oldu."
+        }
+      }
+    ]
+  },
+  {
+    "id": "three-silences",
+    "who": "greta",
+    "when": {
+      "event": "small-talk",
+      "how": [
+        "okay"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Three silences in one coffee break, {name}! Maya wants me to write a rule against them.",
+          "tr": "Bir kahve molasında üç sessizlik, {name}! Maya bunu yasaklayan bir kural yazmamı istiyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "victor-laughed",
+    "who": "otto",
+    "when": {
+      "event": "small-talk",
+      "how": [
+        "great"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "They say Victor laughed, {name}. I heard it out here. I thought it was thunder and went under a leaf.",
+          "tr": "Victor gülmüş diyorlar, {name}. Buradan duydum. Gök gürlüyor sandım, bir yaprağın altına girdim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "launch-versions",
+    "who": "pip",
+    "when": {
+      "event": "story-launch"
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Everybody is talking about that launch meeting, {name}. I've heard four versions. In one of them you're tall.",
+          "tr": "Herkes o açılış toplantısını konuşuyor, {name}. Dört farklı hikâye duydum. Birinde uzun boylusun."
+        }
+      }
+    ]
+  },
+  {
+    "id": "launch-file",
+    "who": "greta",
+    "when": {
+      "event": "story-launch"
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I've opened a file about that launch meeting, {name}. It's a thin one. Thin is good.",
+          "tr": "O açılış toplantısı için bir dosya açtım, {name}. İnce bir dosya. İnce olması iyidir."
+        }
+      }
+    ]
+  },
+  {
+    "id": "asleep-form",
+    "who": "greta",
+    "when": {
+      "event": "dream"
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Somebody saw you asleep during the day, {name}. I'm not angry. I just don't have a form for it.",
+          "tr": "Birisi seni gündüz vakti uyurken görmüş, {name}. Kızmadım. Sadece bunun için bir formum yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "asleep-expert",
+    "who": "otto",
+    "when": {
+      "event": "dream"
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "I hear you slept on the job, {name}. Good start. With practice you can do it with open eyes.",
+          "tr": "İş başında uyumuşsun diye duydum, {name}. İyi başlangıç. Çalışırsan gözün açıkken de yaparsın."
+        }
+      }
+    ]
+  },
+  {
+    "id": "small-hats",
+    "who": "greta",
+    "when": {
+      "event": "errand-wool"
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Somebody is knitting small hats, and you know who, {name}. I'm not asking. I'd like a blue one.",
+          "tr": "Birisi küçük şapkalar örüyor, sen de kim olduğunu biliyorsun, {name}. Sormuyorum. Ben mavisini isterim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "carries-things",
+    "who": "otto",
+    "when": {
+      "event": "errands",
+      "times": 3
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You carry things for everybody now, {name}. Be careful. That's exactly how Pip got the job.",
+          "tr": "Artık herkesin eşyasını sen taşıyorsun, {name}. Dikkat et. Pip de bu işe aynen böyle girdi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "five-deliveries",
+    "who": "pip",
+    "when": {
+      "event": "errands",
+      "times": 5
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Five deliveries, {name}! If you want my job, talk to my back. It will say yes.",
+          "tr": "Beş teslimat, {name}! İşimi istiyorsan sırtımla konuş. Evet diyecektir."
+        }
+      }
+    ]
+  },
+  {
+    "id": "regular-visitor",
+    "who": "greta",
+    "when": {
+      "event": "met-greta",
+      "times": 6
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You come to HR just to say hello, {name}. Nobody does that. Should I be worried?",
+          "tr": "İK'ya sırf selam vermeye geliyorsun, {name}. Bunu kimse yapmaz. Endişelenmeli miyim?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "where-is-my-parcel",
+    "who": "pip",
+    "when": {
+      "event": "met-pip",
+      "times": 5
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You always say hello first, {name}. The others start with 'Where's my parcel?'",
+          "tr": "Sen hep önce selam veriyorsun, {name}. Ötekiler söze 'Paketim nerede?' diye başlıyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fish-asks",
+    "who": "otto",
+    "when": {
+      "event": "met-otto",
+      "times": 5
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You're here so often that the fish knows your steps, {name}. He looks almost interested.",
+          "tr": "O kadar sık geliyorsun ki balık adımlarını tanıyor, {name}. Neredeyse ilgilenmiş gibi bakıyor."
+        }
+      }
+    ]
+  }
+]

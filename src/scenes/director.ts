@@ -1,4 +1,5 @@
 import { heardAt, type Heard } from '../stores/voice';
+import { seatOf as usualSeat } from '../game/errands';
 import type { GameState } from '../game/types';
 
 export type Seat = 'left' | 'middle' | 'right';
@@ -32,11 +33,11 @@ export function planBeats(s: GameState, before: GameState | null, now: number): 
 
 export const talkingAt = (beats: Beat[], now: number) => beats.find((b) => now >= b.from && now < b.to)?.voice ?? null;
 
-/** Who is heard in the meeting right now. The neighbours in the forest have no seat. */
+/** Who is heard at the table right now, in a meeting or beside it. The neighbours in the forest have no seat. */
 export function seatHeard(s: GameState, heard: Heard | null, now: number): Voice | null {
   const id = heardAt(heard, now)?.voice;
   if (id === 'you') return id;
-  return s.situation?.cast.find((c) => c.id === id)?.seat ?? null;
+  return s.situation?.cast.find((c) => c.id === id)?.seat ?? (id ? usualSeat(id) : null);
 }
 
 /** The person this round is about. */

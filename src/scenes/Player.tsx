@@ -12,6 +12,7 @@ import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } f
 import forest from './forest.json';
 import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
+import { errandPartner } from './ErrandMark';
 import { leavesLeft } from './Leaves';
 import { placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
@@ -230,9 +231,9 @@ export function Player({ live }: { live: Live }) {
     // You face whoever you talk to.
     const { talk, near } = useWorld.getState();
     const { practice } = useWords.getState();
-    const listener = talk?.id ?? (practice?.who === near ? near : null);
+    const listener = near && (talk?.id === near || practice?.who === near) ? near : null;
     const partner = listener && folk.find((one) => one.id === listener);
-    live.partner = partner ? placeOf(partner.animal) : null;
+    live.partner = partner ? placeOf(partner.animal) : errandPartner(near);
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
       you.heading += turnTo(you.heading, towards) * (still ? 1 : 1 - Math.exp(-7 * delta));

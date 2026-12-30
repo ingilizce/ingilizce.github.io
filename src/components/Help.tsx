@@ -57,6 +57,12 @@ export default function Help() {
           tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Yaprağın üstüne yürü, kelimenin parçalarını yerine koy, yaprak senin olsun. Sonra kelimeyi Greta, Pip ve Otto ile konuşurken kullan."
         />
       </p>
+      <p data-wood="light">
+        <T
+          en="A parcel in the air shows who has a favour to ask, or who gets what you carry. You can always say no."
+          tr="Havadaki paket, kimin senden bir ricası olduğunu ya da taşıdığın şeyin kime gideceğini gösterir. Her zaman hayır diyebilirsin."
+        />
+      </p>
       <h3 data-wood="dark">
         <T en="In a conversation" tr="Konuşurken" />
       </h3>

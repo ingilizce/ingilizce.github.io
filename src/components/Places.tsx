@@ -3,6 +3,7 @@ import { KNOWN } from '../game/practice';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
+import Neighbours, { Visit, useVisit } from './Neighbours';
 import Saves from './Saves';
 import { T } from './text';
 
@@ -88,8 +89,10 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
 export default function Places() {
+  if (useVisit()) return <Visit />;
   return (
     <>
+      <Neighbours />
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}

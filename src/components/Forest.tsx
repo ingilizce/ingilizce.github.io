@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
 import { folk } from '../game/content';
+import { isFor, isOpen, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
 import { useWords } from '../stores/words';
+import Errand, { Carried, GiveTo, JoinToo } from './Errand';
 import { WalkKeys } from './Help';
 import Found from './Found';
 import Icon from './Icon';
@@ -136,13 +138,17 @@ function Walk() {
   const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
   const one = folk.find(({ id }) => id === near);
   const said = helloLine(talk);
+  const errand = useErrands((s) => s.errand);
+  const isAsking = isOpen(errand);
+  const isDelivery = isFor(errand, near);
   return (
     <>
       <div className="walk">
         <div aria-live="polite" className="speech">
           {find && !isMenuOpen && <Found find={find} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
-          {!find && !practice && said && one && (
+          {!find && !practice && isAsking && !isMenuOpen && <Errand errand={errand} />}
+          {!find && !practice && !isAsking && said && one && (
             <div key={talk!.line} className="bubble">
               <p className="who">
                 <strong>{one.name}</strong>{' '}
@@ -155,15 +161,18 @@ function Walk() {
           )}
         </div>
         {!near && !find && !hasWords && <Hint />}
-        {!find && !practice && one && hasWords && (
+        {!find && !practice && isDelivery && near === MEETING && <JoinToo />}
+        {!find && !practice && !isAsking && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
             <T en="Practise your words" tr="Kelimelerini çalış" />
             <kbd aria-hidden="true">P</kbd>
           </button>
         )}
-        {near && !find && !practice && (
+        {near && !find && !practice && !isAsking && (
           <button type="button" className="primary act" onClick={act}>
-            {near === MEETING ? (
+            {isDelivery ? (
+              <GiveTo errand={errand!} />
+            ) : near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />
             ) : !said ? (
               <T en={`Talk to ${one!.name}`} tr={`${one!.name} ile konuş`} />
@@ -190,6 +199,7 @@ export default function Forest({ isWaiting }: { isWaiting: boolean }) {
   return (
     <main className="forest" inert={isWaiting}>
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
+      {isWalking && <Carried />}
       {isWalking && <Rack />}
       {isWalking && (
         <button type="button" className="places-button" data-wood="light" onClick={openPlaces}>

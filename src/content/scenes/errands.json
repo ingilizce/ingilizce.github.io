@@ -1,0 +1,843 @@
+{
+  "people": {
+    "greta": { "dative": "Greta'ya", "where": { "en": "at the HR hut, up the hill", "tr": "yukarıda, İK kulübesinin önünde" } },
+    "pip": { "dative": "Pip'e", "where": { "en": "at the mailbox, near the HR hut", "tr": "posta kutusunun yanında, İK kulübesine yakın" } },
+    "otto": { "dative": "Otto'ya", "where": { "en": "in the boat, south by the water", "tr": "güneyde, sudaki kayıkta" } },
+    "maya": { "dative": "Maya'ya", "where": { "en": "at the big stump", "tr": "büyük kütüğün başında" } },
+    "victor": { "dative": "Victor'a", "where": { "en": "at the big stump", "tr": "büyük kütüğün başında" } },
+    "helen": { "dative": "Helen'a", "where": { "en": "at the big stump", "tr": "büyük kütüğün başında" } }
+  },
+  "errands": [
+    {
+      "id": "fire-drill",
+      "from": "greta",
+      "to": "victor",
+      "phrase": "take-another-look",
+      "item": { "en": "Fire drill plan", "tr": "Yangın tatbikatı planı" },
+      "ask": {
+        "say": {
+          "en": "Could you take the fire drill plan to Victor, {name}? He picks the date. That's the dangerous part.",
+          "tr": "Yangın tatbikatı planını Victor'a götürür müsün, {name}? Tarihi o seçiyor. Asıl tehlike de orada."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "The drill is this Sunday, at six in the morning. The date is fixed.",
+          "tr": "Tatbikat bu pazar, sabah altıda. Tarih kesinleşti."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Fine. Monday at ten. The fire can wait a day.",
+          "tr": "Peki. Pazartesi saat onda. Yangın bir gün beklesin."
+        }
+      },
+      "wrong": [
+        {
+          "text": "Could we look to the date again?",
+          "why": {
+            "en": "In English you look 'at' a date, not 'to' it. Say 'Could we look at the date again?'",
+            "tr": "Türkçede 'tarihe' bakarız ama İngilizcede 'look at' denir: 'Could we look at the date again?'"
+          },
+          "reaction": {
+            "say": {
+              "en": "Look to the date? Is it standing behind me?",
+              "tr": "Tarihten yana mı bakalım? Arkamda mı duruyor?"
+            }
+          }
+        },
+        {
+          "text": "You must change the date. Nobody will come.",
+          "why": {
+            "en": "'You must' sounds like a boss giving orders. 'Could we...?' asks for the same thing and keeps the peace.",
+            "tr": "'You must' patrondan gelen bir emir gibi. 'Could we...?' ile aynı şeyi kimseyi germeden istersin."
+          },
+          "reaction": {
+            "say": {
+              "en": "Must I? Good. Then everybody else must come.",
+              "tr": "Zorunda mıyım? Güzel. O zaman herkes de gelmek zorunda."
+            }
+          }
+        },
+        {
+          "text": "Sunday at six is a bit early, but OK, no problem.",
+          "why": {
+            "en": "After 'OK, no problem', nobody remembers 'a bit early'. If the date is bad, ask for a change now.",
+            "tr": "'OK, no problem' dedikten sonra 'a bit early' kimsenin aklında kalmaz. Tarih uygun değilse değişmesini şimdi iste."
+          },
+          "reaction": {
+            "say": {
+              "en": "Perfect. Sunday at six. Bring a bucket.",
+              "tr": "Harika. Pazar sabahı altıda. Kovanı getir."
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Monday at ten! You moved Victor, {name}. For that we usually need a rope.",
+            "tr": "Pazartesi saat onda! Victor'u yerinden oynattın, {name}. Bunun için genelde halat gerekiyor."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Sunday at six, then. Thanks anyway, {name}. I'll tell everyone there's cake. There isn't.",
+            "tr": "Demek pazar sabahı altıda. Yine de sağ ol, {name}. Herkese pasta var diyeceğim. Yok."
+          }
+        }
+      }
+    },
+    {
+      "id": "signatures",
+      "from": "greta",
+      "to": "pip",
+      "phrase": "chat-neither-do-i",
+      "item": { "en": "List to sign", "tr": "İmza listesi" },
+      "ask": {
+        "say": {
+          "en": "I'm collecting signatures against collecting signatures. Could you take the list to Pip, {name}?",
+          "tr": "İmza toplanmasına karşı imza topluyorum. Listeyi Pip'e götürür müsün, {name}?"
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Where do I sign? To be honest, I don't read these things first.",
+          "tr": "Nereyi imzalıyorum? Açık konuşayım, ben bunları önceden okumuyorum."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Really? Then what are we both signing?",
+          "tr": "Sahi mi? Peki ikimiz neye imza atıyoruz?"
+        }
+      },
+      "wrong": [
+        {
+          "text": "I don't too, to be honest.",
+          "why": {
+            "en": "After a 'not' sentence, 'too' doesn't work. Say 'I don't either' or 'Neither do I'.",
+            "tr": "Olumsuz cümlede 'too' olmaz. 'I don't either' ya da 'Neither do I' de."
+          },
+          "reaction": {
+            "say": {
+              "en": "You don't two? Two what?",
+              "tr": "'Too' derken iki mi? İki ne?"
+            }
+          }
+        },
+        {
+          "text": "Yes, you don't.",
+          "why": {
+            "en": "In Turkish you can agree with 'Evet'. Here 'yes' and 'don't' fight, and you say nothing about yourself. Say 'Neither do I'.",
+            "tr": "Türkçede 'Evet' diye onaylayabilirsin. Burada 'yes' ile 'don't' çelişiyor, üstelik kendinden de söz etmiyorsun. 'Neither do I' de."
+          },
+          "reaction": {
+            "say": {
+              "en": "I know I don't. I was there when I didn't.",
+              "tr": "Okumadığımı biliyorum. Okumazken oradaydım."
+            }
+          }
+        },
+        {
+          "text": "Really? What's wrong with you?",
+          "why": {
+            "en": "It sounds rude here. The other person shared something small and honest, and you made it a fault.",
+            "tr": "Burada kaba kaçıyor. Karşındaki küçük bir itirafta bulundu, sen kusur gibi gösterdin."
+          },
+          "reaction": {
+            "say": {
+              "en": "My back, mostly. Why do you ask?",
+              "tr": "En çok sırtım. Niye sordun?"
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Pip signed twice and asked if you're free for lunch, {name}. I'll put that in your file. The good one.",
+            "tr": "Pip iki kere imzalamış, öğlen boş musun diye de sormuş, {name}. Dosyana yazıyorum. İyi olanına."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Pip signed, but in very small letters. What did you say over there, {name}?",
+            "tr": "Pip imzalamış ama küçücük harflerle. Orada ne dedin sen, {name}?"
+          }
+        }
+      }
+    },
+    {
+      "id": "certificate",
+      "from": "greta",
+      "to": "helen",
+      "phrase": "chat-over-the-moon",
+      "item": { "en": "Employee of the Month certificate", "tr": "Ayın çalışanı belgesi" },
+      "ask": {
+        "say": {
+          "en": "Helen is Employee of the Month, {name}! Please take her the certificate. She said no to the frame.",
+          "tr": "Helen ayın çalışanı oldu, {name}! Belgeyi ona götürür müsün? Çerçeveyi istemedi, pahalıymış."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Employee of the Month? Me? After eleven years? This is wonderful!",
+          "tr": "Ayın çalışanı mı? Ben mi? On bir yıl sonra? Bu harika bir şey!"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "I am! I might even pay for a frame.",
+          "tr": "Uçuyorum! Çerçeveye para bile verebilirim."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Helen smiled, {name}! Two people saw it. I've written it down with the date.",
+            "tr": "Helen gülümsemiş, {name}! İki kişi görmüş. Tarihiyle birlikte not aldım."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Helen has sent the certificate back, {name}. She says it's a waste of paper. Oh dear.",
+            "tr": "Helen belgeyi geri göndermiş, {name}. Kâğıt israfıymış. Eyvah eyvah."
+          }
+        }
+      }
+    },
+    {
+      "id": "welcome-card",
+      "from": "greta",
+      "to": "maya",
+      "phrase": "greet-thanks-for-having-me",
+      "item": { "en": "Your own welcome card", "tr": "Kendi hoş geldin kartın" },
+      "ask": {
+        "say": {
+          "en": "Your welcome card is ready, {name}. You take it to Maya, and Maya gives it to you. Those are the rules.",
+          "tr": "Hoş geldin kartın hazır, {name}. Sen Maya'ya götürüyorsun, o da sana veriyor. Kural böyle."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "And here's your card! From all of us: welcome to the team, {name}!",
+          "tr": "İşte kartın! Hepimizden: Ekibe hoş geldin, {name}!"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Good to have you! Now I need the card back.",
+          "tr": "İyi ki geldin! Şimdi kartı geri alayım."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Maya says you said thank you beautifully, {name}. The card is back in my drawer, for the next one.",
+            "tr": "Maya çok güzel teşekkür ettiğini söyledi, {name}. Kart yine çekmecemde, bir sonrakini bekliyor."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "So now you're officially welcome, {name}. Maya asked if you can be welcomed again, but better.",
+            "tr": "Artık resmen hoş geldin, {name}. Maya baştan alıp daha iyisini yapamaz mıyız diye soruyor."
+          }
+        }
+      }
+    },
+    {
+      "id": "name-badge",
+      "from": "greta",
+      "to": "otto",
+      "phrase": "greet-already-met-briefly",
+      "item": { "en": "Name badge", "tr": "Yaka kartı" },
+      "ask": {
+        "say": {
+          "en": "Please take this name badge to Otto, {name}. He never remembers a name. Some days not even his own.",
+          "tr": "Şu yaka kartını Otto'ya götürür müsün, {name}? Kimsenin adını hatırlamaz. Bazı günler kendininkini bile."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Hello there! I'm Otto. I don't think I know you. Are you new?",
+          "tr": "Merhaba! Ben Otto. Seni tanımıyorum galiba. Yeni misin?"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Did we? Then you should wear a badge, too.",
+          "tr": "Öyle mi? O zaman bir yaka kartı da sana lazım."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Otto is wearing the badge and asking about you, {name}. By name! I've never seen that before.",
+            "tr": "Otto kartı takmış, seni soruyor, {name}. Hem de adınla! Böylesini hiç görmedim."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Otto gave the badge to the fish, {name}. He says a strange rabbit brought it.",
+            "tr": "Otto kartı balığa vermiş, {name}. Tuhaf bir tavşan getirdi diyor."
+          }
+        }
+      }
+    },
+    {
+      "id": "posters",
+      "from": "pip",
+      "to": "maya",
+      "phrase": "rather-not-commit",
+      "item": { "en": "Forty posters", "tr": "Kırk afiş" },
+      "ask": {
+        "say": {
+          "en": "These posters are for Maya. All forty of them. My back says you should take them, {name}.",
+          "tr": "Bu afişler Maya'ya. Kırkı da. Sırtım, onları senin götürmen gerektiğini söylüyor, {name}."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "My posters! Can you promise me they'll all be on the trees by Friday?",
+          "tr": "Afişlerim! Cumaya kadar hepsinin ağaçlarda olacağına söz verir misin?"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Fair enough! Tell me on Thursday, then.",
+          "tr": "Haklısın! O zaman perşembe haber verirsin."
+        }
+      },
+      "wrong": [
+        {
+          "text": "I can't give a word about this now.",
+          "why": {
+            "en": "'Give a word' doesn't mean 'promise'. ('I give you my word' does, but it is very strong.) Say 'I can't promise that now'.",
+            "tr": "'Söz vermek' İngilizcede 'give a word' değildir. ('I give you my word' vardır ama 'şerefim üzerine söz' gibi ağırdır.) 'I can't promise that now' de."
+          },
+          "reaction": {
+            "say": {
+              "en": "One word is enough! 'Yes' is a word.",
+              "tr": "Tek kelime yeter! 'Evet' de bir kelime."
+            }
+          }
+        },
+        {
+          "text": "How should I know? Don't ask me that now.",
+          "why": {
+            "en": "'How should I know?' sounds rude here, as if the question were stupid. Say calmly that it is too early to promise.",
+            "tr": "'How should I know?' burada 'ne bileyim ben!' diye terslemek gibi, kaba kaçıyor. Söz vermek için erken olduğunu sakince söyle."
+          },
+          "reaction": {
+            "say": {
+              "en": "Oh. When may I ask? I'll bring a form.",
+              "tr": "Ya. Ne zaman sorabilirim? Form da getiririm."
+            }
+          }
+        },
+        {
+          "text": "Yes, yes, hopefully. We will try, no problem.",
+          "why": {
+            "en": "People hear 'yes' and 'no problem', not 'hopefully'. If you can't promise it, say so now.",
+            "tr": "Karşındaki 'hopefully'yi değil, 'yes' ile 'no problem'i duyar. Söz veremiyorsan bunu şimdi söyle."
+          },
+          "reaction": {
+            "say": {
+              "en": "Two yeses! I'm telling everyone: Friday!",
+              "tr": "İki kere evet! Herkese söylüyorum: Cuma!"
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "You promised nothing, and Maya is still happy? Teach me that, {name}. I promise things all day.",
+            "tr": "Hiçbir söz vermedin ama Maya yine de mutlu mu? Bunu bana da öğret, {name}. Ben bütün gün söz veriyorum."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Maya always hears a yes, {name}. So now it's Friday, forty posters and one hammer.",
+            "tr": "Maya her lafı evet diye duyar, {name}. Yani elimizde bir cuma, kırk afiş ve bir çekiç var."
+          }
+        }
+      }
+    },
+    {
+      "id": "parcel-book",
+      "from": "pip",
+      "to": "greta",
+      "phrase": "afraid-that-wont-work",
+      "item": { "en": "Parcel book", "tr": "Paket defteri" },
+      "ask": {
+        "say": {
+          "en": "Greta wants to see the parcel book, {name}. Two pages are missing. If anybody asks, they're in the mail.",
+          "tr": "Greta paket defterini görmek istiyor, {name}. İki sayfası kayıp. Soran olursa postada."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Thank you! From Monday, your whole team has yoga with me. At six in the morning.",
+          "tr": "Sağ ol! Pazartesiden itibaren bütün ekibin benimle yoga yapıyor. Sabah altıda."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "What a pity. Then I'll ask Otto's fish.",
+          "tr": "Yazık oldu. O zaman Otto'nun balığına sorarım."
+        }
+      },
+      "wrong": [
+        {
+          "text": "It doesn't fit to my team.",
+          "why": {
+            "en": "'Bize uymaz' is not 'fit to' in English. 'Fit' is mostly about size, and it takes no 'to' here. Say 'that won't work for us'.",
+            "tr": "'Bize uymaz' İngilizceye 'fit to' diye çevrilmez. 'Fit' daha çok beden ve ölçü için kullanılır, burada 'to' da almaz. 'That won't work for us' de."
+          },
+          "reaction": {
+            "say": {
+              "en": "Nobody is fit at first. That's why we do yoga.",
+              "tr": "Başta kimse formda değildir. Yoga da onun için."
+            }
+          }
+        },
+        {
+          "text": "No way. What a stupid idea.",
+          "why": {
+            "en": "'Stupid idea' sounds rude here and hurts the person who had it. 'I'm afraid' says the same no in a kind way.",
+            "tr": "'Stupid idea' burada kaba kaçıyor, fikrin sahibini de kırıyor. 'I'm afraid' aynı hayırı nazikçe söyler."
+          },
+          "reaction": {
+            "say": {
+              "en": "I see. I'll add breathing exercises for you.",
+              "tr": "Anlıyorum. Senin için nefes egzersizi de ekliyorum."
+            }
+          }
+        },
+        {
+          "text": "Hmm, it's a little bit difficult, but OK, don't worry.",
+          "why": {
+            "en": "You wanted to say no, but 'OK, don't worry' is a yes. Your team will pay for it.",
+            "tr": "'Hayır' demek istiyordun ama 'OK, don't worry' 'evet' demek. Faturası ekibine çıkar."
+          },
+          "reaction": {
+            "say": {
+              "en": "Lovely! Six o'clock. Bring your own mat.",
+              "tr": "Ne güzel! Saat altıda. Minderini de getir."
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Greta was so busy being sad about yoga that nobody counted the pages. You're a professional, {name}.",
+            "tr": "Greta yogaya üzülmekten sayfaları saymamış bile. Sen bu işin ustasısın, {name}."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Now the mail does yoga too, {name}. At six. I've never even seen my feet.",
+            "tr": "Artık posta da yoga yapıyor, {name}. Sabah altıda. Ben daha ayaklarımı bile görmedim."
+          }
+        }
+      }
+    },
+    {
+      "id": "wool",
+      "from": "pip",
+      "to": "victor",
+      "phrase": "chat-how-did-you-get-into-that",
+      "item": { "en": "Very soft parcel", "tr": "Yumuşacık bir paket" },
+      "ask": {
+        "say": {
+          "en": "A parcel for Victor. He says it's building material. It's very soft, {name}. I'm not asking questions.",
+          "tr": "Victor'a bir paket. İnşaat malzemesiymiş. Yumuşacık bir şey, {name}. Ben soru sormuyorum."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Ah, my wool. Don't tell the others, but I knit. Small hats, mostly.",
+          "tr": "Ah, yünüm gelmiş. Ötekilere söyleme ama örgü örüyorum. Daha çok küçük şapkalar."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "My grandmother was a strong bear with cold ears.",
+          "tr": "Ninem güçlü bir ayıydı ama kulakları hep üşürdü."
+        }
+      },
+      "wrong": [
+        {
+          "text": "From where did it come to your mind?",
+          "why": {
+            "en": "This is 'nereden aklına geldi?' word for word. In English, ask 'What gave you the idea?' or 'How did you get into that?'",
+            "tr": "'Nereden aklına geldi?' böyle çevrilmez. 'What gave you the idea?' ya da 'How did you get into that?' de."
+          },
+          "reaction": {
+            "say": {
+              "en": "To my mind? The hats go on the outside.",
+              "tr": "Aklıma mı? Şapkalar dışarıya takılır."
+            }
+          }
+        },
+        {
+          "text": "Do you really have nothing better to do?",
+          "why": {
+            "en": "It sounds rude here, as if the hobby were a waste of time. Ask how it began instead.",
+            "tr": "Burada kaba kaçıyor, 'boş işlerle uğraşıyorsun' der gibi. Onun yerine nasıl başladığını sor."
+          },
+          "reaction": {
+            "say": {
+              "en": "I run a company. This is the better thing.",
+              "tr": "Ben şirket yönetiyorum. Daha iyi olan zaten bu."
+            }
+          }
+        },
+        {
+          "text": "Hmm. Interesting.",
+          "why": {
+            "en": "Alone and without a question, 'interesting' often sounds like 'I'm not interested'. Ask something.",
+            "tr": "Arkasından soru gelmeyince 'interesting' çoğu zaman 'hiç ilgimi çekmedi' gibi duyulur. Bir şey sor."
+          },
+          "reaction": {
+            "say": {
+              "en": "I see. Then we were never talking about this.",
+              "tr": "Anladım. O zaman bu konuşma hiç olmadı."
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Victor sent me a small hat, {name}! It has holes for my spikes. What did you two talk about?",
+            "tr": "Victor bana küçük bir şapka göndermiş, {name}! Dikenlerim için delikleri bile var. Siz ne konuştunuz?"
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Victor says there was no parcel, {name}. So I carried nothing, and you carried it for me.",
+            "tr": "Victor ortada paket filan yoktu diyor, {name}. Yani ben hiçbir şey taşımadım, sen de onu benim yerime taşıdın."
+          }
+        }
+      }
+    },
+    {
+      "id": "wet-letter",
+      "from": "pip",
+      "to": "otto",
+      "phrase": "greet-mind-if-i-join",
+      "item": { "en": "Slightly wet letter", "tr": "Biraz ıslak bir mektup" },
+      "ask": {
+        "say": {
+          "en": "A letter for Otto. He sits in a boat, and I can't swim. You see where this is going, {name}.",
+          "tr": "Otto'ya mektup var. O kayıkta oturuyor, ben yüzme bilmiyorum. Nereye varacağımı anladın, {name}."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Thanks. The fish and I are having lunch. There's a free seat, by the way.",
+          "tr": "Sağ ol. Balıkla öğle yemeğindeyiz. Bu arada bir yer boş."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Not at all. Just don't ask the fish what's for lunch.",
+          "tr": "Ne demek, buyur. Yalnız balığa yemekte ne var diye sorma."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Otto says you can come again, {name}. He told me in a letter. I had to go and get it.",
+            "tr": "Otto yine gelsin diyor, {name}. Bana mektupla bildirdi. Gidip kendim aldım."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Otto wrote back: 'Too busy for guests.' He's been at lunch since March, {name}!",
+            "tr": "Otto cevap yazmış: 'Misafire vaktim yok.' Adam marttan beri öğle molasında, {name}!"
+          }
+        }
+      }
+    },
+    {
+      "id": "lost-parcel",
+      "from": "pip",
+      "to": "helen",
+      "phrase": "greet-finding-my-feet",
+      "item": { "en": "Parcel that was lost", "tr": "Kaybolmuş paket" },
+      "ask": {
+        "say": {
+          "en": "I've found Helen's lost parcel, {name}! I was sitting on it. Take it to her, but leave out that part.",
+          "tr": "Helen'ın kayıp paketini buldum, {name}! Üstünde oturuyormuşum. Ona götür ama o kısmı anlatma."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Two weeks late, {name}. And parcels go on the left. Has nobody told you?",
+          "tr": "İki hafta geç, {name}. Ayrıca paketler sola konur. Kimse söylemedi mi?"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Fine. You have until Friday. I've written it down.",
+          "tr": "Peki. Cumaya kadar vaktin var. Not aldım."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Helen wasn't angry? She even sent back the string, {name}. From Helen, that's a love letter.",
+            "tr": "Helen kızmadı mı? İpini bile geri göndermiş, {name}. Helen için bu, aşk mektubu sayılır."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Helen sent me a bill for two weeks of waiting, {name}. It's very neat. I may put it on the wall.",
+            "tr": "Helen bana iki haftalık bekleme faturası kesmiş, {name}. Çok düzgün yazmış. Duvara asabilirim."
+          }
+        }
+      }
+    },
+    {
+      "id": "longer-lunch",
+      "from": "otto",
+      "to": "helen",
+      "phrase": "mind-if-i-push-back",
+      "item": { "en": "Request for a longer lunch", "tr": "Mola uzatma dilekçesi" },
+      "ask": {
+        "say": {
+          "en": "My lunch break is almost over, {name}. This form asks for a little more. Could you take it to Helen?",
+          "tr": "Öğle molam bitmek üzere, {name}. Bu dilekçeyle azıcık daha istiyorum. Helen'a götürür müsün?"
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Otto wants a longer lunch break? It started in March. The answer is no.",
+          "tr": "Otto daha uzun mola mı istiyor? Bu mola martta başladı. Cevabım hayır."
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Go on. You have one minute. Otto has used all of his.",
+          "tr": "Buyur. Bir dakikan var. Otto kendininkileri bitirdi."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Helen gave me one more hour! You're a hero, {name}. I'll thank you properly after lunch.",
+            "tr": "Helen bir saat daha verdi! Sen bir kahramansın, {name}. Sana öğleden sonra doğru dürüst teşekkür ederim."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Helen said no, {name}. I'll need a longer break to get over it.",
+            "tr": "Helen hayır demiş, {name}. Bunu atlatmam için daha uzun bir mola gerekecek."
+          }
+        }
+      }
+    },
+    {
+      "id": "fishing-net",
+      "from": "otto",
+      "to": "pip",
+      "phrase": "thought-about-what-could-go-wrong",
+      "item": { "en": "Old fishing net", "tr": "Eski balık ağı" },
+      "ask": {
+        "say": {
+          "en": "Pip asked for my old net, {name}. I didn't ask why. That's how I stay relaxed. Could you take it?",
+          "tr": "Pip eski ağımı istedi, {name}. Nedenini sormadım. Ben böyle rahat kalıyorum. Götürür müsün?"
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Great! From today I throw the parcels across the water, and Otto catches them!",
+          "tr": "Süper! Bugünden itibaren paketleri suyun üstünden atıyorum, Otto da yakalıyor!"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Hmm. The wind. The ducks. Otto. Okay, I see it now.",
+          "tr": "Hmm. Rüzgâr. Ördekler. Otto. Tamam, şimdi anladım."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Nobody is throwing parcels at me, {name}. I think I have you to thank for that. It's lovely.",
+            "tr": "Kimse bana paket atmıyor, {name}. Galiba bunu sana borçluyum. Ne huzur."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "A parcel landed in my soup, {name}. It was from Pip. It said 'fragile'.",
+            "tr": "Çorbama bir paket düştü, {name}. Pip'ten geliyordu. Üstünde 'kırılır' yazıyordu."
+          }
+        }
+      }
+    },
+    {
+      "id": "lily-tea",
+      "from": "otto",
+      "to": "maya",
+      "phrase": "chat-how-did-that-go",
+      "item": { "en": "Cup of lily tea", "tr": "Bir fincan nilüfer çayı" },
+      "ask": {
+        "say": {
+          "en": "Maya needs this lily tea, {name}. A tired voice, I hear. Walk slowly. I would.",
+          "tr": "Maya'ya bu nilüfer çayı lazım, {name}. Sesi yorulmuş. Yavaş yürü. Ben olsam öyle yapardım."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Oh, thank you! I sang our launch song to the owls last night. All nine verses!",
+          "tr": "Çok sağ ol! Dün gece baykuşlara açılış şarkımızı söyledim. Dokuz kıtanın hepsini!"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "They all closed their eyes! I think they were moved.",
+          "tr": "Hepsi gözlerini kapattı! Bence çok duygulandılar."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Maya's voice is back, {name}. I got a thank you all the way across the water.",
+            "tr": "Maya'nın sesi yerine gelmiş, {name}. Teşekkürü ta suyun öbür yanından duydum."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Maya says you didn't want to hear about the song, {name}. So I heard it. All nine verses.",
+            "tr": "Maya, şarkıyı merak etmediğini söyledi, {name}. O yüzden ben dinledim. Dokuz kıtanın hepsini."
+          }
+        }
+      }
+    },
+    {
+      "id": "lunch-diary",
+      "from": "otto",
+      "to": "greta",
+      "phrase": "chat-keeping-that-one-to-myself",
+      "item": { "en": "Otto's work diary", "tr": "Otto'nun iş günlüğü" },
+      "ask": {
+        "say": {
+          "en": "Greta wants to know what I do all day. I've written it down, {name}. It's one page. Well, one line.",
+          "tr": "Greta bütün gün ne yaptığımı merak ediyor. Yazdım, {name}. Bir sayfa. Yani bir satır."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "Thank you. Just between us, {name}: who do you like least in this company?",
+          "tr": "Sağ ol. Laf aramızda, {name}: Bu şirkette en az kimi seviyorsun?"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Very good. That was only a test. Mostly.",
+          "tr": "Çok iyi. Bu sadece bir testti. Büyük ölçüde."
+        }
+      },
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Greta liked my line, {name}. And she says you tell her nothing, but very nicely.",
+            "tr": "Greta satırımı beğenmiş, {name}. Senin de hiçbir şey anlatmadığını ama bunu çok kibarca yaptığını söylüyor."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Greta has started a new file, {name}. It has your name on it. Mine feels lonely now.",
+            "tr": "Greta yeni bir dosya açmış, {name}. Üstünde senin adın var. Benimki artık yalnız hissediyor."
+          }
+        }
+      }
+    },
+    {
+      "id": "postcard",
+      "from": "otto",
+      "to": "victor",
+      "phrase": "greet-not-too-bad",
+      "item": { "en": "Postcard from Otto", "tr": "Otto'dan kartpostal" },
+      "ask": {
+        "say": {
+          "en": "Could you give Victor this postcard, {name}? It says: 'Still at lunch. Wish you were here.'",
+          "tr": "Şu kartpostalı Victor'a verir misin, {name}? 'Hâlâ öğle molasındayım. Keşke burada olsan' yazıyor."
+        }
+      },
+      "line": {
+        "say": {
+          "en": "A postcard. I can see his boat from here. Anyway, how are you, {name}?",
+          "tr": "Kartpostal. Kayığını buradan görüyorum. Neyse, sen nasılsın, {name}?"
+        }
+      },
+      "reaction": {
+        "say": {
+          "en": "Also not too bad, thank you. People rarely ask.",
+          "tr": "Ben de fena değilim, sağ ol. Pek soran olmuyor."
+        }
+      },
+      "wrong": [
+        {
+          "text": "Terrible. I can't sleep, my back hurts, and my rent went up.",
+          "why": {
+            "en": "Between colleagues this question is mostly a hello. Save the full report for a friend.",
+            "tr": "İş arkadaşları arasında bu soru çoğunlukla bir selamdır. Ayrıntılı raporu yakın bir arkadaşına sakla."
+          },
+          "reaction": {
+            "say": {
+              "en": "Oh. I only had time for 'fine'.",
+              "tr": "Ya. Benim ancak 'iyiyim'lik vaktim vardı."
+            }
+          }
+        },
+        {
+          "text": "Why do you ask?",
+          "why": {
+            "en": "It sounds cold here, as if the question hides something. It's only a greeting, so give a short, friendly answer.",
+            "tr": "Burada soğuk kaçıyor, sanki sorunun altında bir şey arıyorsun. Bu sadece bir selam; kısa ve sıcak bir cevap ver."
+          },
+          "reaction": {
+            "say": {
+              "en": "I read that managers should. Page four.",
+              "tr": "Yöneticiler sormalıymış, okudum. Sayfa dört."
+            }
+          }
+        },
+        {
+          "text": "How can I be? We are struggling.",
+          "why": {
+            "en": "'Nasıl olsun, uğraşıyoruz' is a normal answer in Turkish. In English, this sounds like a real crisis.",
+            "tr": "'Nasıl olsun, uğraşıyoruz' Türkçede sıradan bir cevaptır. İngilizcede ise ortada gerçek bir kriz varmış gibi duyulur."
+          },
+          "reaction": {
+            "say": {
+              "en": "Struggling? Who else knows? Does Helen know?",
+              "tr": "Zorda mıyız? Başka kim biliyor? Helen biliyor mu?"
+            }
+          }
+        }
+      ],
+      "thanks": {
+        "right": {
+          "say": {
+            "en": "Victor wrote back, {name}: 'Enjoy your lunch.' I think he means it. Now I'm worried.",
+            "tr": "Victor cevap yazmış, {name}: 'Afiyet olsun.' Galiba içinden gelmiş. Şimdi endişelendim."
+          }
+        },
+        "wrong": {
+          "say": {
+            "en": "Victor wrote back, {name}: 'We need to talk.' So I've moved the boat two metres further out.",
+            "tr": "Victor cevap yazmış, {name}: 'Konuşmamız lazım.' Ben de kayığı iki metre daha açtım."
+          }
+        }
+      }
+    }
+  ]
+}
