@@ -113,7 +113,7 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
           <Flip text={lineOf(talk)} />
         )}
         {bye && <Flip text={bye} />}
-        {stage && (
+        {stage && !isApart && (
           // Also in the forest: from behind, one sees the distance but not the face.
           <p className="stroll-stage">
             <T {...stage} />

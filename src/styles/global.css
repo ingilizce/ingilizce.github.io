@@ -1005,8 +1005,8 @@ h2:focus-visible,
   font-size: 0.9375rem;
   text-align: center;
 }
-.walk-hint {
-  max-width: 34em;
+.walk > .walk-hint {
+  max-width: min(34em, 100%);
   padding: 0.625rem 1.125rem;
   border-radius: 1.25rem;
   background: rgb(255 253 246 / 0.92);
@@ -2169,6 +2169,14 @@ details[open] > summary .icon {
   }
 }
 
+/* A little less wide than the room beside the rack */
+@media (min-width: 820px) and (max-width: 1080px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
+  .walk > .walk-hint,
+  .walk > .speech:has(.is-leaf, .is-moving) {
+    max-width: 29rem;
+  }
+}
+
 /* A phone on its side: the card is on the right, and `CameraRig` moves the two of you into the room on the left */
 @media (max-height: 520px) and (min-width: 640px) {
   .rack {
@@ -2225,6 +2233,10 @@ details[open] > summary .icon {
   .walk .lesson {
     gap: 0.25rem;
     font-size: 0.9375rem;
+  }
+  .walk :is(.overheard-lines, .call-whole) {
+    gap: 0.25rem;
+    font-size: 1rem;
   }
   .walk .lesson .said {
     font-size: 1rem;
@@ -2326,7 +2338,7 @@ details[open] > summary .icon {
   }
   /* Their face and how far away they walk are part of the answer, so these cards leave more of the picture */
   .walk:has(.shows-face) {
-    --above: max(4.25rem, calc(var(--room) * 0.26));
+    --above: max(4.25rem, calc(var(--room) * 0.22));
   }
 }
 @media (max-width: 599px) and (max-height: 700px) {

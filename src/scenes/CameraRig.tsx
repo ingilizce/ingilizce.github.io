@@ -192,7 +192,7 @@ export function CameraRig({ live }: { live: Live }) {
       const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
       // As much from the side as the picture has room for both of you.
       const breadth = 2 * (full - 0.6 + back) * Math.tan(MathUtils.degToRad(field / 2)) * aspect * (isLow(size) ? BESIDE : 1);
-      const angle = Math.min(1.05, Math.asin(Math.min(1, (breadth * 0.5) / Math.max(apart, 0.1))));
+      const angle = Math.min(1.05, Math.asin(Math.min(1, (breadth * (isLow(size) ? 0.4 : 0.5)) / Math.max(apart, 0.1))));
       // From behind the bush you look over your own shoulder. An upright screen has room for everybody only straight ahead.
       view.yaw += turnTo(view.yaw, behind + side * (live.hides ? (aspect < 0.8 ? 0.08 : 0.3) : angle)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
       view.pitch = ease(view.pitch, live.hides ? 0.3 : 0.16, 3, live);
