@@ -70,6 +70,7 @@ src/music/          the tune in the background, made with Web Audio
 src/nature/         wind, water, birds and footsteps, also made with Web Audio
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
+assets/fit/         plays the game at many screen sizes and lists what does not fit (not served)
 assets/share/       the script that sets up the picture of a shared link (not served)
 assets/voice/       the scripts that prepare pronunciations, voices and hearing (not served)
 public/models/      exported .glb files
@@ -111,6 +112,9 @@ public/models/      exported .glb files
 
 ## Web conventions
 
+- **Nothing scrolls.** It is a full-screen game: every screen shows all of its words and buttons at once, from a small phone to a television. Everything is laid out for 1280 x 720, and the size of `html` in `global.css` lets it grow with the screen, so write sizes in `rem` (media queries stay in px) and never count on 16 px in JavaScript.
+- What does not fit gets a better layout first, then pages: `Pages.tsx` packs its children into as many pages as they need, and `Sheet.tsx` is that with the buttons always in view (briefings, explanations, results). Give it many small children, not one tall one. Last, `useFit.ts` makes the words a little smaller, never below 0.7.
+- After changing a layout or adding longer texts, run the audit in `assets/fit/audit.js`: it plays every kind of conversation at ten screen sizes in both languages and lists what is cut off, sticks out or scrolls. It should list nothing.
 - Scene and interface never talk directly: both read and call the stores in `src/stores/`. Rules belong there or in `src/game/`, with tests.
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
 - One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
