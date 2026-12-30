@@ -10,6 +10,8 @@
       "tr": "Bir şeyi neden yaptığını söyler. Hemen ardından fiil gelir."
     },
     "example": "We test the rope every day in order to avoid accidents.",
+    "build": "in order to",
+    "decoys": ["for", "so"],
     "where": {
       "en": "On the grass near the big stump",
       "tr": "Büyük kütüğün yakınındaki çimenlikte"
@@ -80,6 +82,8 @@
       "tr": "Üzerinde düşünüldükten sonra verilen son karar ya da görüş. Mahkemeden gelir ama ofiste de kullanılır."
     },
     "example": "Helen has read the plan, and her verdict is no.",
+    "build": "ver·dict",
+    "decoys": ["con", "tion"],
     "where": {
       "en": "Just past the big stump, to the west",
       "tr": "Büyük kütüğün hemen batısında"
@@ -150,6 +154,8 @@
       "tr": "Bir fikri, planı ya da cevabı kendin düşünüp bulmak."
     },
     "example": "Maya came up with the name in five minutes.",
+    "build": "came up with",
+    "decoys": ["to", "for"],
     "where": {
       "en": "By the path between the dock and the hill",
       "tr": "İskeleyle tepe arasındaki yolun kenarında"
@@ -220,6 +226,8 @@
       "tr": "Bir işi sonraya bırakmak, çoğu zaman canın istemediği için."
     },
     "example": "Don't put off the difficult call.",
+    "build": "put off",
+    "decoys": ["of", "from"],
     "where": {
       "en": "South of the water, where the island gets narrow",
       "tr": "Suyun güneyinde, adanın daraldığı yerde"
@@ -290,6 +298,8 @@
       "tr": "Kalan ufak pürüzleri çözmek. Gömleği ütüleyip düzeltmek gibi."
     },
     "example": "Give us a week to iron out the last problems.",
+    "build": "iron out",
+    "decoys": ["up", "by"],
     "where": {
       "en": "High on the hill, behind the houses",
       "tr": "Tepede, evlerin arkasında"
@@ -360,6 +370,8 @@
       "tr": "Herkesin bir konuyu aynı şekilde anlaması."
     },
     "example": "Let's talk first, so that we're on the same page.",
+    "build": "on the same page",
+    "decoys": ["in"],
     "where": {
       "en": "By the shore, west of the clearing",
       "tr": "Açıklığın batısındaki kıyıda"
@@ -430,6 +442,8 @@
       "tr": "Daha önceki bir konuya dönüp ne olduğunu sormak ya da sıradaki adımı atmak."
     },
     "example": "I'm calling to follow up on our meeting.",
+    "build": "follow up on",
+    "decoys": ["of", "at"],
     "where": {
       "en": "At the far end of the bridge",
       "tr": "Köprünün öbür ucunda"
@@ -500,6 +514,8 @@
       "tr": "Her şeyi bekleten tek yavaş nokta. Şişenin dar boğazı gibi."
     },
     "example": "Testing is the bottleneck, not the building work.",
+    "build": "bot·tle·neck",
+    "decoys": ["head", "ness"],
     "where": {
       "en": "In the north, among the trees on the hill",
       "tr": "Kuzeyde, tepedeki ağaçların arasında"
@@ -570,6 +586,8 @@
       "tr": "Karşındakinden istediğini almanı kolaylaştıran güç."
     },
     "example": "With two other offers, you have a lot of leverage.",
+    "build": "lev·er·age",
+    "decoys": ["ment", "ness"],
     "where": {
       "en": "On the beach in the far east",
       "tr": "En doğudaki kumsalda"
@@ -640,6 +658,8 @@
       "tr": "'About' demenin resmî yolu. E-postada iyi durur, sohbette fazla ciddi kaçar."
     },
     "example": "I'm writing with regard to your offer.",
+    "build": "with regard to",
+    "decoys": ["of", "from"],
     "where": {
       "en": "In the north-east corner, near the water",
       "tr": "Kuzeydoğu köşesinde, suya yakın"
@@ -710,6 +730,8 @@
       "tr": "Resmî bir 'although'. Yeni cümle kurmadan ufak bir 'ama' ekler. 'Ol-bi-it' diye okunur."
     },
     "example": "The launch went well, albeit a week late.",
+    "build": "al·be·it",
+    "decoys": ["is", "so"],
     "where": {
       "en": "On the south-west shore",
       "tr": "Güneybatı kıyısında"
@@ -780,6 +802,8 @@
       "tr": "Muzırlık ya da pek dürüst olmayan işler. Günlük dilde söylenir, biraz da komiktir."
     },
     "example": "I want a normal meeting today, with no shenanigans.",
+    "build": "she·nan·i·gans",
+    "decoys": ["ing"],
     "where": {
       "en": "In the north-west, down by the shore",
       "tr": "Kuzeybatıda, kıyının dibinde"

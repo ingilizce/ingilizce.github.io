@@ -4,7 +4,7 @@ Source of [ingilizce.github.io](https://ingilizce.github.io/), an interactive 3D
 
 **Pragmatik İngilizce**: pragmatic English for Turkish-speaking adults who learned the basics at school and want to use it at work.
 
-You are a rabbit in a tie, and your colleagues are animals too. Walk through the forest, find them around a tree-stump table, and disagree without losing them. Work out what people really mean, build your sentence, choose your reply, and see how they take it. You can also practise greeting people and making small talk with them. On the way, collect useful words from glowing leaves and use them with the neighbours. The content is static JSON, progress stays in your browser, and phrases you miss come back.
+You are a rabbit in a tie, and your colleagues are animals too. Walk through the forest, find them around a tree-stump table, and disagree without losing them. Work out what people really mean, build your sentence, choose your reply, and see how they take it. You can also practise greeting people and making small talk with them. On the way, collect useful words from glowing leaves, put each one back into its sentence to keep it, and use them with the neighbours. The content is static JSON, progress stays in your browser, and phrases you miss come back.
 
 ## Stack
 

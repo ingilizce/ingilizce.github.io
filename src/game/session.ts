@@ -15,7 +15,7 @@ const RETURN_AFTER = 3;
 
 const pick = <T>(items: T[], random: Random): T => items[Math.floor(random() * items.length)];
 
-function shuffle<T>(items: T[], random: Random): T[] {
+export function shuffle<T>(items: T[], random: Random): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

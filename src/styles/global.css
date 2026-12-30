@@ -946,6 +946,9 @@ h2:focus-visible,
 .forest .walk > .speech {
   pointer-events: none;
 }
+.forest .walk .practice button {
+  pointer-events: auto;
+}
 .bubble {
   padding: 14px 18px 16px;
   border-radius: 20px;
@@ -1097,9 +1100,31 @@ h2:focus-visible,
 .example {
   font-style: italic;
 }
+.puzzle {
+  margin-top: 4px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.puzzle strong {
+  font-weight: 750;
+}
 .practice {
   display: grid;
   gap: 8px;
+}
+.practice > .act {
+  min-width: 0;
+  justify-self: center;
+  align-self: center;
+  justify-content: center;
+}
+/* A piece in its place leaves a hole, so that the others stay under the finger */
+.practice-options .used {
+  visibility: hidden;
+}
+.word-choice.refused {
+  opacity: 0.55;
+  animation: jolt 300ms;
 }
 /* A long explanation scrolls; the buttons stay */
 .walk .practice {
@@ -1112,6 +1137,7 @@ h2:focus-visible,
 .walk .practice > * {
   flex: none;
 }
+.walk .practice > .found,
 .walk .practice > .bubble--you {
   flex: 0 1 auto;
   min-height: 60px;
@@ -1125,9 +1151,8 @@ h2:focus-visible,
   background: #efe6cf;
 }
 .blank {
-  display: inline-block;
-  width: 5.5em;
-  border-bottom: 2.5px solid currentColor;
+  font-weight: 750;
+  white-space: nowrap;
 }
 .crossed {
   color: #9a3320;
@@ -1215,6 +1240,7 @@ h2:focus-visible,
 .page--wooden .menu .word-choice {
   padding: 9px 26px 10px 22px;
 }
+.page--wooden .menu .word-choice.refused,
 .page--wooden .menu .practice-actions .primary--quiet {
   color: #fff1d3;
 }

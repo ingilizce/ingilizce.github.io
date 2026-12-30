@@ -48,8 +48,8 @@ export const useWorld = create<WorldState>((set, get) => ({
   },
   act: () => {
     const { mode, near, talk } = get();
-    const { card, practice, closeCard } = useWords.getState();
-    if (mode === 'walking' && card) return closeCard();
+    const { find, practice, goOn } = useWords.getState();
+    if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
@@ -59,7 +59,7 @@ export const useWorld = create<WorldState>((set, get) => ({
   },
   practise: () => {
     const { mode, near } = get();
-    if (mode !== 'walking' || !near || near === MEETING || useGame.getState().screen !== 'map') return;
+    if (mode !== 'walking' || !near || near === MEETING || useGame.getState().screen !== 'map' || useWords.getState().find) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },
@@ -71,5 +71,5 @@ export function helloLine(talk: WorldState['talk']): { name: string; line: Bilin
   return one ? { name: one.name, line: one.lines[talk.line], isLast: talk.line === one.lines.length - 1 } : null;
 }
 
-/** The thumb stick, from -1 to 1: x to the right, y forward. Read every frame, so it lives outside React. */
-export const stick = { x: 0, y: 0 };
+/** The thumb stick, from -1 to 1: x to the right, y forward. Read every frame, so it lives outside React. `rests` until it is pushed anew. */
+export const stick = { x: 0, y: 0, rests: false };

@@ -4,7 +4,7 @@ import { callsYou } from '../game/name';
 import { useGame } from '../stores/game';
 import { useName } from '../stores/name';
 import { useVoice } from '../stores/voice';
-import { useWords, sceneOf } from '../stores/words';
+import { isKept, sceneOf, useWords } from '../stores/words';
 import { helloLine, useWorld } from '../stores/world';
 import { deviceSpeak, deviceStop, hasDevice, isEnglish, type Role } from '../voice/device';
 import { createKitten, type Kitten } from '../voice/kitten';
@@ -139,10 +139,15 @@ export function useSpeech() {
       if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!));
       else hush();
     });
-    const unsubscribeWords = useWords.subscribe(({ card, practice }, before) => {
-      if (card !== before.card && card) return void say([{ text: findKeyword(card).example, voice: YOU }]);
+    const unsubscribeWords = useWords.subscribe(({ find, practice }, before) => {
+      if (find && find !== before.find) {
+        // You hear the example with the card, and once more when you have put it back together.
+        if (find.word !== before.find?.word || isKept(find)) say([{ text: findKeyword(find.word).example, voice: YOU }]);
+        else if (!before.find.pieces) hush();
+        return;
+      }
       if (practice === before.practice) {
-        if (card !== before.card) hush();
+        if (find !== before.find) hush();
         return;
       }
       if (!practice) return hush();

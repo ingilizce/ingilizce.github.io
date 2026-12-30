@@ -101,6 +101,10 @@ export const keywordsSchema = z.array(
     meaning: bilingual,
     /** Spoken when you find the leaf. */
     example: text,
+    /** The keyword as it stands in the example, in the pieces you put back after finding it: words, or parts of one word with · between them. */
+    build: text.regex(/^[^ ·]+(?:(?: [^ ·]+)+|(?:·[^ ·]+)+)$/),
+    /** Pieces that fit nowhere in it. */
+    decoys: z.array(text).min(1).max(2),
     /** A hint for those who look for it. */
     where: bilingual,
     /** x and z of the leaf in the forest. */

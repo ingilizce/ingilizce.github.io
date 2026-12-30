@@ -28,6 +28,16 @@ export function Flip({ text }: { text: Bilingual }) {
   );
 }
 
+/** A hole in a sentence. Made of letters, so that it can also be carved. */
+export function Blank() {
+  return (
+    <span className="blank">
+      <span aria-hidden="true">_____</span>
+      <span className="sr-only">blank</span>
+    </span>
+  );
+}
+
 /** Names the language a tap leads to. */
 export function LanguageTag({ turkish }: { turkish: boolean }) {
   return (

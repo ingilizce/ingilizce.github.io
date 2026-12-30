@@ -25,6 +25,12 @@ export function pickKeyword(progress: Progress, now: number, last: string | null
   );
 }
 
+/** The example with a hole where the keyword was, and the pieces that fill it, in order. */
+export function puzzleOf({ example, build, decoys }: Keyword) {
+  const [before, after] = example.split(build.replaceAll('·', ''));
+  return { before, after, parts: build.split(/[ ·]/), glue: build.includes(' ') ? ' ' : '', decoys };
+}
+
 /** The keyword and its two rivals, in any order. */
 export function optionsFor(word: Keyword, use: Use, random: () => number): string[] {
   const options = [...use.rivals];

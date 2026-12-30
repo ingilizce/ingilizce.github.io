@@ -5,6 +5,7 @@ import type { Bilingual, Keyword } from '../game/schema';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useWords } from '../stores/words';
+import Found from './Found';
 import Practice from './Practice';
 import { Flip, T } from './text';
 
@@ -59,28 +60,9 @@ export function Rack() {
   );
 }
 
-/** The keyword you have just found. */
-export function FoundCard({ word }: { word: Keyword }) {
-  return (
-    <div className="bubble found">
-      <p className="who">
-        <T en="Written on the leaf" tr="Yaprakta yazan" />
-        <span>
-          {' '}
-          · {word.level} · <T {...KIND[word.kind]} />
-        </span>
-      </p>
-      <p className="found-word">{word.text}</p>
-      <p lang="tr">{word.tr}</p>
-      <Flip text={word.meaning} />
-      <p className="example">“{word.example}”</p>
-    </div>
-  );
-}
-
 function Entry({ word }: { word: Keyword }) {
   const saved = useGame((s) => s.progress.keywords[word.id]);
-  const collect = useGame((s) => s.collectKeyword);
+  const { pickUp } = useWords.getState();
   if (!saved)
     return (
       <li className="entry entry--hidden" data-wood="pale">
@@ -92,7 +74,7 @@ function Entry({ word }: { word: Keyword }) {
           <T {...word.where} />
         </p>
         {/* For those who would rather not walk, or cannot. */}
-        <button type="button" className="plain" data-wood="dark" onClick={() => collect(word.id)}>
+        <button type="button" className="plain" data-wood="dark" onClick={() => pickUp(word.id)}>
           <T en="Pick it up" tr="Buradan al" />
           <span className="sr-only">: {word.where.en}</span>
         </button>
@@ -116,15 +98,20 @@ function Entry({ word }: { word: Keyword }) {
 /** Everything you have found, how well you know it, and where the rest is. */
 export default function Words() {
   const practice = useWords((s) => s.practice);
+  const find = useWords((s) => s.find);
   const saved = useGame((s) => s.progress.keywords);
   const { found, known } = useCounts();
-  const { practise, stop, closeCard } = useWords.getState();
+  const { practise, stop, letGo } = useWords.getState();
   // What was open in the forest is over, and so is this when the page closes.
   useEffect(() => {
-    closeCard();
-    stop();
-    return stop;
-  }, [closeCard, stop]);
+    const end = () => {
+      letGo();
+      stop();
+    };
+    end();
+    return end;
+  }, [letGo, stop]);
+  if (find) return <Found find={find} inMenu />;
   if (practice) return <Practice practice={practice} inMenu />;
   const isFound = ({ id }: Keyword) => !!saved[id];
   return (

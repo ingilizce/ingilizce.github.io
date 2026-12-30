@@ -53,8 +53,8 @@ export default function Help() {
       </p>
       <p data-wood="light">
         <T
-          en="Glowing leaves carry useful words. Walk into one to keep it, then use your words with Greta, Pip and Otto."
-          tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Almak için yaprağın üstüne yürü, sonra Greta, Pip ve Otto ile konuşurken kullan."
+          en="Glowing leaves carry useful words. Walk into one, put its word back together to keep it, then use your words with Greta, Pip and Otto."
+          tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Yaprağın üstüne yürü, kelimenin parçalarını yerine koy, yaprak senin olsun. Sonra kelimeyi Greta, Pip ve Otto ile konuşurken kullan."
         />
       </p>
       <h3 data-wood="dark">

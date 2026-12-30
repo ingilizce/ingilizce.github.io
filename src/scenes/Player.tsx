@@ -48,7 +48,8 @@ function useControls(live: Live) {
     const onKey = (e: KeyboardEvent) => {
       if (!isWalking() || isTyping() || e.ctrlKey || e.metaKey || e.altKey) return;
       if (KEYS[e.code]) {
-        held.add(e.code);
+        // Not again for a key that is still down after a leaf has stopped you.
+        if (!e.repeat) held.add(e.code);
         live.path = [];
         e.preventDefault();
         stir();
@@ -158,15 +159,17 @@ function whoIsNear(x: number, z: number) {
   return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : null);
 }
 
-/** Walking into a leaf keeps it; walking on closes its card. */
+/** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
 function lookForLeaves(x: number, z: number) {
-  const { card, collect, closeCard } = useWords.getState();
-  if (card) {
-    const [cardX, cardZ] = findKeyword(card).at;
-    if (Math.hypot(cardX - x, cardZ - z) > 3) closeCard();
+  const { find, pickUp, letGo } = useWords.getState();
+  if (find) {
+    const [leafX, leafZ] = findKeyword(find.word).at;
+    if (Math.hypot(leafX - x, leafZ - z) > 3) letGo();
   }
   const leaf = leavesLeft().find((one) => Math.hypot(one.x - x, one.z - z) < 0.75);
-  if (leaf) collect(leaf.id);
+  if (!leaf || leaf.id === find?.word) return false;
+  pickUp(leaf.id);
+  return true;
 }
 
 /** Someone or a leaf under the finger: you then walk to them, not to the ground behind them. */
@@ -235,7 +238,7 @@ export function Player({ live }: { live: Live }) {
     }
 
     // Where to
-    let [x, y] = [stick.x, stick.y];
+    let [x, y] = stick.rests ? [0, 0] : [stick.x, stick.y];
     for (const key of held) {
       x += KEYS[key][0];
       y += KEYS[key][1];
@@ -284,7 +287,12 @@ export function Player({ live }: { live: Live }) {
       you.at.y = Math.abs(you.at.y - ground) > 0.6 ? ground : ease(you.at.y, ground, 18, live);
       if (isWalking()) {
         useWorld.getState().setNear(whoIsNear(you.at.x, you.at.z));
-        if (!isMenuOpen()) lookForLeaves(you.at.x, you.at.z);
+        if (!isMenuOpen() && lookForLeaves(you.at.x, you.at.z)) {
+          // You stop to read it.
+          held.clear();
+          live.path = [];
+          stick.rests = true;
+        }
       }
     }
     scene.position.copy(you.at);

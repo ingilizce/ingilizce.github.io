@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
-import { findKeyword, folk } from '../game/content';
+import { folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
 import { useWords } from '../stores/words';
 import { WalkKeys } from './Help';
+import Found from './Found';
 import Icon from './Icon';
 import NameTag from './NameTag';
 import Practice from './Practice';
 import { Flip, T } from './text';
-import { FoundCard, Rack } from './Words';
+import { Rack } from './Words';
 
 /** The title over the forest, before you walk in. */
 function Opening({ onPlaces }: { onPlaces: () => void }) {
@@ -93,6 +94,7 @@ function Stick() {
       aria-hidden="true"
       onPointerDown={(e) => {
         pointer.current = e.pointerId;
+        stick.rests = false;
         e.currentTarget.setPointerCapture(e.pointerId);
         move(e);
       }}
@@ -127,8 +129,8 @@ function Walk() {
   const near = useWorld((s) => s.near);
   const talk = useWorld((s) => s.talk);
   const { act, practise } = useWorld.getState();
-  const card = useWords((s) => s.card);
-  // With the menu open, its own page shows the practice.
+  const find = useWords((s) => s.find);
+  // With the menu open, its own page shows these.
   const practice = useWords((s) => (s.practice?.who === near ? s.practice : null));
   const isMenuOpen = useMenu((s) => s.page !== null);
   const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
@@ -138,9 +140,9 @@ function Walk() {
     <>
       <div className="walk">
         <div aria-live="polite" className="speech">
-          {card && <FoundCard word={findKeyword(card)} />}
-          {!card && practice && !isMenuOpen && <Practice practice={practice} />}
-          {!card && !practice && said && one && (
+          {find && !isMenuOpen && <Found find={find} />}
+          {!find && practice && !isMenuOpen && <Practice practice={practice} />}
+          {!find && !practice && said && one && (
             <div key={talk!.line} className="bubble">
               <p className="who">
                 <strong>{one.name}</strong>{' '}
@@ -152,20 +154,14 @@ function Walk() {
             </div>
           )}
         </div>
-        {!near && !card && !hasWords && <Hint />}
-        {card && (
-          <button type="button" className="primary act" onClick={act}>
-            <T en="Keep it" tr="Sakla" />
-            <kbd aria-hidden="true">E</kbd>
-          </button>
-        )}
-        {!card && !practice && one && hasWords && (
+        {!near && !find && !hasWords && <Hint />}
+        {!find && !practice && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
             <T en="Practise your words" tr="Kelimelerini çalış" />
             <kbd aria-hidden="true">P</kbd>
           </button>
         )}
-        {near && !card && !practice && (
+        {near && !find && !practice && (
           <button type="button" className="primary act" onClick={act}>
             {near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />

@@ -5,6 +5,7 @@ import keywordsJson from '../content/keywords.json';
 import forest from '../scenes/forest.json';
 import { canStep, findPath } from '../scenes/walk';
 import { address, callsYou, MAX_NAME } from './name';
+import { puzzleOf } from './practice';
 import { folkSchema, keywordsSchema, roadmapSchema, situationSchema } from './schema';
 
 const files = import.meta.glob<unknown>('../content/situations/*.json', {
@@ -122,13 +123,22 @@ describe('keywords', () => {
     expectUnique(keywords.map((one) => one.text));
   });
 
-  describe.each(keywords)('$id', ({ id, at: [x, z], uses }) => {
+  describe.each(keywords)('$id', (word) => {
+    const { id, at: [x, z], uses } = word;
+
     it('can be practised with every neighbour, against other words', () => {
       expect(uses.map((use) => use.who).sort()).toEqual([...folkIds].sort());
       for (const { rivals } of uses) {
         expectUnique([id, ...rivals]);
         for (const rival of rivals) expect(ids).toContain(rival);
       }
+    });
+
+    it('can be put back into its example, in one order only', () => {
+      const { before, after, parts, glue, decoys } = puzzleOf(word);
+      expect(before + parts.join(glue) + after).toBe(word.example);
+      expect(word.example.split(parts.join(glue))).toHaveLength(2);
+      expectUnique([...parts, ...decoys]);
     });
 
     it('fits in a speech bubble', () => {

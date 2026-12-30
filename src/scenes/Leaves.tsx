@@ -1,8 +1,9 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import { MeshBasicMaterial, type Group } from 'three';
+import { MeshBasicMaterial, Vector3, type Group } from 'three';
 import { keywords } from '../game/content';
 import { useGame } from '../stores/game';
+import { useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
 import { leafGeometry } from './leaf';
 import { ease, type Live } from './live';
@@ -18,7 +19,9 @@ export const leavesLeft = () => {
   return spots.filter(({ id }) => !found[id]);
 };
 
-/** A keyword floats on each glowing leaf until you walk into it. Then the leaf flies to you. */
+const goal = new Vector3();
+
+/** A keyword floats on each glowing leaf until you walk into it. You hold the leaf up while you learn it; then it flies to you, or back. */
 export function Leaves({ live }: { live: Live }) {
   const group = useRef<Group>(null);
   const geometry = useMemo(() => leafGeometry(0.42, '#ffd873'), []);
@@ -36,6 +39,7 @@ export function Leaves({ live }: { live: Live }) {
   );
   useFrame(() => {
     const found = useGame.getState().progress.keywords;
+    const inHand = useWords.getState().find?.word;
     const isWalking = useWorld.getState().mode === 'walking' && useGame.getState().screen === 'map';
     group.current!.children.forEach((leaf, i) => {
       const { id, x, y, z } = spots[i];
@@ -46,8 +50,11 @@ export function Leaves({ live }: { live: Live }) {
       leaf.scale.setScalar(size);
       if (!leaf.visible) return;
       const t = live.still ? 0 : live.now + i;
-      if (found[id]) leaf.position.lerp(live.you.head, live.still ? 1 : 1 - Math.exp(-6 * live.delta));
-      else leaf.position.set(x, y + Math.sin(t * 1.8) * 0.06, z);
+      const bob = Math.sin(t * 1.8) * 0.06;
+      if (found[id]) goal.copy(live.you.head);
+      else if (id === inHand) goal.copy(live.you.head).setY(live.you.head.y + 0.75 + bob);
+      else goal.set(x, y + bob, z);
+      leaf.position.lerp(goal, live.still ? 1 : 1 - Math.exp(-6 * live.delta));
       leaf.rotation.set(0, t * 1.1, Math.sin(t * 0.9) * 0.18 + 0.25);
     });
   });

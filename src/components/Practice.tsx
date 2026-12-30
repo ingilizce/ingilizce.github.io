@@ -3,7 +3,7 @@ import { findKeyword, folk } from '../game/content';
 import { explain } from '../game/practice';
 import { isMenuOpen } from '../stores/menu';
 import { sceneOf, useWords, type Practice as Current } from '../stores/words';
-import { Flip, T } from './text';
+import { Blank, Flip, T } from './text';
 import { useGuard } from './useGuard';
 
 type Props = { practice: Current; inMenu?: boolean };
@@ -55,9 +55,7 @@ function Exchange({ practice, inMenu = false }: Props) {
           {isAnswered ? (
             <strong className={isRight ? undefined : 'crossed'}>{findKeyword(practice.answer!).text}</strong>
           ) : (
-            <span className="blank">
-              <span className="sr-only">blank</span>
-            </span>
+            <Blank />
           )}
           {after}
         </p>
