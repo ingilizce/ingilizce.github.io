@@ -12,6 +12,7 @@ import { modelUrl } from './body';
 import { Bushes } from './Bushes';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
+import { Company } from './Company';
 import { planBeats, planLine, seatHeard, talkingAt } from './director';
 import { ErrandMark } from './ErrandMark';
 import { MessageMark } from './MessageMark';
@@ -201,6 +202,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
           </group>
         );
       })}
+      <Company live={live} />
       {folk.map((one) => (
         <Neighbour key={one.id} one={one} live={live} />
       ))}

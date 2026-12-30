@@ -49,23 +49,24 @@ export function MessageMark({ live }: { live: Live }) {
     wake(live, 4);
     invalidate();
   }, [message, away, live, invalidate]);
-  return marks.map((id) => <Envelope key={id} id={id} isYours={!!target} live={live} />);
+  return marks.map((id, i) => <Envelope key={id} id={id} index={i} isYours={!!target} live={live} />);
 }
 
-function Envelope({ id, isYours, live }: { id: string; isYours: boolean; live: Live }) {
+function Envelope({ id, index, isYours, live }: { id: string; index: number; isYours: boolean; live: Live }) {
   const group = useRef<Group>(null);
-  const { x, y, z } = useMemo(() => overHead(id), [id]);
   const paper = useMemo(() => PAPER.map((color) => new MeshBasicMaterial({ color })), []);
   const [fold, seal] = useMemo(() => [FOLD, SEAL].map((color) => new MeshBasicMaterial({ color })), []);
   useEffect(() => () => [...paper, fold, seal].forEach((one) => one.dispose()), [paper, fold, seal]);
   useFrame(() => {
     const { near, mode } = useWorld.getState();
     group.current!.visible = mode === 'walking' && useGame.getState().screen === 'map' && near !== spotOf(id);
-    group.current!.position.y = y + (live.still ? 0 : Math.sin(live.now * 2 + x) * 0.06);
+    // The neighbours do not always stay where they live.
+    const { x, y, z } = overHead(id);
+    group.current!.position.set(x, y + (live.still ? 0 : Math.sin(live.now * 2 + index) * 0.06), z);
     group.current!.rotation.y = live.still ? 0.5 : live.now * 0.8;
   });
   return (
-    <group ref={group} position={[x, y, z]} scale={isYours ? 1 : 0.75}>
+    <group ref={group} scale={isYours ? 1 : 0.75}>
       <mesh material={paper}>
         <boxGeometry args={[0.36, 0.24, 0.04]} />
       </mesh>

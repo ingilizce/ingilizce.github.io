@@ -6,7 +6,12 @@ import { railBlocks } from './rail';
 export type Point = { x: number; z: number };
 
 const { half, cells, heights, dock, bridge } = forest;
-const blocks = [...forest.blocks, ...bushBlocks, ...railBlocks];
+/** Where each neighbour stands and how much room they take, by animal. They are solid like a tree, but they can walk away: see beside.ts. */
+export type Body = Point & { r: number };
+const HOME_ROOM = 0.35;
+export const bodies: Record<string, Body> = Object.fromEntries(Object.entries(forest.folk).map(([animal, [x, z]]) => [animal, { x, z, r: HOME_ROOM }]));
+const isFolk = ([x, z]: number[]) => Object.values(forest.folk).some(([a, b]) => a === x && b === z);
+const blocks = [...forest.blocks.filter((block) => !isFolk(block)), ...bushBlocks, ...railBlocks];
 const STEP = (2 * half) / cells;
 const ROW = cells + 1;
 
@@ -65,11 +70,22 @@ export function waterNear(x: number, z: number) {
 const isFree = (x: number, z: number) =>
   heightAt(x, z) > DRY && !blocks.some(([bx, bz, r]) => (x - bx) ** 2 + (z - bz) ** 2 < (r + BODY) ** 2);
 
-export const canStep = (from: Point, x: number, z: number) =>
-  isFree(x, z) && Math.abs(heightAt(x, z) - heightAt(from.x, from.z)) < CLIMB;
+/** Into somebody, that is. Away from them always works, also when they have come too close. */
+const bumps = (from: Point, x: number, z: number, self?: Body) => {
+  for (const animal in bodies) {
+    const body = bodies[animal];
+    const far = Math.hypot(x - body.x, z - body.z);
+    if (body !== self && far < body.r + BODY && far <= Math.hypot(from.x - body.x, from.z - body.z)) return true;
+  }
+  return false;
+};
+
+/** `self` is the neighbour who walks; without it, it is you. */
+export const canStep = (from: Point, x: number, z: number, self?: Body) =>
+  isFree(x, z) && !bumps(from, x, z, self) && Math.abs(heightAt(x, z) - heightAt(from.x, from.z)) < CLIMB;
 
 /** Moves `at` by (dx, dz), sliding along whatever is in the way. Returns how far it came. */
-export function move(at: Point, dx: number, dz: number) {
+export function move(at: Point, dx: number, dz: number, self?: Body) {
   const length = Math.hypot(dx, dz);
   if (length === 0) return 0;
   // Small steps, so that a slow frame cannot jump over a fence.
@@ -81,7 +97,7 @@ export function move(at: Point, dx: number, dz: number) {
       const share = c / parts;
       const nextX = at.x + (dx * c - dz * s) * share;
       const nextZ = at.z + (dx * s + dz * c) * share;
-      if (!canStep(at, nextX, nextZ)) continue;
+      if (!canStep(at, nextX, nextZ, self)) continue;
       at.x = nextX;
       at.z = nextZ;
       break;
@@ -102,19 +118,19 @@ export function rayToGround(ox: number, oy: number, oz: number, dx: number, dy: 
 }
 
 /** Whether one can walk straight from a to b. */
-function isClear(a: Point, b: Point) {
+export function isClear(a: Point, b: Point, self?: Body) {
   const parts = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.1);
   let here = a;
   for (let i = 1; i <= parts; i++) {
     const next = { x: a.x + ((b.x - a.x) * i) / parts, z: a.z + ((b.z - a.z) * i) / parts };
-    if (!canStep(here, next.x, next.z)) return false;
+    if (!canStep(here, next.x, next.z, self)) return false;
     here = next;
   }
   return true;
 }
 
 /** The way from `from` to `to` around everything solid, as points to walk through; empty if there is none. */
-export function findPath(from: Point, to: Point): Point[] {
+export function findPath(from: Point, to: Point, self?: Body): Point[] {
   const GRID = 0.4;
   const n = Math.ceil((2 * half) / GRID);
   const cell = (v: number) => Math.min(n - 1, Math.max(0, Math.round((v + half) / GRID)));
@@ -136,7 +152,7 @@ export function findPath(from: Point, to: Point): Point[] {
       if (column < 0 || row < 0 || column >= n || row >= n || cameFrom.has(next)) continue;
       const there = point(next);
       // The first cell may lie inside something the walker only brushes against.
-      if (key === start ? !canStep(from, there.x, there.z) : !isClear(here, there)) continue;
+      if (key === start ? !canStep(from, there.x, there.z, self) : !isClear(here, there, self)) continue;
       cameFrom.set(next, key);
       queue.push(next);
     }
@@ -147,7 +163,7 @@ export function findPath(from: Point, to: Point): Point[] {
   const turns: Point[] = [];
   for (let i = 0, here = from; i < path.length; ) {
     let far = path.length - 1;
-    while (far > i && !isClear(here, path[far])) far--;
+    while (far > i && !isClear(here, path[far], self)) far--;
     turns.push((here = path[far]));
     i = far + 1;
   }

@@ -624,5 +624,83 @@
         }
       }
     ]
+  },
+  {
+    "id": "greta-hums",
+    "who": "pip",
+    "when": { "event": "stroll-greta-stump", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Greta came back from your walk humming, {name}. I looked it up. HR is allowed to hum.",
+          "tr": "Greta yürüyüşünüzden mırıldanarak döndü, {name}. Baktım, İK'nın mırıldanması serbestmiş."
+        }
+      }
+    ]
+  },
+  {
+    "id": "greta-fast",
+    "who": "otto",
+    "when": { "event": "stroll-greta-stump", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Greta came back from your walk very fast, {name}. I've seen people run from HR. I've never seen HR run.",
+          "tr": "Greta yürüyüşünüzden çok hızlı döndü, {name}. İK'dan kaçanı gördüm. İK'nın kaçtığını ilk defa görüyorum."
+        }
+      }
+    ]
+  },
+  {
+    "id": "late-mail",
+    "who": "greta",
+    "when": { "event": "stroll-pip-boathouse", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "The mail was late today, {name}, because of a good talk. I've accepted that as a reason.",
+          "tr": "Posta bugün güzel bir sohbet yüzünden gecikti, {name}. Bunu mazeret olarak kabul ettim."
+        }
+      }
+    ]
+  },
+  {
+    "id": "letters-know",
+    "who": "otto",
+    "when": { "event": "stroll-pip-boathouse", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Pip is telling the letters about your walk, {name}. Mine arrived a bit sad.",
+          "tr": "Pip yürüyüşünüzü mektuplara anlatıyor, {name}. Bana gelen biraz üzgündü."
+        }
+      }
+    ]
+  },
+  {
+    "id": "otto-on-land",
+    "who": "pip",
+    "when": { "event": "stroll-otto-bridge", "how": ["close"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Otto left the boat for you, {name}! I've gone past every day since March, and I only ever got a wave.",
+          "tr": "Otto senin için kayıktan inmiş, {name}! Marttan beri her gün önünden geçiyorum, bir el sallamasını gördüm."
+        }
+      }
+    ]
+  },
+  {
+    "id": "accident-report",
+    "who": "greta",
+    "when": { "event": "stroll-otto-bridge", "how": ["apart"] },
+    "lines": [
+      {
+        "say": {
+          "en": "Otto has sent me an accident report, {name}. Under 'type of accident' it says 'conversation'.",
+          "tr": "Otto bana bir kaza raporu yollamış, {name}. 'Kazanın türü' kısmında 'sohbet' yazıyor."
+        }
+      }
+    ]
   }
 ]

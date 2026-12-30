@@ -11,6 +11,7 @@ import { isForHere, isTalking, useMessages } from '../stores/messages';
 import { useName } from '../stores/name';
 import { useOverhear } from '../stores/overhear';
 import { isGift, isHandover, usePromises } from '../stores/promises';
+import { useStroll } from '../stores/stroll';
 import { useWords } from '../stores/words';
 import Call from './Call';
 import Errand, { Carried, GiveTo, JoinToo } from './Errand';
@@ -22,6 +23,7 @@ import NameTag from './NameTag';
 import Overhear from './Overhear';
 import Practice from './Practice';
 import { CarriedPromise, FetchToo, GivePromised, Handover } from './Promises';
+import Stroll from './Stroll';
 import { Flip, T } from './text';
 import { Rack } from './Words';
 
@@ -153,7 +155,8 @@ function Walk() {
   const errand = useErrands((s) => s.errand);
   const promised = usePromises((s) => s.fetched);
   const message = useMessages((s) => s.message);
-  const isAsking = isOpen(errand) || isHandover(promised) || isTalking(message);
+  const strolling = useStroll((s) => (s.now?.isThere ? s.now : null));
+  const isAsking = isOpen(errand) || isHandover(promised) || isTalking(message) || !!strolling;
   const isDelivery = isFor(errand, near);
   const isPromised = isGift(promised, near);
   const isAwaited = isForHere(message, near);
@@ -166,6 +169,7 @@ function Walk() {
           {calling && !isMenuOpen && <Call now={calling} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
           {!find && !practice && isOpen(errand) && !isMenuOpen && <Errand errand={errand} />}
+          {!find && !practice && strolling && !isMenuOpen && <Stroll now={strolling} />}
           {!find && !practice && isHandover(promised) && !isMenuOpen && <Handover fetched={promised} />}
           {!find && !practice && isTalking(message) && !isMenuOpen && <Message message={message} />}
           {!find && !practice && !isAsking && said && one && (

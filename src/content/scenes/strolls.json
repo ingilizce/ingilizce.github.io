@@ -1,0 +1,758 @@
+[
+  {
+    "id": "greta-stump",
+    "who": "greta",
+    "to": { "en": "to the big stump", "tr": "büyük kütüğe kadar" },
+    "side": "left",
+    "route": [[-0.6, -7.2], [-1.2, -3.4], [-2.6, -1.2], [-6.0, 0.6]],
+    "ask": {
+      "say": { "en": "I have to take a form down to the big stump, {name}. Will you walk with me? It's a very boring form.", "tr": "Büyük kütüğe bir form götürmem lazım, {name}. Benimle yürür müsün? Çok sıkıcı bir form." }
+    },
+    "ways": [
+      { "en": "You leave the hill side by side. The form rustles.", "tr": "Yan yana tepeden iniyorsunuz. Form hışırdıyor." },
+      { "en": "You walk past the fence.", "tr": "Çitin yanından geçiyorsunuz." },
+      { "en": "The path is flat now, and you walk a little slower.", "tr": "Yol düzleşti, biraz yavaşladınız." },
+      { "en": "You can already see the table.", "tr": "Masa görünmeye başladı." },
+      { "en": "You have arrived at the big stump.", "tr": "Büyük kütüğe vardınız." }
+    ],
+    "stages": {
+      "good": [
+        { "en": "Greta comes a step closer and turns her head to you.", "tr": "Greta bir adım yaklaşıyor, başını sana çeviriyor." },
+        { "en": "Greta laughs and forgets to look at the path.", "tr": "Greta gülüyor, yola bakmayı unutuyor." },
+        { "en": "Greta's ears go up. Now she walks close beside you.", "tr": "Greta'nın kulakları dikiliyor. Artık hemen yanında yürüyor." },
+        { "en": "Greta slows down, so that the way lasts longer.", "tr": "Greta yavaşlıyor, yol biraz daha uzasın diye." }
+      ],
+      "dull": [
+        { "en": "Footsteps. A bird starts to sing, and stops.", "tr": "Ayak sesleri. Bir kuş ötmeye başlıyor, sonra susuyor." },
+        { "en": "Footsteps. Greta reads the form again. It hasn't changed.", "tr": "Ayak sesleri. Greta formu bir daha okuyor. Aynı form." },
+        { "en": "Silence. Somewhere far away, a woodpecker is doing its job.", "tr": "Sessizlik. Uzakta bir ağaçkakan işini yapıyor." },
+        { "en": "Footsteps. Greta counts the last trees.", "tr": "Ayak sesleri. Greta kalan ağaçları sayıyor." }
+      ],
+      "much": [
+        { "en": "Greta makes a little more room between you.", "tr": "Greta aranızı biraz açıyor." },
+        { "en": "Greta moves over to the other side of the path.", "tr": "Greta yolun öbür tarafına geçiyor." },
+        { "en": "Greta's ears go down, and so does her voice.", "tr": "Greta'nın kulakları iniyor, sesi de alçalıyor." },
+        { "en": "Greta walks a little further away and looks at the trees.", "tr": "Greta biraz uzaklaşıp ağaçlara bakıyor." }
+      ]
+    },
+    "turns": [
+      [
+        {
+          "id": "weekend",
+          "line": { "say": { "en": "So, {name}, how was your weekend?", "tr": "Ee, {name}, hafta sonun nasıldı?" } },
+          "replies": {
+            "good": {
+              "say": "I went to the lake. Great, but too short. And how was yours?",
+              "phrase": "chat-and-how-was-yours",
+              "why": { "en": "You answered, added the lake, and asked back. Now Greta has two things to talk about.", "tr": "Cevap verdin, gölü ekledin, soruyu geri gönderdin. Greta'nın elinde artık konuşacak iki şey var." },
+              "reaction": {
+                "say": { "en": "Quiet! I tidied my drawers and found a cake from 2019. It has a staff number.", "tr": "Sakin! Çekmecelerimi topladım, 2019'dan kalma bir pasta çıktı. Sicil numarası bile var." }
+              }
+            },
+            "dull": {
+              "say": "It was fine, thanks.",
+              "why": { "en": "Correct and polite, but Greta has nothing to hold on to. Add one small thing you did.", "tr": "Doğru ve kibar ama Greta'ya tutunacak bir şey vermiyor. Yaptığın küçük bir şeyi ekle." },
+              "reaction": { "say": { "en": "Good. That's... good.", "tr": "İyi. Güzel... iyi." } }
+            },
+            "much": {
+              "text": "Not good. I was very boring.",
+              "why": { "en": "'Boring' people make others fall asleep. If you had nothing to do, you were 'bored': 'I was a bit bored.'", "tr": "'Boring' başkalarını sıkan demek. Canı sıkılan sensen 'bored' lazım: 'I was a bit bored.'" },
+              "reaction": { "say": { "en": "Oh, I'm sure you weren't! Who told you that?", "tr": "Yok canım, eminim değilsindir! Kim söyledi sana bunu?" } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "old-cake",
+          "when": "good",
+          "line": {
+            "say": { "en": "I don't throw anything away, {name}. The cake is back in its drawer.", "tr": "Ben hiçbir şeyi atmam, {name}. Pasta da çekmecesine geri döndü." }
+          },
+          "replies": {
+            "good": {
+              "say": "Neither do I. And I thought I was the only one. What's the oldest thing in there?",
+              "phrase": "chat-neither-do-i",
+              "why": { "en": "You found something you share, and then you asked for more. That's how small talk grows.", "tr": "Önce ortak bir yan buldun, sonra devamını sordun. Sohbet böyle büyür." },
+              "reaction": {
+                "say": { "en": "A complaint about the first wheel. 'Too round.' It's still open.", "tr": "İlk tekerlek hakkında bir şikâyet. 'Fazla yuvarlak.' Dosya hâlâ açık." }
+              }
+            },
+            "dull": {
+              "say": "Me neither.",
+              "why": { "en": "The grammar is right, and the door is closed. Say what you keep, or ask what's in the drawer.", "tr": "Dil bilgisi doğru ama kapı kapandı. Senin neyi sakladığını söyle ya da çekmecede ne olduğunu sor." },
+              "reaction": { "say": { "en": "Right. So that's two of us.", "tr": "Tamam. Demek iki kişiyiz." } }
+            },
+            "much": {
+              "say": "You should throw it all away. An untidy drawer is an untidy mind.",
+              "why": { "en": "Nobody asked for advice. A small lecture ends small talk faster than silence does.", "tr": "Senden akıl isteyen olmadı. Küçük bir nutuk, sohbeti sessizlikten daha çabuk bitirir." },
+              "reaction": { "say": { "en": "My mother says that, too. I don't walk with her either.", "tr": "Annem de öyle der. Onunla da yürümüyorum." } }
+            }
+          }
+        },
+        {
+          "id": "lunch-place",
+          "line": {
+            "say": { "en": "Nice clouds today. Very regular. So, {name}, have you found a good place for lunch yet?", "tr": "Bugün bulutlar güzel. Gayet düzenli. Ee, {name}, öğle yemeği için iyi bir yer buldun mu?" }
+          },
+          "replies": {
+            "good": {
+              "say": "Yes, a bench by the water. I like watching the ducks. Where do you usually eat?",
+              "why": { "en": "A place, a reason, and the question goes back. Three short steps.", "tr": "Bir yer, bir sebep, sonra soru karşıya. Üç kısa adım." },
+              "reaction": {
+                "say": { "en": "In my office, with the door shut. If people see HR with a sandwich, they sit down and cry.", "tr": "Odamda, kapı kapalı. İK'yı sandviçle gören yanına oturup ağlıyor." }
+              }
+            },
+            "dull": {
+              "say": "Yes, I have.",
+              "why": { "en": "True, but Greta wanted to hear where. A yes-or-no question is only an invitation to talk.", "tr": "Doğru ama Greta nerede olduğunu merak ediyordu. Evet-hayır sorusu aslında sohbete davettir." },
+              "reaction": { "say": { "en": "Good. Lunch is... important.", "tr": "İyi. Öğle yemeği... önemli." } }
+            },
+            "much": {
+              "say": "Yes, but I'm on a diet. Have you put on weight too?",
+              "why": {
+                "en": "'Kilo almışsın' may be friendly in Turkish. In English, leave other people's weight alone, also as a joke.",
+                "tr": "'Kilo almışsın' Türkçede samimi kaçabilir. İngilizcede şakayla bile kimsenin kilosuna dokunma."
+              },
+              "reaction": { "say": { "en": "It's fur, {name}. It's all fur.", "tr": "O kürk, {name}. Hepsi kürk." } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "circus",
+          "line": {
+            "say": { "en": "People think I was born in HR, {name}. But I started in a circus.", "tr": "Herkes beni İK'da doğdum sanıyor, {name}. Oysa işe sirkte başladım." }
+          },
+          "replies": {
+            "good": {
+              "say": "A circus? I can't even juggle two carrots. How did you get into that?",
+              "phrase": "chat-how-did-you-get-into-that",
+              "why": { "en": "Surprise, one line about you, and the best question there is: how did it begin?", "tr": "Şaşırdın, kendinden bir cümle ekledin, en iyi soruyu sordun: Nasıl başladı?" },
+              "reaction": {
+                "say": { "en": "I was the one who counted the clowns in the evening. In HR I still do.", "tr": "Akşamları palyaçoları ben sayardım. İK'da da aynı işi yapıyorum." }
+              }
+            },
+            "dull": {
+              "say": "Oh, nice.",
+              "why": { "en": "Somebody says 'circus', and you say 'nice'? Greta has a story ready. Ask one question.", "tr": "Biri 'sirk' diyor, sen 'güzel' mi diyorsun? Greta'nın hikâyesi hazır. Bir soru sor yeter." },
+              "reaction": { "say": { "en": "Yes. It was. Nice.", "tr": "Evet. Öyleydi. Güzeldi." } }
+            },
+            "much": {
+              "say": "Really? Why did you leave? Did they fire you?",
+              "why": {
+                "en": "Too direct for a walk. Ask how the story began, and let Greta decide how much of the end to tell.",
+                "tr": "Bir yürüyüş için fazla dobra. Hikâyenin başını sor, sonunu ne kadar anlatacağına Greta karar versin."
+              },
+              "reaction": {
+                "say": { "en": "The lions and I agreed to part. That's all HR can say.", "tr": "Aslanlarla karşılıklı anlaşarak ayrıldık. İK olarak başka açıklamam yok." }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "small-car",
+          "when": "good",
+          "line": { "say": { "en": "I still miss the clowns' little car, {name}.", "tr": "Palyaçoların o küçücük arabasını hâlâ özlüyorum, {name}." } },
+          "replies": {
+            "good": {
+              "say": "I'd love to see that! I don't even like full lifts. How many of you fitted in?",
+              "why": { "en": "You stayed with Greta's story, added yourself in one line, and asked for the best part.", "tr": "Greta'nın hikâyesinde kaldın, kendini tek cümleyle ekledin, en güzel yerini sordun." },
+              "reaction": {
+                "say": { "en": "Fourteen. We still use that number for the small meeting room.", "tr": "On dört kişi. Küçük toplantı odası için hâlâ o sayıyı kullanıyoruz." }
+              }
+            },
+            "dull": {
+              "say": "I understand.",
+              "why": { "en": "It sounds like the end of a meeting. Ask about the car: Greta is still sitting in it.", "tr": "Toplantı kapanışı gibi duruyor. Arabayı sor, Greta hâlâ içinde oturuyor." },
+              "reaction": { "say": { "en": "Do you? Well. Good.", "tr": "Öyle mi? Peki. İyi." } }
+            },
+            "much": {
+              "say": "My burrow is small too. It's eight square metres, it faces north, and the neighbour above me drills every morning.",
+              "why": {
+                "en": "The topic was Greta's car, and now it's your home. Keep your own story to one sentence, then give the turn back.",
+                "tr": "Konu Greta'nın arabasıydı, şimdi senin evin oldu. Kendi hikâyeni bir cümlede tut, sözü geri ver."
+              },
+              "reaction": { "say": { "en": "North. Goodness. Look, {name}, a tree.", "tr": "Kuzey ha. Vah vah. Bak, {name}, ağaç." } }
+            }
+          }
+        },
+        {
+          "id": "after-work",
+          "line": {
+            "say": { "en": "It may rain. Or not. What do you do when you're not at work, {name}?", "tr": "Yağmur yağabilir. Yağmayabilir de. İş dışında neler yaparsın, {name}?" }
+          },
+          "replies": {
+            "good": {
+              "say": "I'm learning to cook. So far my soup has a colour, but no name. What about you?",
+              "why": { "en": "One hobby, one funny detail, and back to Greta. Nobody needs your whole evening.", "tr": "Bir hobi, bir komik ayrıntı, sonra söz Greta'da. Bütün akşamını anlatmana gerek yok." },
+              "reaction": {
+                "say": { "en": "Jigsaw puzzles. The last one had a thousand pieces, and all of them were sky.", "tr": "Yapboz. Sonuncusu bin parçaydı, bin parçası da gökyüzüydü." }
+              }
+            },
+            "dull": {
+              "say": "Not much, really.",
+              "why": {
+                "en": "It may be true, but it sounds like 'please stop asking'. Even 'I sleep, and I'm very good at it' is better.",
+                "tr": "Doğru olabilir ama 'artık sorma' gibi duyulur. 'I sleep, and I'm very good at it' bile daha iyi."
+              },
+              "reaction": { "say": { "en": "No. Well. That's also a plan.", "tr": "Yani. O da bir plan." } }
+            },
+            "much": {
+              "text": "In my empty times I look at series.",
+              "why": { "en": "'Boş zaman' is 'free time', and you 'watch' a series: 'In my free time I watch series.'", "tr": "'Boş zaman' 'free time' demek, dizi de 'watch' ile izlenir: 'In my free time I watch series.'" },
+              "reaction": {
+                "say": { "en": "Empty times? Do you need to talk to somebody, {name}? I have a form for that.", "tr": "Boş zamanlar mı? Biriyle konuşman mı lazım, {name}? Onun için bir formum var." }
+              }
+            }
+          }
+        }
+      ]
+    ],
+    "exit": {
+      "arrive": {
+        "say": { "en": "Well, here's the stump, {name}. And I have nine more forms to hand out. Do you want to hold them?", "tr": "Evet, kütüğe geldik, {name}. Dağıtacak dokuz formum daha var. Tutmak ister misin?" }
+      },
+      "early": {
+        "say": { "en": "Oh, do you have to go, {name}? I have nine more forms to hand out. You could hold them!", "tr": "Aa, gitmen mi lazım, {name}? Dağıtacak dokuz formum daha var. Onları tutabilirdin!" }
+      },
+      "replies": {
+        "good": {
+          "say": "Anyway, I'll let you get back to it. It was lovely talking to you.",
+          "phrase": "chat-let-you-get-back-to-it",
+          "why": {
+            "en": "You close the chat for Greta's sake, and then look back warmly. A reason and a kind word: that's a good exit.",
+            "tr": "Sohbeti Greta'yı düşünerek bitirdin, ardından güzel bir söz söyledin. Bir sebep, bir de gönül alma: İyi veda böyle olur."
+          },
+          "reaction": { "say": { "en": "You too! It was better than my whole Monday.", "tr": "Seninle de! Bütün pazartesimden güzeldi." } }
+        },
+        "dull": {
+          "say": "OK, bye.",
+          "why": {
+            "en": "Correct, but the door slams. Give a small reason and one warm word: 'It was lovely talking to you.'",
+            "tr": "Doğru ama kapıyı çarpıp çıkmak gibi. Küçük bir sebep, bir de sıcak söz ekle: 'It was lovely talking to you.'"
+          },
+          "reaction": { "say": { "en": "Oh. Bye, then.", "tr": "Aa. Görüşürüz o zaman." } }
+        },
+        "much": {
+          "say": "I should go. Well, one more thing. Or two. Did I tell you about my neighbour?",
+          "why": {
+            "en": "You say goodbye and stay. Greta can't leave and can't talk. One exit line, and then really go.",
+            "tr": "Veda ediyorsun ama gitmiyorsun. Greta ne gidebiliyor ne konuşabiliyor. Bir veda cümlesi söyle ve gerçekten git."
+          },
+          "reaction": { "say": { "en": "You said goodbye four minutes ago. My feet heard it.", "tr": "Dört dakika önce vedalaştın. Ayaklarım duydu." } }
+        }
+      }
+    },
+    "bye": {
+      "close": {
+        "say": { "en": "I've put our next walk in the calendar, {name}. Under 'training'.", "tr": "Bir dahaki yürüyüşümüzü takvime yazdım, {name}. 'Eğitim' diye." }
+      },
+      "fine": { "say": { "en": "Thanks for coming along, {name}. See you around.", "tr": "Eşlik ettiğin için sağ ol, {name}. Görüşürüz." } },
+      "apart": {
+        "say": { "en": "I'll walk back alone, {name}. It's all right. I know the way.", "tr": "Ben tek başıma dönerim, {name}. Sorun değil. Yolu biliyorum." }
+      }
+    }
+  },
+  {
+    "id": "pip-boathouse",
+    "who": "pip",
+    "to": { "en": "to the boathouse", "tr": "kayıkhaneye kadar" },
+    "side": "left",
+    "route": [[2.2, -7.5], [2.8, -4.6], [3.6, -1.6], [3.8, 2.6], [3.8, 5.6]],
+    "ask": {
+      "say": { "en": "I have a letter for the boathouse, {name}. Nobody lives there, but there's a stamp on it. Walk with me?", "tr": "Kayıkhaneye bir mektup var, {name}. Orada kimse oturmuyor ama üstünde pul var. Benimle yürür müsün?" }
+    },
+    "ways": [
+      { "en": "You start down the hill. The letter comes too.", "tr": "Tepeden inmeye başlıyorsunuz. Mektup da geliyor." },
+      { "en": "You walk between two old trees.", "tr": "İki yaşlı ağacın arasından geçiyorsunuz." },
+      { "en": "You come down to the flat meadow.", "tr": "Düz çayıra iniyorsunuz." },
+      { "en": "You can smell the water now.", "tr": "Artık suyun kokusu geliyor." },
+      { "en": "You have arrived at the boathouse.", "tr": "Kayıkhaneye vardınız." }
+    ],
+    "stages": {
+      "good": [
+        { "en": "Pip comes closer, with all spikes lying flat.", "tr": "Pip yaklaşıyor, dikenlerinin hepsi yatık." },
+        { "en": "Pip laughs so much that the letter shakes.", "tr": "Pip öyle gülüyor ki mektup titriyor." },
+        { "en": "Pip looks up at you and nearly walks into a flower.", "tr": "Pip sana bakarken az kalsın bir çiçeğe çarpıyordu." },
+        { "en": "Pip walks right beside you and has stopped looking at the letter.", "tr": "Pip hemen yanında yürüyor, mektuba bakmayı bıraktı." }
+      ],
+      "dull": [
+        { "en": "Footsteps. Yours are long, Pip's are short.", "tr": "Ayak sesleri. Seninkiler uzun, Pip'inkiler kısa." },
+        { "en": "Silence. A bird says something. Nobody answers.", "tr": "Sessizlik. Bir kuş bir şey söylüyor. Cevap veren yok." },
+        { "en": "Footsteps. Pip reads the address again. It's still the boathouse.", "tr": "Ayak sesleri. Pip adresi bir daha okuyor. Hâlâ kayıkhane." },
+        { "en": "Footsteps. The grass is louder than both of you.", "tr": "Ayak sesleri. Çimenler ikinizden de gürültülü." }
+      ],
+      "much": [
+        { "en": "Pip's spikes go up a little. You make room for them.", "tr": "Pip'in dikenleri biraz kalkıyor. Onlara yer açıyorsun." },
+        { "en": "Pip walks a little further away and holds the letter in between.", "tr": "Pip biraz uzaklaşıyor, mektubu da aranıza alıyor." },
+        { "en": "Pip looks straight ahead now, from the other side of the path.", "tr": "Pip artık yolun öbür tarafından yürüyor ve dümdüz önüne bakıyor." },
+        { "en": "There's room for a third person between you now.", "tr": "Aranıza artık üçüncü bir kişi sığar." }
+      ]
+    },
+    "turns": [
+      [
+        {
+          "id": "your-day",
+          "line": {
+            "say": { "en": "It's nice to have company, {name}. How's your day going?", "tr": "Yanımda birinin olması ne güzel, {name}. Günün nasıl gidiyor?" }
+          },
+          "replies": {
+            "good": {
+              "say": "Not bad. We've had two meetings about one meeting. How's yours?",
+              "why": { "en": "A short answer, one funny detail, and the question goes back. Perfect length for a walk.", "tr": "Kısa bir cevap, bir komik ayrıntı, sonra soru karşıya. Yürüyüş için tam kararında." },
+              "reaction": {
+                "say": { "en": "Eleven kilometres since breakfast, for three letters. One of them was to me.", "tr": "Kahvaltıdan beri on bir kilometre, üç mektup için. Biri de banaydı." }
+              }
+            },
+            "dull": {
+              "say": "Fine, thanks.",
+              "why": { "en": "Perfect at the coffee machine, where nobody stops. On a walk you have time, so add one detail.", "tr": "Kahve makinesinin başında, ayaküstü tam yerinde. Ama yürüyüşte vaktiniz var, bir ayrıntı ekle." },
+              "reaction": { "say": { "en": "Fine. Good. Fine is good.", "tr": "İyi. Güzel. İyi güzeldir." } }
+            },
+            "much": {
+              "say": "Terrible. I slept badly, my boss hates me, and my knee hurts when it rains.",
+              "why": {
+                "en": "'How's your day going?' is a greeting, not a doctor's question. One small complaint can be funny. Three are too many.",
+                "tr": "'How's your day going?' bir selamdır, doktor sorusu değil. Küçük bir şikâyet hoş kaçar, üçü fazla gelir."
+              },
+              "reaction": { "say": { "en": "Oh dear. Is it raining, {name}?", "tr": "Eyvah. Yağmur mu yağıyor, {name}?" } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "back-holiday",
+          "when": "good",
+          "line": {
+            "say": { "en": "My back says it needs a holiday, {name}. It has said so since spring.", "tr": "Sırtım tatile ihtiyacı olduğunu söylüyor, {name}. Bahardan beri söylüyor." }
+          },
+          "replies": {
+            "good": {
+              "say": "Mine wants a beach and no emails. Speaking of holidays, are you going anywhere this summer?",
+              "phrase": "chat-speaking-of-holidays",
+              "why": { "en": "You caught the word 'holiday' and turned the chat with it. The topic is still Pip's.", "tr": "'Holiday' kelimesini yakalayıp sohbeti oradan ilerlettin. Konu hâlâ Pip'in konusu." },
+              "reaction": {
+                "say": { "en": "To the sea! I've already sent myself a postcard. It's lovely there.", "tr": "Denize! Kendime şimdiden bir kart attım. Orası çok güzelmiş." }
+              }
+            },
+            "dull": {
+              "say": "Yes, holidays are good.",
+              "why": { "en": "Nobody can say no to that, and nobody can add anything either. Ask where Pip would like to go.", "tr": "Buna kimse hayır diyemez ama bir şey de ekleyemez. Pip'in nereye gitmek istediğini sor." },
+              "reaction": { "say": { "en": "They are. So people say.", "tr": "Öyle. Öyle diyorlar." } }
+            },
+            "much": {
+              "text": "You must make a holiday. Health is before everything.",
+              "why": {
+                "en": "Two things word for word: you 'take' a holiday, and 'her şeyin başı sağlık' sounds like a doctor. 'You've earned one!' is enough.",
+                "tr": "İkisi de kelimesi kelimesine: Tatil 'take' ile yapılır, 'her şeyin başı sağlık' da doktor gibi duyulur. 'You've earned one!' yeter."
+              },
+              "reaction": { "say": { "en": "Make one? Out of what?", "tr": "Yapmak mı? Neyden?" } }
+            }
+          }
+        },
+        {
+          "id": "way-home",
+          "line": {
+            "say": { "en": "Look, a leaf. And there's another one. Is it far to your home, {name}?", "tr": "Bak, yaprak. Bir tane daha. Evin uzak mı, {name}?" }
+          },
+          "replies": {
+            "good": {
+              "say": "Only ten minutes, but it's all uphill, so I arrive with a red face. What about you?",
+              "why": { "en": "The answer, a small picture, and the question back. Now Pip can see you on that hill.", "tr": "Cevap, küçük bir manzara, sonra soru karşıya. Pip artık seni o yokuşta görebiliyor." },
+              "reaction": {
+                "say": { "en": "I live under the post box. I'm never late, and I'm never really at home.", "tr": "Posta kutusunun altında oturuyorum. Hiç geç kalmıyorum ama hiç de tam evde sayılmıyorum." }
+              }
+            },
+            "dull": {
+              "say": "No, it isn't far.",
+              "why": { "en": "Pip asked about you, not about the distance. Add how you get there, or what you see on the way.", "tr": "Pip mesafeyi değil seni sordu. Nasıl gittiğini ya da yolda ne gördüğünü ekle." },
+              "reaction": { "say": { "en": "Ah. Near, then.", "tr": "Ha. Yakın yani." } }
+            },
+            "much": {
+              "say": "No. Do you live alone? Why aren't you married?",
+              "why": { "en": "In Turkey people may ask this in the first five minutes. In English it's far too personal for a walk.", "tr": "Türkiye'de ilk beş dakikada sorulabilir. İngilizcede bir yürüyüş için fazlasıyla özel." },
+              "reaction": { "say": { "en": "I'm a hedgehog, {name}. People keep a distance.", "tr": "Ben kirpiyim, {name}. İnsanlar mesafeli duruyor." } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "piano",
+          "line": {
+            "say": { "en": "Yesterday I carried a piano up this hill, {name}. They had ordered a piano stool.", "tr": "Dün bu tepeye bir piyano çıkardım, {name}. Meğer piyano taburesi istemişler." }
+          },
+          "replies": {
+            "good": {
+              "say": "That must have been tough. I get tired carrying my lunch. How did you do it?",
+              "phrase": "chat-must-have-been-tough",
+              "why": { "en": "First you show that you feel it, then you ask. Pip needs a listener, not a solution.", "tr": "Önce halinden anladığını gösterdin, sonra sordun. Pip'e çözüm değil, dinleyen biri lazım." },
+              "reaction": { "say": { "en": "Slowly, and in C major. Then I took it down again.", "tr": "Yavaş yavaş, do majör. Sonra da geri indirdim." } }
+            },
+            "dull": {
+              "say": "Oh no.",
+              "why": { "en": "Friendly, but Pip can't build on two words. Add: 'How did you do it?'", "tr": "Sıcak ama Pip iki kelimenin üstüne bir şey kuramaz. Şunu ekle: 'How did you do it?'" },
+              "reaction": { "say": { "en": "Yes. Oh no. That's what I said.", "tr": "Evet. Eyvah. Ben de öyle dedim." } }
+            },
+            "much": {
+              "say": "You should always lift from the knees. Everybody knows that.",
+              "why": { "en": "The advice is right, and it comes a day late. First say that it sounds hard. Give tips only if Pip asks.", "tr": "Tavsiye doğru ama bir gün geç kaldı. Önce zor olduğunu söyle. Pip sormadıkça akıl verme." },
+              "reaction": {
+                "say": { "en": "I'm a hedgehog, {name}. Look at me. I'm all knees.", "tr": "Ben kirpiyim, {name}. Baksana bana. Zaten dizden ibaretim." }
+              }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "in-tune",
+          "when": "good",
+          "line": {
+            "say": { "en": "At least the piano arrived in tune, {name}. I played it a little at the top.", "tr": "Neyse ki piyanonun akordu bozulmamış, {name}. Tepede biraz çaldım." }
+          },
+          "replies": {
+            "good": {
+              "say": "You can play? I only know one song, and it has three notes. What did you play?",
+              "why": { "en": "You were surprised, gave a little of yourself, and asked for the next part. Pip loves you for it.", "tr": "Şaşırdın, kendinden biraz verdin, devamını sordun. Pip buna bayıldı." },
+              "reaction": {
+                "say": { "en": "'Happy Birthday'. It was nobody's birthday, but two people brought cake.", "tr": "'İyi ki doğdun'. Kimsenin doğum günü değildi ama iki kişi pasta getirdi." }
+              }
+            },
+            "dull": {
+              "say": "That's good.",
+              "why": { "en": "Polite, and over. Somebody who says 'I played it' wants to hear 'What did you play?'", "tr": "Kibar ve bitti. 'Çaldım' diyen biri 'Ne çaldın?' sorusunu bekler." },
+              "reaction": { "say": { "en": "Yes. It was in tune. Good.", "tr": "Evet. Akordu yerindeydi. İyi." } }
+            },
+            "much": {
+              "text": "Health to your hands! You put your hand under the stone.",
+              "why": {
+                "en": "'Eline sağlık' and 'elini taşın altına koymak' don't travel. Say 'Well done!' or 'That was a big job.'",
+                "tr": "'Eline sağlık' ile 'elini taşın altına koymak' İngilizceye geçmez. 'Well done!' ya da 'That was a big job.' de."
+              },
+              "reaction": { "say": { "en": "Which stone, {name}? I'm not carrying a stone as well!", "tr": "Hangi taş, {name}? Bir de taş taşıyamam!" } }
+            }
+          }
+        },
+        {
+          "id": "new-soup",
+          "line": {
+            "say": { "en": "The wind is blowing. As it does. Have you tried the new soup at the stump, {name}?", "tr": "Rüzgâr esiyor. Her zamanki gibi. Kütükteki yeni çorbayı denedin mi, {name}?" }
+          },
+          "replies": {
+            "good": {
+              "say": "I have, and I went back for more. Was that mint? What did you think of it?",
+              "why": { "en": "Yes, a detail, and Pip's opinion. Food is the safest topic in the world.", "tr": "Evet, bir ayrıntı, sonra Pip'in fikri. Yemek, dünyanın en güvenli konusudur." },
+              "reaction": {
+                "say": { "en": "A letter fell into mine. It's the first time that the tax office has smelled good.", "tr": "Benimkinin içine mektup düştü. Vergi dairesi ilk defa güzel koktu." }
+              }
+            },
+            "dull": {
+              "say": "Yes, I have.",
+              "why": { "en": "That answers the question and buries the soup. Say how it was.", "tr": "Soruyu cevapladın, çorbayı gömdün. Nasıl olduğunu söyle." },
+              "reaction": { "say": { "en": "So have I.", "tr": "Ben de." } }
+            },
+            "much": {
+              "text": "I drank it. It came very salty to me.",
+              "why": {
+                "en": "'Bana tuzlu geldi' is 'It was too salty for me'. And you 'eat' soup, unless you drink it from a cup.",
+                "tr": "'Bana tuzlu geldi', 'It was too salty for me' demek. Çorba da bardaktan içmiyorsan 'eat' ile gider."
+              },
+              "reaction": { "say": { "en": "It came to you? I had to stand in line.", "tr": "Sana mı geldi? Ben sıraya girdim." } }
+            }
+          }
+        }
+      ]
+    ],
+    "exit": {
+      "arrive": {
+        "say": { "en": "Here's the boathouse, {name}. Now I read the letter to the door. Do you want to stay? It's four pages.", "tr": "Kayıkhaneye geldik, {name}. Şimdi mektubu kapıya okuyacağım. Kalmak ister misin? Dört sayfa." }
+      },
+      "early": {
+        "say": { "en": "Already, {name}? But you'll miss the letter! I read it to the door. It's four pages.", "tr": "Şimdiden mi, {name}? Ama mektubu kaçıracaksın! Kapıya okuyorum. Dört sayfa." }
+      },
+      "replies": {
+        "good": {
+          "say": "I'd better get back, but it was lovely talking to you. See you tomorrow!",
+          "why": { "en": "A reason, a warm look back, and a look ahead. Three short parts, and nobody is hurt.", "tr": "Bir sebep, geriye sıcak bir bakış, ileriye bir selam. Üç kısa parça, kırılan kimse yok." },
+          "reaction": {
+            "say": { "en": "See you tomorrow! I'll write you a letter, so that we have a reason.", "tr": "Yarın görüşürüz! Bahanemiz olsun diye sana mektup yazarım." }
+          }
+        },
+        "dull": {
+          "text": "With your permission, I'm slowly escaping.",
+          "why": {
+            "en": "'Müsaadenle ben yavaş yavaş kaçayım' word for word. In English only prisoners escape. Say 'I'd better get going.'",
+            "tr": "'Müsaadenle ben yavaş yavaş kaçayım'ın kelimesi kelimesine çevirisi. İngilizcede 'escape' hapisten kaçmaktır. 'I'd better get going' de."
+          },
+          "reaction": { "say": { "en": "Escaping? Slowly? If you have to escape, run!", "tr": "Kaçmak mı? Yavaş yavaş mı? Kaçacaksan koş!" } }
+        },
+        "much": {
+          "say": "OK, bye! Oh, and one more thing. And then another. Which way are you going now?",
+          "why": { "en": "Every 'one more thing' takes the goodbye back. Say one thing, smile, and walk.", "tr": "Her 'bir şey daha' vedayı geri alır. Tek bir şey söyle, gülümse ve yürü." },
+          "reaction": { "say": { "en": "That was the third goodbye. My smile is getting heavy.", "tr": "Bu üçüncü vedaydı. Gülümsemem ağırlaşmaya başladı." } }
+        }
+      }
+    },
+    "bye": {
+      "close": { "say": { "en": "That's the shortest this hill has ever been, {name}.", "tr": "Bu tepe hiç bu kadar kısa olmamıştı, {name}." } },
+      "fine": { "say": { "en": "Thanks for the company, {name}. Mind the step.", "tr": "Bana eşlik ettiğin için sağ ol, {name}. Basamağa dikkat." } },
+      "apart": {
+        "say": { "en": "I'll take the long way back, {name}. Alone is fine. Letters are good listeners.", "tr": "Ben uzun yoldan döneceğim, {name}. Yalnız olur. Mektuplar iyi dinler." }
+      }
+    }
+  },
+  {
+    "id": "otto-bridge",
+    "who": "otto",
+    "to": { "en": "to the bridge", "tr": "köprüye kadar" },
+    "side": "left",
+    "route": [[1.6, 4.6], [-1.4, 4.6], [-4.0, 7.0], [-5.4, 10.4], [-5.9, 12.9]],
+    "ask": {
+      "say": { "en": "The doctor says I have to walk, {name}. Once. To the bridge. Come with me, I need a witness.", "tr": "Doktor yürümem gerektiğini söylüyor, {name}. Bir kere. Köprüye kadar. Gel benimle, bana şahit lazım." }
+    },
+    "ways": [
+      { "en": "Otto gets out of the boat. It takes longer than the walk will.", "tr": "Otto kayıktan iniyor. Bu, yürüyüşten uzun sürüyor." },
+      { "en": "You walk along the shore. Otto stays on the side of the boat.", "tr": "Kıyı boyunca yürüyorsunuz. Otto kayık tarafından ayrılmıyor." },
+      { "en": "The boat is getting smaller. Otto has noticed.", "tr": "Kayık küçülüyor. Otto farkında." },
+      { "en": "You can see the bridge now. Otto pretends that he can't.", "tr": "Köprü göründü. Otto görmemiş gibi yapıyor." },
+      { "en": "You have arrived at the bridge.", "tr": "Köprüye vardınız." }
+    ],
+    "stages": {
+      "good": [
+        { "en": "Otto comes closer and looks at you, not at the boat.", "tr": "Otto yaklaşıyor, kayığa değil sana bakıyor." },
+        { "en": "Otto makes a sound like a small drum. It's a laugh.", "tr": "Otto küçük bir davul gibi ses çıkarıyor. Gülüyor." },
+        { "en": "Otto walks close beside you. For a moment he has forgotten the boat.", "tr": "Otto hemen yanında yürüyor. Bir anlığına kayığı unuttu." },
+        { "en": "Otto takes a longer step than the doctor ordered.", "tr": "Otto, doktorun dediğinden uzun bir adım atıyor." }
+      ],
+      "dull": [
+        { "en": "Footsteps. Otto's are wet.", "tr": "Ayak sesleri. Otto'nunkiler ıslak." },
+        { "en": "Silence. Otto looks back at the boat. It hasn't moved.", "tr": "Sessizlik. Otto dönüp kayığa bakıyor. Yerinde duruyor." },
+        { "en": "Footsteps. A bird flies over the lake. It's the most exciting thing for a while.", "tr": "Ayak sesleri. Gölün üstünden bir kuş geçiyor. Bir süredir olan en heyecanlı şey bu." },
+        { "en": "Silence. You can hear the boat not moving.", "tr": "Sessizlik. Kayığın kıpırdamadığı duyuluyor." }
+      ],
+      "much": [
+        { "en": "Otto takes one step towards the water.", "tr": "Otto suya doğru bir adım atıyor." },
+        { "en": "Otto walks further away from you and nearer to the lake.", "tr": "Otto senden uzaklaşıp göle yaklaşıyor." },
+        { "en": "Otto's mouth becomes a long, straight line, and he makes room.", "tr": "Otto'nun ağzı uzun, düz bir çizgi oluyor. Aranızı açıyor." },
+        { "en": "Otto looks back at the boat, for longer than before.", "tr": "Otto dönüp kayığa bakıyor, bu sefer daha uzun." }
+      ]
+    },
+    "turns": [
+      [
+        {
+          "id": "on-land",
+          "line": {
+            "say": { "en": "So this is land. It doesn't move at all, {name}. Is it always like this?", "tr": "Demek kara bu. Hiç kıpırdamıyor, {name}. Hep böyle mi?" }
+          },
+          "replies": {
+            "good": {
+              "say": "I'm afraid so. I only feel sick in boats. How long have you been in yours?",
+              "why": { "en": "You played along, said one thing about yourself, and asked back. It doesn't have to be deep.", "tr": "Oyuna katıldın, kendinden bir şey söyledin, soruyu geri gönderdin. Derin olması gerekmiyor." },
+              "reaction": { "say": { "en": "Since March. The ground was softer then.", "tr": "Marttan beri. O zamanlar toprak daha yumuşaktı." } }
+            },
+            "dull": {
+              "say": "Yes, it is.",
+              "why": { "en": "Correct, and the end. It was an invitation to be silly for a moment. Take it.", "tr": "Doğru ve son. Bu, biraz saçmalamaya davetti. Kabul et." },
+              "reaction": { "say": { "en": "I see. That's a pity.", "tr": "Anladım. Yazık." } }
+            },
+            "much": {
+              "say": "Walking is very healthy. You should do ten thousand steps every day.",
+              "why": { "en": "A fact, a rule, and no question. Otto wanted a chat, and got a poster.", "tr": "Bir bilgi, bir kural, soru yok. Otto sohbet istedi, eline afiş geçti." },
+              "reaction": { "say": { "en": "I've done eleven, {name}. Don't rush me.", "tr": "On bir tane attım, {name}. Acele ettirme." } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "boat-name",
+          "when": "good",
+          "line": {
+            "say": { "en": "That's my boat over there, {name}. I've never seen it without me.", "tr": "Şuradaki benim kayığım, {name}. Onu hiç bensiz görmemiştim." }
+          },
+          "replies": {
+            "good": {
+              "say": "It looks a bit lonely. My chair at work looks like that at six. Does it have a name?",
+              "why": { "en": "You looked where Otto was looking, added a picture, and asked something easy to answer.", "tr": "Otto'nun baktığı yere baktın, bir benzetme ekledin, cevabı kolay bir şey sordun." },
+              "reaction": {
+                "say": { "en": "It's called 'The Office'. So when Helen asks, I'm at the office.", "tr": "Adı 'Ofis'. Helen sorunca 'ofisteyim' diyorum." }
+              }
+            },
+            "dull": {
+              "say": "It's a nice boat.",
+              "why": { "en": "A kind word, but Otto can only say 'yes'. Ask one small thing about it.", "tr": "Güzel bir söz ama Otto'ya 'evet' demekten başka bir şey kalmıyor. Kayık hakkında küçük bir şey sor." },
+              "reaction": { "say": { "en": "Yes. It's a boat.", "tr": "Evet. Kayık işte." } }
+            },
+            "much": {
+              "text": "Very beautiful. May God protect it from the eye.",
+              "why": {
+                "en": "'Allah nazardan saklasın' needs a long explanation in English. 'What a lovely boat!' does the same job.",
+                "tr": "'Allah nazardan saklasın' İngilizcede uzun bir açıklama ister. 'What a lovely boat!' aynı işi görür."
+              },
+              "reaction": { "say": { "en": "Which eye? The fish has two.", "tr": "Hangi göz? Balığın iki tane var." } }
+            }
+          }
+        },
+        {
+          "id": "swimming",
+          "line": {
+            "say": { "en": "Grass. And over there, more grass. Do you swim, {name}?", "tr": "Çimen. Şurada da biraz daha çimen. Yüzer misin, {name}?" }
+          },
+          "replies": {
+            "good": {
+              "say": "A little, but only where I can stand. Where did you learn?",
+              "why": { "en": "An honest answer with a smile in it, and then a question about Otto's life.", "tr": "İçinde gülümseme olan dürüst bir cevap, ardından Otto'nun hayatına dair bir soru." },
+              "reaction": {
+                "say": { "en": "In a puddle. We were four hundred children. There was a queue.", "tr": "Bir su birikintisinde. Dört yüz kardeştik. Sıra vardı." }
+              }
+            },
+            "dull": {
+              "say": "No, I don't.",
+              "why": {
+                "en": "Also a 'no' can carry something: 'No, but I like looking at the water.' Then there's a way on.",
+                "tr": "'Hayır'ın da bir şey taşıması mümkün: 'No, but I like looking at the water.' O zaman konu devam eder."
+              },
+              "reaction": { "say": { "en": "No. Well. It's wet.", "tr": "Peki. Zaten ıslak." } }
+            },
+            "much": {
+              "say": "No. How old are you, by the way? Frogs don't live very long, do they?",
+              "why": { "en": "Age is private for many people, and the second question is worse. Stay with the water.", "tr": "Yaş çoğu insan için özeldir, ikinci soru daha da beter. Suda kal." },
+              "reaction": { "say": { "en": "Long enough for lunch, {name}.", "tr": "Öğle yemeğine yetecek kadar, {name}." } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "great-grandfather",
+          "line": {
+            "say": { "en": "I had news this morning, {name}. I'm a great-grandfather. Nine hundred times.", "tr": "Bu sabah haber geldi, {name}. Büyük dede olmuşum. Dokuz yüz kere." }
+          },
+          "replies": {
+            "good": {
+              "say": "Wow, you must be over the moon! I forget my two cousins' birthdays. What are they called?",
+              "phrase": "chat-over-the-moon",
+              "why": { "en": "Big news needs energy first. Then you added a little of yourself and asked for more.", "tr": "Büyük habere önce coşku lazım. Sonra kendinden biraz ekledin, devamını sordun." },
+              "reaction": { "say": { "en": "Kevin. All of them. It saves time.", "tr": "Kevin. Hepsi. Vakitten kazandırıyor." } }
+            },
+            "dull": {
+              "say": "Congratulations.",
+              "why": { "en": "The right word, but alone it sounds like a stamp. Add some joy or a question.", "tr": "Doğru kelime ama tek başına mühür gibi duruyor. Biraz sevinç ya da bir soru ekle." },
+              "reaction": { "say": { "en": "Thanks. I'll pass it on. Nine hundred times.", "tr": "Sağ ol. İletirim. Dokuz yüz kere." } }
+            },
+            "much": {
+              "text": "May they grow up with mother and father!",
+              "why": {
+                "en": "'Analı babalı büyüsün' sounds strange word for word. Say 'Congratulations! You must be so proud.'",
+                "tr": "'Analı babalı büyüsün' kelimesi kelimesine tuhaf duyulur. 'Congratulations! You must be so proud.' de."
+              },
+              "reaction": { "say": { "en": "They grow up with everybody, {name}. It's a pond.", "tr": "Herkesle büyüyorlar, {name}. Orası gölet." } }
+            }
+          }
+        }
+      ],
+      [
+        {
+          "id": "family-visit",
+          "when": "good",
+          "line": {
+            "say": { "en": "They're visiting me on Sunday, {name}. All of them. In the boat.", "tr": "Pazar günü bana geliyorlar, {name}. Hepsi. Kayığa." }
+          },
+          "replies": {
+            "good": {
+              "say": "In that boat? We're eight at home, and we already need two tables. What will you give them to eat?",
+              "why": { "en": "Surprise, one line about your family, and a question that is easy and fun to answer.", "tr": "Şaşkınlık, ailen hakkında tek cümle, sonra cevabı kolay ve eğlenceli bir soru." },
+              "reaction": {
+                "say": { "en": "Nothing. We sit, and lunch flies past. It's a family tradition.", "tr": "Hiçbir şey. Biz otururuz, yemek uçarak geçer. Aile geleneği." }
+              }
+            },
+            "dull": {
+              "say": "That sounds nice.",
+              "why": { "en": "It fits everything, so it says nothing. Nine hundred guests in one boat: ask!", "tr": "Her şeye uyar, o yüzden hiçbir şey demez. Bir kayıkta dokuz yüz misafir: Sorsana!" },
+              "reaction": { "say": { "en": "Does it? It sounds loud.", "tr": "Öyle mi? Gürültülü geliyor bana." } }
+            },
+            "much": {
+              "say": "I can't stand family visits. Mine argue all day, and then they want money.",
+              "why": { "en": "Otto was happy, and you brought your own family quarrel along. Stay with the good news.", "tr": "Otto mutluydu, sen kendi aile kavganı getirdin. Güzel haberin yanında kal." },
+              "reaction": {
+                "say": { "en": "I see. It's so quiet on the water, {name}. I miss it.", "tr": "Anlıyorum. Suyun üstü ne sessizdir, {name}. Özledim." }
+              }
+            }
+          }
+        },
+        {
+          "id": "breakfast",
+          "line": {
+            "say": { "en": "There was a duck. It's gone. What do you like to eat, {name}?", "tr": "Bir ördek vardı. Gitti. Sen ne yemeyi seversin, {name}?" }
+          },
+          "replies": {
+            "good": {
+              "say": "Breakfast. On Sundays ours takes three hours and ten small plates. What about you?",
+              "why": { "en": "One word would be enough, but the ten plates make a picture. And then it's Otto's turn.", "tr": "Tek kelime de yeterdi ama on küçük tabak gözünün önüne geliyor. Sonra sıra Otto'da." },
+              "reaction": {
+                "say": { "en": "Three hours of breakfast? And then lunch? Take me there.", "tr": "Üç saat kahvaltı mı? Ardından da öğle yemeği? Beni oraya götür." }
+              }
+            },
+            "dull": {
+              "say": "I like everything.",
+              "why": { "en": "Friendly, but there's nothing to ask about. Name one dish, and the talk has a taste.", "tr": "Sevimli ama üstüne sorulacak bir şey yok. Bir yemek adı söyle, sohbetin tadı gelsin." },
+              "reaction": { "say": { "en": "Everything. That's a lot.", "tr": "Her şey. Çokmuş." } }
+            },
+            "much": {
+              "text": "Our kitchen is very rich and very famous.",
+              "why": {
+                "en": "'Mutfak' is two words in English. The room is the 'kitchen'; the food of a country is its 'food' or 'cuisine'.",
+                "tr": "'Mutfak' İngilizcede iki ayrı kelime. Oda 'kitchen', bir ülkenin yemekleri ise 'food' ya da 'cuisine'."
+              },
+              "reaction": { "say": { "en": "Is it? Mine is a bucket.", "tr": "Öyle mi? Benimki bir kova." } }
+            }
+          }
+        }
+      ]
+    ],
+    "exit": {
+      "arrive": {
+        "say": { "en": "The bridge. Now I've walked. Do you want to stay for lunch, {name}? I'm still on the same one.", "tr": "Köprü. Yürüdüm işte. Öğle yemeğine kalmak ister misin, {name}? Ben hâlâ aynısındayım." }
+      },
+      "early": {
+        "say": { "en": "Already, {name}? Don't you want to stay for lunch? I'm still on the same one.", "tr": "Şimdiden mi, {name}? Öğle yemeğine kalmak istemez misin? Ben hâlâ aynısındayım." }
+      },
+      "replies": {
+        "good": {
+          "say": "I'd love to, but I'd better get back to it. Say hello to the fish for me!",
+          "phrase": "chat-better-get-back-to-it",
+          "why": { "en": "First the warm part, then the work, then a kind word for the road. Nobody can be hurt by that.", "tr": "Önce gönül aldın, sonra işi söyledin, üstüne bir selam bıraktın. Buna kimse kırılmaz." },
+          "reaction": {
+            "say": { "en": "I will. He'll ask who you are. I'll say only good things.", "tr": "Söylerim. Kim olduğunu soracak. Hakkında iyi konuşurum." }
+          }
+        },
+        "dull": {
+          "say": "No, thanks.",
+          "why": { "en": "Polite words, but too short for an invitation. Begin with 'I'd love to, but...'", "tr": "Kibar kelimeler ama bir davet için fazla kısa. 'I'd love to, but...' diye başla." },
+          "reaction": { "say": { "en": "No. That's clear. Clearer than the lake.", "tr": "Hayır. Net. Gölden daha net." } }
+        },
+        "much": {
+          "say": "Oh, I can't. Or five minutes? No, I can't. Is it soup? What kind of soup?",
+          "why": {
+            "en": "You go and stay in the same breath, and Otto stands there with a spoon. Choose one, and say it once.",
+            "tr": "Aynı nefeste hem gidiyor hem kalıyorsun, Otto da elinde kaşıkla bekliyor. Birini seç ve bir kere söyle."
+          },
+          "reaction": { "say": { "en": "It's getting cold. And it was cold soup.", "tr": "Soğuyor. Üstelik soğuk çorbaydı." } }
+        }
+      }
+    },
+    "bye": {
+      "close": { "say": { "en": "That was nice, {name}. Let's do it again. Next March.", "tr": "Güzeldi, {name}. Yine yapalım. Gelecek mart." } },
+      "fine": { "say": { "en": "So. I've walked. You can tell the doctor, {name}.", "tr": "Evet. Yürüdüm. Doktora söyleyebilirsin, {name}." } },
+      "apart": {
+        "say": { "en": "I'll go back to my boat now, {name}. It never says anything wrong.", "tr": "Ben kayığıma dönüyorum, {name}. O hiç yanlış bir şey söylemez." }
+      }
+    }
+  }
+]

@@ -5,12 +5,13 @@ import type { Bilingual } from '../game/schema';
 import { offerOf } from './errands';
 import { useGame } from './game';
 import { messageFrom } from './messages';
+import { strollFor } from './stroll';
 
 type Chat = {
   /** Folk id. */
   who: string;
   lines: Bilingual[];
-  /** Afterwards they ask you for something. */
+  /** Afterwards they ask you for something, or to walk with them. */
   asks: boolean;
 };
 
@@ -29,7 +30,7 @@ function chatWith(who: string) {
   const { kind, lines, event } = talkWith(who, progress);
   const hasMet = !!progress.diary[metEvent(who)];
   // Nobody says thank you and asks for the next thing in one breath.
-  const asks = kind !== 'thanks' && favourOf(who) !== null;
+  const asks = kind !== 'thanks' && (favourOf(who) !== null || (kind === 'hello' && strollFor(who) !== null));
   return { chat: { who, lines: kind === 'hello' && hasMet && asks ? [] : lines, asks }, event };
 }
 
@@ -46,5 +47,5 @@ export function startChat(who: string): Chat {
 /** Everything they may say when you come near, to prepare the voice. */
 export function linesAhead(who: string): Bilingual[] {
   const { lines, asks } = chatWith(who).chat;
-  return asks ? [...lines, ...favourOf(who)!] : lines;
+  return asks ? [...lines, ...(favourOf(who) ?? [strollFor(who)!.ask.say])] : lines;
 }

@@ -1,0 +1,35 @@
+/* A walk with a neighbour. The bubbles, options and buttons are those of errands and overhearing. */
+.stroll .flip + .flip {
+  margin-top: 8px;
+}
+.stroll-stage {
+  color: var(--quiet);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.stroll .flip + .stroll-stage {
+  margin-top: 6px;
+}
+.stroll-stage + .flip {
+  margin-top: 4px;
+}
+.page--wooden .menu .stroll-stage {
+  color: #3c2a30;
+}
+/* What one can see in the forest is said only to those who cannot */
+@media (prefers-reduced-motion: no-preference) {
+  .stroll-stage--seen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Low and wide */
+@media (max-height: 520px) and (min-width: 640px) {
+  .stroll-stage {
+    font-size: 15px;
+  }
+}

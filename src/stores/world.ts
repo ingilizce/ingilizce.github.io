@@ -11,6 +11,7 @@ import { startChat, useGossip } from './gossip';
 import { isTalking, useMessages } from './messages';
 import { useOverhear } from './overhear';
 import { isHandover, usePromises } from './promises';
+import { useStroll } from './stroll';
 import { useWords } from './words';
 
 /** The situation played at the table in the clearing. */
@@ -60,6 +61,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     useMessages.getState().leave();
     useOverhear.getState().leave();
     useCalls.getState().leave();
+    useStroll.getState().leave();
   },
   act: () => {
     const { mode, near, talkTo } = get();
@@ -67,6 +69,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
+    if (useStroll.getState().act()) return;
     if (useErrands.getState().act(near) || usePromises.getState().act(near) || useMessages.getState().act(near)) return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const spot = findSpot(near);
@@ -84,11 +87,12 @@ export const useWorld = create<WorldState>((set, get) => ({
     // Only one of them has something to ask.
     useErrands.getState().offer(id);
     useMessages.getState().offer(id);
+    useStroll.getState().offer(id);
   },
   practise: () => {
     const { mode, near } = get();
     if (mode !== 'walking' || !near || near === MEETING || near === PHONE || findSpot(near) || useGame.getState().screen !== 'map') return;
-    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched) || isTalking(useMessages.getState().message)) return;
+    if (useWords.getState().find || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched) || isTalking(useMessages.getState().message) || useStroll.getState().now) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },

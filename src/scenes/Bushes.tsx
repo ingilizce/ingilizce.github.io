@@ -2,12 +2,13 @@ import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { Color, InstancedMesh, Matrix4, Quaternion, Vector3, type Group, type Mesh } from 'three';
-import { diaryKey, scenesAt } from '../game/overhear';
+import { diaryKey, peopleAt, scenesAt } from '../game/overhear';
 import { useGame } from '../stores/game';
 import { useOverhear } from '../stores/overhear';
 import { useWorld } from '../stores/world';
 import { bushes } from './hideouts';
 import { ease, type Live } from './live';
+import { areHome } from './Neighbour';
 import { paints } from './shaders/paint';
 import { heightAt } from './walk';
 
@@ -52,7 +53,7 @@ export function Bushes({ live }: { live: Live }) {
     dots.current!.children.forEach((group, i) => {
       const { middle, place } = bushes[i];
       const isNear = Math.hypot(live.you.at.x - middle.x, live.you.at.z - middle.z) < SEEN;
-      const size = ease(group.scale.x, isWalking && isNear && isUnheard(place) ? 1 : 0.001, 7, live);
+      const size = ease(group.scale.x, isWalking && isNear && isUnheard(place) && areHome(peopleAt(place)) ? 1 : 0.001, 7, live);
       group.visible = size > 0.01;
       group.scale.setScalar(size);
       // One after the other, like somebody typing.
