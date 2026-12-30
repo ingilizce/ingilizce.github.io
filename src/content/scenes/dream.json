@@ -1,0 +1,194 @@
+{
+  "title": {
+    "en": "You fall asleep.",
+    "tr": "Uyuyakaldın."
+  },
+  "brief": {
+    "en": "You only wanted to rest your eyes. Now you are back at the stump, everything is a little purple, and good manners are forbidden. Nobody finds this strange, so it must be a dream.",
+    "tr": "Gözlerini biraz dinlendirecektin. Şimdi yine kütüğün başındasın, her yer hafif mor ve kibarlık yasak. Kimse bunu tuhaf bulmuyor, demek ki rüyadasın."
+  },
+  "goal": {
+    "en": "Pick the rudest reply every time, until everybody has had enough. In the morning nobody will remember it. Do not try this awake.",
+    "tr": "Her seferinde en kaba cevabı seç, herkesin sabrı taşana kadar. Sabah kimse hatırlamayacak. Uyanıkken sakın deneme."
+  },
+  "polite": [
+    {
+      "say": {
+        "en": "I don't feel insulted at all. Is something wrong?",
+        "tr": "Hiç kırılmadım. Bir sorun mu var?"
+      }
+    },
+    {
+      "say": {
+        "en": "Not here, please. In this dream we are rude.",
+        "tr": "Burada olmaz, lütfen. Bu rüyada kabayız."
+      }
+    },
+    {
+      "say": {
+        "en": "Careful. That was almost nice.",
+        "tr": "Dikkat et. Neredeyse hoş bir şey söylüyordun."
+      }
+    },
+    {
+      "say": {
+        "en": "Is that all? My alarm clock is ruder than you.",
+        "tr": "Bu kadar mı? Çalar saatim bile senden kaba."
+      }
+    },
+    {
+      "say": {
+        "en": "How disappointing. I had already closed my ears.",
+        "tr": "Ne hayal kırıklığı. Kulaklarımı kapatmıştım bile."
+      }
+    },
+    {
+      "say": {
+        "en": "I'll have to report this to the dream police.",
+        "tr": "Bunu rüya polisine bildirmem gerekecek."
+      }
+    }
+  ],
+  "headlines": {
+    "great": {
+      "en": "Total chaos. Well done.",
+      "tr": "Tam bir kaos. Eline sağlık."
+    },
+    "okay": {
+      "en": "Rude, but with breaks.",
+      "tr": "Kabaydın ama ara vererek."
+    },
+    "bad": {
+      "en": "Polite, even asleep.",
+      "tr": "Uykunda bile kibarsın."
+    }
+  },
+  "endings": {
+    "great": {
+      "en": "Maya has left the table, Helen has left the forest, and Victor has fired the stump. Then an acorn falls on your head, and you wake up. At the real table, they still like you.",
+      "tr": "Maya masayı terk etti, Helen ormanı terk etti, Victor da kütüğü işten çıkardı. Derken kafana bir palamut düşüyor ve uyanıyorsun. Gerçek masada seni hâlâ seviyorlar."
+    },
+    "okay": {
+      "en": "Some of them are offended, one of them has thanked you, and the cake wants to speak to HR. An acorn falls on your head, and you wake up.",
+      "tr": "Bir kısmı sana gücendi, biri teşekkür etti, pasta da İK ile görüşmek istiyor. Kafana bir palamut düşüyor ve uyanıyorsun."
+    },
+    "bad": {
+      "en": "You were so polite that everybody got bored and moved to another dream. You wake up well rested, and nobody is angry with you. It was a bad dream, but a good habit.",
+      "tr": "O kadar kibardın ki herkes sıkılıp başka bir rüyaya geçti. Dinlenmiş uyanıyorsun, sana kızan da yok. Kötü bir rüya ama iyi bir alışkanlık."
+    }
+  },
+  "rude": [
+    {
+      "phrase": "not-sure-i-agree",
+      "say": "No, you're wrong about that."
+    },
+    {
+      "phrase": "see-your-point",
+      "say": "That makes no sense. We don't have time."
+    },
+    {
+      "phrase": "up-to-a-point",
+      "say": "That's only half true, and you know it."
+    },
+    {
+      "phrase": "what-if-we-started",
+      "say": "That's impossible. You have to start with a small group."
+    },
+    {
+      "phrase": "take-another-look",
+      "say": "You must change the date. It's wrong."
+    },
+    {
+      "phrase": "enough-time-for-testing",
+      "say": "You have no idea how long testing takes."
+    },
+    {
+      "phrase": "mind-if-i-push-back",
+      "say": "With all due respect, you are wrong about this."
+    },
+    {
+      "phrase": "rather-not-commit",
+      "say": "How should I know? Don't ask me that now."
+    },
+    {
+      "phrase": "thought-about-what-could-go-wrong",
+      "say": "You didn't think about this at all, did you?"
+    },
+    {
+      "phrase": "i-hear-you-but",
+      "say": "I already told you. We are not ready."
+    },
+    {
+      "phrase": "afraid-that-wont-work",
+      "say": "No way. That's not our problem."
+    },
+    {
+      "phrase": "differently-but-your-call",
+      "say": "Do whatever you want. You'll see."
+    },
+    {
+      "phrase": "greet-dont-think-weve-met",
+      "say": "Who are you?"
+    },
+    {
+      "phrase": "greet-hows-it-going",
+      "say": "Yes. What do you want?"
+    },
+    {
+      "phrase": "greet-heading-off",
+      "say": "Finally! I can't stand this place."
+    },
+    {
+      "phrase": "greet-looking-forward-to-working",
+      "say": "We'll see. I work better alone."
+    },
+    {
+      "phrase": "greet-mind-if-i-join",
+      "say": "Move a little. I want to sit there."
+    },
+    {
+      "phrase": "greet-face-to-the-name",
+      "say": "Oh. I thought you were younger."
+    },
+    {
+      "phrase": "greet-finding-my-feet",
+      "say": "That's not my fault. Nobody tells me anything."
+    },
+    {
+      "phrase": "greet-already-met-briefly",
+      "say": "How could you forget me? We met yesterday!"
+    },
+    {
+      "phrase": "chat-and-how-was-yours",
+      "say": "Why do you want to know?"
+    },
+    {
+      "phrase": "chat-how-did-you-get-into-that",
+      "say": "Do you really have nothing better to do?"
+    },
+    {
+      "phrase": "chat-must-have-been-tough",
+      "say": "That's nothing. Listen to what happened to me."
+    },
+    {
+      "phrase": "chat-neither-do-i",
+      "say": "Really? What's wrong with you?"
+    },
+    {
+      "phrase": "chat-better-get-back-to-it",
+      "say": "No. Some of us have real work to do."
+    },
+    {
+      "phrase": "chat-let-you-get-back-to-it",
+      "say": "Okay, you can go now."
+    },
+    {
+      "phrase": "chat-over-the-moon",
+      "say": "It was probably just luck."
+    },
+    {
+      "phrase": "chat-keeping-that-one-to-myself",
+      "say": "That's none of your business."
+    }
+  ]
+}

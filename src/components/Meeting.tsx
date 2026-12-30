@@ -1,17 +1,21 @@
 import { useContext, useEffect, useRef, useState } from 'react';
+import { dream } from '../game/dream';
 import { address } from '../game/name';
+import { NOTHING } from '../game/recall';
 import type { Bilingual, TrapKind } from '../game/schema';
 import type { Feedback, Round } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { useName } from '../stores/name';
 import Build from './Build';
+import { DreamTag, useIsDream } from './Dream';
 import Icon from './Icon';
+import Recall from './Recall';
 import Speak from './Speak';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
-type ChoiceRound = Exclude<Round, { kind: 'build' }>;
+type ChoiceRound = Extract<Round, { options: unknown }>;
 
 const useMember = (id: string) => useGame((s) => s.situation!.cast.find((member) => member.id === id)!);
 
@@ -82,7 +86,7 @@ export function Announcer() {
 
 /** The goal stays in sight: some answers are good English and still give it up. */
 export function Goal() {
-  const { title, goal } = useGame((s) => s.situation!);
+  const { title, goal } = useGame((s) => (s.mode === 'dream' ? dream : s.situation!));
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="aim">
@@ -103,6 +107,7 @@ export function Goal() {
 
 function Question({ round }: { round: Round }) {
   const { name } = useMember(round.speaker);
+  const isDream = useIsDream();
   const heading = useRef<HTMLHeadingElement>(null);
   // A new round starts here for keyboards and screen readers.
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
@@ -110,8 +115,10 @@ function Question({ round }: { round: Round }) {
   const text: Bilingual = {
     decode: { en: `What does ${name} really mean?`, tr: `${name} aslında ne demek istiyor?` },
     build: { en: `Answer ${name}. You want to say:`, tr: `${name} cevap bekliyor. Demek istediğin:` },
+    recall: { en: `Answer ${name} from memory. You want to say:`, tr: `${name} cevap bekliyor. Aklından yaz. Demek istediğin:` },
     reply: { en: `What do you say to ${name}?`, tr: `${name} cevap bekliyor. Ne dersin?` },
   }[round.kind];
+  const rudest: Bilingual = { en: `What is the rudest thing to say to ${name}?`, tr: `${name} cevap bekliyor. En kaba cevap hangisi?` };
   return (
     <h2 ref={heading} tabIndex={-1} className="question">
       {round.isReturn && (
@@ -119,7 +126,8 @@ function Question({ round }: { round: Round }) {
           <T en="Once more." tr="Bir daha." />{' '}
         </>
       )}
-      <T {...text} />
+      {isDream && <DreamTag />}
+      <T {...(isDream ? rudest : text)} />
     </h2>
   );
 }
@@ -156,10 +164,12 @@ const TRAP: Record<TrapKind, Bilingual> = {
   'off-topic': { en: 'Beside the point', tr: 'Konu dışı' },
 };
 
-const verdictOn = (round: Round, feedback: Feedback): Bilingual => {
+const verdictOn = (round: Round, feedback: Feedback, isDream: boolean): Bilingual => {
+  if (isDream) return feedback.correct ? { en: 'Wonderfully rude', tr: 'Şahane bir kabalık' } : { en: 'Not rude enough', tr: 'Yeterince kaba değil' };
   const isDecode = round.kind === 'decode';
   if (feedback.correct) return isDecode ? { en: 'Exactly', tr: 'Aynen öyle' } : { en: 'That works', tr: 'Tam yerinde' };
-  const trap = round.kind !== 'build' && round.options.find((o) => o.text === feedback.answer)?.trap;
+  if (round.kind === 'recall' && feedback.answer === NOTHING) return { en: 'Not this time', tr: 'Bu sefer aklına gelmedi' };
+  const trap = 'options' in round ? round.options.find((o) => o.text === feedback.answer)?.trap : feedback.trap;
   if (trap) return TRAP[trap];
   return isDecode ? { en: 'Not what they mean', tr: 'Kastettiği bu değil' } : { en: 'Not quite', tr: 'Tam olmadı' };
 };
@@ -167,6 +177,7 @@ const verdictOn = (round: Round, feedback: Feedback): Bilingual => {
 function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
   const phrase = useGame((s) => s.situation!.phrases.find((p) => p.id === feedback.phraseId)!);
   const next = useGame((s) => s.next);
+  const isDream = useIsDream();
   const button = useRef<HTMLButtonElement>(null);
   const isReady = useGuard();
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
@@ -176,11 +187,21 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
       <div id="why" className="why">
         <h2 className="verdict">
           <Icon name={feedback.correct ? 'right' : 'wrong'} />
-          <T {...verdictOn(round, feedback)} />
+          <T {...verdictOn(round, feedback, isDream)} />
         </h2>
         <Flip text={feedback.why} />
+        {feedback.note && (
+          <p className="note">
+            <T {...feedback.note} />
+          </p>
+        )}
       </div>
       <div className="phrase">
+        {isDream && (
+          <p className="awake">
+            <T en="When you are awake, say:" tr="Uyanıkken şunu söyle:" />
+          </p>
+        )}
         <p className="phrase-text">{phrase.text}</p>
         <p>{round.kind === 'decode' ? phrase.meaning.text : <span lang="tr">{phrase.tr}</span>}</p>
       </div>
@@ -209,7 +230,7 @@ export default function Meeting({ round }: { round: Round }) {
       if (isMenuOpen()) return;
       // A held Enter would answer and move on in one go.
       if (e.key === 'Enter' && e.repeat) e.preventDefault();
-      if (round.kind === 'build' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!('options' in round) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const option = round.options[Number(e.key) - 1];
       if (option) choose(option.id);
     };
@@ -221,7 +242,7 @@ export default function Meeting({ round }: { round: Round }) {
     <>
       <div className="task" data-answered={feedback ? true : undefined}>
         <Question round={round} />
-        {round.kind === 'build' ? <Build round={round} /> : <Choices round={round} />}
+        {round.kind === 'build' ? <Build round={round} /> : round.kind === 'recall' ? <Recall round={round} /> : <Choices round={round} />}
         {round.kind === 'reply' && <Speak round={round} />}
       </div>
       {feedback && <Outcome round={round} feedback={feedback} />}

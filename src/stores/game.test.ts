@@ -38,6 +38,7 @@ function answer(correct: boolean) {
   const r = round();
   const phrase = fixture.phrases.find((p) => p.id === r.phraseId)!;
   if (r.kind === 'build') build(r, correct ? phrase.chunks : phrase.chunks.toReversed());
+  else if (r.kind === 'recall') s().recall(correct ? phrase.text : 'I like it.');
   else s().choose(r.options.find((o) => o.correct === correct)!.id);
 }
 /** Plays to the end; `isRight` decides each answer from its number and round. */
@@ -59,6 +60,9 @@ test('actions in a wrong state do nothing', () => {
   s().choose('x');
   s().placeTile('x');
   s().say();
+  s().recall('x');
+  s().hint('');
+  s().giveUp();
   s().next();
   s().repeat();
   s().openBriefing('unknown');

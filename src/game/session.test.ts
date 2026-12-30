@@ -44,10 +44,16 @@ test('nothing new or due: the phrases of the last meeting wait, however often th
 test('known phrases skip the easier kinds and the meeting keeps its length', () => {
   const known = withPhrases({ 'phrase-0': at(3, 30), 'phrase-1': at(5, 60) });
   const rounds = planMeeting(fixture, known, NOW, seeded(1));
-  expect(kindsOf(rounds, 'phrase-0')).toEqual(['build', 'reply']);
-  expect(kindsOf(rounds, 'phrase-1')).toEqual(['reply']);
+  expect(kindsOf(rounds, 'phrase-0')).toEqual(['recall', 'reply']);
+  expect(kindsOf(rounds, 'phrase-1')).toEqual(['recall']);
   expect(rounds.length).toBeGreaterThanOrEqual(10);
   expect(rounds.length).toBeLessThanOrEqual(12);
+});
+
+test('when everything is known, about half of a meeting is typed and the rest is chosen', () => {
+  const known = withPhrases(Object.fromEntries(fixture.phrases.map((p) => [p.id, at(5, 60)])));
+  const kinds = planMeeting(fixture, known, NOW, seeded(1)).map((r) => r.kind);
+  expect(kinds.toSorted()).toEqual([...Array(5).fill('recall'), ...Array(5).fill('reply')]);
 });
 
 test('cues do not repeat, tiles never start solved, options move around', () => {
@@ -62,7 +68,7 @@ test('cues do not repeat, tiles never start solved, options move around', () => 
         const real = round.tiles.filter((t) => !phrase.decoys.includes(t.text));
         expect(real).toHaveLength(phrase.chunks.length);
         expect(matches(real.map((t) => t.text).join(' '), phrase.text)).toBe(false);
-      } else {
+      } else if ('options' in round) {
         expect(round.options.filter((o) => o.correct)).toHaveLength(1);
         places.add(round.options.findIndex((o) => o.correct));
         if (round.kind === 'decode') expect(round.line.en).toBe(phrase.text);
@@ -89,4 +95,12 @@ test('a missed phrase returns once, as another kind', () => {
   expect(added[back]).toMatchObject({ phraseId: plan[late].phraseId, kind: 'build' });
   expect(plan.map((r) => r.line.en)).not.toContain(added[back].line.en);
   expect(scheduleReturn(added, back, fixture, random)).toBe(added);
+});
+
+test('a phrase forgotten while typing comes back in pieces', () => {
+  const known = withPhrases(Object.fromEntries(fixture.phrases.map((p) => [p.id, at(5, 60)])));
+  const plan = planMeeting(fixture, known, NOW, seeded(3));
+  const index = plan.findIndex((r) => r.kind === 'recall');
+  const back = scheduleReturn(plan, index, fixture, seeded(3)).find((r) => r.isReturn);
+  expect(back).toMatchObject({ phraseId: plan[index].phraseId, kind: 'build' });
 });

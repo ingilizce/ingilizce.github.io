@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { MathUtils, Quaternion, Vector3 } from 'three';
 import type { Animal } from '../game/schema';
 import type { Feedback } from '../game/types';
+import { isPleased } from '../game/dream';
 import { useGame } from '../stores/game';
 import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs } from './body';
 import { moodOf, partner, type Seat } from './director';
@@ -77,7 +78,7 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
     if (s.feedback !== me.feedback) {
       me.feedback = s.feedback;
       if (s.feedback?.reaction && partner(s) === seat && !still) {
-        animate(me.jolt, 0, { ...JOLT, velocity: s.feedback.correct ? JOLT.velocity : -JOLT.velocity });
+        animate(me.jolt, 0, { ...JOLT, velocity: isPleased(s.mode, s.feedback.correct) ? JOLT.velocity : -JOLT.velocity });
       }
     }
     go(me.mood, mood, s.feedback ? LIVELY : SOFT);

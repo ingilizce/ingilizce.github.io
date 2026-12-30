@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Bilingual } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
+import { NapOffer } from './Dream';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -54,6 +55,7 @@ export default function Result() {
         { en: 'You used these well', tr: 'Bunları yerinde kullandın' },
         used.filter((phrase) => !missed.includes(phrase.id)),
       )}
+      <NapOffer situationId={situation.id} />
       <div className="actions">
         <button type="button" className="primary" onClick={() => isReady() && start()}>
           <T en="Play again with other phrases" tr="Başka kalıplarla yeniden oyna" />

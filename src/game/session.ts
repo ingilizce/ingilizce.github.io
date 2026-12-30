@@ -24,11 +24,14 @@ export function shuffle<T>(items: T[], random: Random): T[] {
   return result;
 }
 
-/** The better a phrase is known, the fewer easy rounds it gets. */
-function kindsFor(phrase: Phrase, progress: Progress): Kind[] {
+/** The best known phrases are typed until this many rounds are; the others are answered by choosing. About half of a meeting. */
+const MAX_TYPED = 5;
+
+/** The better a phrase is known, the fewer easy rounds it gets. Typing comes first: a reply round shows the phrase. */
+function kindsFor(phrase: Phrase, progress: Progress, typed: number): Kind[] {
   const box = progress.phrases[phrase.id]?.box ?? 0;
-  if (box >= 5) return ['reply'];
-  if (box >= 3) return ['build', 'reply'];
+  if (box >= 5) return [typed < MAX_TYPED ? 'recall' : 'reply'];
+  if (box >= 3) return ['recall', 'reply'];
   return ['decode', 'build', 'reply'];
 }
 
@@ -82,7 +85,7 @@ function makeTiles(phrase: Phrase, roundId: string, random: Random): Tile[] {
 }
 
 /** An unused line if there is one, from the person who has talked to you least. */
-function pickCue(phrase: Phrase, before: Round[], random: Random) {
+export function pickCue(phrase: Phrase, before: Round[], random: Random) {
   const used = new Set(before.map((r) => r.line.en));
   const unused = phrase.cues.filter((c) => !used.has(c.line.en));
   const talks = (speaker: string) => before.filter((r) => r.kind !== 'decode' && r.speaker === speaker).length;
@@ -130,6 +133,9 @@ function makeRound(
       reaction: cue.reaction,
     };
   }
+  if (kind === 'recall') {
+    return { ...base, kind, intent: { en: phrase.meaning.text, tr: phrase.tr }, reaction: cue.reaction };
+  }
   return {
     ...base,
     kind,
@@ -145,7 +151,7 @@ export function planMeeting(situation: Situation, progress: Progress, now: numbe
   let count = 0;
   for (const phrase of rankPhrases(situation.phrases, progress, now)) {
     if (count >= MIN_ROUNDS) break;
-    const kinds = kindsFor(phrase, progress);
+    const kinds = kindsFor(phrase, progress, queues.filter((q) => q.kinds.includes('recall')).length);
     queues.push({ phrase, kinds });
     count += kinds.length;
   }

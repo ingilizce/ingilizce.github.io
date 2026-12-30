@@ -63,6 +63,7 @@ const NeedsSound = () => (
 function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) {
   const { music, nature } = background;
   const screen = useGame((s) => s.screen);
+  const isDream = useGame((s) => s.mode === 'dream');
   const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
   const name = useName((s) => s.name);
   const { openMap, openBriefing } = useGame.getState();
@@ -75,7 +76,7 @@ function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) 
       <ul>
         {screen === 'meeting' && (
           <Item icon="back" onClick={openMap}>
-            <T en="Leave the conversation" tr="Konuşmadan çık" />
+            {isDream ? <T en="Wake up" tr="Uyan" /> : <T en="Leave the conversation" tr="Konuşmadan çık" />}
             <small>
               <T en="What you have learned is saved." tr="Öğrendiklerin kayıtlı kalır." />
             </small>

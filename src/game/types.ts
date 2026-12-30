@@ -30,6 +30,8 @@ export type Round =
   | (Base & { kind: 'decode'; options: Option[] })
   /** You know what you want to say (`intent`). Put the pieces in order. */
   | (Base & { kind: 'build'; intent: Bilingual; tiles: Tile[]; reaction: Bilingual })
+  /** You know the phrase. Type it from memory; `intent` is all you get. */
+  | (Base & { kind: 'recall'; intent: Bilingual; reaction: Bilingual })
   /** Answer them. Every choice has a consequence. */
   | (Base & { kind: 'reply'; options: Option[] });
 
@@ -41,6 +43,10 @@ export type Feedback = {
   phraseId: string;
   why: Bilingual;
   reaction: { speaker: string; line: Bilingual } | null;
+  /** Where there are no options to look it up in: the known mistake you made. */
+  trap?: TrapKind;
+  /** A right answer with something to add. */
+  note?: Bilingual;
 };
 
 /** -2 has had enough, 0 neutral, 2 on your side. */
@@ -83,6 +89,8 @@ export type GameState = {
   moods: Record<string, Mood>;
   /** Tile ids placed so far in a build round, in order. */
   built: string[];
+  /** In a recall round: the words of the phrase shown as a hint, by their place in it. */
+  revealed: number[];
   /** Set once the round is answered. */
   feedback: Feedback | null;
   /** Phrase ids missed in this meeting. */
@@ -103,6 +111,12 @@ export type GameState = {
   removeTile: (tileId: string) => void;
   /** Answer a build round with the tiles placed so far. */
   say: () => void;
+  /** Answer a recall round with what you typed. */
+  recall: (text: string) => void;
+  /** Show the next word that is missing from what you have typed. */
+  hint: (draft: string) => void;
+  /** "I don't remember": ends a recall round and shows the phrase. */
+  giveUp: () => void;
   next: () => void;
   /** Speak the latest line again. */
   repeat: () => void;

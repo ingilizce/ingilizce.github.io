@@ -1,0 +1,109 @@
+/* Typing a phrase from memory */
+.recall {
+  max-width: 46em;
+  display: grid;
+  gap: 10px;
+}
+.recall-intent {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.recall-meaning {
+  margin-top: 3px;
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+}
+.recall-gaps {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+/* The strokes stand apart, so that they can be counted */
+.recall-gaps [aria-hidden='true'] {
+  margin-right: 6px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.recall-gaps [data-shown] {
+  font-weight: 750;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+.recall-field {
+  width: 100%;
+  margin: 0;
+  padding: 7px 12px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+  font: inherit;
+  /* Below 16px an iPhone would zoom in */
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  resize: none;
+}
+.recall-actions {
+  padding-bottom: max(14px, var(--safe-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.recall-actions .primary {
+  min-width: 0;
+  padding: 9px 22px;
+}
+.recall-actions .plain {
+  padding-inline: 6px;
+}
+.outcome .note {
+  font-weight: 600;
+}
+
+@media (min-width: 820px) {
+  .recall-intent,
+  .recall-field {
+    font-size: 21px;
+  }
+  .recall-gaps {
+    font-size: 20px;
+  }
+}
+
+/*
+ * The keyboard of a phone covers the lower half. While one types, only the line, what you want to say, the gaps and the
+ * field stay, all above it. Afterwards the faces come back to react.
+ */
+@media (pointer: coarse) {
+  .is-typing .page--set:has(.task:not([data-answered]) .recall) {
+    --stage-height: 124px;
+  }
+  .is-typing .page--set:has(.task:not([data-answered]) .recall) :is(.cast, .aim, .question, .recall-meaning) {
+    display: none;
+  }
+  .is-typing .page--set:has(.task:not([data-answered]) .recall) .subtitles {
+    padding-bottom: 8px;
+    font-size: 17px;
+  }
+  .is-typing .recall {
+    gap: 7px;
+  }
+}
+/* On its side there is room for little more than the field itself */
+@media (pointer: coarse) and (max-height: 520px) and (min-width: 640px) {
+  .is-typing .recall-intent {
+    font-size: 17px;
+  }
+  .is-typing .recall-field {
+    order: 1;
+    height: 42px;
+  }
+  .is-typing :is(.recall-gaps, .recall-actions) {
+    order: 2;
+  }
+}

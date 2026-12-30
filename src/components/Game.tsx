@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
+import { dream } from '../game/dream';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
@@ -6,6 +7,7 @@ import { useWorld } from '../stores/world';
 import Backdrop from './Backdrop';
 import Briefing from './Briefing';
 import Cast from './Cast';
+import { DreamResult, useIsDream } from './Dream';
 import Forest from './Forest';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -35,6 +37,7 @@ function useBackButton(isAway: boolean) {
 export default function Game() {
   const screen = useGame((s) => s.screen);
   const situation = useGame((s) => s.situation);
+  const isDream = useIsDream();
   const round = useGame((s) => (s.screen === 'meeting' ? s.rounds[s.index] : undefined));
   const index = useGame((s) => s.index);
   const count = useGame((s) => s.rounds.length);
@@ -78,7 +81,7 @@ export default function Game() {
 
   return (
     <Turkish value={turkish}>
-      <div className={`page ${isMap ? 'page--forest' : 'page--set'} ${isWooden ? 'page--wooden' : ''}`}>
+      <div className={`page ${isMap ? 'page--forest' : 'page--set'} ${isWooden ? 'page--wooden' : ''} ${isDream ? 'page--dream' : ''}`}>
         <Backdrop />
         <Loading isOver={!isLoading} onSkip={() => setIsSkipped(true)} />
         <header className="bar" inert={isLoading}>
@@ -90,7 +93,7 @@ export default function Game() {
             <button type="button" className="tool" data-wood="light" onClick={openMap}>
               <Icon name="back" />
               <span className="tool-name">
-                {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
+                {isDream ? <T en="Wake up" tr="Uyan" /> : screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
               </span>
             </button>
           )}
@@ -147,14 +150,14 @@ export default function Game() {
               ) : (
                 <h1 className="subtitles subtitles--title">
                   <span className="line">
-                    <T {...(screen === 'result' && ending ? HEADLINE[ending] : situation.title)} />
+                    <T {...(screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title)} />
                   </span>
                 </h1>
               )}
             </div>
             <Cast show={screen === 'briefing' ? 'role' : 'mood'} />
             <div key={shot} className="panel">
-              {round ? <Meeting round={round} /> : screen === 'briefing' ? <Briefing /> : <Result />}
+              {round ? <Meeting round={round} /> : screen === 'briefing' ? <Briefing /> : isDream ? <DreamResult /> : <Result />}
             </div>
             <Announcer />
           </main>

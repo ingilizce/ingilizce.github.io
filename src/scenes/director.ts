@@ -1,4 +1,5 @@
 import { heardAt, type Heard } from '../stores/voice';
+import { isPleased } from '../game/dream';
 import type { GameState } from '../game/types';
 
 export type Seat = 'left' | 'middle' | 'right';
@@ -56,9 +57,11 @@ export function moodOf(s: GameState, seat: Seat): { mood: number; hint: number }
   const mood = (s.screen !== 'briefing' && id && s.moods[id]) || 0;
   const good = Math.max(mood, 1);
   const bad = Math.min(mood, -1);
-  if (s.screen === 'result') return { mood: s.ending === 'great' ? good : s.ending === 'bad' ? bad : mood, hint: 0 };
+  // In a dream the best ending is the one that leaves them furious.
+  if (s.screen === 'result') return { mood: s.ending === 'okay' ? mood : isPleased(s.mode, s.ending === 'great') ? good : bad, hint: 0 };
   if (s.screen !== 'meeting' || !s.feedback?.reaction) return { mood, hint: 0 };
-  const { correct, reaction } = s.feedback;
+  const { reaction } = s.feedback;
+  const correct = isPleased(s.mode, s.feedback.correct);
   if (reaction.speaker === id) return { mood: correct ? good : bad, hint: 0 };
   // Nobody keeps grinning while a colleague is offended.
   return { mood, hint: (correct ? Math.max(mood, -0.6) + 0.6 : Math.min(mood, 0.6) - 0.6) - mood };

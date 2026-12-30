@@ -1,0 +1,51 @@
+/* The dream meeting: the paper turns lilac and the picture goes soft, so that nobody takes it for the real one */
+.page--dream {
+  --stage: #e4dbf2;
+}
+.page--dream .world {
+  filter: hue-rotate(32deg) saturate(0.75) brightness(1.06);
+}
+.page--dream .stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 70px 18px rgb(228 219 242 / 0.8);
+  pointer-events: none;
+}
+.dream-tag {
+  margin-right: 4px;
+  padding: 2px 10px 3px;
+  border-radius: 12px;
+  background: #5b4684;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.awake {
+  margin-bottom: 3px;
+  font-weight: 750;
+}
+.dream-actions {
+  gap: 8px;
+}
+.nap-offer .plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.track .nap {
+  margin-top: 7px;
+}
+.menu-page .track li + li .nap {
+  border-top: 0;
+}
+
+@media (min-width: 820px) {
+  .dream-actions {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .nap-offer {
+    grid-column: 1 / -1;
+  }
+}

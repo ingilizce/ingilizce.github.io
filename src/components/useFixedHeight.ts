@@ -16,7 +16,7 @@ const end = () => {
  * The keyboard of a phone comes over the picture and never makes it smaller. The viewport tag asks for that; for browsers
  * that shrink the window all the same, the page keeps the height it had before the keyboard while somebody types.
  */
-export function useFixedHeight(input: RefObject<HTMLInputElement | null>) {
+export function useFixedHeight(input: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const element = input.current!;
     if (!matchMedia('(pointer: coarse)').matches) return;

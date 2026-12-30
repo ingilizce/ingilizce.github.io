@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { isPleased } from '../game/dream';
 import type { Bilingual, CastMember } from '../game/schema';
 import type { Mood } from '../game/types';
 import { useGame } from '../stores/game';
@@ -20,6 +21,7 @@ export default function Cast({ show }: { show: 'role' | 'mood' }) {
   const cast = useGame((s) => s.situation!.cast);
   const moods = useGame((s) => s.moods);
   const feedback = useGame((s) => s.feedback);
+  const mode = useGame((s) => s.mode);
   return (
     <ul className="cast" aria-label="Around the table">
       {cast.toSorted(bySeat).map(({ id, name, role, seat }) => {
@@ -27,7 +29,7 @@ export default function Cast({ show }: { show: 'role' | 'mood' }) {
         return (
           <li key={id} data-seat={seat}>
             {show === 'mood' && feedback?.reaction?.speaker === id && (
-              <span className={feedback.correct ? 'flash flash--good' : 'flash'} />
+              <span className={isPleased(mode, feedback.correct) ? 'flash flash--good' : 'flash'} />
             )}
             <strong>{name}</strong>
             {show === 'role' ? (

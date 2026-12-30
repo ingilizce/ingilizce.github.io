@@ -1,0 +1,7 @@
+{
+  "silence": [
+    { "say": { "en": "Hello? Are you still with us?", "tr": "Alo? Hâlâ bizimle misin?" } },
+    { "say": { "en": "Take your time. The coffee is still warm.", "tr": "Acele etme. Kahve daha soğumadı." } },
+    { "say": { "en": "What a long silence. I can hear the trees.", "tr": "Ne uzun bir sessizlik. Ağaçları duyuyorum." } }
+  ]
+}

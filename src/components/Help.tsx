@@ -14,6 +14,13 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
     },
   },
   {
+    title: { en: 'Remember', tr: 'Hatırla' },
+    text: {
+      en: 'Once you know a phrase well, you type it from memory. Ask for a word if you are stuck.',
+      tr: 'İyi bildiğin bir kalıbı aklından yazarsın. Takılırsan bir kelime iste.',
+    },
+  },
+  {
     title: { en: 'Reply', tr: 'Cevap ver' },
     text: {
       en: 'Choose a line, or press the microphone and say it. People remember how you said it.',
