@@ -5,6 +5,10 @@
   flex-direction: column;
   gap: 10px;
 }
+.tune-result {
+  display: grid;
+  gap: 6px;
+}
 .tune-text {
   display: grid;
   font-size: 21px;
@@ -102,6 +106,12 @@
 }
 
 @media (min-width: 820px) {
+  /* Side by side, so that everything one needs is above the button */
+  .tune-result {
+    grid-template-columns: auto minmax(260px, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
   .tune-text {
     font-size: 27px;
   }

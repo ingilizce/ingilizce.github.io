@@ -73,11 +73,10 @@ describe('the rope in the forest', () => {
       for (const { at } of overheard.spots) expect(Math.hypot(at[0] - x, at[1] - z)).toBeGreaterThan(1);
     }
   });
-  it('blocks no way', () => {
-    for (const [x, z] of [...keywords.map(({ at }) => at), ...overheard.spots.map(({ at }) => at)]) {
-      const end = findPath(start, { x, z }).at(-1)!;
-      expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
-    }
+  // One by one, because finding a way takes long on a busy machine.
+  it.each([...keywords, ...overheard.spots].map(({ id, at }) => [id, at] as const))('blocks no way to %s', (_, [x, z]) => {
+    const end = findPath(start, { x, z }).at(-1)!;
+    expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
   });
 });
 

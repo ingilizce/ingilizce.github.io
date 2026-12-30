@@ -6,7 +6,7 @@ import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { Heading, lookUp } from './Ask';
 import Icon from './Icon';
-import { Intent } from './Room';
+import { Listener } from './Room';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 
@@ -69,19 +69,8 @@ export default function Tune({ round }: { round: TuneRound }) {
       <Heading>
         <T en={`Answer ${name}. Switch the pieces on and off. You want to say:`} tr={`${name} cevap bekliyor. Parçaları aç, kapat. Demek istediğin:`} />
       </Heading>
-      <Intent round={round} />
-
-      {/* The longest version keeps its place, so that no button moves under a finger. */}
-      <div className="tune-text">
-        <p>{text}</p>
-        <p aria-hidden="true">{sentenceOf(round, pieces.map((piece) => piece.id))}</p>
-      </div>
-
-      <div className="tune-face" data-seat={seat}>
-        <SmallFace face={face} />
-        <p>
-          <T {...describeFace(face, name)} />
-        </p>
+      <div className="intent">
+        <Flip text={round.intent} />
       </div>
 
       <div className="tune-parts" role="group" aria-label="Pieces of your sentence" aria-describedby="tune-help">
@@ -108,12 +97,29 @@ export default function Tune({ round }: { round: TuneRound }) {
         )}
       </div>
 
+      <div className="tune-result">
+        {/* The longest version keeps its place, so that no button moves under a finger. */}
+        <div className="tune-text">
+          <p>{text}</p>
+          <p aria-hidden="true">{sentenceOf(round, pieces.map((piece) => piece.id))}</p>
+        </div>
+
+        <div className="tune-face" data-seat={seat}>
+          <SmallFace face={face} />
+          <p>
+            <T {...describeFace(face, name)} />
+          </p>
+        </div>
+      </div>
+
       <p className="tune-note">
         <T
           en="The face shows how hard it sounds, not whether every piece fits."
           tr="Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını değil."
         />
       </p>
+
+      <Listener id={round.speaker} />
 
       <div className="actions">
         <button type="button" className="primary" onClick={() => isReady() && say()}>
