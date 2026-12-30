@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode, type SubmitEvent } 
 import { MAX_NAME, cleanName } from '../game/name';
 import { useName } from '../stores/name';
 import { T } from './text';
+import { useFixedHeight } from './useFixedHeight';
 
 type Props = { onDone: () => void; inMenu?: boolean; children?: ReactNode };
 
@@ -12,6 +13,7 @@ export function NameForm({ onDone, inMenu = false, children }: Props) {
   const [isWrong, setIsWrong] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
+  useFixedHeight(input);
 
   const submit = (e: SubmitEvent) => {
     e.preventDefault();

@@ -756,6 +756,9 @@ h2:focus-visible,
   position: absolute;
   z-index: 4;
   inset: 0;
+  /* What moves the basket is as wide as its way, and sticks out at the end. Phones zoom out to show a page that is too
+     wide, even if what makes it so is hidden. */
+  overflow: hidden;
   padding: var(--safe-top) var(--edge) var(--safe-bottom);
   display: grid;
   align-content: center;
@@ -831,7 +834,7 @@ h2:focus-visible,
 
 /* The walk */
 .page--forest {
-  height: var(--whole, 100dvh);
+  height: var(--fixed-height, var(--whole, 100dvh));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1314,6 +1317,18 @@ h2:focus-visible,
   }
 }
 
+/* On its side a phone shows little more than one line above the keyboard: the tag */
+@media (pointer: coarse) and (max-height: 520px) and (min-width: 640px) {
+  .is-typing .naming {
+    margin-block: 0 auto;
+    padding-top: 8px;
+  }
+  .is-typing .naming > :is(h1, p),
+  .is-typing .menu .help > p {
+    display: none;
+  }
+}
+
 /* The menu and its pages */
 .menu {
   width: min(100% - 24px, 620px);
@@ -1430,12 +1445,12 @@ h2:focus-visible,
   position: fixed;
   z-index: 3;
   inset: 0;
-  height: auto;
+  height: var(--fixed-height, auto);
 }
 .page--wooden .menu[open] {
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: var(--fixed-height, 100%);
   max-height: none;
   display: grid;
   align-items: safe center;
@@ -1447,6 +1462,16 @@ h2:focus-visible,
 }
 .page--wooden .menu::backdrop {
   background: none;
+}
+/* The keyboard of a phone covers the lower half, so the name hangs in the upper one */
+@media (pointer: coarse) {
+  .menu:has(.name-form) {
+    margin-top: 12px;
+  }
+  .page--wooden .menu[open]:has(.name-form) {
+    margin-top: 0;
+    align-items: start;
+  }
 }
 .page--wooden .menu .menu-page {
   width: min(100% - 32px - var(--safe-left) - var(--safe-right), 560px);
