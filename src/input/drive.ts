@@ -92,6 +92,8 @@ function hintsNow(isFullscreenRefused: boolean, knowsWalking: boolean): Hint[] {
   const hasKeys = usable('.pad-keys button').length > 0;
   if (isAbroad && !picksAnswer()) {
     if (!knowsWalking) hints.push('walk', 'look');
+    // On a walk with somebody the stick goes on walking, and the cross chooses.
+    if (usable('.walk .practice-options button').length > 0) hints.push('choose');
   } else if (hasKeys) hints.push('type');
   else hints.push('choose');
   if (usable('.sentence .tile').length > 0) hints.push('move');
