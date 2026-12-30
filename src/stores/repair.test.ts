@@ -26,6 +26,7 @@ function begin(mode?: Mode) {
 function answer(correct: boolean) {
   const r = round();
   if ('options' in r) return s().choose(r.options.find((o) => o.correct === correct)!.id);
+  if (r.kind !== 'build') throw new Error('a new player has nothing to recall');
   const { chunks } = s().situation!.phrases.find((p) => p.id === r.phraseId)!;
   for (const text of correct ? chunks : chunks.toReversed()) s().placeTile(r.tiles.find((t) => t.text === text)!.id);
   s().say();

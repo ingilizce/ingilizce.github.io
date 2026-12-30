@@ -7,6 +7,8 @@ import type { Animal } from '../game/schema';
 import { isPleased } from '../game/dream';
 import { lastAnswer } from '../game/repair';
 import { useGame } from '../stores/game';
+import { gazeNow, useOverhear } from '../stores/overhear';
+import { tableSituation } from '../stores/world';
 import { BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, sitLegs } from './body';
 import { moodOf, partner, type Seat } from './director';
 import forest from './forest.json';
@@ -199,6 +201,13 @@ export function Colleague({ seat, animal, live }: { seat: Seat; animal: Animal; 
 function lookTarget(out: Vector3, screen: string, ending: string | null, seat: Seat, live: Live) {
   const { talking, heads, eye, you } = live;
   const gossip = () => out.copy(seat === 'left' ? heads.middle : seat === 'middle' ? heads[Math.sin(live.now * 0.5) > 0 ? 'left' : 'right'] : heads.middle);
+  if (screen === 'map' && useOverhear.getState().now) {
+    // They do not know that you are there, until they do.
+    const { cast } = tableSituation;
+    const gaze = gazeNow(useOverhear.getState().now, cast.find((one) => one.seat === seat)!.id);
+    const other = cast.find((one) => one.id === gaze);
+    return gaze === 'you' ? out.copy(you.head) : other ? out.copy(heads[other.seat]) : gossip();
+  }
   if (screen === 'map') return Math.hypot(you.at.x - forest.clearing[0], you.at.z - forest.clearing[1]) < 4.5 ? out.copy(you.head) : gossip();
   if (screen === 'briefing') return out.copy(you.head);
   if (screen === 'result' && ending === 'bad' && seat !== 'middle') return gossip();

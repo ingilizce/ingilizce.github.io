@@ -1,0 +1,95 @@
+/* Listening from a bush. The bubbles, options and buttons are those of a practice. */
+.walk .overhear > .overheard {
+  flex: 0 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+}
+.overheard-note {
+  margin-bottom: 8px;
+  color: var(--quiet);
+  font-size: 15px;
+}
+.overheard-voices {
+  min-height: 1.35em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+.overheard .is-now {
+  font-weight: 750;
+}
+.overheard-voices .is-now {
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+.overheard-lines {
+  display: grid;
+  gap: 8px;
+  font-size: 17px;
+}
+.overheard-lines .who {
+  margin: 0;
+}
+.overheard-lines .is-key .flip {
+  color: #9a3320;
+  font-weight: 750;
+}
+.overheard .lesson {
+  margin-top: 12px;
+}
+.overheard-question {
+  font-size: 18px;
+  text-wrap: pretty;
+}
+.overheard-question:focus-visible {
+  outline: none;
+}
+.overhear .word-choice {
+  text-align: left;
+}
+.overhear .practice-actions .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: var(--lift);
+}
+.overhear kbd {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.2);
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+}
+.overhear .primary--quiet kbd {
+  background: rgb(50 43 61 / 0.12);
+}
+/* In the menu the buttons are planks, and their keys work without a sign */
+.menu .overhear {
+  gap: 10px;
+}
+.menu .overhear kbd {
+  display: none;
+}
+.menu .overhear .practice-actions .primary {
+  box-shadow: none;
+}
+.ready.hiding-place {
+  grid-template-columns: 1fr;
+}
+.hiding-place .count {
+  grid-column: 1;
+}
+@media (pointer: coarse) {
+  .overhear kbd {
+    display: none;
+  }
+}
+@media (max-width: 599px), (max-height: 520px) {
+  .overhear .practice-actions .primary {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+}

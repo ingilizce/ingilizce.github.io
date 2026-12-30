@@ -4,6 +4,7 @@ import { callsYou } from '../game/name';
 import { partsOf } from '../game/repair';
 import { useGame } from '../stores/game';
 import { useName } from '../stores/name';
+import { awaiting } from '../stores/overhear';
 import { useSpoken, type Part } from '../stores/spoken';
 import { useVoice } from '../stores/voice';
 import { isKept, sceneOf, useWords } from '../stores/words';
@@ -52,19 +53,23 @@ export function hush() {
   useVoice.setState({ heard: null, isSpeaking: false });
 }
 
-async function say(parts: Part[], next: Line[] = []) {
+/** `onPart` hears which part is being said, as far as the voices tell, and null when they are done. */
+async function say(parts: Part[], next: Line[] = [], onPart: (index: number | null) => void = () => {}) {
   hush();
   const mine = turn;
   const finish = () => {
-    if (mine === turn) useVoice.setState({ heard: null, isSpeaking: false });
+    if (mine !== turn) return;
+    useVoice.setState({ heard: null, isSpeaking: false });
+    onPart(null);
   };
   /** With the browser's own voices, from this part on. */
   const speakHere = (from: number) => {
     player.enter();
-    deviceSpeak(parts.slice(from).map(forDevice), () => {
+    const over = () => {
       if (mine === turn) player.leave();
       finish();
-    });
+    };
+    deviceSpeak(parts.slice(from).map(forDevice), over, (i) => mine === turn && onPart(from + i));
   };
   useVoice.setState({ isSpeaking: true });
   if (!kitten?.isReady()) {
@@ -83,6 +88,7 @@ async function say(parts: Part[], next: Line[] = []) {
     }
     const { from, to } = player.play(clip);
     useVoice.setState({ heard: { voice: part.voice, from, to, levels: clip.levels } });
+    onPart(i);
     await wait(to - performance.now() / 1000 + GAP);
     if (mine !== turn) return;
   }
@@ -127,6 +133,8 @@ export function useSpeech() {
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);
       if (one) kitten?.prepare(helloLines(one).map(named));
+      const overheard = near === before.near ? [] : awaiting(near);
+      if (overheard.length) kitten?.prepare(overheard.map(lineOf));
       if (talk === before.talk) return;
       const said = helloLine(talk);
       if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!));
@@ -154,9 +162,10 @@ export function useSpeech() {
     });
     const unsubscribeSpoken = useSpoken.subscribe(({ parts, next }, before) => {
       if (parts === before.parts) return;
-      if (parts.length) say(parts, next.map(lineOf));
+      if (parts.length) say(parts, next.map(lineOf), (at) => useSpoken.setState(at === null ? { at, isOver: true } : { at }));
       else hush();
     });
+    useSpoken.setState({ canSpeak: true });
     return () => {
       unsubscribe();
       unsubscribeSpoken();
@@ -164,6 +173,7 @@ export function useSpeech() {
       unsubscribeWords();
       hush();
       useVoice.setState({ isLive: false });
+      useSpoken.setState({ canSpeak: false });
     };
   }, [available, muted]);
 

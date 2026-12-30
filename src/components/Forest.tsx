@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
 import { folk } from '../game/content';
+import { findSpot } from '../game/overhear';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
+import { useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
 import { WalkKeys } from './Help';
 import Found from './Found';
 import Icon from './Icon';
 import NameTag from './NameTag';
+import Overhear from './Overhear';
 import Practice from './Practice';
 import { Flip, T } from './text';
 import { Rack } from './Words';
@@ -132,6 +135,7 @@ function Walk() {
   const find = useWords((s) => s.find);
   // With the menu open, its own page shows these.
   const practice = useWords((s) => (s.practice?.who === near ? s.practice : null));
+  const listening = useOverhear((s) => (s.now?.spot ? s.now : null));
   const isMenuOpen = useMenu((s) => s.page !== null);
   const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
   const one = folk.find(({ id }) => id === near);
@@ -141,6 +145,7 @@ function Walk() {
       <div className="walk">
         <div aria-live="polite" className="speech">
           {find && !isMenuOpen && <Found find={find} />}
+          {listening && !isMenuOpen && <Overhear now={listening} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
           {!find && !practice && said && one && (
             <div key={talk!.line} className="bubble">
@@ -161,10 +166,12 @@ function Walk() {
             <kbd aria-hidden="true">P</kbd>
           </button>
         )}
-        {near && !find && !practice && (
+        {near && !find && !practice && !listening && (
           <button type="button" className="primary act" onClick={act}>
             {near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />
+            ) : findSpot(near) ? (
+              <T en="Hide and listen" tr="Saklan ve dinle" />
             ) : !said ? (
               <T en={`Talk to ${one!.name}`} tr={`${one!.name} ile konuş`} />
             ) : said.isLast ? (

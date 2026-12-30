@@ -3,14 +3,17 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
 import { findKeyword, folk } from '../game/content';
+import { findSpot, overheard, spotNear } from '../game/overhear';
 import { hearStep, hearWater } from '../nature/nature';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
+import { isCaught, useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
 import { MEETING, stick, useWorld } from '../stores/world';
 import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
 import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
+import { centreOf } from './hideouts';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { leavesLeft } from './Leaves';
 import { placeOf } from './Neighbour';
@@ -150,14 +153,14 @@ function useControls(live: Live) {
 const [tableX, tableZ] = forest.clearing;
 const [chairX, chairZ] = forest.seats[3];
 
-/** Who is close enough to talk to. */
+/** Who is close enough to talk to, or else where you can hide. */
 function whoIsNear(x: number, z: number) {
   const reachOf = (animal: string) => (animal === 'frog' ? 3.6 : 1.6);
   const one = folk.find(({ animal }) => {
     const place = placeOf(animal);
     return Math.hypot(place.x - x, place.z - z) < reachOf(animal);
   });
-  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : null);
+  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : spotNear(x, z));
 }
 
 /** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
@@ -175,7 +178,7 @@ function lookForLeaves(x: number, z: number) {
 
 /** Someone or a leaf under the finger: you then walk to them, not to the ground behind them. */
 function tapped(from: Vector3, direction: Vector3) {
-  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }];
+  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }, ...overheard.spots.map(({ at }) => ({ x: at[0], z: at[1], r: 0.9 }))];
   let nearest: { x: number; z: number } | null = null;
   let nearestDistance = Infinity;
   for (const { x, z, r } of spots) {
@@ -219,6 +222,8 @@ export function Player({ live }: { live: Live }) {
     tieSide: spring(),
     bag: spring(),
     tail: spring(),
+    /** 1 with the ears down and the knees bent, behind a bush. */
+    duck: 0,
   }));
 
   useFrame(() => {
@@ -232,7 +237,10 @@ export function Player({ live }: { live: Live }) {
     const { practice } = useWords.getState();
     const listener = talk?.id ?? (practice?.who === near ? near : null);
     const partner = listener && folk.find((one) => one.id === listener);
-    live.partner = partner ? placeOf(partner.animal) : null;
+    const { now: listening } = useOverhear.getState();
+    const spot = findSpot(listening?.spot ?? null);
+    live.hides = !!spot;
+    live.partner = partner ? placeOf(partner.animal) : spot ? centreOf(spot.place) : null;
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
       you.heading += turnTo(you.heading, towards) * (still ? 1 : 1 - Math.exp(-7 * delta));
@@ -324,7 +332,9 @@ export function Player({ live }: { live: Live }) {
     // Into the run, back when stopping, and into the bend.
     const lean = still ? run * 0.12 : swing(me.lean, moving * (0.03 + run * 0.17) + gather * 0.018, 130, 15, delta);
     const bank = still ? 0 : swing(me.bank, -me.turn * run * 0.2, 90, 14, delta);
-    const drop = still ? 0 : swing(me.drop, Math.max(0, -gather) * 0.0028, 190, 13, delta);
+    // When they notice you, the ears come up again.
+    me.duck = ease(me.duck, live.hides && !isCaught(listening) ? 1 : 0, 8, live);
+    const drop = (still ? 0 : swing(me.drop, Math.max(0, -gather) * 0.0028, 190, 13, delta)) + me.duck * 0.06;
     const up = body.up * moving * calm;
     const hipY = isSeated ? forest.stool + 0.035 : rig.hip.y + 0.007 * (1 - run * moving) + up - drop + breath * 0.002 - Math.abs(weight) * 0.004;
     parts.torso.position.set(body.sway * moving * calm + weight * 0.016, hipY, 0);
@@ -350,7 +360,7 @@ export function Player({ live }: { live: Live }) {
     const wag = still ? 0 : swing(me.tail, rise * 0.7, 160, 9, delta);
 
     const mood = s.screen === 'result' ? (s.ending === 'great' ? 1 : s.ending === 'bad' ? -1 : 0) : 0;
-    setEars(rig, 'rabbit', ear + (mood < 0 ? 0.7 : 0) - (mood > 0 ? 0.1 : 0), breath * 0.03);
+    setEars(rig, 'rabbit', ear + me.duck * 0.95 + (mood < 0 ? 0.7 : 0) - (mood > 0 ? 0.1 : 0), breath * 0.03);
     // Now and then one ear flicks.
     const flick = idle * Math.max(0, Math.sin(now * 0.9)) ** 60 * Math.sin(now * 26) * 0.3;
     rig.earTips.forEach((one, i) => one?.rotation.set(-tip * 0.9 - (i ? flick : 0), 0, (i ? -1 : 1) * 0.1 * run));

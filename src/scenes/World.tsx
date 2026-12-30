@@ -4,13 +4,15 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { MeshBasicMaterial, NoToneMapping, Vector3, type Mesh } from 'three';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
+import { saidNow, useOverhear } from '../stores/overhear';
 import { heardAt, levelAt, useVoice } from '../stores/voice';
 import { useWords } from '../stores/words';
 import { MEETING, tableSituation, useWorld } from '../stores/world';
 import { modelUrl } from './body';
+import { Bushes } from './Bushes';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
-import { planBeats, seatHeard, talkingAt } from './director';
+import { planBeats, planLine, seatHeard, talkingAt } from './director';
 import forest from './forest.json';
 import { Glow } from './Glow';
 import { Daylight, Land, Rope } from './Land';
@@ -70,6 +72,11 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
     });
     const unsubscribeWorld = useWorld.subscribe(start);
     const unsubscribeWords = useWords.subscribe(start);
+    const unsubscribeOverhear = useOverhear.subscribe((s, before) => {
+      const line = saidNow(s.now);
+      if (line !== saidNow(before.now)) live.beats = planLine(line, seconds());
+      start();
+    });
     const unsubscribeVoice = useVoice.subscribe(start);
     return () => {
       motion.removeEventListener('change', start);
@@ -78,6 +85,7 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
       unsubscribe();
       unsubscribeWorld();
       unsubscribeWords();
+      unsubscribeOverhear();
       unsubscribeVoice();
       clearTimeout(loop.timer);
     };
@@ -192,6 +200,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
         <Neighbour key={one.id} one={one} live={live} />
       ))}
       <Leaves live={live} />
+      <Bushes live={live} />
       <Beacon live={live} />
     </>
   );

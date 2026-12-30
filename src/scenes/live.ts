@@ -25,6 +25,8 @@ export type Live = {
   you: { at: Vector3; heading: number; speed: number; head: Vector3 };
   /** Where the one you are talking to stands. */
   partner: Point | null;
+  /** You crouch behind a bush, and `partner` is the middle of those you listen to. */
+  hides: boolean;
   /** Points still to walk through after a tap. */
   path: Point[];
   /** The camera on its walk behind the rabbit. */
@@ -47,6 +49,7 @@ export const newLive = (): Live => ({
   eye: new Vector3(),
   you: { at: new Vector3(x, heightAt(x, z), z), heading: -0.72, speed: 0, head: new Vector3(x, 1, z) },
   partner: null,
+  hides: false,
   path: [],
   view: { yaw: 1.2, pitch: 0.28, zoom: 1, touchedAt: -10 },
   wide: 1,
