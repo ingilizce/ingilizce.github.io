@@ -1232,7 +1232,8 @@ h2:focus-visible,
   height: 22px;
 }
 .page--forest.page--wooden .bar {
-  padding-top: calc(18px + var(--safe-top));
+  /* Right under the notch; without one, there is still some rope to see */
+  padding-top: max(18px, var(--safe-top));
 }
 .page--set.page--wooden .bar > .tool {
   padding: 0 28px 0 26px;
@@ -1707,6 +1708,14 @@ details[open] > summary .icon {
   .behind-bars .page--forest {
     overflow: visible;
     touch-action: none;
+  }
+  /* The ropes hang down behind the clock */
+  .behind-bars .page--forest.page--wooden .bar {
+    padding-top: 0;
+  }
+  .behind-bars .page--set.page--wooden,
+  .from-home-screen .page--set.page--wooden {
+    --bar: 48px;
   }
   .behind-bars .page--forest .world {
     inset: calc(-1 * var(--peek-top)) 0 calc(-1 * var(--peek-bottom));
