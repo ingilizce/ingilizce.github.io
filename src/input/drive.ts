@@ -265,10 +265,11 @@ export function drive(): () => void {
     for (const pad of navigator.getGamepads()) {
       const now = pad?.connected ? readPad(pad) : null;
       if (!pad || !now) continue;
-      // What is already held down when it turns up was not meant for the game.
+      // Browsers show a gamepad only once a button is down. That press says who plays, and does nothing else.
+      const isNew = !before.has(pad.index) && now.held.size > 0;
       const old = before.get(pad.index) ?? now;
       before.set(pad.index, now);
-      const isPressed = [...now.held].some((button) => !old.held.has(button)) || Math.hypot(now.left.x, now.left.y) > 0.5 || Math.hypot(now.right.x, now.right.y) > 0.5;
+      const isPressed = isNew || [...now.held].some((button) => !old.held.has(button)) || Math.hypot(now.left.x, now.left.y) > 0.5 || Math.hypot(now.right.x, now.right.y) > 0.5;
       const isMine = mine === pad.index && isPadUsed();
       if (!isMine && !isPressed) continue;
       if (!isMine) {

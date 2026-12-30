@@ -33,7 +33,8 @@ function Keys({ rows, lang, onLetter, onDelete, canDelete, field }: KeysProps) {
               {letter === ' ' ? <T en="Space" tr="Boşluk" /> : letter}
             </button>
           ))}
-          {i === 1 && (
+          {/* Beside the space bar, or after the middle row */}
+          {i === (rows.at(-1) === ' ' ? rows.length - 1 : 1) && (
             <button type="button" className="pad-key pad-key--delete" data-pad-delete="" aria-disabled={!canDelete} onClick={() => canDelete && onDelete()}>
               <Icon name="back" />
               <span className="sr-only">
