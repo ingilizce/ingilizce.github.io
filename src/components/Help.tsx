@@ -62,6 +62,13 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
       tr: 'Kendi aralarında konuşurlar, sana soran olmaz. Sıranın boşaldığı anı yakala ve söze gir. Bu konuşmalar “Yerler” sayfasında.',
     },
   },
+  {
+    title: { en: 'Hidden interests', tr: 'Asıl mesele' },
+    text: {
+      en: 'Two colleagues say no, but not why. Ask what is behind it, then offer what helps, with an “if”. In “Places” this takes turns with “Take the floor”, and each leads to the other.',
+      tr: 'İki iş arkadaşın hayır diyor ama nedenini söylemiyor. Arkasında ne olduğunu sor, sonra işe yarayacak şeyi “if” ile teklif et. “Yerler” sayfasında “Söz al” ile dönüşümlü çıkar, birinden ötekine geçebilirsin.',
+    },
+  },
 ];
 
 /** How to walk. Which one is shown depends on the pointer. */
