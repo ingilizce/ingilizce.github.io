@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { findSituation, folk, roadmap } from '../game/content';
 import type { Bilingual } from '../game/schema';
 import { useGame } from './game';
+import { useWords } from './words';
 
 /** The situation played at the table in the clearing. */
 export const tableSituation = findSituation(roadmap.tracks.flatMap((t) => t.stops).find((stop) => stop.situation)!.situation!)!;
@@ -24,6 +25,8 @@ type WorldState = {
   setNear: (near: string | null) => void;
   /** Talk to whoever is near, hear the next line, or join the meeting. */
   act: () => void;
+  /** Use your keywords with whoever is near. */
+  practise: () => void;
 };
 
 export const useWorld = create<WorldState>((set, get) => ({
@@ -38,14 +41,24 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (near === get().near) return;
     // Walking away ends the conversation.
     set({ near, talk: null });
+    useWords.getState().stop();
   },
   act: () => {
     const { mode, near, talk } = get();
+    const { card, practice, closeCard } = useWords.getState();
+    if (mode === 'walking' && card) return closeCard();
+    if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const line = talk ? talk.line + 1 : 0;
     const lines = folk.find((one) => one.id === near)!.lines;
     set({ talk: line < lines.length ? { id: near, line } : null });
+  },
+  practise: () => {
+    const { mode, near } = get();
+    if (mode !== 'walking' || !near || near === MEETING || useGame.getState().screen !== 'map') return;
+    set({ talk: null });
+    useWords.getState().practise(near);
   },
 }));
 

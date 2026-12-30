@@ -7,11 +7,13 @@ import Help, { HomeScreenHelp } from './Help';
 import Icon from './Icon';
 import Places from './Places';
 import { T } from './text';
+import Words from './Words';
 import { hush } from './useSpeech';
 
 const TITLE: Record<MenuPage, Bilingual> = {
   home: { en: 'Menu', tr: 'Menü' },
   places: { en: 'Places in the forest', tr: 'Ormandaki yerler' },
+  words: { en: 'Your words', tr: 'Kelimelerin' },
   help: { en: 'How to play', tr: 'Nasıl oynanır?' },
   fullscreen: { en: 'Full screen', tr: 'Tam ekran' },
 };
@@ -80,6 +82,11 @@ function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
         {screen !== 'meeting' && (
           <Item icon="map" onClick={() => open('places')}>
             <T en="Places and your progress" tr="Yerler ve ilerlemen" />
+          </Item>
+        )}
+        {screen !== 'meeting' && (
+          <Item icon="leaf" onClick={() => open('words')}>
+            <T {...TITLE.words} />
           </Item>
         )}
         <Item icon="help" onClick={() => open('help')}>
@@ -177,6 +184,7 @@ export default function Menu(settings: Settings) {
           </div>
           {page === 'home' && <Home {...settings} />}
           {page === 'places' && <Places />}
+          {page === 'words' && <Words />}
           {page === 'help' && <Help />}
           {page === 'fullscreen' && <HomeScreenHelp />}
         </div>

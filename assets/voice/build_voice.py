@@ -49,6 +49,10 @@ folk = read(content / "forest-folk.json")
 
 spoken = [line["en"] for line in read(content / "puzzled.json")]
 spoken += [line["en"] for one in folk for line in one["lines"]]
+for word in read(content / "keywords.json"):
+    spoken.append(word["example"])
+    for use in word["uses"]:
+        spoken += [use["line"]["en"], use["reply"].replace("___", word["text"]), use["reaction"]["en"]]
 for phrase in (phrase for situation in situations for phrase in situation["phrases"]):
     spoken.append(phrase["text"])
     spoken += [cue[part]["en"] for cue in phrase["cues"] for part in ("line", "reaction")]

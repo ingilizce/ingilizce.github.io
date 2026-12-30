@@ -88,8 +88,41 @@ export const folkSchema = z.array(
   z.strictObject({ id, animal, voice, name: text, role: bilingual, lines: z.array(bilingual).min(1).max(3) }),
 );
 
+/** Words and phrases found on leaves in the forest, and what the neighbours say to make you use them. */
+export const keywordsSchema = z.array(
+  z.strictObject({
+    /** Permanent, like a phrase id. */
+    id,
+    text,
+    kind: z.enum(['business', 'phrasal', 'link', 'word']),
+    /** Roughly how advanced it is (CEFR). */
+    level: z.enum(['B1', 'B2', 'C1', 'C2']),
+    tr: text,
+    meaning: bilingual,
+    /** Spoken when you find the leaf. */
+    example: text,
+    /** A hint for those who look for it. */
+    where: bilingual,
+    /** x and z of the leaf in the forest. */
+    at: z.tuple([z.number(), z.number()]),
+    uses: z.array(
+      z.strictObject({
+        /** Folk id. */
+        who: id,
+        line: bilingual,
+        /** Your answer, with ___ where the keyword goes. */
+        reply: text.regex(/^[^_]+___[^_]+$/),
+        reaction: bilingual,
+        /** Two other keywords that clearly do not fit here. */
+        rivals: z.array(id).length(2),
+      }),
+    ),
+  }),
+);
+
 export type Animal = z.infer<typeof animal>;
 export type Folk = z.infer<typeof folkSchema>;
+export type Keyword = z.infer<typeof keywordsSchema>[number];
 export type CastMember = z.infer<typeof castMemberSchema>;
 export type Phrase = z.infer<typeof phraseSchema>;
 export type Situation = z.infer<typeof situationSchema>;

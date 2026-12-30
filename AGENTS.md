@@ -10,7 +10,8 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 - Each phrase is met three ways: **decode** (what do they really mean?), **build** (put the pieces in order) and **reply** (choose a line and live with the consequence).
 - Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
-- The meeting happens at a tree-stump table in the clearing. HR (Greta), the post (Pip) and Otto in his boat only say hello so far.
+- The meeting happens at a tree-stump table in the clearing. HR (Greta), the post (Pip) and Otto in his boat say hello and practise keywords with you.
+- **Keywords**: 12 useful words (business words, phrasal verbs, linking words, strong words) are written on glowing leaves in the forest. Walk into a leaf to keep it. A neighbour then says something, and you complete the answer with one of three keywords. Wrong ones are explained. The wooden rack at the bottom right shows a leaf for each: a hollow until found, then larger the better it is known. It is a picture of what you know, not a score.
 - The look is a painted low-poly forest: facets, paper grain, violet shadows, olive and gold trees, teal roofs, lavender water. In the interface, colour belongs to the characters. All designs are our own.
 - Next, in this order unless the owner decides otherwise: more work situations, longer branching scenes, the movie track with recorded audio, a small in-browser model that judges free answers (it would replace the inside of `src/game/judge.ts`).
 - Ask before adding situations or changing the visual direction.
@@ -33,9 +34,10 @@ GitHub Pages serves files and runs no server code.
 ## Layout
 
 ```
-src/content/        static JSON: roadmap.json, forest-folk.json (who says hello) and situations/<id>.json
+src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json and situations/<id>.json
 src/game/           content schema, round building, judging, progress (no React)
 src/stores/game.ts  the rules of a meeting
+src/stores/words.ts finding keywords and practising them
 src/stores/world.ts the walk between meetings: who is near, who is talking
 src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
@@ -56,6 +58,7 @@ public/models/      exported .glb files
 - **A phrase id is permanent.** Saved progress refers to it.
 - Rounds are drawn in random order, so every line must make sense alone, and the phrase must be the clearly best reply to each of its cues.
 - Traps are real mistakes of Turkish speakers. If a competent speaker could defend one, it is not a trap. Say "sounds rude here" when that is the truth, not "wrong".
+- Keywords: an id is permanent too. Each has one `uses` entry for every neighbour, and its two `rivals` must be clearly impossible in that gap, by grammar or meaning. `at` is its place in the forest; a test checks that one can walk there. Levels are our estimate.
 - Only one order of `chunks` may be correct, decoys included.
 - English explanations use simple words. Turkish is written, not translated, and uses "sen".
 - Have new content reviewed by a fluent speaker of both languages before it goes live.
@@ -70,6 +73,7 @@ public/models/      exported .glb files
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
 - One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
 - With the 3D scene, the top bar, "Places", "Your goal" and the menu are made of wood. The HTML stays the layout, the focus and the clicks: `Woodwork.tsx` reads where each `[data-wood="light|pale|dark|teal|slice"]` element is, and `carve.ts` builds a plank or a slice of a log there with its words, icons, switch and pegs. So a new item needs only HTML and a `data-wood`.
+- In the bar, a piece hangs on ropes; with `data-stands` it stands on posts at the lower edge instead, like the rack. `.leaves > span` becomes a leaf in the colour the CSS gives it.
 - `Woodwork.tsx` marks what it draws with `data-carved`, and only then does the page hide its own ink. Set text colours in CSS; the painter reads them. Without WebGL, and in the bar of a meeting on a phone held sideways, the same HTML shows plainly: check both.
 - Phones play on the whole screen (`useFullscreen.ts`): Android from the first tap that starts the game, unless somebody turned it off in the menu. Safari on an iPhone gives it only to a game opened from the Home Screen, so the menu explains how to put it there.
 - The picture goes under the notch, the clock and the home bar; words and buttons do not. In CSS use `--safe-*`, `--screen` and `--room`, not `env()` or `100svh`: from the Home Screen, iOS leaves the height of the clock out of `svh`. The iOS simulator shows everything near the camera in shadow, which real devices do not.
@@ -77,7 +81,7 @@ public/models/      exported .glb files
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
-- Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration. Call `hydrate()` after mount; the prerendered page has no progress.
+- Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`; version 1 is still read). Call `hydrate()` after mount; the prerendered page has no progress.
 - Default to `.astro` components; use React only where there is interactivity.
 - WebGL cannot render at build time: load the scene lazily and mount it only in the browser, as `Backdrop.tsx` does.
 - React context does not cross Astro islands. Share state between islands through a Zustand store.

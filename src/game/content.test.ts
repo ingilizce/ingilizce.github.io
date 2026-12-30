@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import folkJson from '../content/forest-folk.json';
 import roadmapJson from '../content/roadmap.json';
+import keywordsJson from '../content/keywords.json';
 import forest from '../scenes/forest.json';
-import { folkSchema, roadmapSchema, situationSchema } from './schema';
+import { canStep, findPath } from '../scenes/walk';
+import { folkSchema, keywordsSchema, roadmapSchema, situationSchema } from './schema';
 
 const files = import.meta.glob<unknown>('../content/situations/*.json', {
   eager: true,
@@ -92,6 +94,39 @@ describe('forest folk', () => {
       expect(en.length).toBeLessThanOrEqual(120);
       expect(tr.length).toBeLessThanOrEqual(120);
     }
+  });
+});
+
+describe('keywords', () => {
+  const keywords = keywordsSchema.parse(keywordsJson);
+  const ids = keywords.map((one) => one.id);
+  const folkIds = folkSchema.parse(folkJson).map((one) => one.id);
+
+  it('has unique ids and words', () => {
+    expectUnique(ids);
+    expectUnique(keywords.map((one) => one.text));
+  });
+
+  describe.each(keywords)('$id', ({ id, at: [x, z], uses }) => {
+    it('can be practised with every neighbour, against other words', () => {
+      expect(uses.map((use) => use.who).sort()).toEqual([...folkIds].sort());
+      for (const { rivals } of uses) {
+        expectUnique([id, ...rivals]);
+        for (const rival of rivals) expect(ids).toContain(rival);
+      }
+    });
+
+    it('fits in a speech bubble', () => {
+      for (const { line, reaction } of uses) for (const said of [line, reaction]) for (const text of [said.en, said.tr]) expect(text.length).toBeLessThanOrEqual(90);
+    });
+
+    it('lies where one can walk, away from the people', () => {
+      expect(canStep({ x, z }, x, z)).toBe(true);
+      const end = findPath({ x: forest.spawn[0], z: forest.spawn[1] }, { x, z }).at(-1)!;
+      expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
+      for (const [px, pz] of [forest.clearing, ...Object.values(forest.folk)]) expect(Math.hypot(px - x, pz - z)).toBeGreaterThan(3);
+      for (const other of keywords) if (other.id !== id) expect(Math.hypot(other.at[0] - x, other.at[1] - z)).toBeGreaterThan(3);
+    });
   });
 });
 

@@ -1,4 +1,5 @@
 import { findSituation, roadmap } from '../game/content';
+import { KNOWN } from '../game/practice';
 import type { Bilingual, Roadmap } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
@@ -6,9 +7,6 @@ import Saves from './Saves';
 import { T } from './text';
 
 type Stop = Roadmap['tracks'][number]['stops'][number];
-
-/** From this box on, a phrase has been right on several different days. */
-const KNOWN = 3;
 
 const BEST: Record<Ending, Bilingual> = {
   great: { en: 'Best ending: they were with you.', tr: 'En iyi sonun: senden yanaydılar.' },

@@ -1,7 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import folk from '../content/forest-folk.json';
 import puzzled from '../content/puzzled.json';
-import { findSituation, roadmap } from '../game/content';
+import { findSituation, keywords, roadmap } from '../game/content';
+import { fill } from '../game/practice';
 import { emptyProgress } from '../game/progress';
 import { planMeeting } from '../game/session';
 import type { GameState } from '../game/types';
@@ -18,6 +19,7 @@ test('everything that can be said has a pronunciation and a voice', () => {
   const spoken = [
     ...puzzled.map((line) => line.en),
     ...folk.flatMap((one) => one.lines.map((line) => line.en)),
+    ...keywords.flatMap((word) => [word.example, ...word.uses.flatMap((use) => [use.line.en, fill(use, word), use.reaction.en])]),
     ...situations.flatMap((s) =>
       s.phrases.flatMap((p) => [
         p.text,

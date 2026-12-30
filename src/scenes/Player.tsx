@@ -2,14 +2,16 @@ import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
-import { folk } from '../game/content';
+import { findKeyword, folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
+import { useWords } from '../stores/words';
 import { MEETING, stick, useWorld } from '../stores/world';
 import { ANKLE, blinkNow, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
 import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
+import { leavesLeft } from './Leaves';
 import { placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
 import { findPath, heightAt, move, rayToGround } from './walk';
@@ -54,6 +56,9 @@ function useControls(live: Live) {
       else if (!e.repeat && (e.code === 'KeyE' || (e.code === 'Enter' && !isOnControl()))) {
         e.preventDefault();
         useWorld.getState().act();
+        stir();
+      } else if (!e.repeat && e.code === 'KeyP' && !useWords.getState().practice) {
+        useWorld.getState().practise();
         stir();
       }
     };
@@ -153,9 +158,20 @@ function whoIsNear(x: number, z: number) {
   return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : null);
 }
 
-/** Someone under the finger: you then walk to them, not to the ground behind them. */
+/** Walking into a leaf keeps it; walking on closes its card. */
+function lookForLeaves(x: number, z: number) {
+  const { card, collect, closeCard } = useWords.getState();
+  if (card) {
+    const [cardX, cardZ] = findKeyword(card).at;
+    if (Math.hypot(cardX - x, cardZ - z) > 3) closeCard();
+  }
+  const leaf = leavesLeft().find((one) => Math.hypot(one.x - x, one.z - z) < 0.75);
+  if (leaf) collect(leaf.id);
+}
+
+/** Someone or a leaf under the finger: you then walk to them, not to the ground behind them. */
 function tapped(from: Vector3, direction: Vector3) {
-  const spots = [...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }];
+  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }];
   let nearest: { x: number; z: number } | null = null;
   let nearestDistance = Infinity;
   for (const { x, z, r } of spots) {
@@ -208,8 +224,10 @@ export function Player({ live }: { live: Live }) {
     const isSeated = s.screen !== 'map';
 
     // You face whoever you talk to.
-    const { talk } = useWorld.getState();
-    const partner = talk && folk.find((one) => one.id === talk.id);
+    const { talk, near } = useWorld.getState();
+    const { practice } = useWords.getState();
+    const listener = talk?.id ?? (practice?.who === near ? near : null);
+    const partner = listener && folk.find((one) => one.id === listener);
     live.partner = partner ? placeOf(partner.animal) : null;
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
@@ -264,7 +282,10 @@ export function Player({ live }: { live: Live }) {
     if (!isSeated) {
       const ground = heightAt(you.at.x, you.at.z);
       you.at.y = Math.abs(you.at.y - ground) > 0.6 ? ground : ease(you.at.y, ground, 18, live);
-      if (isWalking()) useWorld.getState().setNear(whoIsNear(you.at.x, you.at.z));
+      if (isWalking()) {
+        useWorld.getState().setNear(whoIsNear(you.at.x, you.at.z));
+        if (!isMenuOpen()) lookForLeaves(you.at.x, you.at.z);
+      }
     }
     scene.position.copy(you.at);
     scene.rotation.y = you.heading;

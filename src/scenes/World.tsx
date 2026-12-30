@@ -5,6 +5,7 @@ import { MeshBasicMaterial, NoToneMapping, Vector3, type Mesh } from 'three';
 import { folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { heardAt, levelAt, useVoice } from '../stores/voice';
+import { useWords } from '../stores/words';
 import { MEETING, tableSituation, useWorld } from '../stores/world';
 import { modelUrl } from './body';
 import { CameraRig } from './CameraRig';
@@ -13,6 +14,7 @@ import { planBeats, seatHeard, talkingAt } from './director';
 import forest from './forest.json';
 import { Glow } from './Glow';
 import { Daylight, Land, Rope } from './Land';
+import { Leaves } from './Leaves';
 import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
 import { Player } from './Player';
@@ -56,6 +58,7 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
       start();
     });
     const unsubscribeWorld = useWorld.subscribe(start);
+    const unsubscribeWords = useWords.subscribe(start);
     const unsubscribeVoice = useVoice.subscribe(start);
     return () => {
       motion.removeEventListener('change', start);
@@ -63,6 +66,7 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
       window.removeEventListener('keydown', stir);
       unsubscribe();
       unsubscribeWorld();
+      unsubscribeWords();
       unsubscribeVoice();
       clearTimeout(loop.timer);
     };
@@ -176,6 +180,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
       {folk.map((one) => (
         <Neighbour key={one.id} one={one} live={live} />
       ))}
+      <Leaves live={live} />
       <Beacon live={live} />
     </>
   );

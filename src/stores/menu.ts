@@ -1,7 +1,7 @@
 /** The game menu: which page of it is open, if any. While it is open, nobody speaks and the keys of the game rest. */
 import { create } from 'zustand';
 
-export type MenuPage = 'home' | 'places' | 'help' | 'fullscreen';
+export type MenuPage = 'home' | 'places' | 'words' | 'help' | 'fullscreen';
 
 type MenuState = {
   page: MenuPage | null;

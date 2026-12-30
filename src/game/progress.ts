@@ -7,15 +7,15 @@ const LAST_BOX = 5;
 const REST = [0, 0.5, 2.5, 6.5, 15.5, 34.5].map((days) => days * DAY);
 const RANK: Record<Ending, number> = { bad: 0, okay: 1, great: 2 };
 
-export const emptyProgress = (): Progress => ({ version: 1, phrases: {}, situations: {} });
+export const emptyProgress = (): Progress => ({ version: 2, phrases: {}, keywords: {}, situations: {} });
 
 /** A date in the future means the clock changed, so the phrase counts as due. */
 export const isDue = (p: PhraseProgress, now: number) =>
   now < p.lastSeen || now - p.lastSeen >= REST[p.box];
 
 /** A miss sends the phrase to box 0. It climbs only when due, so one meeting lifts it by one box at most. */
-export function recordAnswer(progress: Progress, phraseId: string, correct: boolean, now: number): Progress {
-  const old = progress.phrases[phraseId] ?? { box: 0, seen: 0, missed: 0, lastSeen: 0 };
+export function recordAnswer(progress: Progress, id: string, correct: boolean, now: number, list: 'phrases' | 'keywords' = 'phrases'): Progress {
+  const old = progress[list][id] ?? { box: 0, seen: 0, missed: 0, lastSeen: 0 };
   const climbs = correct && isDue(old, now);
   const next: PhraseProgress = {
     box: correct ? Math.min(old.box + (climbs ? 1 : 0), LAST_BOX) : 0,
@@ -24,8 +24,14 @@ export function recordAnswer(progress: Progress, phraseId: string, correct: bool
     // Extra practice must not restart the rest, or whoever plays every day never climbs.
     lastSeen: correct && !climbs ? old.lastSeen : now,
   };
-  return { ...progress, phrases: { ...progress.phrases, [phraseId]: next } };
+  return { ...progress, [list]: { ...progress[list], [id]: next } };
 }
+
+/** A found keyword starts at the bottom and is due at once. */
+export const recordFind = (progress: Progress, id: string, now: number): Progress => ({
+  ...progress,
+  keywords: { ...progress.keywords, [id]: { box: 0, seen: 0, missed: 0, lastSeen: now } },
+});
 
 export function recordMeeting(progress: Progress, situationId: string, ending: Ending): Progress {
   const old = progress.situations[situationId];
@@ -54,18 +60,22 @@ function readRecord<T>(value: unknown, read: (entry: Record<string, unknown>) =>
   );
 }
 
-/** Null if the text is not valid progress. Unknown phrase ids are kept: they may come from a newer version. */
+const readPhrases = (value: unknown) =>
+  readRecord(value, ({ box, seen, missed, lastSeen }) =>
+    isCount(box) && box <= LAST_BOX && isCount(seen) && isCount(missed) && missed <= seen && isCount(lastSeen)
+      ? { box, seen, missed, lastSeen }
+      : null,
+  );
+
+/** Null if the text is not valid progress. Version 1 had no keywords. Unknown phrase ids are kept: they may come from a newer version. */
 export function parseProgress(text: string): Progress | null {
   try {
     const data: unknown = JSON.parse(text);
-    if (!isRecord(data) || data.version !== 1) return null;
+    if (!isRecord(data) || (data.version !== 1 && data.version !== 2)) return null;
     return {
-      version: 1,
-      phrases: readRecord(data.phrases, ({ box, seen, missed, lastSeen }) =>
-        isCount(box) && box <= LAST_BOX && isCount(seen) && isCount(missed) && missed <= seen && isCount(lastSeen)
-          ? { box, seen, missed, lastSeen }
-          : null,
-      ),
+      version: 2,
+      phrases: readPhrases(data.phrases),
+      keywords: data.version === 1 ? {} : readPhrases(data.keywords),
       situations: readRecord(data.situations, ({ played, best }) =>
         isCount(played) && typeof best === 'string' && Object.hasOwn(RANK, best)
           ? { played, best: best as Ending }

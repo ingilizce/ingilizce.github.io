@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import puzzled from '../content/puzzled.json';
 import { findSituation } from '../game/content';
 import { matches } from '../game/judge';
-import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordMeeting, saveProgress } from '../game/progress';
+import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import type { Bilingual } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
@@ -167,6 +167,13 @@ export const useGame = create<GameState>((set, get) => {
       const { utterance } = get();
       if (utterance) set({ utterance: speak(utterance.text, utterance.voice) });
     },
+
+    collectKeyword: (id) => {
+      const { progress } = get();
+      if (!progress.keywords[id]) keep(recordFind(progress, id, Date.now()));
+    },
+
+    answerKeyword: (id, correct) => keep(recordAnswer(get().progress, id, correct, Date.now(), 'keywords')),
 
     exportProgress: () => JSON.stringify(get().progress),
 

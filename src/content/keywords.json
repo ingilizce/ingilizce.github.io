@@ -1,0 +1,842 @@
+[
+  {
+    "id": "in-order-to",
+    "text": "in order to",
+    "kind": "link",
+    "level": "B1",
+    "tr": "-mek için, -mek amacıyla",
+    "meaning": {
+      "en": "It says why you do something. A verb comes right after it.",
+      "tr": "Bir şeyi neden yaptığını söyler. Hemen ardından fiil gelir."
+    },
+    "example": "We test the rope every day in order to avoid accidents.",
+    "where": {
+      "en": "On the grass near the big stump",
+      "tr": "Büyük kütüğün yakınındaki çimenlikte"
+    },
+    "at": [
+      -1,
+      2
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "Why did you move your desk next to the kitchen?",
+          "tr": "Masanı niye mutfağın yanına taşıdın?"
+        },
+        "reply": "I did it ___ hear the office news first.",
+        "reaction": {
+          "en": "Smart. That's where I get mine, too.",
+          "tr": "Akıllıca. Ben de haberleri oradan alıyorum."
+        },
+        "rivals": [
+          "verdict",
+          "albeit"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "Why do I have to sign this form three times?",
+          "tr": "Bu formu niye üç kere imzalamam gerekiyor?"
+        },
+        "reply": "You sign it ___ prove that you're you.",
+        "reaction": {
+          "en": "I see. And who proves that it's my form?",
+          "tr": "Anladım. Peki formun benim olduğunu kim kanıtlıyor?"
+        },
+        "rivals": [
+          "shenanigans",
+          "with-regard-to"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "Why are you running? Lunch isn't going anywhere.",
+          "tr": "Niye koşuyorsun? Öğle yemeği bir yere kaçmıyor."
+        },
+        "reply": "I'm running ___ get to my meeting on time.",
+        "reaction": {
+          "en": "On time? I've heard of that.",
+          "tr": "Vaktinde mi? Öyle bir şey duymuştum."
+        },
+        "rivals": [
+          "bottleneck",
+          "put-off"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "verdict",
+    "text": "verdict",
+    "kind": "word",
+    "level": "C1",
+    "tr": "karar, hüküm",
+    "meaning": {
+      "en": "The final decision or opinion, after somebody has thought about it. It comes from the courtroom, but offices use it too.",
+      "tr": "Üzerinde düşünüldükten sonra verilen son karar ya da görüş. Mahkemeden gelir ama ofiste de kullanılır."
+    },
+    "example": "Helen has read the plan, and her verdict is no.",
+    "where": {
+      "en": "Just past the big stump, to the west",
+      "tr": "Büyük kütüğün hemen batısında"
+    },
+    "at": [
+      -13,
+      4
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "The bosses talked about my nap room for two hours.",
+          "tr": "Patronlar uyku odası fikrimi iki saat konuştu."
+        },
+        "reply": "So, what was the final ___?",
+        "reaction": {
+          "en": "No nap room. It took them two hours to say it.",
+          "tr": "Uyku odası yok. Bunu demeleri iki saat sürdü."
+        },
+        "rivals": [
+          "in-order-to",
+          "iron-out"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "I showed Victor my new stamps. He looked at them for ages.",
+          "tr": "Victor'a yeni pullarımı gösterdim. Uzun uzun baktı."
+        },
+        "reply": "And what was his ___?",
+        "reaction": {
+          "en": "Too small. He's a bear. Everything is too small.",
+          "tr": "Çok küçükmüş. Adam ayı, ona her şey küçük."
+        },
+        "rivals": [
+          "put-off",
+          "albeit"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The fish has tried my sandwich. Now we wait.",
+          "tr": "Balık sandviçimin tadına baktı. Şimdi bekliyoruz."
+        },
+        "reply": "Tell me when he gives his ___.",
+        "reaction": {
+          "en": "He swam away. I think that's a no.",
+          "tr": "Yüzüp gitti. Galiba beğenmedi."
+        },
+        "rivals": [
+          "come-up-with",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "come-up-with",
+    "text": "come up with",
+    "kind": "phrasal",
+    "level": "B2",
+    "tr": "(fikir, çözüm) bulmak",
+    "meaning": {
+      "en": "To think of an idea, a plan or an answer yourself.",
+      "tr": "Bir fikri, planı ya da cevabı kendin düşünüp bulmak."
+    },
+    "example": "Maya came up with the name in five minutes.",
+    "where": {
+      "en": "By the path between the dock and the hill",
+      "tr": "İskeleyle tepe arasındaki yolun kenarında"
+    },
+    "at": [
+      11,
+      -1
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "The team party needs a theme. Last year it was mud.",
+          "tr": "Ekip partisine bir tema lazım. Geçen yılki çamurdu."
+        },
+        "reply": "Give me a day and I'll ___ something better.",
+        "reaction": {
+          "en": "Please do. My shoes are still brown.",
+          "tr": "Lütfen. Ayakkabılarım hâlâ kahverengi."
+        },
+        "rivals": [
+          "verdict",
+          "albeit"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "I need a name for my new mail bag. Bag is taken.",
+          "tr": "Yeni posta çantama isim lazım. Çanta adı dolu."
+        },
+        "reply": "We can ___ a good name together.",
+        "reaction": {
+          "en": "How about Bag Two? No? I'll wait.",
+          "tr": "Çanta İki nasıl? Olmadı mı? Beklerim."
+        },
+        "rivals": [
+          "in-order-to",
+          "shenanigans"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The boss will ask why I'm still at lunch.",
+          "tr": "Patron neden hâlâ öğle molasında olduğumu soracak."
+        },
+        "reply": "You'll have to ___ a very good excuse.",
+        "reaction": {
+          "en": "I've had since March. Still nothing.",
+          "tr": "Marttan beri düşünüyorum. Hâlâ bir şey yok."
+        },
+        "rivals": [
+          "bottleneck",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "put-off",
+    "text": "put off",
+    "kind": "phrasal",
+    "level": "B2",
+    "tr": "ertelemek",
+    "meaning": {
+      "en": "To move something to a later time, often because you don't want to do it.",
+      "tr": "Bir işi sonraya bırakmak, çoğu zaman canın istemediği için."
+    },
+    "example": "Don't put off the difficult call.",
+    "where": {
+      "en": "South of the water, where the island gets narrow",
+      "tr": "Suyun güneyinde, adanın daraldığı yerde"
+    },
+    "at": [
+      -2,
+      18
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "I have eleven interviews today and no voice left.",
+          "tr": "Bugün on bir görüşmem var, sesim de kalmadı."
+        },
+        "reply": "Could you ___ a few of them until tomorrow?",
+        "reaction": {
+          "en": "Good idea. I'll tell them very quietly.",
+          "tr": "İyi fikir. Onlara çok sessizce söylerim."
+        },
+        "rivals": [
+          "verdict",
+          "in-order-to"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "A storm is coming, and I have one more round to do.",
+          "tr": "Fırtına geliyor, benimse bir turum daha var."
+        },
+        "reply": "Why don't you ___ the last round until it's dry?",
+        "reaction": {
+          "en": "The mail never waits! Well. Maybe an hour.",
+          "tr": "Posta beklemez! Yani, belki bir saat."
+        },
+        "rivals": [
+          "albeit",
+          "shenanigans"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "I should go back to work today. Or tomorrow.",
+          "tr": "Bugün işe dönmem lazım. Ya da yarın."
+        },
+        "reply": "You can't ___ work for ever.",
+        "reaction": {
+          "en": "I've managed since March.",
+          "tr": "Marttan beri gayet iyi gidiyor."
+        },
+        "rivals": [
+          "with-regard-to",
+          "bottleneck"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iron-out",
+    "text": "iron out",
+    "kind": "phrasal",
+    "level": "C1",
+    "tr": "(pürüzleri) gidermek",
+    "meaning": {
+      "en": "To solve the last small problems, like ironing a shirt until it is smooth.",
+      "tr": "Kalan ufak pürüzleri çözmek. Gömleği ütüleyip düzeltmek gibi."
+    },
+    "example": "Give us a week to iron out the last problems.",
+    "where": {
+      "en": "High on the hill, behind the houses",
+      "tr": "Tepede, evlerin arkasında"
+    },
+    "at": [
+      -4,
+      -14
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "The holiday plan is ready, but some details are unclear.",
+          "tr": "İzin planı hazır ama bazı ayrıntılar belirsiz."
+        },
+        "reply": "Let's ___ the details before we share it.",
+        "reaction": {
+          "en": "Fine. Detail one: nobody gets July.",
+          "tr": "Olur. Birinci ayrıntı: Temmuz kimseye yok."
+        },
+        "rivals": [
+          "on-the-same-page",
+          "albeit"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "The basket works, but it stops halfway and the letters get wet.",
+          "tr": "Sepet çalışıyor ama yarı yolda duruyor, mektuplar ıslanıyor."
+        },
+        "reply": "We still need to ___ a few problems.",
+        "reaction": {
+          "en": "A few? I have a list. It's wet.",
+          "tr": "Birkaç mı? Listem var. O da ıslak."
+        },
+        "rivals": [
+          "bottleneck",
+          "in-order-to"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The fish and I disagree about one small thing. Lunch.",
+          "tr": "Balıkla küçük bir konuda anlaşamıyoruz. Öğle yemeği."
+        },
+        "reply": "I'm sure you two can ___ your differences.",
+        "reaction": {
+          "en": "He is my lunch. That's the difference.",
+          "tr": "Yemek o zaten. Anlaşamadığımız konu bu."
+        },
+        "rivals": [
+          "verdict",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "on-the-same-page",
+    "text": "on the same page",
+    "kind": "business",
+    "level": "B2",
+    "tr": "aynı fikirde, aynı anlayışta",
+    "meaning": {
+      "en": "When everybody understands a thing in the same way.",
+      "tr": "Herkesin bir konuyu aynı şekilde anlaması."
+    },
+    "example": "Let's talk first, so that we're on the same page.",
+    "where": {
+      "en": "By the shore, west of the clearing",
+      "tr": "Açıklığın batısındaki kıyıda"
+    },
+    "at": [
+      -18,
+      -4
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "Maya says May, Victor says April. I've printed both.",
+          "tr": "Maya mayıs diyor, Victor nisan. İkisini de bastım."
+        },
+        "reply": "We need to get everybody ___.",
+        "reaction": {
+          "en": "On one page? But I've printed two.",
+          "tr": "Tek sayfada mı? Ama ben iki tane bastım."
+        },
+        "rivals": [
+          "in-order-to",
+          "bottleneck"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "The mail leaves at nine. They all think it leaves at ten.",
+          "tr": "Posta dokuzda çıkıyor. Herkes onda sanıyor."
+        },
+        "reply": "Talk to them, so that you're all ___.",
+        "reaction": {
+          "en": "I'll send them a letter. It leaves at nine.",
+          "tr": "Mektup yollarım. Dokuzda çıkar."
+        },
+        "rivals": [
+          "albeit",
+          "verdict"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "I said big fish. He heard big dish. It got awkward.",
+          "tr": "Büyük balık dedim, büyük tabak anladı. Tatsız oldu."
+        },
+        "reply": "It sounds like you two weren't ___.",
+        "reaction": {
+          "en": "We weren't even in the same water.",
+          "tr": "Aynı suda bile değildik."
+        },
+        "rivals": [
+          "iron-out",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "follow-up-on",
+    "text": "follow up on",
+    "kind": "phrasal",
+    "level": "B2",
+    "tr": "(bir konunun) takibini yapmak",
+    "meaning": {
+      "en": "To come back to something from before, to ask what happened or to do the next step.",
+      "tr": "Daha önceki bir konuya dönüp ne olduğunu sormak ya da sıradaki adımı atmak."
+    },
+    "example": "I'm calling to follow up on our meeting.",
+    "where": {
+      "en": "At the far end of the bridge",
+      "tr": "Köprünün öbür ucunda"
+    },
+    "at": [
+      17,
+      7
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "You asked me for a new chair in March, didn't you?",
+          "tr": "Benden martta yeni bir sandalye istemiştin, değil mi?"
+        },
+        "reply": "Yes, and I'd like to ___ that request.",
+        "reaction": {
+          "en": "Ah. It's still on my desk. Under my chair.",
+          "tr": "Ha. Hâlâ masamda. Sandalyemin altında."
+        },
+        "rivals": [
+          "verdict",
+          "albeit"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "I left Maya a note last week. No answer.",
+          "tr": "Geçen hafta Maya'ya not bıraktım. Cevap yok."
+        },
+        "reply": "You could ___ it with a quick visit.",
+        "reaction": {
+          "en": "A visit? Then why do we have mail?",
+          "tr": "Ziyaret mi? O zaman posta niye var?"
+        },
+        "rivals": [
+          "shenanigans",
+          "in-order-to"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The fish promised me an answer by Monday.",
+          "tr": "Balık pazartesiye kadar cevap vereceğine söz verdi."
+        },
+        "reply": "It's Tuesday. You should ___ that.",
+        "reaction": {
+          "en": "You can't rush a fish. I've tried.",
+          "tr": "Balığı aceleye getiremezsin. Denedim."
+        },
+        "rivals": [
+          "bottleneck",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bottleneck",
+    "text": "bottleneck",
+    "kind": "business",
+    "level": "C1",
+    "tr": "darboğaz",
+    "meaning": {
+      "en": "The one slow point that makes everything else wait, like the narrow neck of a bottle.",
+      "tr": "Her şeyi bekleten tek yavaş nokta. Şişenin dar boğazı gibi."
+    },
+    "example": "Testing is the bottleneck, not the building work.",
+    "where": {
+      "en": "In the north, among the trees on the hill",
+      "tr": "Kuzeyde, tepedeki ağaçların arasında"
+    },
+    "at": [
+      5,
+      -14
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "Every contract waits two weeks for Victor's signature.",
+          "tr": "Her sözleşme Victor'un imzasını iki hafta bekliyor."
+        },
+        "reply": "So his desk is the ___.",
+        "reaction": {
+          "en": "Please don't say that near his desk.",
+          "tr": "Bunu masasının yanında söyleme lütfen."
+        },
+        "rivals": [
+          "in-order-to",
+          "come-up-with"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "All the parcels have to go through one tiny door.",
+          "tr": "Bütün paketler minicik bir kapıdan geçmek zorunda."
+        },
+        "reply": "That door is a real ___ for the whole team.",
+        "reaction": {
+          "en": "It is. I got stuck in it on Tuesday.",
+          "tr": "Öyle. Salı günü içinde sıkışıp kaldım."
+        },
+        "rivals": [
+          "albeit",
+          "put-off"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "Twelve boats, one bridge. Everybody is waiting.",
+          "tr": "On iki tekne, tek köprü. Herkes bekliyor."
+        },
+        "reply": "Then the bridge is the ___.",
+        "reaction": {
+          "en": "Good. Now I have a reason to be late.",
+          "tr": "Güzel. Artık geç kalmak için bir sebebim var."
+        },
+        "rivals": [
+          "follow-up-on",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leverage",
+    "text": "leverage",
+    "kind": "business",
+    "level": "C1",
+    "tr": "koz, pazarlık gücü",
+    "meaning": {
+      "en": "Something you have that helps you get what you want from others.",
+      "tr": "Karşındakinden istediğini almanı kolaylaştıran güç."
+    },
+    "example": "With two other offers, you have a lot of leverage.",
+    "where": {
+      "en": "On the beach in the far east",
+      "tr": "En doğudaki kumsalda"
+    },
+    "at": [
+      19,
+      -4
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "Two other companies want our best builder.",
+          "tr": "İki şirket daha en iyi ustamızı istiyor."
+        },
+        "reply": "Then she has a lot of ___ right now.",
+        "reaction": {
+          "en": "I know. She's asked for a window. And a door.",
+          "tr": "Biliyorum. Pencere istedi. Bir de kapı."
+        },
+        "rivals": [
+          "put-off",
+          "in-order-to"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "I'm the only one who knows where everybody lives.",
+          "tr": "Herkesin nerede oturduğunu bir tek ben biliyorum."
+        },
+        "reply": "That gives you real ___ when you ask for more pay.",
+        "reaction": {
+          "en": "Ooh. I'll ask today. I know where Helen lives.",
+          "tr": "Oo. Bugün isterim. Helen'ın evini biliyorum."
+        },
+        "rivals": [
+          "iron-out",
+          "albeit"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The fish wants bread. I have all the bread.",
+          "tr": "Balık ekmek istiyor. Ekmeğin hepsi bende."
+        },
+        "reply": "So you have all the ___ in this deal.",
+        "reaction": {
+          "en": "Exactly. Sadly, I'm also hungry.",
+          "tr": "Aynen. Ama ne yazık ki ben de açım."
+        },
+        "rivals": [
+          "come-up-with",
+          "with-regard-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "with-regard-to",
+    "text": "with regard to",
+    "kind": "link",
+    "level": "C1",
+    "tr": "ile ilgili olarak, hakkında",
+    "meaning": {
+      "en": "A formal way to say 'about'. Good in emails, stiff in a chat.",
+      "tr": "'About' demenin resmî yolu. E-postada iyi durur, sohbette fazla ciddi kaçar."
+    },
+    "example": "I'm writing with regard to your offer.",
+    "where": {
+      "en": "In the north-east corner, near the water",
+      "tr": "Kuzeydoğu köşesinde, suya yakın"
+    },
+    "at": [
+      16,
+      -10
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "I got your message, but it only says hi.",
+          "tr": "Mesajını aldım ama sadece selam yazıyor."
+        },
+        "reply": "Sorry. I'm writing ___ my holiday dates.",
+        "reaction": {
+          "en": "I see. Then my answer is hi, and no.",
+          "tr": "Anladım. O zaman cevabım: Selam ve hayır."
+        },
+        "rivals": [
+          "verdict",
+          "put-off"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "Your letter came back. What was it about?",
+          "tr": "Mektubun geri geldi. Ne hakkındaydı?"
+        },
+        "reply": "It was a question ___ the new opening hours.",
+        "reaction": {
+          "en": "Then write that on it! I can't read minds.",
+          "tr": "O zaman üstüne yaz! Akıl okuyamam ki."
+        },
+        "rivals": [
+          "iron-out",
+          "shenanigans"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The boss sent me a letter. I'm afraid to open it.",
+          "tr": "Patron bana mektup yollamış. Açmaya korkuyorum."
+        },
+        "reply": "I think it's ___ your lunch break.",
+        "reaction": {
+          "en": "Very formal. The fish will be impressed.",
+          "tr": "Çok resmî. Balık etkilenecek."
+        },
+        "rivals": [
+          "bottleneck",
+          "in-order-to"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "albeit",
+    "text": "albeit",
+    "kind": "link",
+    "level": "C2",
+    "tr": "her ne kadar ... olsa da, gerçi",
+    "meaning": {
+      "en": "A formal 'although'. It adds a small 'but' without starting a new sentence. Say it like 'all-be-it'.",
+      "tr": "Resmî bir 'although'. Yeni cümle kurmadan ufak bir 'ama' ekler. 'Ol-bi-it' diye okunur."
+    },
+    "example": "The launch went well, albeit a week late.",
+    "where": {
+      "en": "On the south-west shore",
+      "tr": "Güneybatı kıyısında"
+    },
+    "at": [
+      -13,
+      11
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "So, do you like the new office?",
+          "tr": "Ee, yeni ofisi beğendin mi?"
+        },
+        "reply": "It's a nice room, ___ a little dark.",
+        "reaction": {
+          "en": "It's a burrow. Dark is the whole idea.",
+          "tr": "Burası yuva. Zaten karanlık olması lazım."
+        },
+        "rivals": [
+          "verdict",
+          "come-up-with"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "Did my parcel get to you all right?",
+          "tr": "Paketim sana sağ salim ulaştı mı?"
+        },
+        "reply": "Yes, it arrived safely, ___ three days late.",
+        "reaction": {
+          "en": "Only three days? That's my new record!",
+          "tr": "Sadece üç gün mü? Yeni rekorum!"
+        },
+        "rivals": [
+          "put-off",
+          "bottleneck"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "How was my speech to the fish? Be honest.",
+          "tr": "Balığa yaptığım konuşma nasıldı? Dürüst ol."
+        },
+        "reply": "It was clear, ___ a little long.",
+        "reaction": {
+          "en": "Two hours is short. You should hear him.",
+          "tr": "İki saat kısa sayılır. Sen bir de onu dinle."
+        },
+        "rivals": [
+          "in-order-to",
+          "iron-out"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shenanigans",
+    "text": "shenanigans",
+    "kind": "word",
+    "level": "C2",
+    "tr": "dalavere, muzırlık",
+    "meaning": {
+      "en": "Silly tricks, or business that is not quite honest. Informal and a little funny.",
+      "tr": "Muzırlık ya da pek dürüst olmayan işler. Günlük dilde söylenir, biraz da komiktir."
+    },
+    "example": "I want a normal meeting today, with no shenanigans.",
+    "where": {
+      "en": "In the north-west, down by the shore",
+      "tr": "Kuzeybatıda, kıyının dibinde"
+    },
+    "at": [
+      -15,
+      -10
+    ],
+    "uses": [
+      {
+        "who": "greta",
+        "line": {
+          "en": "Somebody put a hat on Victor's chair again.",
+          "tr": "Biri yine Victor'un sandalyesine şapka koymuş."
+        },
+        "reply": "I'm too busy for these ___.",
+        "reaction": {
+          "en": "Good answer. I still have to ask: is it your hat?",
+          "tr": "Güzel cevap. Yine de sormam lazım: Şapka senin mi?"
+        },
+        "rivals": [
+          "in-order-to",
+          "iron-out"
+        ]
+      },
+      {
+        "who": "pip",
+        "line": {
+          "en": "Somebody sent forty empty boxes to Finance, as a joke.",
+          "tr": "Biri şaka olsun diye Finans'a kırk boş kutu yollamış."
+        },
+        "reply": "Helen won't like those ___.",
+        "reaction": {
+          "en": "She counted them. Twice.",
+          "tr": "Hepsini saydı. İki kere."
+        },
+        "rivals": [
+          "come-up-with",
+          "albeit"
+        ]
+      },
+      {
+        "who": "otto",
+        "line": {
+          "en": "The ducks untied my boat last night. They were laughing.",
+          "tr": "Ördekler dün gece teknemi çözmüş. Gülüyorlardı."
+        },
+        "reply": "You should tell somebody about their ___.",
+        "reaction": {
+          "en": "Who? The ducks run the harbour.",
+          "tr": "Kime? Limanı ördekler yönetiyor."
+        },
+        "rivals": [
+          "with-regard-to",
+          "put-off"
+        ]
+      }
+    ]
+  }
+]

@@ -954,6 +954,214 @@ h2:focus-visible,
   }
 }
 
+/* Keywords: the rack in the corner, the card of a find, and the exchange with a neighbour */
+.rack {
+  position: absolute;
+  right: var(--edge);
+  bottom: max(24px, calc(var(--safe-bottom) + 12px));
+  width: 240px;
+  padding: 9px 28px 13px;
+  display: grid;
+  gap: 7px;
+  border-radius: var(--radius);
+  background: #6d4636;
+  box-shadow: var(--lift);
+  color: #fff1d3;
+  font-size: 16px;
+  font-weight: 650;
+}
+.rack-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.leaves {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px 4px;
+}
+.leaves span {
+  width: 26px;
+  height: 26px;
+  justify-self: center;
+  border-radius: 0 100%;
+  background: rgb(0 0 0 / 0.28);
+}
+.leaves [data-kind='business'] {
+  color: #e6b43c;
+}
+.leaves [data-kind='phrasal'] {
+  color: #b9c23c;
+}
+.leaves [data-kind='link'] {
+  color: #f0a184;
+}
+.leaves [data-kind='word'] {
+  color: #7fc0ae;
+}
+.leaves [data-box] {
+  background: currentColor;
+}
+.found {
+  display: grid;
+  gap: 6px;
+  font-size: 17px;
+}
+.found-word {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.example {
+  font-style: italic;
+}
+.practice {
+  display: grid;
+  gap: 8px;
+}
+/* A long explanation scrolls; the buttons stay */
+.walk .practice {
+  --above: 160px;
+  --below: 36px;
+  max-height: calc(var(--room) - var(--above) - var(--below));
+  display: flex;
+  flex-direction: column;
+}
+.walk .practice > * {
+  flex: none;
+}
+.walk .practice > .bubble--you {
+  flex: 0 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+}
+.practice .who:focus-visible {
+  outline: none;
+}
+.bubble--you {
+  margin-left: 28px;
+  background: #efe6cf;
+}
+.blank {
+  display: inline-block;
+  width: 5.5em;
+  border-bottom: 2.5px solid currentColor;
+}
+.crossed {
+  color: #9a3320;
+  text-decoration: line-through 2px;
+}
+.lesson {
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+.practice-options,
+.practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.word-choice {
+  min-height: 48px;
+  padding: 9px 18px 10px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--lift);
+  font-size: 18px;
+  font-weight: 650;
+}
+.practice-actions .primary {
+  flex: 1;
+  min-width: 0;
+}
+.act--second,
+.forest .practice-actions .primary--quiet {
+  background: #fffdf6;
+}
+.act--second kbd {
+  background: rgb(50 43 61 / 0.12);
+}
+.words,
+.words ul {
+  display: grid;
+  gap: 10px;
+}
+.stats {
+  padding: 14px 30px 18px;
+  display: grid;
+  gap: 10px;
+  border-radius: var(--radius);
+  background: #6d4636;
+  color: #fff1d3;
+  font-weight: 650;
+}
+.entry {
+  padding: 12px 0;
+  display: grid;
+  gap: 4px;
+}
+.entry-head strong {
+  margin-right: 6px;
+  font-size: 21px;
+  font-weight: 750;
+}
+.entry-head span {
+  font-size: 15px;
+}
+.entry--hidden {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+.page--wooden .menu .entry,
+.page--wooden .menu .bubble {
+  padding: 14px 30px 17px;
+  font-weight: 540;
+}
+.page--wooden .menu .entry--hidden {
+  color: #3c2a30;
+}
+.page--wooden .menu .entry .plain {
+  padding: 8px 20px;
+  color: #fff1d3;
+}
+.page--wooden .menu .word-choice {
+  padding: 9px 26px 10px 22px;
+}
+.page--wooden .menu .practice-actions .primary--quiet {
+  color: #fff1d3;
+}
+.menu .bubble {
+  animation: none;
+}
+/* No room beside the words: the rack goes below them */
+@media (max-width: 1080px) and (pointer: fine) {
+  .walk {
+    padding-bottom: 156px;
+  }
+}
+@media (max-width: 1080px), (pointer: coarse) {
+  .walk .practice {
+    --below: 164px;
+  }
+}
+@media (max-width: 599px) {
+  .rack {
+    width: 204px;
+    padding: 8px 25px 12px;
+  }
+  .leaves span {
+    width: 22px;
+    height: 22px;
+  }
+}
+
 /* The menu and its pages */
 .menu {
   width: min(100% - 24px, 620px);
@@ -1103,7 +1311,7 @@ h2:focus-visible,
   text-decoration-color: transparent !important;
   border-color: transparent !important;
 }
-[data-carved] :is(.icon, .cells, .switch, .tick) {
+[data-carved] :is(.icon, .cells, .leaves, .switch, .tick) {
   opacity: 0;
 }
 [data-carved][data-wood] {
@@ -1687,11 +1895,40 @@ details[open] > summary .icon {
   }
 }
 
+@media (max-height: 520px) and (min-width: 640px) {
+  .rack {
+    width: 128px;
+    padding: 10px 24px 12px;
+  }
+  .walk .practice {
+    --above: 66px;
+    --below: 24px;
+    gap: 6px;
+  }
+  .walk .practice .bubble {
+    padding: 8px 16px 10px;
+    font-size: 17px;
+  }
+  .walk .practice .who {
+    margin: 0;
+  }
+  .rack .leaves {
+    display: none;
+  }
+  .rack-title {
+    display: grid;
+    gap: 0;
+  }
+  .walk {
+    padding-right: 172px;
+  }
+}
+
 /* Beside the stick, not over it */
 @media (max-height: 520px) and (min-width: 640px) and (pointer: coarse) {
   .walk {
     padding-left: 148px;
-    padding-right: 148px;
+    padding-right: 172px;
   }
 }
 

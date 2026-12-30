@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
-import { folk } from '../game/content';
+import { findKeyword, folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { useWords } from '../stores/words';
 import { WalkKeys } from './Help';
 import Icon from './Icon';
+import Practice from './Practice';
 import { Flip, T } from './text';
+import { FoundCard, Rack } from './Words';
 
 /** The title over the forest, before you walk in. */
 function Opening({ onPlaces }: { onPlaces: () => void }) {
@@ -106,7 +109,8 @@ function Hint() {
   return (
     <p className="walk-hint">
       <WalkKeys />{' '}
-      <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
+      <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />{' '}
+      <T en="Glowing leaves carry useful words." tr="Parlayan yapraklarda işe yarar kelimeler var." />
     </p>
   );
 }
@@ -115,14 +119,21 @@ function Hint() {
 function Walk() {
   const near = useWorld((s) => s.near);
   const talk = useWorld((s) => s.talk);
-  const { act } = useWorld.getState();
+  const { act, practise } = useWorld.getState();
+  const card = useWords((s) => s.card);
+  // With the menu open, its own page shows the practice.
+  const practice = useWords((s) => (s.practice?.who === near ? s.practice : null));
+  const isMenuOpen = useMenu((s) => s.page !== null);
+  const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
   const one = folk.find(({ id }) => id === near);
   const said = helloLine(talk);
   return (
     <>
       <div className="walk">
         <div aria-live="polite" className="speech">
-          {said && one && (
+          {card && <FoundCard word={findKeyword(card)} />}
+          {!card && practice && !isMenuOpen && <Practice practice={practice} />}
+          {!card && !practice && said && one && (
             <div key={talk!.line} className="bubble">
               <p className="who">
                 <strong>{one.name}</strong>{' '}
@@ -134,8 +145,20 @@ function Walk() {
             </div>
           )}
         </div>
-        {!near && <Hint />}
-        {near && (
+        {!near && !card && !hasWords && <Hint />}
+        {card && (
+          <button type="button" className="primary act" onClick={act}>
+            <T en="Keep it" tr="Sakla" />
+            <kbd aria-hidden="true">E</kbd>
+          </button>
+        )}
+        {!card && !practice && one && hasWords && (
+          <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
+            <T en="Practise your words" tr="Kelimelerini çalış" />
+            <kbd aria-hidden="true">P</kbd>
+          </button>
+        )}
+        {near && !card && !practice && (
           <button type="button" className="primary act" onClick={act}>
             {near === MEETING ? (
               <T en="Join the meeting" tr="Toplantıya katıl" />
@@ -164,6 +187,7 @@ export default function Forest() {
   return (
     <main className="forest">
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
+      {isWalking && <Rack />}
       {isWalking && (
         <button type="button" className="places-button" data-wood="light" onClick={openPlaces}>
           <Icon name="map" />

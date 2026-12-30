@@ -4,6 +4,7 @@ import {
   Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, TubeGeometry, Vector2, Vector3, type Material,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { leafGeometry } from './leaf';
 import { paint } from './shaders/paint';
 
 /** One pixel of the page. A plank is then about as large as those of the dock. */
@@ -272,6 +273,18 @@ export function carve(element: HTMLElement, seed: number): Carving {
     peg.position.z = 0.015;
     place(peg, at);
   }
+  // A leaf for each keyword, or the hollow where it will go.
+  element.querySelectorAll<HTMLElement>('.leaves > span').forEach((cell, i) => {
+    const at = cell.getBoundingClientRect();
+    if (!at.width) return;
+    const { box: known } = cell.dataset;
+    const size = Math.min(at.width, at.height) * PIXEL * (known ? 0.92 + Number(known) * 0.06 : 0.8);
+    const leaf = new Group().add(solid(leafGeometry(size, known ? getComputedStyle(cell).color : '#5b3a30'), smooth));
+    leaf.rotation.set(0, 0, -0.35 + ((i * 7) % 5) * 0.06);
+    if (known) leaf.rotation.x = -0.25;
+    leaf.position.z = known ? 0.05 : 0.012;
+    place(leaf, at);
+  });
   const track = element.querySelector('.switch');
   let toggle: Switch | null = null;
   if (track) {
@@ -296,6 +309,14 @@ export function rope(length: number, hasKnot = true) {
   const knot = solid(dye(new CylinderGeometry(0.03, 0.036, 0.06, 7), '#c79c68'), smooth);
   knot.position.y = -length;
   return group.add(knot);
+}
+
+/** A post that holds a plank from below, from y = 0 down. */
+export function post(length: number, seed: number) {
+  const stick = solid(plankGeometry(length, 0.09, BARK, randomFrom(seed + 1), 0.08));
+  stick.rotation.z = Math.PI / 2;
+  stick.position.y = -length / 2;
+  return new Group().add(stick);
 }
 
 /** Frees the memory on the graphics card. The two shared materials stay. */

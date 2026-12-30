@@ -5,7 +5,7 @@ import {
 } from 'three';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
-import { NARROW, PIXEL, carve, discard, rope, type Carving } from './carve';
+import { NARROW, PIXEL, carve, discard, post, rope, type Carving } from './carve';
 import { ease, wake, type Live } from './live';
 import { light } from './shaders/light';
 
@@ -244,6 +244,25 @@ export function Woodwork({ live }: { live: Live }) {
       const box = boxes[i];
       const plank = plankOf(it.barPlanks, it.bar, piece, i + 40);
       const middle = box.left + box.width / 2;
+      if (piece.dataset.stands !== undefined) {
+        // This one stands on two posts at the lower edge, and ducks when the bar goes up.
+        const length = Math.round(frame.bottom - box.top + ABOVE) * PIXEL;
+        if (length !== plank.ropeLength) {
+          plank.ropeLength = length;
+          for (const one of [...plank.ropes.children]) discard(one as Group);
+          for (const side of [-1, 1]) {
+            const one = post(length, side + 1);
+            one.position.x = side * (box.width / 2 - NAIL * 1.6) * PIXEL;
+            plank.ropes.add(one);
+          }
+        }
+        plank.hinge.position.set((middle - frame.left - frame.width / 2) * PIXEL, -(frame.height / 2) * PIXEL - 2 * it.rise.at, 0);
+        plank.group.position.set(0, (frame.bottom - box.top - box.height / 2) * PIXEL, plank.group.position.z);
+        plank.ropes.position.set(0, (frame.bottom - box.top - 6) * PIXEL, -0.12);
+        spring(plank.swing, SWAY, live.delta);
+        plank.hinge.rotation.x = live.still ? 0 : plank.swing.at * 0.25;
+        return respond(piece, plank);
+      }
       const over = boxes.findIndex((b) => b.bottom <= box.top + 1 && b.left < middle && b.right > middle);
       const holder = over < 0 ? box : boxes[over];
       const from = over < 0 ? frame.top - ABOVE : boxes[over].bottom - 6;

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { folk } from '../game/content';
+import { findKeyword, folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { useVoice } from '../stores/voice';
+import { useWords, sceneOf } from '../stores/words';
 import { helloLine, useWorld } from '../stores/world';
 import { deviceSpeak, deviceStop, hasDevice, isEnglish, type Role } from '../voice/device';
 import { createKitten, type Kitten } from '../voice/kitten';
@@ -124,9 +125,25 @@ export function useSpeech() {
       if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!));
       else hush();
     });
+    const unsubscribeWords = useWords.subscribe(({ card, practice }, before) => {
+      if (card !== before.card && card) return void say([{ text: findKeyword(card).example, voice: YOU }]);
+      if (practice === before.practice) {
+        if (card !== before.card) hush();
+        return;
+      }
+      if (!practice) return hush();
+      const { who, answer } = practice;
+      const { use, reply, isRight, reaction, confused } = sceneOf(practice);
+      const mine = { text: reply, voice: YOU };
+      if (!answer) return void say([{ text: use.line.en, voice: who }], [mine, ...[use.reaction, confused].map(({ en }) => lineOf({ text: en, voice: who }))]);
+      const theirs = { text: reaction.en, voice: who };
+      // After a miss, the right answer comes last.
+      say(isRight ? [mine, theirs] : [theirs, mine]);
+    });
     return () => {
       unsubscribe();
       unsubscribeWorld();
+      unsubscribeWords();
       hush();
       useVoice.setState({ isLive: false });
     };

@@ -51,6 +51,12 @@ export default function Help() {
       <p data-wood="light">
         <WalkKeys /> <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
       </p>
+      <p data-wood="light">
+        <T
+          en="Glowing leaves carry useful words. Walk into one to keep it, then use your words with Greta, Pip and Otto."
+          tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Almak için yaprağın üstüne yürü, sonra Greta, Pip ve Otto ile konuşurken kullan."
+        />
+      </p>
       <h3 data-wood="dark">
         <T en="In a meeting" tr="Toplantıda" />
       </h3>

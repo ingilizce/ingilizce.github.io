@@ -59,8 +59,10 @@ export type PhraseProgress = {
   lastSeen: number;
 };
 export type Progress = {
-  version: 1;
+  version: 2;
   phrases: Record<string, PhraseProgress>;
+  /** Only those found so far. */
+  keywords: Record<string, PhraseProgress>;
   situations: Record<string, { played: number; best: Ending }>;
 };
 
@@ -96,6 +98,9 @@ export type GameState = {
   next: () => void;
   /** Speak the latest line again. */
   repeat: () => void;
+  /** Keep a keyword found in the forest. */
+  collectKeyword: (id: string) => void;
+  answerKeyword: (id: string, correct: boolean) => void;
   exportProgress: () => string;
   /** False if the text is not valid progress; the saved progress is then untouched. */
   importProgress: (text: string) => boolean;

@@ -31,12 +31,17 @@ test('the best ending is kept', () => {
 });
 
 const good = { box: 2, seen: 3, missed: 1, lastSeen: NOW };
-const file = (phrases: unknown, situations: unknown = {}, version: unknown = 1) =>
-  JSON.stringify({ version, phrases, situations });
+const file = (phrases: unknown, situations: unknown = {}, version: unknown = 2) =>
+  JSON.stringify({ version, phrases, keywords: {}, situations });
 
 test('valid progress survives a round trip, unknown phrase ids included', () => {
   const text = file({ 'from-the-future': good }, { m: { played: 1, best: 'okay' } });
   expect(JSON.stringify(parseProgress(text))).toBe(text);
+});
+
+test('progress from before the keywords is still read', () => {
+  const old = JSON.stringify({ version: 1, phrases: { a: good }, situations: {} });
+  expect(parseProgress(old)).toEqual({ version: 2, phrases: { a: good }, keywords: {}, situations: {} });
 });
 
 test.each([
@@ -44,7 +49,8 @@ test.each([
   ['null', 'null'],
   ['array of phrases', file([good])],
   ['no situations', JSON.stringify({ version: 1, phrases: {} })],
-  ['other version', file({}, {}, 2)],
+  ['no keywords', JSON.stringify({ version: 2, phrases: {}, situations: {} })],
+  ['other version', file({}, {}, 3)],
   ['box out of range', file({ a: { ...good, box: 6 } })],
   ['text instead of a number', file({ a: { ...good, seen: '3' } })],
   ['more missed than seen', file({ a: { ...good, missed: 4 } })],
