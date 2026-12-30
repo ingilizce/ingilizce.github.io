@@ -11,6 +11,7 @@ import Menu from './Menu';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
 import { T, Turkish } from './text';
+import { restingScroll, useRestingScroll } from './useRestingScroll';
 import { useFullscreen } from './useFullscreen';
 import { useSaved } from './useSaved';
 import { useSpeech } from './useSpeech';
@@ -38,6 +39,7 @@ export default function Game() {
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
   const fullscreen = useFullscreen();
+  useRestingScroll();
   /** The forest draws the bar and the menu in wood. Without it, or before, they are plain. */
   const isWooden = useWorld((s) => s.isReady && !s.hasFailed);
   const [turkish, setTurkish] = useSaved('ingilizce.turkish');
@@ -51,7 +53,7 @@ export default function Game() {
   useBackButton(screen !== 'map');
   // A new shot starts at the top. (scrollTo returns a promise in new browsers, so no short arrow here.)
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, restingScroll());
   }, [screen, round?.id]);
 
   const isMap = screen === 'map' || !situation;

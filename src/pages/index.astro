@@ -32,6 +32,8 @@ const icon =
     <script is:inline>
       // Opened from the Home Screen of an iPhone; the styles need to know before the first picture.
       if (navigator.standalone) document.documentElement.classList.add('from-home-screen');
+      // Safari from iOS 26 on shows the page behind its bars. (Its iOS version is frozen at 18; its own is not.)
+      else if (/iPhone.* Version\/(\d+)/.test(navigator.userAgent) && RegExp.$1 >= 26) document.documentElement.classList.add('behind-bars');
     </script>
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" type="image/svg+xml" href={icon} />

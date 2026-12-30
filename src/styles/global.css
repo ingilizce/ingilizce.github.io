@@ -1065,7 +1065,7 @@ h2:focus-visible,
 .help dd {
   margin: 0;
 }
-/* The wooden sign: the page keeps its place, its focus and its clicks, and the forest draws it (Sign.tsx) */
+/* The wooden sign: the page keeps its place, its focus and its clicks, and the forest draws it (Woodwork.tsx) */
 .page--wooden:has(.menu[open]) .world {
   position: fixed;
   z-index: 3;
@@ -1691,6 +1691,49 @@ details[open] > summary .icon {
   .walk {
     padding-left: 148px;
     padding-right: 148px;
+  }
+}
+
+/* Safari on an iPhone shows what lies behind its clock and address bar: the picture goes on there. Words and buttons
+   stay in the window. `useRestingScroll` keeps the page scrolled by --peek-top. */
+@media (orientation: portrait) {
+  :root.behind-bars {
+    --peek-top: 64px;
+    --peek-bottom: 110px;
+  }
+  .behind-bars body {
+    padding: var(--peek-top) 0 var(--peek-bottom);
+  }
+  .behind-bars .page--forest {
+    overflow: visible;
+    touch-action: none;
+  }
+  .behind-bars .page--forest .world {
+    inset: calc(-1 * var(--peek-top)) 0 calc(-1 * var(--peek-bottom));
+  }
+  .behind-bars .page--set.page--wooden .world {
+    top: calc(-1 * var(--peek-top));
+    height: calc(var(--peek-top) + var(--bar) + var(--stage-height) + var(--radius));
+  }
+  /* Safari would stop the picture at anything fixed that covers the window. So the menu lies on the page, where
+     `Menu.tsx` found it, with the whole picture behind it, and the forest darkens itself. */
+  .behind-bars .page.page--wooden:has(.menu[open]) .world {
+    position: absolute;
+    inset: calc(var(--scrolled) - 2 * var(--peek-top)) 0 auto;
+    height: calc(var(--peek-top) + 100dvh + var(--peek-bottom));
+  }
+  .behind-bars .page--wooden .menu {
+    position: absolute;
+    inset: var(--scrolled) 0 auto;
+  }
+  .behind-bars .page--wooden .menu::backdrop {
+    display: none;
+  }
+  .behind-bars .opening {
+    max-height: calc(100% + var(--peek-bottom));
+    margin-bottom: calc(-1 * var(--peek-bottom));
+    padding-bottom: calc(18px + var(--peek-bottom));
+    overscroll-behavior: contain;
   }
 }
 

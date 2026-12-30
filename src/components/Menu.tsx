@@ -120,6 +120,8 @@ export default function Menu(settings: Settings) {
   useEffect(() => {
     if (!isOpen) return dialog.current?.close();
     hush();
+    // In Safari on an iPhone it lies on the page, where that is right now.
+    document.documentElement.style.setProperty('--scrolled', `${scrollY}px`);
     dialog.current?.showModal();
     useMenu.setState({ element: dialog.current });
     return () => useMenu.setState({ element: null });
