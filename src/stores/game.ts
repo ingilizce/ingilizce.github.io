@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import puzzled from '../content/puzzled.json';
 import { findSituation } from '../game/content';
 import { canNap, DREAM, isPleased, planDream, turnOver } from '../game/dream';
+import { beginFloor, findFloor, floorEvent, goOn, heardIn, listenOn, makePoint, MOOD_OF, stepIn, tryOpener } from '../game/floor';
+import type { FloorEnding } from '../game/floorSchema';
 import { matches } from '../game/judge';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import { isRemembered, judgeRecall, nextHint, NOTHING, silence } from '../game/recall';
@@ -10,7 +12,7 @@ import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import { answerStory, beginStory, endingOf, findStory } from '../game/story';
-import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
+import type { Ending, Feedback, Floor, GameState, Mood, Progress, Round, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
 type RecallRound = Extract<Round, { kind: 'recall' }>;
@@ -111,6 +113,22 @@ export const useGame = create<GameState>((set, get) => {
     });
   };
 
+  /** Shows the next line, or the choice you have now. Only new lines are said. */
+  const showFloor = (floor: Floor) => {
+    const { situation, floor: before, utterance } = get();
+    if (floor.ending) {
+      get().remember(floorEvent(findFloor(situation!.id)!), floor.ending);
+      return set({ screen: 'result', ending: MOOD_OF[floor.ending as FloorEnding], floor, feedback: null, utterance: null });
+    }
+    const { speaker, line } = heardIn(floor);
+    set({ floor, feedback: null, utterance: floor.line === before?.line ? utterance : speak(line.en, speaker) });
+  };
+  /** The floor while you may still choose something. */
+  const openFloor = () => {
+    const { screen, floor, feedback } = get();
+    return screen === 'meeting' && !feedback ? floor : null;
+  };
+
   /** What ends with a dream. */
   const awake = (): Partial<GameState> => (get().mode === 'dream' ? { mode: 'talk', ending: null } : {});
 
@@ -131,6 +149,7 @@ export const useGame = create<GameState>((set, get) => {
     repairs: 0,
     ending: null,
     tale: null,
+    floor: null,
     utterance: null,
     progress: emptyProgress(),
 
@@ -158,7 +177,10 @@ export const useGame = create<GameState>((set, get) => {
         const usual = planMeeting(situation, progress, Date.now(), Math.random);
         return mode === 'talk' ? mixRooms(usual, roomsFor(situation.id), Math.random) : usual;
       };
-      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: plan(), tale: null };
+      const scene = mode === 'floor' ? findFloor(situation.id) : null;
+      const floor = scene && beginFloor(scene);
+      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: floor ? [] : plan(), tale: null };
+      const { speaker, line } = floor ? heardIn(floor) : rounds[0];
       set({
         screen: 'meeting',
         rounds,
@@ -174,11 +196,26 @@ export const useGame = create<GameState>((set, get) => {
         repairs: 0,
         ending: null,
         tale,
-        utterance: speak(rounds[0].line.en, rounds[0].speaker),
+        floor,
+        utterance: speak(line.en, speaker),
       });
     },
 
     choose: (optionId) => {
+      const now = openFloor();
+      if (now) {
+        if (now.step === 'listen' || !now.options.includes(optionId)) return;
+        const { moods, missed, progress } = get();
+        const { said, proof, ...change } = (now.step === 'open' ? tryOpener : makePoint)(now, moods, optionId);
+        if (proof) keep(recordAnswer(progress, proof.phrase, proof.isKnown, Date.now()));
+        const { speaker, line } = change.feedback.reaction!;
+        set({
+          ...change,
+          missed: !proof || proof.isKnown || missed.includes(proof.phrase) ? missed : [...missed, proof.phrase],
+          utterance: said === null ? speak(line.en, speaker) : speak(said, 'you'),
+        });
+        return;
+      }
       const round = openRound();
       if (!round || !('options' in round)) return;
       const option = round.options.find((o) => o.id === optionId);
@@ -195,6 +232,16 @@ export const useGame = create<GameState>((set, get) => {
         why: option.why,
         reaction: option.reaction === null ? null : { speaker: round.speaker, line: option.reaction },
       }, { trap: option.trap });
+    },
+
+    keepListening: () => {
+      const floor = openFloor();
+      if (floor && floor.step !== 'point') showFloor(listenOn(floor));
+    },
+
+    stepIn: () => {
+      const floor = openFloor();
+      if (floor?.step === 'listen') showFloor(stepIn(floor, Math.random));
     },
 
     placeTile: (tileId, at) => {
@@ -279,8 +326,9 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     next: () => {
-      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale } = get();
+      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale, floor } = get();
       if (screen !== 'meeting' || !feedback) return;
+      if (floor) return showFloor(goOn(floor, Math.random));
       const round = rounds[index + 1];
       if (round) {
         set({ index: index + 1, built: [], revealed: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
@@ -306,6 +354,11 @@ export const useGame = create<GameState>((set, get) => {
 
     repeat: () => {
       const { utterance } = get();
+      const floor = openFloor();
+      if (floor) {
+        const { speaker, line } = heardIn(floor);
+        return set({ utterance: speak(line.en, speaker) });
+      }
       if (utterance) set({ utterance: speak(utterance.text, utterance.voice) });
     },
 

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { dream } from '../game/dream';
+import { heardIn } from '../game/floor';
 import { roundCount } from '../game/story';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
@@ -9,6 +10,7 @@ import Backdrop from './Backdrop';
 import Briefing from './Briefing';
 import Cast from './Cast';
 import { DreamResult, useIsDream } from './Dream';
+import Floor, { FloorBriefing, FloorResult, useFloorTitle } from './Floor';
 import Forest from './Forest';
 import Icon from './Icon';
 import Loading from './Loading';
@@ -43,7 +45,10 @@ export default function Game() {
   const round = useGame((s) => (s.screen === 'meeting' ? s.rounds[s.index] : undefined));
   const index = useGame((s) => s.index);
   const count = useGame(roundCount);
+  const floor = useGame((s) => (s.screen === 'meeting' ? s.floor : null));
+  const said = floor ? heardIn(floor) : round;
   const storyTitle = useStoryTitle();
+  const floorTitle = useFloorTitle();
   const ending = useGame((s) => s.ending);
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
@@ -73,14 +78,14 @@ export default function Game() {
   // A new shot starts at the top. (scrollTo returns a promise in new browsers, so no short arrow here.)
   useLayoutEffect(() => {
     window.scrollTo(0, restingScroll());
-  }, [screen, round?.id]);
+  }, [screen, round?.id, floor?.line, floor?.step === 'point']);
 
   const isMap = screen === 'map' || !situation;
   // After a meeting you are back on your feet, not on the title page.
   useEffect(() => {
     if (!isMap) useWorld.getState().enter();
   }, [isMap]);
-  const shot = round?.id ?? screen;
+  const shot = round?.id ?? (floor ? `floor-${floor.line}-${floor.step === 'point'}` : screen);
 
   return (
     <Turkish value={turkish}>
@@ -140,7 +145,7 @@ export default function Game() {
         ) : (
           <main className="set">
             <div className="stage">
-              {round ? (
+              {said ? (
                 <>
                   {speech.available && !speech.muted && (
                     <button type="button" className="replay" data-wood="slice" aria-label="Play the line again" onClick={repeat}>
@@ -148,12 +153,12 @@ export default function Game() {
                     </button>
                   )}
                   <Goal />
-                  <Subtitles key={shot} round={round} />
+                  <Subtitles key={shot} round={said} />
                 </>
               ) : (
                 <h1 className="subtitles subtitles--title">
                   <span className="line">
-                    <T {...(storyTitle ?? (screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title))} />
+                    <T {...(storyTitle ?? floorTitle ?? (screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title))} />
                   </span>
                 </h1>
               )}
@@ -163,6 +168,10 @@ export default function Game() {
             <div key={shot} className="panel">
               {round ? (
                 <Meeting round={round} />
+              ) : floor ? (
+                <Floor floor={floor} />
+              ) : floorTitle ? (
+                screen === 'briefing' ? <FloorBriefing /> : <FloorResult />
               ) : storyTitle ? (
                 screen === 'briefing' ? <StoryBriefing /> : <StoryResult />
               ) : screen === 'briefing' ? (

@@ -1,4 +1,5 @@
 import puzzled from '../content/puzzled.json';
+import { floorLines } from '../game/floor';
 import { silence } from '../game/recall';
 import { bestOf } from '../game/room';
 import type { Folk } from '../game/schema';
@@ -13,6 +14,7 @@ export function upcoming(state: GameState): Line[] {
   const { screen, situation, rounds, index, feedback, repair } = state;
   if (screen !== 'meeting' || !situation) return [];
   const voiceOf = (id: string) => situation.cast.find((member) => member.id === id)!.voice;
+  if (state.floor) return floorLines(state.floor, !!feedback).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
   if (state.tale && !feedback) return storyLines(state).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
   const round = rounds[index];
   const next = rounds[index + 1];

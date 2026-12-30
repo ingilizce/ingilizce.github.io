@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { MathUtils, Quaternion, Vector3 } from 'three';
 import type { Animal } from '../game/schema';
 import { isPleased } from '../game/dream';
+import { floorGaze } from '../game/floor';
 import { lastAnswer } from '../game/repair';
 import { useGame } from '../stores/game';
 import { gazeNow, useOverhear } from '../stores/overhear';
@@ -210,6 +211,13 @@ function lookTarget(out: Vector3, screen: string, ending: string | null, seat: S
   }
   if (screen === 'map') return Math.hypot(you.at.x - forest.clearing[0], you.at.z - forest.clearing[1]) < 4.5 ? out.copy(you.head) : gossip();
   if (screen === 'briefing') return out.copy(you.head);
+  const { floor, feedback } = useGame.getState();
+  if (screen === 'meeting' && floor) {
+    // They talk to each other, and turn to you when you step in.
+    const { cast } = tableSituation;
+    const gaze = floorGaze(floor, cast.find((one) => one.seat === seat)!.id, !!feedback);
+    return out.copy(gaze === 'you' ? eye : heads[cast.find((one) => one.id === gaze)!.seat]);
+  }
   if (screen === 'result' && ending === 'bad' && seat !== 'middle') return gossip();
   if (screen === 'result') return out.copy(you.head);
   if (talking && talking !== 'you' && talking !== seat) return out.copy(heads[talking]);
