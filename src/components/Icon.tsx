@@ -19,6 +19,7 @@ const PATHS = {
   back: 'M19 12H5M11 6l-6 6 6 6',
   right: 'M4.5 12.5l5 5 10-11',
   wrong: 'M6 6l12 12M18 6L6 18',
+  almost: 'M4 10c2.7-3 5.3-3 8 0s5.3 3 8 0M4 16c2.7-3 5.3-3 8 0s5.3 3 8 0',
 };
 
 export default function Icon({ name }: { name: keyof typeof PATHS }) {

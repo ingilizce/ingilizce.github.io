@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { isPleased } from '../game/dream';
+import { lastAnswer } from '../game/repair';
 import type { Bilingual, CastMember } from '../game/schema';
 import type { Mood } from '../game/types';
 import { useGame } from '../stores/game';
@@ -20,16 +21,17 @@ const bySeat = (a: CastMember, b: CastMember) => SEATS.indexOf(a.seat) - SEATS.i
 export default function Cast({ show }: { show: 'role' | 'mood' }) {
   const cast = useGame((s) => s.situation!.cast);
   const moods = useGame((s) => s.moods);
-  const feedback = useGame((s) => s.feedback);
   const mode = useGame((s) => s.mode);
+  const answer = useGame(lastAnswer);
+  const isRepair = useGame((s) => !!s.repair?.chosen);
   return (
     <ul className="cast" aria-label="Around the table">
       {cast.toSorted(bySeat).map(({ id, name, role, seat }) => {
         const mood = moods[id] ?? 0;
         return (
           <li key={id} data-seat={seat}>
-            {show === 'mood' && feedback?.reaction?.speaker === id && (
-              <span className={isPleased(mode, feedback.correct) ? 'flash flash--good' : 'flash'} />
+            {show === 'mood' && answer?.reaction?.speaker === id && (
+              <span key={isRepair ? 'repair' : 'answer'} className={isPleased(mode, answer.correct) ? 'flash flash--good' : 'flash'} />
             )}
             <strong>{name}</strong>
             {show === 'role' ? (

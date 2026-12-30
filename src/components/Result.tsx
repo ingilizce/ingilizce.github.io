@@ -17,6 +17,7 @@ export default function Result() {
   const ending = useGame((s) => s.ending!);
   const rounds = useGame((s) => s.rounds);
   const missed = useGame((s) => s.missed);
+  const misread = useGame((s) => s.misread);
   const start = useGame((s) => s.start);
   const isReady = useGuard();
   const story = useRef<HTMLDivElement>(null);
@@ -52,8 +53,12 @@ export default function Result() {
         used.filter((phrase) => missed.includes(phrase.id)),
       )}
       {list(
+        { en: 'Good English, but think about who is listening', tr: 'İngilizcen iyi, ama karşında kim var, ona dikkat et' },
+        used.filter((phrase) => misread.includes(phrase.id) && !missed.includes(phrase.id)),
+      )}
+      {list(
         { en: 'You used these well', tr: 'Bunları yerinde kullandın' },
-        used.filter((phrase) => !missed.includes(phrase.id)),
+        used.filter((phrase) => !missed.includes(phrase.id) && !misread.includes(phrase.id)),
       )}
       <NapOffer situationId={situation.id} />
       <div className="actions">

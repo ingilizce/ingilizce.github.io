@@ -5,7 +5,9 @@ import { canNap, DREAM, isPleased, planDream, turnOver } from '../game/dream';
 import { matches } from '../game/judge';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import { isRemembered, judgeRecall, nextHint, NOTHING, silence } from '../game/recall';
-import type { Bilingual } from '../game/schema';
+import { MAX_REPAIRS, offerRepair, slipOf } from '../game/repair';
+import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
+import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import type { Ending, Feedback, GameState, Mood, Progress, Round, Utterance } from '../game/types';
 
@@ -63,22 +65,48 @@ export const useGame = create<GameState>((set, get) => {
   /** The line you needed, in your voice. */
   const neededIn = (round: Round) => (round.kind === 'reply' && round.options.find((o) => o.correct)?.text) || phraseOf(round).text;
 
-  /** `isKnown` is false for a right answer that did not come from you: they are pleased, but the phrase has to come back. */
-  const answer = (round: Round, result: Omit<Feedback, 'phraseId'>, isKnown = result.correct) => {
-    const { situation, mode, rounds, index, moods, missed, progress, utterance } = get();
+  type Extra = {
+    /** The known mistake in a wrong answer, if it was one. */
+    trap?: TrapKind | null;
+    /** False for a right answer that did not come from you: they are pleased, but the phrase has to come back. */
+    isKnown?: boolean;
+  };
+  const answer = (round: Round, result: Omit<Feedback, 'phraseId'>, { trap = null, isKnown = result.correct }: Extra = {}) => {
+    const { situation, mode, rounds, index, moods, missed, misread, offered, repairs, progress, utterance } = get();
     const { correct } = result;
+    const phrase = phraseOf(round);
+    const isRoom = round.kind === 'room';
     const isDream = mode === 'dream';
     const isSpoken = round.kind !== 'decode';
     const mood = Math.max(-2, Math.min(2, moods[round.speaker] + (isPleased(mode, correct) ? 1 : -1))) as Mood;
+    // In a room the English is always right, so a poor fit is no miss.
+    const isMissed = !isKnown && !isRoom;
     // Nothing you do in a dream counts.
-    if (!isDream) keep(recordAnswer(progress, round.phraseId, isKnown, Date.now()));
+    if (!isDream && (!isRoom || provesPhrase(round, result.answer, phrase, progress))) keep(recordAnswer(progress, round.phraseId, isKnown, Date.now()));
+    // Silence cannot be taken back.
+    const canRepair = !correct && isSpoken && mode === 'talk' && repairs < MAX_REPAIRS && result.answer !== NOTHING;
+    const repair = canRepair
+      ? offerRepair(
+          {
+            slip: slipOf(round, result.answer, trap),
+            speaker: round.speaker,
+            needed: isRoom ? bestOf(round).text : phrase.text,
+            before: moods[round.speaker],
+            offered,
+          },
+          Math.random,
+        )
+      : null;
     set({
       feedback: { ...result, phraseId: round.phraseId },
-      missed: isKnown || missed.includes(round.phraseId) ? missed : [...missed, round.phraseId],
-      rounds: isKnown || isDream ? rounds : scheduleReturn(rounds, index, situation!, Math.random),
+      missed: !isMissed || missed.includes(round.phraseId) ? missed : [...missed, round.phraseId],
+      misread: isRoom && !correct ? [...misread, round.phraseId] : misread,
+      repair,
+      offered: repair ? [...offered, repair.id] : offered,
+      rounds: !isMissed || isDream ? rounds : scheduleReturn(rounds, index, situation!, Math.random),
       // In a decode round you only listen: nobody hears your answer.
       moods: isSpoken ? { ...moods, [round.speaker]: mood } : moods,
-      utterance: isSpoken ? speak(neededIn(round), 'you') : utterance,
+      utterance: isSpoken ? speak(isRoom ? result.answer : neededIn(round), 'you') : utterance,
     });
   };
 
@@ -96,6 +124,10 @@ export const useGame = create<GameState>((set, get) => {
     revealed: [],
     feedback: null,
     missed: [],
+    misread: [],
+    repair: null,
+    offered: [],
+    repairs: 0,
     ending: null,
     utterance: null,
     progress: emptyProgress(),
@@ -118,7 +150,9 @@ export const useGame = create<GameState>((set, get) => {
     start: () => {
       const { screen, situation, mode, progress } = get();
       if (!situation || (screen !== 'briefing' && screen !== 'result')) return;
-      const rounds = mode === 'dream' ? planDream(situation, progress, Math.random) : planMeeting(situation, progress, Date.now(), Math.random);
+      const plan = () => planMeeting(situation, progress, Date.now(), Math.random);
+      const rounds =
+        mode === 'dream' ? planDream(situation, progress, Math.random) : mode === 'talk' ? mixRooms(plan(), roomsFor(situation.id), Math.random) : plan();
       set({
         screen: 'meeting',
         rounds,
@@ -128,6 +162,10 @@ export const useGame = create<GameState>((set, get) => {
         revealed: [],
         feedback: null,
         missed: [],
+        misread: [],
+        repair: null,
+        offered: [],
+        repairs: 0,
         ending: null,
         utterance: speak(rounds[0].line.en, rounds[0].speaker),
       });
@@ -143,7 +181,7 @@ export const useGame = create<GameState>((set, get) => {
         answer: option.text,
         why: option.why,
         reaction: option.reaction === null ? null : { speaker: round.speaker, line: option.reaction },
-      });
+      }, { trap: option.trap });
     },
 
     placeTile: (tileId, at) => {
@@ -173,6 +211,18 @@ export const useGame = create<GameState>((set, get) => {
           speaker: round.speaker,
           line: correct ? round.reaction : (trap?.reaction ?? PUZZLED[index % PUZZLED.length]),
         },
+      }, { trap: trap?.kind });
+    },
+
+    mend: (optionId) => {
+      const { screen, repair, repairs, moods } = get();
+      const option = screen === 'meeting' && !repair?.chosen && repair?.options.find((o) => o.id === optionId);
+      if (!repair || !option) return;
+      set({
+        repair: { ...repair, chosen: option },
+        repairs: repairs + 1,
+        moods: option.correct ? { ...moods, [option.reaction.speaker]: repair.before } : moods,
+        utterance: speak(option.said.at(-1)!, 'you'),
       });
     },
 
@@ -196,7 +246,7 @@ export const useGame = create<GameState>((set, get) => {
           trap: trap?.kind,
           note: correct && !isKnown ? HELPED : note,
         },
-        isKnown,
+        { trap: trap?.kind, isKnown },
       );
     },
 
@@ -220,7 +270,7 @@ export const useGame = create<GameState>((set, get) => {
       if (screen !== 'meeting' || !feedback) return;
       const round = rounds[index + 1];
       if (round) {
-        set({ index: index + 1, built: [], revealed: [], feedback: null, utterance: speak(round.line.en, round.speaker) });
+        set({ index: index + 1, built: [], revealed: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
         return;
       }
       if (mode === 'dream') {
@@ -230,7 +280,7 @@ export const useGame = create<GameState>((set, get) => {
       }
       const ending = endingFor(moods);
       keep(recordEvent(recordMeeting(progress, situation!.id, ending), situation!.id, ending, Date.now()));
-      set({ screen: 'result', ending, utterance: null });
+      set({ screen: 'result', ending, repair: null, utterance: null });
     },
 
     repeat: () => {

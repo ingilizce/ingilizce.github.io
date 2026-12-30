@@ -1,4 +1,5 @@
 /** The contract between engine, interface and 3D scene. All three meet only in src/stores/game.ts. */
+import type { Tone } from './roomSchema';
 import type { Bilingual, Situation, TrapKind } from './schema';
 
 export type Screen = 'map' | 'briefing' | 'meeting' | 'result';
@@ -33,7 +34,17 @@ export type Round =
   /** You know the phrase. Type it from memory; `intent` is all you get. */
   | (Base & { kind: 'recall'; intent: Bilingual; reaction: Bilingual })
   /** Answer them. Every choice has a consequence. */
-  | (Base & { kind: 'reply'; options: Option[] });
+  | (Base & { kind: 'reply'; options: Option[] })
+  | RoomRound;
+
+/** All three versions of `intent` are good English; `correct` marks the one that fits this listener and this moment. */
+export type RoomRound = Base & {
+  kind: 'room';
+  intent: Bilingual;
+  options: (Option & { tone: Tone; reaction: Bilingual })[];
+  /** True when something serious counts more here than how the listener usually likes it. */
+  stakes: boolean;
+};
 
 export type Feedback = {
   correct: boolean;
@@ -47,6 +58,25 @@ export type Feedback = {
   trap?: TrapKind;
   /** A right answer with something to add. */
   note?: Bilingual;
+};
+
+/** One way to save the moment after a bad answer. */
+export type RepairOption = {
+  id: string;
+  /** Apologising too much and defending yourself do not work. */
+  kind: 'good' | 'sorry' | 'defend';
+  correct: boolean;
+  /** Your words, in the parts they are spoken in. */
+  said: string[];
+  why: Bilingual;
+  reaction: { speaker: string; line: Bilingual };
+};
+export type Repair = {
+  id: string;
+  options: RepairOption[];
+  /** Their mood before your answer. A good repair brings it back. */
+  before: Mood;
+  chosen: RepairOption | null;
 };
 
 /** -2 has had enough, 0 neutral, 2 on your side. */
@@ -95,6 +125,14 @@ export type GameState = {
   feedback: Feedback | null;
   /** Phrase ids missed in this meeting. */
   missed: string[];
+  /** Phrase ids of the rooms in this meeting where the tone did not fit. Their English was fine. */
+  misread: string[];
+  /** Offered after a spoken answer that went badly; `next` skips it. */
+  repair: Repair | null;
+  /** Ids of the repairs offered in this meeting. */
+  offered: string[];
+  /** How many of them you tried. */
+  repairs: number;
   ending: Ending | null;
   utterance: Utterance | null;
   progress: Progress;
@@ -104,7 +142,7 @@ export type GameState = {
   openMap: () => void;
   openBriefing: (situationId: string, mode?: Mode) => void;
   start: () => void;
-  /** Answer a decode or reply round. */
+  /** Answer a decode, reply or room round. */
   choose: (optionId: string) => void;
   /** Put a tile at `at` (end by default). Also moves a tile that is already placed. */
   placeTile: (tileId: string, at?: number) => void;
@@ -117,6 +155,8 @@ export type GameState = {
   hint: (draft: string) => void;
   /** "I don't remember": ends a recall round and shows the phrase. */
   giveUp: () => void;
+  /** Try to save the moment. The phrase still counts as missed. */
+  mend: (optionId: string) => void;
   next: () => void;
   /** Speak the latest line again. */
   repeat: () => void;

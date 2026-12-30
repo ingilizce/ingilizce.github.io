@@ -1,3 +1,4 @@
+import { lastAnswer, partsOf } from '../game/repair';
 import { heardAt, type Heard } from '../stores/voice';
 import { isPleased } from '../game/dream';
 import type { GameState } from '../game/types';
@@ -15,16 +16,8 @@ const seatOf = (s: GameState, id: string): Voice => s.situation?.cast.find((c) =
 
 /** Who talks when, in seconds, in the same order as src/components/useSpeech.ts plays it. A repeated line has no reaction. */
 export function planBeats(s: GameState, before: GameState | null, now: number): Beat[] {
-  if (!s.utterance) return [];
-  const lines = [s.utterance];
-  const reaction = s.feedback !== before?.feedback && s.feedback?.reaction;
-  if (reaction) {
-    const reply = { ...s.utterance, text: reaction.line.en, voice: reaction.speaker };
-    if (s.feedback!.correct) lines.push(reply);
-    else lines.unshift(reply);
-  }
   let from = now;
-  return lines.map(({ text, voice }) => {
+  return partsOf(s, before).map(({ text, voice }) => {
     const beat = { voice: seatOf(s, voice), from, to: from + secondsFor(text) };
     from = beat.to + 0.15;
     return beat;
@@ -50,7 +43,7 @@ export function partner(s: GameState): Seat | null {
 /**
  * The mood a person shows, and a `hint` for the face alone.
  * Whoever answers you reacts to this answer, however good or bad the meeting is so far; the others give a hint of it.
- * At the end the whole table shows how the meeting went.
+ * After a good repair they thaw, but nobody beams. At the end the whole table shows how the meeting went.
  */
 export function moodOf(s: GameState, seat: Seat): { mood: number; hint: number } {
   const id = s.situation?.cast.find((c) => c.seat === seat)?.id;
@@ -59,10 +52,11 @@ export function moodOf(s: GameState, seat: Seat): { mood: number; hint: number }
   const bad = Math.min(mood, -1);
   // In a dream the best ending is the one that leaves them furious.
   if (s.screen === 'result') return { mood: s.ending === 'okay' ? mood : isPleased(s.mode, s.ending === 'great') ? good : bad, hint: 0 };
-  if (s.screen !== 'meeting' || !s.feedback?.reaction) return { mood, hint: 0 };
-  const { reaction } = s.feedback;
-  const correct = isPleased(s.mode, s.feedback.correct);
-  if (reaction.speaker === id) return { mood: correct ? good : bad, hint: 0 };
+  const last = lastAnswer(s);
+  if (s.screen !== 'meeting' || !last?.reaction) return { mood, hint: 0 };
+  const { reaction } = last;
+  const correct = isPleased(s.mode, last.correct);
+  if (reaction.speaker === id) return { mood: !correct ? bad : last === s.feedback ? good : Math.max(mood, 0.6), hint: 0 };
   // Nobody keeps grinning while a colleague is offended.
   return { mood, hint: (correct ? Math.max(mood, -0.6) + 0.6 : Math.min(mood, 0.6) - 0.6) - mood };
 }

@@ -1,14 +1,16 @@
 import { readFileSync, statSync } from 'node:fs';
 import { expect, test, vi } from 'vitest';
 import { findSituation, roadmap } from '../game/content';
+import { roomsFor } from '../game/room';
 import { createEar } from './ear';
 import data from './lines.json';
 import { likelihood, pick } from './pick';
 import { createSilence } from './silence';
 
-test('every answer of a reply round can be heard', () => {
+test('every answer of a reply or room round can be heard', () => {
   const situations = roadmap.tracks.flatMap((t) => t.stops).flatMap((s) => (s.situation ? [findSituation(s.situation)!] : []));
   const answers = situations.flatMap((s) => s.phrases.flatMap((p) => [p.text, ...p.traps.map((trap) => trap.text)]));
+  answers.push(...situations.flatMap((s) => roomsFor(s.id).flatMap((set) => Object.values(set.versions).map((one) => one.say))));
   expect(Object.keys(data).sort(), 'run: uv run assets/voice/build_hearing.py').toEqual([...new Set(answers)].sort());
 });
 
