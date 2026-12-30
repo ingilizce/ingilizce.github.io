@@ -6,6 +6,7 @@ import { useGame } from '../stores/game';
 import { useWorld } from '../stores/world';
 import { partner } from './director';
 import forest from './forest.json';
+import { bushes } from './hideouts';
 import { ease, glide, glideTo, turnTo, wake, type Live } from './live';
 import { heightAt } from './walk';
 
@@ -21,6 +22,7 @@ type Solid = { x: number; z: number; r: number; from: number; to: number };
 const CROWNS: Solid[] = [
   ...forest.plants.flame.map(([x, z, y, , scale]) => ({ x, z, r: 1.25 * scale, from: y + 0.9 * scale, to: y + 5.9 * scale })),
   ...forest.plants.cloud.map(([x, z, y, , scale]) => ({ x, z, r: 1.85 * scale, from: y + 1.6 * scale, to: y + 6.6 * scale })),
+  ...bushes.flatMap(({ shrubs }) => shrubs.map(({ x, z, size }) => ({ x, z, r: size * 1.8, from: -1, to: heightAt(x, z) + size * 2.5 }))),
   ...forest.blocks.filter(([, , r]) => r > 1.2).map(([x, z, r]) => ({ x, z, r: r + 0.35, from: -1, to: 4 })),
 ];
 /** Trunks and posts may pass through the picture; the camera only has to go around them. */
@@ -142,8 +144,9 @@ export function CameraRig({ live }: { live: Live }) {
     if (listener && live.now - view.touchedAt > 0.6) {
       const behind = Math.atan2(you.at.x - listener.x, you.at.z - listener.z);
       const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
-      view.yaw += turnTo(view.yaw, behind + side * 1.05) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
-      view.pitch = ease(view.pitch, 0.16, 3, live);
+      // From behind the bush you look over your own shoulder.
+      view.yaw += turnTo(view.yaw, behind + side * (live.hides ? 0.3 : 1.05)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
+      view.pitch = ease(view.pitch, live.hides ? 0.3 : 0.16, 3, live);
     } else if (!listener && follow > 0.05) {
       // Back up a little after a conversation or a look at the sky; a view you chose in between stays.
       view.pitch = ease(view.pitch, MathUtils.clamp(view.pitch, 0.24, 0.65), follow, live);

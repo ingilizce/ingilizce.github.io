@@ -57,6 +57,12 @@ export default function Help() {
           tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Yaprağın üstüne yürü, kelimenin parçalarını yerine koy, yaprak senin olsun. Sonra kelimeyi Greta, Pip ve Otto ile konuşurken kullan."
         />
       </p>
+      <p data-wood="light">
+        <T
+          en="Three dots over a bush: somebody is talking behind it. Hide there, listen, and work out what they really mean."
+          tr="Bir çalının üstünde üç nokta görürsen arkasında birileri konuşuyordur. Oraya saklan, dinle ve aslında ne demek istediklerini bul."
+        />
+      </p>
       <h3 data-wood="dark">
         <T en="In a conversation" tr="Konuşurken" />
       </h3>

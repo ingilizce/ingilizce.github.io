@@ -2,7 +2,9 @@ import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useState } from 'react';
 import { Vector3 } from 'three';
+import { folk } from '../game/content';
 import type { Folk } from '../game/schema';
+import { gazeNow, saidNow, useOverhear } from '../stores/overhear';
 import { sceneOf, useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
 import { ANKLE, BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
@@ -48,8 +50,13 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
     const t = now + me.seed;
     const breath = still ? 0 : Math.sin(t * 1.7);
 
-    const dx = you.head.x - place.x;
-    const dz = you.head.z - place.z;
+    // Not to you, if they talk to each other and do not know that you are there.
+    const { now: listening } = useOverhear.getState();
+    const gaze = gazeNow(listening, one.id);
+    const other = folk.find(({ id }) => id === gaze);
+    const { x, z } = other ? placeOf(other.animal) : you.head;
+    const dx = x - place.x;
+    const dz = z - place.z;
     const isClose = Math.hypot(dx, dz) < (seat === undefined ? 4 : 5.5);
     const isNear = near === one.id;
     if (isNear && !me.wasNear) {
@@ -58,7 +65,8 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
     }
     me.wasNear = isNear;
     const { practice } = useWords.getState();
-    const line = talk?.id === one.id ? one.lines[talk.line].en : practice && isNear && practice.who === one.id ? (practice.answer ? sceneOf(practice).reaction : sceneOf(practice).use.line).en : '';
+    const overheard = saidNow(listening);
+    const line = talk?.id === one.id ? one.lines[talk.line].en : practice && isNear && practice.who === one.id ? (practice.answer ? sceneOf(practice).reaction : sceneOf(practice).use.line).en : overheard?.who === one.id ? overheard.say.en : '';
     if (line !== me.line) {
       me.line = line;
       me.talkUntil = line ? now + 0.5 + line.length * 0.064 : 0;

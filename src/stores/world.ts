@@ -1,8 +1,10 @@
 /** The walk between meetings: who is near, who is talking, what is open. The rules of a meeting stay in game.ts. */
 import { create } from 'zustand';
 import { findSituation, folk, roadmap } from '../game/content';
+import { findSpot } from '../game/overhear';
 import type { Bilingual } from '../game/schema';
 import { useGame } from './game';
+import { useOverhear } from './overhear';
 import { useWords } from './words';
 
 /** The situation played at the table in the clearing. */
@@ -19,7 +21,7 @@ type WorldState = {
   isReady: boolean;
   /** The 3D scene cannot run here; everything is then reached through the list of places. */
   hasFailed: boolean;
-  /** Someone close enough to talk to: a folk id, or MEETING. */
+  /** Someone close enough to talk to: a folk id, or MEETING. Or a place to hide: its id. */
   near: string | null;
   talk: { id: string; line: number } | null;
 
@@ -45,6 +47,7 @@ export const useWorld = create<WorldState>((set, get) => ({
     // Walking away ends the conversation.
     set({ near, talk: null });
     useWords.getState().stop();
+    useOverhear.getState().leave();
   },
   act: () => {
     const { mode, near, talk } = get();
@@ -53,13 +56,15 @@ export const useWorld = create<WorldState>((set, get) => ({
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
+    const spot = findSpot(near);
+    if (spot) return useOverhear.getState().now ? useOverhear.getState().goOn() : useOverhear.getState().hide(spot.place, spot.id);
     const line = talk ? talk.line + 1 : 0;
     const lines = folk.find((one) => one.id === near)!.lines;
     set({ talk: line < lines.length ? { id: near, line } : null });
   },
   practise: () => {
     const { mode, near } = get();
-    if (mode !== 'walking' || !near || near === MEETING || useGame.getState().screen !== 'map' || useWords.getState().find) return;
+    if (mode !== 'walking' || !near || near === MEETING || findSpot(near) || useGame.getState().screen !== 'map' || useWords.getState().find) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },

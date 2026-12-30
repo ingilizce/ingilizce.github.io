@@ -1,0 +1,450 @@
+{
+  "places": [
+    {
+      "id": "table",
+      "people": ["maya", "victor", "helen"],
+      "title": { "en": "By the big stump", "tr": "Büyük kütüğün yanı" }
+    },
+    {
+      "id": "post",
+      "people": ["greta", "pip"],
+      "title": { "en": "Up by the post box", "tr": "Yukarıda, posta kutusunun yanı" }
+    }
+  ],
+  "spots": [
+    { "id": "bush-east", "place": "table", "at": [-6.35, 2.4] },
+    { "id": "bush-west", "place": "table", "at": [-12.8, 0.3] },
+    { "id": "bush-hill", "place": "post", "at": [0.3, -6] }
+  ],
+  "scenes": [
+    {
+      "id": "mayor-in-the-basket",
+      "place": "table",
+      "lines": [
+        {
+          "who": "victor",
+          "say": { "en": "So the basket stopped halfway. With the mayor in it.", "tr": "Yani sepet yolun ortasında kaldı. İçinde de belediye başkanı vardı." }
+        },
+        { "who": "maya", "say": { "en": "Only for an hour! And what a view!", "tr": "Topu topu bir saat! Hem ne manzara ama!" } },
+        { "who": "victor", "say": { "en": "It was raining, Maya.", "tr": "Yağmur yağıyordu, Maya." } },
+        { "who": "helen", "say": { "en": "Well, that went well.", "tr": "Eh, gayet iyi geçmiş." } },
+        { "who": "maya", "say": { "en": "Thanks, Helen! I thought so too!", "tr": "Sağ ol, Helen! Bence de!" } },
+        { "who": "victor", "say": { "en": "I'll write to the mayor, then. Again.", "tr": "Başkana ben yazarım o zaman. Yine." } }
+      ],
+      "key": 3,
+      "meaning": {
+        "text": "The test was a disaster.",
+        "wrong": [
+          {
+            "text": "The test was a success.",
+            "why": {
+              "en": "That's how Maya takes it. But a wet mayor on a rope is not a success, and Helen knows it.",
+              "tr": "Maya öyle anlıyor. Ama ipte asılı kalıp ıslanmış bir başkan başarı sayılmaz, Helen da bunu biliyor."
+            }
+          },
+          {
+            "text": "The mayor enjoyed the ride.",
+            "why": {
+              "en": "Only Maya talks about the view. Helen has just heard “an hour” and “raining”.",
+              "tr": "Manzaradan söz eden yalnız Maya. Helen'ın az önce duyduğu şey “bir saat” ve “yağmur”."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who is annoyed, and with whom?", "tr": "Kim, kime kızgın?" },
+        "text": "Victor, with Maya",
+        "wrong": [
+          {
+            "text": "Maya, with Helen",
+            "why": {
+              "en": "Maya even says thanks. The irony went straight past.",
+              "tr": "Maya üstüne bir de teşekkür ediyor. İroniyi hiç fark etmedi."
+            }
+          },
+          {
+            "text": "Helen, with the mayor",
+            "why": {
+              "en": "Nobody blames the mayor, who only sat there and got wet.",
+              "tr": "Kimse başkanı suçlamıyor. Başkan sadece oturup ıslandı."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "When something has clearly gone wrong, English speakers often say the exact opposite, in a flat voice. Trust the facts, not the words.",
+        "tr": "Bir şey açıkça kötü gittiğinde İngilizcede çoğu zaman tam tersi, düz bir sesle söylenir. Sözlere değil, olan bitene bak."
+      },
+      "caught": [
+        { "who": "victor", "say": { "en": "That bush is wearing a tie.", "tr": "Şu çalı kravat takmış." } },
+        { "who": "helen", "say": { "en": "Ignore the bush. It isn't in the budget.", "tr": "Çalıyı boş ver. Bütçede öyle bir kalem yok." } }
+      ]
+    },
+    {
+      "id": "thursday-evening",
+      "place": "table",
+      "lines": [
+        {
+          "who": "maya",
+          "say": { "en": "Sorry, Helen, I moved the budget meeting again. Is that okay?", "tr": "Kusura bakma Helen, bütçe toplantısını yine kaydırdım. Olur mu?" }
+        },
+        { "who": "helen", "say": { "en": "Again. To Thursday evening.", "tr": "Yine. Perşembe akşamına." } },
+        { "who": "maya", "say": { "en": "It was the only free slot! You're not angry, are you?", "tr": "Tek boş saat oydu! Kızmadın, değil mi?" } },
+        { "who": "helen", "say": { "en": "It's fine.", "tr": "Sorun değil." } },
+        { "who": "maya", "say": { "en": "Great! You're the best!", "tr": "Süper! Bir tanesin!" } },
+        { "who": "helen", "say": { "en": "I'll cancel my tango class, then. As usual.", "tr": "Ben de tango dersimi iptal ederim artık. Her zamanki gibi." } }
+      ],
+      "key": 3,
+      "meaning": {
+        "text": "I'm not happy, but I won't argue.",
+        "wrong": [
+          {
+            "text": "Thursday evening suits me well.",
+            "why": {
+              "en": "Then why mention the tango class? Helen is giving something up, and not for the first time.",
+              "tr": "O zaman tango dersini niye söylesin? Helen bir şeyden vazgeçiyor, üstelik ilk kez de değil."
+            }
+          },
+          {
+            "text": "The budget looks good.",
+            "why": {
+              "en": "“It” is the new time. Nobody has said a word about the numbers.",
+              "tr": "Buradaki “it”, toplantının yeni saati. Rakamlardan söz eden olmadı."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who is annoyed, and with whom?", "tr": "Kim, kime kızgın?" },
+        "text": "Helen, with Maya",
+        "wrong": [
+          {
+            "text": "Nobody. It's fine.",
+            "why": {
+              "en": "That's what Helen says. People who are fine don't add “again” and “as usual”.",
+              "tr": "Helen'ın dediği o. Gerçekten sorun etmeyen biri “yine” ve “her zamanki gibi” demez."
+            }
+          },
+          {
+            "text": "Maya, with Helen",
+            "why": {
+              "en": "Maya is cheerful from start to finish. That's part of the problem.",
+              "tr": "Maya baştan sona neşeli. Sorunun bir parçası da bu zaten."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "A short “It's fine.” with nothing after it often means it isn't. When it really is, people add something warm: “It's fine, don't worry!”",
+        "tr": "Arkası gelmeyen kısa bir “It's fine.” çoğu zaman “sorun var” demektir. Gerçekten sorun yoksa arkasından sıcak bir şey gelir: “It's fine, don't worry!”"
+      },
+      "caught": [
+        { "who": "maya", "say": { "en": "Did that bush just sigh?", "tr": "Şu çalı az önce iç mi çekti?" } },
+        { "who": "helen", "say": { "en": "One more sound, and I'll charge it rent.", "tr": "Bir daha ses çıkarırsa ondan kira alırım." } }
+      ]
+    },
+    {
+      "id": "launch-song",
+      "place": "table",
+      "lines": [
+        { "who": "maya", "say": { "en": "So? What did you think of my launch song?", "tr": "Ee? Açılış şarkımı nasıl buldunuz?" } },
+        { "who": "victor", "say": { "en": "It was certainly long.", "tr": "Uzun olduğu kesin." } },
+        { "who": "helen", "say": { "en": "And you knew all the words.", "tr": "Sözlerin hepsini de ezbere biliyordun." } },
+        { "who": "maya", "say": { "en": "So we'll play it at the opening?", "tr": "O zaman açılışta çalıyoruz?" } },
+        { "who": "victor", "say": { "en": "Let's not rush into anything.", "tr": "Acele karar vermeyelim." } }
+      ],
+      "key": 1,
+      "meaning": {
+        "text": "I didn't like the song.",
+        "wrong": [
+          {
+            "text": "I like long songs.",
+            "why": {
+              "en": "“Long” is not praise. Maya asked for an opinion, and Victor gave a measurement.",
+              "tr": "“Uzun” övgü değil. Maya fikir sordu, Victor ölçü verdi."
+            }
+          },
+          {
+            "text": "I'd like to hear it again.",
+            "why": {
+              "en": "Then listen to what he says about the opening. He is in no hurry to hear it again.",
+              "tr": "Açılış için ne dediğine bak. Victor'un şarkıyı bir daha dinlemeye hiç niyeti yok."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who likes the song?", "tr": "Şarkıyı kim beğeniyor?" },
+        "text": "Only Maya",
+        "wrong": [
+          {
+            "text": "Maya and Helen",
+            "why": {
+              "en": "Knowing the words is the least a singer can do. Helen looked for something nice to say, and that was all she found.",
+              "tr": "Şarkı söyleyenin sözleri bilmesi zaten beklenir. Helen söyleyecek güzel bir şey aradı, bula bula bunu buldu."
+            }
+          },
+          {
+            "text": "All three of them",
+            "why": {
+              "en": "Nobody but Maya says “good”, “nice” or “I like it”. That silence is the answer.",
+              "tr": "Maya dışında kimse “güzel” ya da “beğendim” demiyor. Cevap işte o sessizlik."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "To avoid “I don't like it”, people praise something small or beside the point. Listen for the praise that is missing.",
+        "tr": "“Beğenmedim” dememek için küçük ya da konuyla ilgisiz bir şey övülür. Sen, söylenmeyen övgüye kulak ver."
+      },
+      "caught": [
+        { "who": "victor", "say": { "en": "Even that bush is holding its ears down.", "tr": "Şu çalı bile kulaklarını indirmiş." } },
+        { "who": "maya", "say": { "en": "See? The bush is moving to the beat!", "tr": "Gördünüz mü? Çalı ritim tutuyor!" } }
+      ]
+    },
+    {
+      "id": "four-hundred-balloons",
+      "place": "table",
+      "lines": [
+        {
+          "who": "maya",
+          "say": { "en": "Helen, could we get some balloons for the opening? Say, four hundred?", "tr": "Helen, açılış için biraz balon alabilir miyiz? Dört yüz tane falan?" }
+        },
+        { "who": "helen", "say": { "en": "That's an interesting idea.", "tr": "İlginç bir fikir." } },
+        { "who": "maya", "say": { "en": "I know! When can I order them?", "tr": "Değil mi? Ne zaman sipariş edeyim?" } },
+        {
+          "who": "helen",
+          "say": { "en": "Let me look at the numbers. I'll get back to you after the opening.", "tr": "Bir rakamlara bakayım. Açılıştan sonra sana haber veririm." }
+        },
+        { "who": "maya", "say": { "en": "Perfect! Wait. After the opening?", "tr": "Harika! Dur bir dakika. Açılıştan sonra mı?" } }
+      ],
+      "key": 1,
+      "meaning": {
+        "text": "No. We're not buying them.",
+        "wrong": [
+          {
+            "text": "I like it. I just need some time.",
+            "why": {
+              "en": "She'll answer after the opening, when nobody needs balloons. That isn't more time. That's a no.",
+              "tr": "Cevap açılıştan sonra gelecek, yani balon kimseye lazım değilken. Bu, zaman istemek değil, hayır demek."
+            }
+          },
+          {
+            "text": "Tell me more about it.",
+            "why": {
+              "en": "Helen asks no questions at all. People who are really interested ask some.",
+              "tr": "Helen tek bir soru bile sormuyor. Gerçekten ilgilenen biri soru sorar."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "When does Maya understand the answer?", "tr": "Maya cevabı ne zaman anlıyor?" },
+        "text": "At the very end",
+        "wrong": [
+          {
+            "text": "Right away",
+            "why": {
+              "en": "Right after “interesting”, Maya asks when to order. To Maya it was a yes.",
+              "tr": "Maya “interesting” sözünün hemen ardından ne zaman sipariş edeceğini soruyor. Yani onu evet sandı."
+            }
+          },
+          {
+            "text": "Never",
+            "why": {
+              "en": "Listen to the last line: “Wait. After the opening?” That is the moment.",
+              "tr": "Son cümleyi dinle: “Wait. After the opening?” İşte o an."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "At work, a no often sounds like “interesting” and “I'll get back to you”. With no question and no early date, don't wait for a yes.",
+        "tr": "İş yerinde hayır, çoğu zaman “interesting” ve “I'll get back to you” kılığında gelir. Soru yoksa, yakın bir tarih de yoksa evet bekleme."
+      },
+      "caught": [
+        { "who": "helen", "say": { "en": "That bush costs us nothing. Leave it there.", "tr": "O çalının bize masrafı yok. Dursun orada." } },
+        { "who": "maya", "say": { "en": "Could we put balloons on the bush?", "tr": "Çalıya balon bağlasak?" } }
+      ]
+    },
+    {
+      "id": "heavy-parcel",
+      "place": "post",
+      "lines": [
+        { "who": "pip", "say": { "en": "This parcel is really heavy, you know.", "tr": "Bu paket de çok ağırmış ha." } },
+        { "who": "greta", "say": { "en": "I can see that. Poor you.", "tr": "Görüyorum. Kıyamam." } },
+        { "who": "pip", "say": { "en": "And it's a very long way to the stump.", "tr": "Kütüğe kadar da yol çok uzun." } },
+        { "who": "greta", "say": { "en": "Lovely day for a walk! Say hi to Victor for me.", "tr": "Yürüyüş için ne güzel gün! Victor'a selam söyle." } },
+        { "who": "pip", "say": { "en": "Never mind. I'll manage.", "tr": "Neyse, boş ver. Ben hallederim." } }
+      ],
+      "key": 0,
+      "meaning": {
+        "text": "Please help me carry it.",
+        "wrong": [
+          {
+            "text": "Look how strong I am.",
+            "why": {
+              "en": "Somebody who is showing off doesn't add “a very long way”. Pip is collecting reasons for help.",
+              "tr": "Hava atan biri üstüne “yol çok uzun” demez. Pip yardım için sebep sıralıyor."
+            }
+          },
+          {
+            "text": "I don't want to deliver it.",
+            "why": {
+              "en": "Pip goes in the end: “I'll manage.” The problem is doing it alone.",
+              "tr": "Pip sonunda yola çıkıyor: “I'll manage.” Sorun, bunu tek başına yapmak."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who is annoyed, and with whom?", "tr": "Kim, kime kızgın?" },
+        "text": "Pip, with Greta",
+        "wrong": [
+          {
+            "text": "Greta, with Pip",
+            "why": {
+              "en": "Greta is in a very good mood. The hint simply didn't arrive.",
+              "tr": "Greta'nın keyfi gayet yerinde. İmayı fark etmedi, hepsi bu."
+            }
+          },
+          {
+            "text": "Pip, with Victor",
+            "why": {
+              "en": "Victor only gets the parcel. “Never mind” is for Greta, who offered nothing but greetings.",
+              "tr": "Victor sadece paketi alacak kişi. “Never mind” sözü Greta'ya. Çünkü Greta yardım yerine selam verdi."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "People often state a problem and hope you'll offer to help. A good answer is “Do you want a hand with that?”",
+        "tr": "Çoğu kişi yardım istemek yerine derdini söyler ve teklifin senden gelmesini bekler. İyi bir cevap: “Do you want a hand with that?”"
+      },
+      "caught": [
+        { "who": "pip", "say": { "en": "Morning, bush. No mail for you either.", "tr": "Günaydın, çalı. Sana da posta yok." } },
+        { "who": "greta", "say": { "en": "Bushes need an appointment, please.", "tr": "Çalılar randevuyla geliyor, lütfen." } }
+      ]
+    },
+    {
+      "id": "sunken-raft",
+      "place": "post",
+      "lines": [
+        { "who": "pip", "say": { "en": "How was the team day, Greta?", "tr": "Ekip günü nasıl geçti, Greta?" } },
+        { "who": "greta", "say": { "en": "Well, the raft sank.", "tr": "Valla, sal battı." } },
+        { "who": "pip", "say": { "en": "Oh no. Was anybody on it?", "tr": "Eyvah. Üstünde biri var mıydı?" } },
+        { "who": "greta", "say": { "en": "Victor was. It wasn't ideal.", "tr": "Victor vardı. Pek ideal olmadı." } },
+        { "who": "pip", "say": { "en": "Didn't anyone check it first?", "tr": "Önceden kontrol eden olmadı mı?" } },
+        { "who": "greta", "say": { "en": "That was Otto's job. Otto said it was probably fine. Probably.", "tr": "O iş Otto'daydı. Otto “herhalde sağlamdır” dedi. Herhalde." } }
+      ],
+      "key": 3,
+      "meaning": {
+        "text": "It was terrible.",
+        "wrong": [
+          {
+            "text": "It was nearly perfect.",
+            "why": {
+              "en": "The words sound close to that, but the raft sank under the boss. The facts are much bigger than the words.",
+              "tr": "Sözler buna yakın gibi, ama sal patronla birlikte battı. Olay, sözlerden çok daha büyük."
+            }
+          },
+          {
+            "text": "It wasn't my idea.",
+            "why": {
+              "en": "“Ideal” and “idea” sound alike, but “ideal” means perfect.",
+              "tr": "“Ideal” ile “idea” kulağa benzer gelir ama “ideal” kusursuz demek, fikir değil."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who is annoyed, and with whom?", "tr": "Kim, kime kızgın?" },
+        "text": "Greta, with Otto",
+        "wrong": [
+          {
+            "text": "Greta, with Pip",
+            "why": {
+              "en": "Pip only asks questions, and Greta answers them calmly. The second “probably” is for somebody else.",
+              "tr": "Pip sadece soruyor, Greta da sakin sakin cevap veriyor. İkinci “probably” başkasına."
+            }
+          },
+          {
+            "text": "Otto, with Victor",
+            "why": {
+              "en": "Otto isn't here, and nobody says that Otto minds. Otto sleeps very well.",
+              "tr": "Otto burada değil, üstelik umursadığını söyleyen de yok. Otto'nun uykusu gayet iyi."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "This is understatement: the bigger the problem, the smaller the words. “Not ideal” or “a bit of a problem” can mean a disaster.",
+        "tr": "Buna “understatement” denir: sorun büyüdükçe sözler küçülür. “Not ideal” ya da “a bit of a problem” düpedüz felaket anlamına gelebilir."
+      },
+      "caught": [
+        { "who": "greta", "say": { "en": "That bush has very good posture.", "tr": "Şu çalının duruşu ne kadar düzgün." } },
+        { "who": "greta", "say": { "en": "Wonderful. Now the bush knows about the raft, too.", "tr": "Harika. Sal meselesini artık çalı da biliyor." } }
+      ]
+    },
+    {
+      "id": "holiday-form",
+      "place": "post",
+      "lines": [
+        { "who": "greta", "say": { "en": "Pip, do you have that holiday form for me?", "tr": "Pip, şu izin formu hazır mı?" } },
+        { "who": "pip", "say": { "en": "Nearly! I just need to find a pen.", "tr": "Az kaldı! Bir kalem bulayım, tamam." } },
+        { "who": "greta", "say": { "en": "You said that in October.", "tr": "Ekimde de öyle demiştin." } },
+        { "who": "pip", "say": { "en": "It's a very long form.", "tr": "Ama çok uzun bir form." } },
+        { "who": "greta", "say": { "en": "It's one page. But please, take your time.", "tr": "Bir sayfa. Ama lütfen, hiç acele etme." } },
+        { "who": "pip", "say": { "en": "Thanks, Greta. That's really kind.", "tr": "Sağ ol, Greta. Çok incesin." } }
+      ],
+      "key": 4,
+      "meaning": {
+        "text": "I've waited long enough. Do it now.",
+        "wrong": [
+          {
+            "text": "There's no hurry.",
+            "why": {
+              "en": "Those are the words. But Greta has been waiting since October for one page.",
+              "tr": "Sözler öyle diyor. Ama Greta tek bir sayfayı ekimden beri bekliyor."
+            }
+          },
+          {
+            "text": "I can fill it in for you.",
+            "why": {
+              "en": "That would be an offer, and Greta makes none. Only the patience is running out.",
+              "tr": "Bu bir teklif olurdu, Greta ise bir şey teklif etmiyor. Sadece sabrı tükeniyor."
+            }
+          }
+        ]
+      },
+      "second": {
+        "ask": { "en": "Who is annoyed, and with whom?", "tr": "Kim, kime kızgın?" },
+        "text": "Greta, with Pip",
+        "wrong": [
+          {
+            "text": "Pip, with Greta",
+            "why": {
+              "en": "Pip says thank you, and means it. Pip believed every word.",
+              "tr": "Pip teşekkür ediyor, hem de içinden gelerek. Her kelimeye inandı."
+            }
+          },
+          {
+            "text": "Both, with the form",
+            "why": {
+              "en": "Only Pip complains about the form. Greta's problem has spines.",
+              "tr": "Formdan yakınan yalnız Pip. Greta'nın derdi ise dikenli."
+            }
+          }
+        ]
+      },
+      "lesson": {
+        "en": "“Take your time” is kind at the start. After a long wait it can mean the opposite. What came just before it tells you which.",
+        "tr": "“Take your time” işin başında kibarlıktır. Uzun bir bekleyişten sonra tam tersi olabilir. Hangisi olduğunu hemen öncesinde söylenenler gösterir."
+      },
+      "caught": [
+        { "who": "greta", "say": { "en": "Is that bush on our payroll?", "tr": "Şu çalı bizden maaş alıyor mu?" } },
+        { "who": "pip", "say": { "en": "I had a pen. I think the bush took it.", "tr": "Bir kalemim vardı. Galiba çalı aldı." } }
+      ]
+    }
+  ]
+}

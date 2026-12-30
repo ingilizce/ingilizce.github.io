@@ -1,5 +1,7 @@
-import { heardAt, type Heard } from '../stores/voice';
+import type { OverheardLine } from '../game/overhearSchema';
 import type { GameState } from '../game/types';
+import { heardAt, type Heard } from '../stores/voice';
+import { tableSituation } from '../stores/world';
 
 export type Seat = 'left' | 'middle' | 'right';
 export const SEATS: Seat[] = ['left', 'middle', 'right'];
@@ -30,13 +32,19 @@ export function planBeats(s: GameState, before: GameState | null, now: number): 
   });
 }
 
+/** The same for one line at the table while you walk or hide. Nobody there talks if a neighbour does. */
+export function planLine(line: OverheardLine | null, now: number): Beat[] {
+  const voice = tableSituation.cast.find((c) => c.id === line?.who)?.seat;
+  return line && voice ? [{ voice, from: now, to: now + secondsFor(line.say.en) }] : [];
+}
+
 export const talkingAt = (beats: Beat[], now: number) => beats.find((b) => now >= b.from && now < b.to)?.voice ?? null;
 
-/** Who is heard in the meeting right now. The neighbours in the forest have no seat. */
+/** Who is heard at the table right now, in a meeting or on the walk, where no situation is played. The neighbours in the forest have no seat. */
 export function seatHeard(s: GameState, heard: Heard | null, now: number): Voice | null {
   const id = heardAt(heard, now)?.voice;
   if (id === 'you') return id;
-  return s.situation?.cast.find((c) => c.id === id)?.seat ?? null;
+  return (s.situation ?? tableSituation).cast.find((c) => c.id === id)?.seat ?? null;
 }
 
 /** The person this round is about. */

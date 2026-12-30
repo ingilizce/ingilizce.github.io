@@ -42,12 +42,15 @@ export function deviceStop() {
   if (hasDevice()) speechSynthesis.cancel();
 }
 
-/** `onOver` is called when all is said, or when nothing can be said. After deviceStop it means nothing any more. */
-export function deviceSpeak(parts: DevicePart[], onOver: () => void) {
+/**
+ * `onOver` is called when all is said, or when nothing can be said. After deviceStop it means nothing any more.
+ * `onPart` is called when a part begins, in browsers that tell.
+ */
+export function deviceSpeak(parts: DevicePart[], onOver: () => void, onPart: (index: number) => void = () => {}) {
   if (!hasDevice()) return onOver();
   speechSynthesis.cancel();
   const all = speechSynthesis.getVoices();
-  queue = parts.map(({ text, name, role, pitch }) => {
+  queue = parts.map(({ text, name, role, pitch }, i) => {
     const chosen = voiceFor(role, all);
     // Some voices run on a server, and your name must not leave this device.
     const line = new SpeechSynthesisUtterance(address(text, chosen?.localService ? name : ''));
@@ -55,6 +58,7 @@ export function deviceSpeak(parts: DevicePart[], onOver: () => void) {
     line.lang = chosen?.lang.replace('_', '-') ?? 'en-US';
     line.pitch = pitch ?? CASTING[role].pitch;
     line.rate = RATE;
+    line.onstart = () => onPart(i);
     return line;
   });
   const last = queue.at(-1)!;
