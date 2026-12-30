@@ -3,6 +3,7 @@ import { findKeyword, folk } from '../game/content';
 import { callsYou } from '../game/name';
 import { partsOf } from '../game/repair';
 import { useGame } from '../stores/game';
+import { linesAhead, useGossip } from '../stores/gossip';
 import { useName } from '../stores/name';
 import { awaiting } from '../stores/overhear';
 import { useSpoken, type Part } from '../stores/spoken';
@@ -132,12 +133,12 @@ export function useSpeech() {
     });
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);
-      if (one) kitten?.prepare(helloLines(one).map(named));
+      if (one) kitten?.prepare(helloLines(one, linesAhead(one.id)).map(named));
       const overheard = near === before.near ? [] : awaiting(near);
       if (overheard.length) kitten?.prepare(overheard.map(lineOf));
       if (talk === before.talk) return;
       const said = helloLine(talk);
-      if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!));
+      if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!, useGossip.getState().chat?.lines.slice(talk!.line + 1)));
       else hush();
     });
     const unsubscribeWords = useWords.subscribe(({ find, practice }, before) => {

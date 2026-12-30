@@ -5,6 +5,7 @@ import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
 import { useOverhear } from '../stores/overhear';
 import { NapPlace } from './Dream';
+import Neighbours, { Visit, useVisit } from './Neighbours';
 import Overhear, { HidingPlaces } from './Overhear';
 import Saves from './Saves';
 import { T } from './text';
@@ -95,9 +96,12 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
 /** Everything there is to play, as a list: for those who would rather not walk, or cannot. */
 export default function Places() {
   const listening = useOverhear((s) => s.now);
+  const isVisiting = useVisit();
   if (listening) return <Overhear now={listening} inMenu />;
+  if (isVisiting) return <Visit />;
   return (
     <>
+      <Neighbours />
       {roadmap.tracks.map((track) => (
         <Track key={track.id} {...track} />
       ))}

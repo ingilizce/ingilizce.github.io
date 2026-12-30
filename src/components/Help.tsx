@@ -70,6 +70,12 @@ export default function Help() {
           tr="Bir çalının üstünde üç nokta görürsen arkasında birileri konuşuyordur. Oraya saklan, dinle ve aslında ne demek istediklerini bul."
         />
       </p>
+      <p data-wood="light">
+        <T
+          en="A parcel in the air shows who has a favour to ask, or who gets what you carry. You can always say no."
+          tr="Havadaki paket, kimin senden bir ricası olduğunu ya da taşıdığın şeyin kime gideceğini gösterir. Her zaman hayır diyebilirsin."
+        />
+      </p>
       <h3 data-wood="dark">
         <T en="In a conversation" tr="Konuşurken" />
       </h3>

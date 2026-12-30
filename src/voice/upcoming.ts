@@ -40,4 +40,4 @@ export function upcoming({ screen, situation, rounds, index, feedback, repair }:
   return lines;
 }
 
-export const helloLines = (one: Folk[number]): Line[] => one.lines.map(({ en }) => ({ text: en, voice: one.voice }));
+export const helloLines = (one: Folk[number], lines = one.lines): Line[] => lines.map(({ en }) => ({ text: en, voice: one.voice }));

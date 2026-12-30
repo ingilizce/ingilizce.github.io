@@ -13,6 +13,7 @@ import { Bushes } from './Bushes';
 import { CameraRig } from './CameraRig';
 import { Colleague } from './Colleague';
 import { planBeats, planLine, seatHeard, talkingAt } from './director';
+import { ErrandMark } from './ErrandMark';
 import forest from './forest.json';
 import { Glow } from './Glow';
 import { Daylight, Land, Rope } from './Land';
@@ -202,6 +203,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
       <Leaves live={live} />
       <Bushes live={live} />
       <Beacon live={live} />
+      <ErrandMark live={live} />
     </>
   );
 }

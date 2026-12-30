@@ -4,9 +4,10 @@ import { useMemo, useState } from 'react';
 import { Vector3 } from 'three';
 import { folk } from '../game/content';
 import type { Folk } from '../game/schema';
+import { errandSpeech, useErrands } from '../stores/errands';
 import { gazeNow, saidNow, useOverhear } from '../stores/overhear';
 import { sceneOf, useWords } from '../stores/words';
-import { useWorld } from '../stores/world';
+import { helloLine, useWorld } from '../stores/world';
 import { ANKLE, BUILD, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
@@ -65,8 +66,9 @@ export function Neighbour({ one, live }: { one: Folk[number]; live: Live }) {
     }
     me.wasNear = isNear;
     const { practice } = useWords.getState();
+    const errand = errandSpeech(useErrands.getState().errand);
     const overheard = saidNow(listening);
-    const line = talk?.id === one.id ? one.lines[talk.line].en : practice && isNear && practice.who === one.id ? (practice.answer ? sceneOf(practice).reaction : sceneOf(practice).use.line).en : overheard?.who === one.id ? overheard.say.en : '';
+    const line = errand?.who === one.id ? errand.text : talk?.id === one.id ? helloLine(talk)!.line.en : practice && isNear && practice.who === one.id ? (practice.answer ? sceneOf(practice).reaction : sceneOf(practice).use.line).en : overheard?.who === one.id ? overheard.say.en : '';
     if (line !== me.line) {
       me.line = line;
       me.talkUntil = line ? now + 0.5 + line.length * 0.064 : 0;

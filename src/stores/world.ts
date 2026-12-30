@@ -3,7 +3,9 @@ import { create } from 'zustand';
 import { findSituation, folk, roadmap } from '../game/content';
 import { findSpot } from '../game/overhear';
 import type { Bilingual } from '../game/schema';
+import { isOpen, useErrands } from './errands';
 import { useGame } from './game';
+import { startChat, useGossip } from './gossip';
 import { useOverhear } from './overhear';
 import { useWords } from './words';
 
@@ -29,6 +31,8 @@ type WorldState = {
   setNear: (near: string | null) => void;
   /** Talk to whoever is near, hear the next line, or join the meeting. */
   act: () => void;
+  /** Talk to a neighbour or hear their next line, wherever you are: the list of places uses it too. */
+  talkTo: (id: string) => void;
   /** Use your keywords with whoever is near. */
   practise: () => void;
 };
@@ -47,24 +51,33 @@ export const useWorld = create<WorldState>((set, get) => ({
     // Walking away ends the conversation.
     set({ near, talk: null });
     useWords.getState().stop();
+    useErrands.getState().leave();
     useOverhear.getState().leave();
   },
   act: () => {
-    const { mode, near, talk } = get();
+    const { mode, near, talkTo } = get();
     const { find, practice, goOn } = useWords.getState();
     if (mode === 'walking' && find) return goOn();
     if (practice) return practice.answer ? get().practise() : undefined;
     if (mode !== 'walking' || !near || useGame.getState().screen !== 'map') return;
+    if (useErrands.getState().act(near)) return;
     if (near === MEETING) return useGame.getState().openBriefing(tableSituation.id);
     const spot = findSpot(near);
     if (spot) return useOverhear.getState().now ? useOverhear.getState().goOn() : useOverhear.getState().hide(spot.place, spot.id);
-    const line = talk ? talk.line + 1 : 0;
-    const lines = folk.find((one) => one.id === near)!.lines;
-    set({ talk: line < lines.length ? { id: near, line } : null });
+    talkTo(near);
+  },
+  talkTo: (id) => {
+    const { talk } = get();
+    const line = talk?.id === id ? talk.line + 1 : 0;
+    const { lines, asks } = line > 0 ? useGossip.getState().chat! : startChat(id);
+    const isOver = line >= lines.length;
+    set({ talk: isOver ? null : { id, line } });
+    if (isOver && asks) useErrands.getState().offer(id);
   },
   practise: () => {
     const { mode, near } = get();
-    if (mode !== 'walking' || !near || near === MEETING || findSpot(near) || useGame.getState().screen !== 'map' || useWords.getState().find) return;
+    if (mode !== 'walking' || !near || near === MEETING || findSpot(near) || useGame.getState().screen !== 'map') return;
+    if (useWords.getState().find || isOpen(useErrands.getState().errand)) return;
     set({ talk: null });
     useWords.getState().practise(near);
   },
@@ -73,7 +86,10 @@ export const useWorld = create<WorldState>((set, get) => ({
 /** What is being said in the forest right now. */
 export function helloLine(talk: WorldState['talk']): { name: string; line: Bilingual; isLast: boolean } | null {
   const one = talk && folk.find(({ id }) => id === talk.id);
-  return one ? { name: one.name, line: one.lines[talk.line], isLast: talk.line === one.lines.length - 1 } : null;
+  if (!one) return null;
+  const { chat } = useGossip.getState();
+  const { lines, asks } = chat?.who === one.id ? chat : { lines: one.lines, asks: false };
+  return { name: one.name, line: lines[talk.line], isLast: talk.line === lines.length - 1 && !asks };
 }
 
 /** The thumb stick, from -1 to 1: x to the right, y forward. Read every frame, so it lives outside React. `rests` until it is pushed anew. */
