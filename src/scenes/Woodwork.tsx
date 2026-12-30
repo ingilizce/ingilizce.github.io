@@ -5,7 +5,7 @@ import {
 } from 'three';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
-import { NARROW, PIXEL, carve, discard, post, rope, type Carving } from './carve';
+import { NARROW, PIXEL, carve, discard, measure, post, rope, scale, type Carving } from './carve';
 import { ease, wake, type Live } from './live';
 import { light } from './shaders/light';
 
@@ -16,7 +16,7 @@ const FALL = { stiffness: 80, damping: 13 };
 const SWAY = { stiffness: 40, damping: 3.5 };
 /** How far the bar is pulled up while the menu is open. */
 const RISE = 1.4;
-/** In pixels: how far above the picture things are tied, and from the end of a plank to its nail. */
+/** In pixels of the design: how far above the picture things are tied, and from the end of a plank to its nail. */
 const ABOVE = 60;
 const NAIL = 13;
 
@@ -225,7 +225,7 @@ export function Woodwork({ live }: { live: Live }) {
       it.ropes.add(rope(longest), rope(longest));
       it.ropes.userData.length = longest;
     }
-    [left + NAIL, right - NAIL].forEach((x, i) =>
+    [left + NAIL * scale, right - NAIL * scale].forEach((x, i) =>
       it.ropes.children[i].position.set((x - frame.width / 2) * PIXEL, (frame.height / 2 + above) * PIXEL + it.ropes.userData.length - length, -0.06),
     );
   };
@@ -246,13 +246,13 @@ export function Woodwork({ live }: { live: Live }) {
       const middle = box.left + box.width / 2;
       if (piece.dataset.stands !== undefined) {
         // This one stands on two posts at the lower edge, and ducks when the bar goes up.
-        const length = Math.round(frame.bottom - box.top + ABOVE) * PIXEL;
+        const length = Math.round(frame.bottom - box.top + ABOVE * scale) * PIXEL;
         if (length !== plank.ropeLength) {
           plank.ropeLength = length;
           for (const one of [...plank.ropes.children]) discard(one as Group);
           for (const side of [-1, 1]) {
             const one = post(length, side + 1);
-            one.position.x = side * (box.width / 2 - NAIL * 1.6) * PIXEL;
+            one.position.x = side * (box.width / 2 - NAIL * scale * 1.6) * PIXEL;
             plank.ropes.add(one);
           }
         }
@@ -265,24 +265,24 @@ export function Woodwork({ live }: { live: Live }) {
       }
       const over = boxes.findIndex((b) => b.bottom <= box.top + 1 && b.left < middle && b.right > middle);
       const holder = over < 0 ? box : boxes[over];
-      const from = over < 0 ? frame.top - ABOVE : boxes[over].bottom - 6;
+      const from = over < 0 ? frame.top - ABOVE * scale : boxes[over].bottom - 6;
       const length = Math.round(box.top - from + 8) * PIXEL;
       if (length !== plank.ropeLength) {
         plank.ropeLength = length;
         for (const one of [...plank.ropes.children]) discard(one as Group);
         const isSlice = piece.dataset.wood === 'slice';
-        const sides = isSlice || box.width < NARROW ? [0] : [-1, 1];
+        const sides = isSlice || box.width < NARROW * scale ? [0] : [-1, 1];
         for (const side of sides) {
           const one = rope(length, false);
-          one.position.x = side * (box.width / 2 - NAIL) * PIXEL;
+          one.position.x = side * (box.width / 2 - NAIL * scale) * PIXEL;
           plank.ropes.add(one);
         }
       }
       // Everything turns around a point above the picture, so that a chain of planks stays a chain.
-      const pivot = frame.top - ABOVE;
+      const pivot = frame.top - ABOVE * scale;
       const center = holder.left + holder.width / 2;
       const x = (middle - center) * PIXEL;
-      plank.hinge.position.set((center - frame.left - frame.width / 2) * PIXEL, (frame.height / 2 + ABOVE) * PIXEL, 0);
+      plank.hinge.position.set((center - frame.left - frame.width / 2) * PIXEL, (frame.height / 2 + ABOVE * scale) * PIXEL, 0);
       plank.group.position.set(x, -(box.top + box.height / 2 - pivot) * PIXEL, plank.group.position.z);
       plank.ropes.position.set(x, -(from - pivot) * PIXEL, -0.06);
       spring(plank.swing, SWAY, live.delta);
@@ -298,6 +298,10 @@ export function Woodwork({ live }: { live: Live }) {
     // Where the picture really is on the screen, also while it is changing its size.
     const frame = gl.domElement.getBoundingClientRect();
     if (!frame.width) return;
+    if (measure()) {
+      clearSign();
+      drop(it.barPlanks);
+    }
     const { camera, sign, fall, rise } = it;
     const height = frame.height * PIXEL;
     camera.aspect = frame.width / frame.height;

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { dream } from '../game/dream';
 import { heardIn } from '../game/floor';
 import { roundCount } from '../game/story';
@@ -21,6 +21,7 @@ import { OnTable, StoryBriefing, StoryResult, useStoryTitle } from './Story';
 import { T, Turkish } from './text';
 import Trade, { TradeBriefing, TradeResult, useTradeTitle } from './Trade';
 import { restingScroll, useRestingScroll } from './useRestingScroll';
+import { useFit } from './useFit';
 import { useFullscreen } from './useFullscreen';
 import { useBackground } from './useBackground';
 import { useSaved } from './useSaved';
@@ -37,6 +38,17 @@ function useBackButton(isAway: boolean) {
     window.addEventListener('popstate', openMap);
     return () => window.removeEventListener('popstate', openMap);
   }, [openMap]);
+}
+
+/** The sheet of paper in the lower half. All of it can be seen at once. */
+function Panel({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useFit(box);
+  return (
+    <div ref={box} className="panel">
+      {children}
+    </div>
+  );
 }
 
 export default function Game() {
@@ -168,7 +180,7 @@ export default function Game() {
             </div>
             <Cast show={screen === 'briefing' ? 'role' : 'mood'} />
             <OnTable />
-            <div key={shot} className="panel">
+            <Panel key={shot}>
               {round ? (
                 <Meeting round={round} />
               ) : floor ? (
@@ -188,7 +200,7 @@ export default function Game() {
               ) : (
                 <Result />
               )}
-            </div>
+            </Panel>
             <Announcer />
           </main>
         )}

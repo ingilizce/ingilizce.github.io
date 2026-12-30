@@ -1,9 +1,9 @@
 /* "Take the floor": waiting for the moment, and the conversation once more at the end. The rest is that of a meeting and a story. */
 .menu .track .ready--floor {
-  margin-top: 7px;
+  margin-top: 0.4375rem;
 }
 .floor-how {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 .choice--back:not(:active) {
   background: none;
@@ -15,11 +15,11 @@
   font-weight: 750;
 }
 .moments li {
-  padding: 10px 0 11px 12px;
+  padding: 0.625rem 0 0.6875rem 0.75rem;
   display: grid;
-  gap: 4px;
+  gap: 0.25rem;
   border-top: 1px solid var(--line);
-  border-left: 4px solid transparent;
+  border-left: 0.25rem solid transparent;
 }
 .moments li[data-free] {
   border-left-color: #2f6b57;
@@ -31,16 +31,16 @@
 .moment-kind {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   color: var(--quiet);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 [data-free] > .moment-kind {
   color: #235544;
   font-weight: 650;
 }
 .moment-kind .icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   stroke-width: 3;
 }

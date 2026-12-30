@@ -4,7 +4,7 @@
 }
 .errand-options .word-choice {
   width: 100%;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
@@ -12,18 +12,18 @@
 /* Long answers scroll on a small phone; the line above them stays */
 .walk .practice > .errand-options {
   flex: 0 1 auto;
-  min-height: 120px;
-  margin: 0 -8px -8px;
-  padding: 0 8px 8px;
+  min-height: 7.5rem;
+  margin: 0 -0.5rem -0.5rem;
+  padding: 0 0.5rem 0.5rem;
   overflow-y: auto;
   pointer-events: auto;
 }
 .carried-place {
   position: absolute;
-  top: 12px;
+  top: 0.75rem;
   right: var(--edge);
   /* Beside "Places" */
-  max-width: min(340px, calc(100% - 2 * var(--edge) - 156px));
+  max-width: min(21.25rem, calc(100% - 2 * var(--edge) - 9.75rem));
 }
 .forest > .carried-place {
   pointer-events: none;
@@ -31,15 +31,15 @@
 .carried {
   display: flex;
   align-items: flex-start;
-  border-radius: 16px;
+  border-radius: 1rem;
   background: rgb(255 253 246 / 0.92);
   box-shadow: var(--lift);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.3;
   animation: speak 260ms var(--settle);
 }
 .carried p {
-  padding: 9px 0 10px 14px;
+  padding: 0.5625rem 0 0.625rem 0.875rem;
 }
 .carried strong {
   display: block;
@@ -50,41 +50,41 @@
 }
 .carried button {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   pointer-events: auto;
 }
 .carried .icon {
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 .in-hand {
-  margin-bottom: 7px;
-  padding: 12px 0;
+  margin-bottom: 0.4375rem;
+  padding: 0.75rem 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 0.5rem 0.75rem;
   align-items: center;
 }
 .in-hand p {
-  flex: 1 1 200px;
+  flex: 1 1 12.5rem;
 }
 .page--wooden .menu .in-hand {
-  padding: 14px 30px 17px;
+  padding: 0.875rem 1.875rem 1.0625rem;
   color: #3c2a30;
   font-weight: 540;
 }
 .page--wooden .menu .in-hand .plain {
-  padding: 8px 20px;
+  padding: 0.5rem 1.25rem;
   color: #fff1d3;
 }
 /* Low and wide: no second line */
 @media (max-height: 520px) and (min-width: 640px) {
   .errand-options .word-choice {
-    min-height: 44px;
-    padding-block: 6px 7px;
-    font-size: 16px;
+    min-height: 2.75rem;
+    padding-block: 0.375rem 0.4375rem;
+    font-size: 1rem;
   }
 }

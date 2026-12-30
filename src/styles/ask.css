@@ -1,15 +1,15 @@
 /* "Ask first": what you know so far, and the questions worth keeping */
 .notes {
   display: grid;
-  gap: 5px;
-  padding-left: 10px;
+  gap: 0.3125rem;
+  padding-left: 0.625rem;
   border-left: 3px solid var(--ink);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.35;
 }
 .notes li {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: baseline;
 }
 .notes b {
@@ -21,19 +21,19 @@
 }
 .notes .icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   stroke-width: 3;
   align-self: start;
   margin-top: 3px;
 }
 .notes-price {
   color: var(--quiet);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .lesson {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .lesson > div {
   display: grid;
@@ -42,10 +42,10 @@
 
 @media (min-width: 820px) and (min-height: 521px) {
   .lesson .phrase-text {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   /* The first step: four questions side by side */
   .intent + .choices .choice {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 }

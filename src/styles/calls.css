@@ -3,16 +3,16 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 4px 6px;
+  gap: 0.25rem 0.375rem;
 }
 .call-word {
-  min-width: 44px;
-  min-height: 48px;
-  padding: 4px 6px;
+  min-width: 2.75rem;
+  min-height: 3rem;
+  padding: 0.25rem 0.375rem;
   display: grid;
   align-content: start;
   justify-items: center;
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 650;
   line-height: 1.25;
   text-align: center;
@@ -30,7 +30,7 @@ span.call-word {
   opacity: 0.6;
 }
 .call-full {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 550;
 }
 .call-full:not(.call-hole) {
@@ -39,21 +39,21 @@ span.call-word {
 .call-lines {
   display: grid;
   gap: 2px;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 .call-lines dt {
   color: var(--quiet);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .call-lines dd {
-  margin: 0 0 6px;
+  margin: 0 0 0.375rem;
   text-wrap: pretty;
 }
 .call-short {
-  margin-top: 6px;
+  margin-top: 0.375rem;
   display: grid;
-  gap: 8px;
-  font-size: 16px;
+  gap: 0.5rem;
+  font-size: 1rem;
 }
 @media (hover: hover) {
   .call-word:not([aria-disabled='true']):hover .call-hole {
@@ -62,6 +62,6 @@ span.call-word {
 }
 @media (max-width: 599px), (max-height: 520px) {
   .call-word {
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
 }

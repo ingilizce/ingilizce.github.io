@@ -1,0 +1,122 @@
+/**
+ * Plays the game at several screen sizes and lists what does not fit: anything that scrolls, sticks out of the window or
+ * lies under something else. Nothing in the game may scroll. Run it with `pnpm dev` in the console of an empty tab of
+ * the same address:
+ *
+ *   const { audit } = await import('/assets/fit/audit.js'); await audit()
+ *
+ * `audit({ sizes, languages, only, plays })` narrows it down. The progress of that browser is not touched.
+ */
+export const SIZES = {
+  tv: [1920, 1080], hd: [1280, 720], laptop: [1440, 789], small: [1024, 640], tablet: [820, 1180], deck: [1280, 800],
+  phone: [390, 844], little: [360, 640], side: [844, 390], short: [667, 375],
+};
+const ALL = ['meeting-disagree', 'greetings', 'small-talk'];
+const MODES = ['talk', 'story', 'dream', 'floor', 'trade'];
+/** The launch and the dream belong to the meeting only. */
+const SITUATIONS = { talk: ALL, story: ['meeting-disagree'], dream: ['meeting-disagree'], floor: ALL, trade: ['meeting-disagree', 'small-talk'] };
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/** What is wrong with the picture now. */
+export function check(view) {
+  const { document: page, innerWidth: w, innerHeight: h } = view;
+  const wrong = [];
+  const root = page.scrollingElement;
+  if (root.scrollHeight > h + 1) wrong.push(`page scrolls by ${root.scrollHeight - h}`);
+  if (root.scrollWidth > w + 1) wrong.push(`page is ${root.scrollWidth - w} too wide`);
+  const scope = page.querySelector('dialog[open]') ?? page.querySelector('.page');
+  const nameOf = (e) => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).split(' ').join('.')}`;
+  for (const e of [scope, ...scope.querySelectorAll('*')]) {
+    if (e.closest('.sr-only, .loading, svg, canvas, .tile--flying') || !e.getClientRects().length) continue;
+    const style = view.getComputedStyle(e);
+    if (style.visibility === 'hidden') continue;
+    const over = e.scrollHeight - e.clientHeight;
+    if (over > 1 && e.clientHeight && style.overflowY !== 'visible') wrong.push(`${nameOf(e)} ${style.overflowY === 'hidden' ? 'cuts off' : 'scrolls by'} ${over}`);
+    const isWords = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
+    if (!isWords && !e.matches('button, input')) continue;
+    const box = e.getBoundingClientRect();
+    if (box.width < 2) continue;
+    if (box.left < -1 || box.top < -1 || box.right > w + 1 || box.bottom > h + 1) wrong.push(`${nameOf(e)} sticks out: ${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)}`);
+    if (e.scrollWidth > e.clientWidth + 2 && style.display !== 'inline' && e.clientWidth) wrong.push(`${nameOf(e)} is too narrow for its words`);
+  }
+  return wrong;
+}
+
+export async function open([width, height], turkish = false) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = `position:fixed;top:0;left:0;border:0;width:${width}px;height:${height}px`;
+  frame.src = '/';
+  document.body.replaceChildren(frame);
+  await new Promise((done) => (frame.onload = done));
+  const view = frame.contentWindow;
+  // A store of its own, so that nobody's progress is lost, and a clock that makes no one wait.
+  const kept = new Map([['ingilizce.turkish', String(turkish)]]);
+  Object.defineProperty(view, 'localStorage', { value: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)), removeItem: (k) => kept.delete(k) } });
+  const stores = {};
+  const load = view.eval('(path) => import(path)');
+  for (const name of ['game', 'world', 'words', 'menu', 'name', 'overhear', 'calls', 'errands', 'promises', 'messages', 'stroll'])
+    Object.assign(stores, await load(`/src/stores/${name}.ts`));
+  for (let i = 0; i < 100 && !stores.useWorld.getState().isReady; i++) await wait(100);
+  await view.document.fonts.ready;
+  const tick = view.performance.now.bind(view.performance);
+  let ahead = 0;
+  view.performance.now = () => tick() + (ahead += 500);
+  return { view, stores, wait };
+}
+
+const isShown = (e) => e.getClientRects().length > 0 && e.checkVisibility({ visibilityProperty: true });
+
+/** Presses random buttons of a conversation until it is over. */
+async function play({ view, stores }, see) {
+  const { useGame } = stores;
+  const page = view.document;
+  for (let i = 0; i < 160; i++) {
+    await wait(12);
+    see();
+    if (useGame.getState().screen === 'result') return;
+    const input = page.querySelector('.panel input[type=text], .panel textarea');
+    if (input && isShown(input) && !input.disabled && Math.random() < 0.6) {
+      useGame.getState().recall('I am agree with you because of this reason, but we need more time for it.');
+      continue;
+    }
+    const buttons = [...page.querySelectorAll('.panel button:not([aria-disabled=true]):not(:disabled):not(.mic)')].filter(isShown);
+    if (!buttons.length) continue;
+    buttons[Math.floor(Math.random() * buttons.length)].click();
+  }
+}
+
+export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2 } = {}) {
+  const found = {};
+  for (const size of sizes)
+    for (const turkish of languages) {
+      const game = await open(SIZES[size], turkish);
+      const { useGame } = game.stores;
+      const fits = {};
+      for (const mode of only)
+        for (const situation of SITUATIONS[mode])
+          for (let n = 0; n < plays; n++) {
+            const see = () => {
+              const { screen, rounds, index, feedback } = useGame.getState();
+              const part = `${mode} ${screen}${screen === 'meeting' ? ` ${rounds[index]?.kind ?? ''}${feedback ? ' answered' : ''}` : ''}`;
+              const panel = game.view.document.querySelector('.panel');
+              fits[part] = Math.min(fits[part] ?? 1, Number(panel?.dataset.fit ?? 1));
+              for (const one of check(game.view)) {
+                const key = `${size}${turkish ? ' tr' : ''} | ${part} | ${one.replace(/-?\d+/g, '#')}`;
+                found[key] ??= { times: 0, example: one, text: panel?.innerText.slice(0, 160) };
+                found[key].times++;
+              }
+            };
+            useGame.getState().openMap();
+            useGame.getState().openBriefing(situation, mode);
+            await wait(30);
+            see();
+            if (useGame.getState().screen !== 'briefing') throw new Error(`${mode} of ${situation} does not open`);
+            useGame.getState().start();
+            await play(game, see);
+            await wait(30);
+            see();
+          }
+      found[`${size}${turkish ? ' tr' : ''} | smallest`] = fits;
+    }
+  return found;
+}

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import type { Round, Tile } from '../game/types';
 import { useGame } from '../stores/game';
 import { Flip, T } from './text';
+import { fitOf } from './useFit';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
 /** A tile in the hand. `at` is the place it would take in the sentence, null for none. */
@@ -16,6 +17,12 @@ const SETTLE = { duration: 160, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tileIn = (area: HTMLElement | null, id: string) =>
   area?.querySelector<HTMLElement>(`[data-tile="${CSS.escape(id)}"]`) ?? null;
+
+/** To a place on the screen, for something in a page that may be drawn smaller. */
+const shift = (element: HTMLElement, left: number, top: number) => {
+  const fit = fitOf(element);
+  return `translate(${left / fit}px, ${top / fit}px)`;
+};
 
 /** Slides every tile from where it was to where it is now, also between sentence and tray. */
 function useSliding(
@@ -80,7 +87,7 @@ export default function Build({ round }: { round: BuildRound }) {
 
   const follow = () => {
     const { left, top } = hand.current;
-    if (flying.current) flying.current.style.transform = `translate(${left}px, ${top}px)`;
+    if (flying.current) flying.current.style.transform = shift(flying.current, left, top);
   };
   useLayoutEffect(follow, [drag?.tile.id]);
 
@@ -95,7 +102,7 @@ export default function Build({ round }: { round: BuildRound }) {
     const end = () => setDrag(null);
     const home = homeOf(drag.tile.id)?.getBoundingClientRect();
     if (!home || isStill()) return end();
-    const flight = flying.current.animate({ transform: `translate(${home.left}px, ${home.top}px)` }, SETTLE);
+    const flight = flying.current.animate({ transform: shift(flying.current, home.left, home.top) }, SETTLE);
     flight.onfinish = end;
     return () => flight.cancel();
   }, [drag?.isLanding, drag?.tile.id]);
@@ -108,7 +115,9 @@ export default function Build({ round }: { round: BuildRound }) {
     const area = sentence.current!.getBoundingClientRect();
     const border = (area.bottom + tray.current!.getBoundingClientRect().top) / 2;
     const base = root.current!.getBoundingClientRect();
-    const x = left + width / 2 - base.left;
+    // Offsets are in the lengths of the page, before it is made smaller to fit.
+    const fit = base.width / root.current!.offsetWidth;
+    const x = (left + width / 2 - base.left) / fit;
     const middle = top + height / 2;
     if (middle < area.top - 2 * height || middle > border) return null;
 
@@ -116,7 +125,7 @@ export default function Build({ round }: { round: BuildRound }) {
       (tile) => tile.dataset.tile !== id,
     );
     const firstRow = Math.min(...others.map((tile) => tile.offsetTop));
-    const y = Math.max(middle - base.top, firstRow);
+    const y = Math.max((middle - base.top) / fit, firstRow);
     return others.filter(
       (tile) =>
         y > tile.offsetTop + tile.offsetHeight ||
@@ -232,7 +241,7 @@ export default function Build({ round }: { round: BuildRound }) {
         {held?.at != null && (
           <span
             className="gap"
-            style={{ order: 2 * held.at, width: hand.current.width, height: hand.current.height }}
+            style={{ order: 2 * held.at, width: hand.current.width / fitOf(root.current!), height: hand.current.height / fitOf(root.current!) }}
           />
         )}
         {built.length === 0 && !held && (
@@ -269,7 +278,7 @@ export default function Build({ round }: { round: BuildRound }) {
       </div>
 
       {drag && (
-        <span ref={flying} className="tile tile--flying" style={{ width: hand.current.width }} aria-hidden="true">
+        <span ref={flying} className="tile tile--flying" style={{ width: hand.current.width / fitOf(root.current!) }} aria-hidden="true">
           {drag.tile.text}
         </span>
       )}

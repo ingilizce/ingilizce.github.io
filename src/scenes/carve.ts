@@ -7,8 +7,18 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { leafGeometry } from './leaf';
 import { paint } from './shaders/paint';
 
+/** How much larger the page is than its design: on a television every length grows (see `html` in global.css). */
+export let scale = 1;
 /** One pixel of the page. A plank is then about as large as those of the dock. */
-export const PIXEL = 1 / 240;
+export let PIXEL = 1 / 240;
+/** Reads the size of the page. True when it has changed, and all planks must be made again. */
+export function measure() {
+  const now = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+  if (now === scale) return false;
+  scale = now;
+  PIXEL = 1 / 240 / now;
+  return true;
+}
 const THICK = 0.11;
 /** In pixels: a narrower piece hangs from one rope and needs no nails. */
 export const NARROW = 100;
@@ -247,7 +257,7 @@ export function carve(element: HTMLElement, seed: number): Carving {
     part.position.y = (box.top + box.height / 2 - at.top - at.height / 2) * PIXEL;
     group.add(part);
   };
-  const group = tone === 'slice' ? slice(Math.min(w, h)) : board(w, h, tone, box.width >= NARROW && !element.parentElement!.closest('[data-wood]'), random);
+  const group = tone === 'slice' ? slice(Math.min(w, h)) : board(w, h, tone, box.width >= NARROW * scale && !element.parentElement!.closest('[data-wood]'), random);
   const words = lettering(element, box, isMine);
   if (words) group.add(words);
 
