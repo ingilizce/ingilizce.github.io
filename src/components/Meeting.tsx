@@ -4,6 +4,7 @@ import type { Feedback, Round } from '../game/types';
 import { useGame } from '../stores/game';
 import Build from './Build';
 import Icon from './Icon';
+import Speak from './Speak';
 import { Flip, LanguageTag, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -216,6 +217,7 @@ export default function Meeting({ round }: { round: Round }) {
       <div className="task" data-answered={feedback ? true : undefined}>
         <Question round={round} />
         {round.kind === 'build' ? <Build round={round} /> : <Choices round={round} />}
+        {round.kind === 'reply' && <Speak round={round} />}
       </div>
       {feedback && <Outcome round={round} feedback={feedback} />}
     </>

@@ -14,6 +14,7 @@ You are a rabbit in a tie, and your colleagues are animals too. Walk through the
 | Site | [Astro](https://astro.build/) (static output) with [React](https://react.dev/) |
 | 3D on the web | [React Three Fiber](https://r3f.docs.pmnd.rs/) |
 | Voices | [Kitten TTS 2 Nano](https://github.com/KittenML/KittenTTS) in the browser, on WebAssembly with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) |
+| Hearing | [Moonshine Tiny](https://github.com/moonshine-ai/moonshine) in the browser, the same way |
 | Motion | [Motion](https://motion.dev/) |
 | State | [Zustand](https://zustand.docs.pmnd.rs/) |
 | Hosting | [GitHub Pages](https://docs.github.com/pages) |
@@ -41,9 +42,10 @@ blender -b --factory-startup --python-exit-code 1 --python assets/blender/build_
 Prepare the voices after changing what people say, with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv run assets/voice/build_voice.py
+uv run assets/voice/build_voice.py     # what people say
+uv run assets/voice/build_hearing.py   # what you can answer
 ```
 
-The voice model in `src/voice/` is by KittenML, under the [Apache License 2.0](src/voice/LICENSE.txt).
+The voice model in `src/voice/` is by KittenML, under the [Apache License 2.0](src/voice/LICENSE.txt). The hearing model in `src/hearing/` is by Moonshine AI, under the [MIT License](src/hearing/LICENSE.txt).
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).

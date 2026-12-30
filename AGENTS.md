@@ -41,10 +41,11 @@ src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
 src/voice/          Kitten TTS in a web worker, and the browser's own voices as a fallback
+src/hearing/        Moonshine in a web worker: tells which answer the learner said
 src/stores/voice.ts what is being heard right now, for the mouths
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
-assets/voice/       the script that prepares pronunciations and voices (not served)
+assets/voice/       the scripts that prepare pronunciations, voices and hearing (not served)
 public/models/      exported .glb files
 ```
 
@@ -86,6 +87,16 @@ People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts
 - The download is about 13 MB compressed (24 MB as files), so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
 - GitHub Pages cannot send the headers WebAssembly threads need, so there is one thread. `src/voice/upcoming.ts` lists what may be said next, and those lines are made while the visitor thinks.
 - Mouths follow the real sound (`live.sound`). With the browser's own voices or no sound, `planBeats` estimates from the text.
+
+## Hearing
+
+In a **reply** round the learner may say an answer instead of tapping it. [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX) (English, int8 weights, MIT) runs in the browser, also through ONNX Runtime Web.
+
+- **After changing a phrase or a trap, run `uv run assets/voice/build_hearing.py`** and commit `src/hearing/`. A test fails if you forget.
+- It does not write down free speech. It scores how well each answer on the screen fits the sound, because plain transcription fails on strong Turkish accents. So it cannot judge answers that are not on the screen, nor pronunciation.
+- `src/hearing/pick.ts` holds the two limits. When unsure it asks again: a wrong guess would cost the learner a mood.
+- The download is about 20 MB compressed and starts at the first press of the microphone. The sound never leaves the device, and the microphone closes after each answer.
+- Tapping always works, also without a microphone, permission or the model. Do not use the browser's `SpeechRecognition`: it may send voices to a server.
 
 ## 3D asset workflow
 

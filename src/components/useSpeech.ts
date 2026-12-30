@@ -42,7 +42,8 @@ const player = createPlayer();
 /** Counts what was asked for, so that a line that comes too late stays unsaid. */
 let turn = 0;
 
-function hush() {
+/** Everybody stops talking. */
+export function hush() {
   turn++;
   player.stop();
   deviceStop();

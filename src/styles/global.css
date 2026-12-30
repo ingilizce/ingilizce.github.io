@@ -551,6 +551,42 @@ h2:focus-visible,
   color: inherit;
 }
 
+/* Saying an answer */
+.speak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: center;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.mic {
+  --level: 0;
+  min-height: 48px;
+  padding: 8px 18px 8px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 650;
+}
+.mic[aria-disabled='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+  color: var(--quiet);
+  cursor: default;
+}
+.mic[data-state='listening'] {
+  background: var(--ink);
+  box-shadow: 0 0 0 calc(var(--level) * 10px) rgb(50 43 61 / 0.25);
+  color: #fff;
+}
+.speak-note {
+  flex: 1 1 240px;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
 /* Building a sentence from pieces */
 .intent .flip {
   font-size: 19px;
