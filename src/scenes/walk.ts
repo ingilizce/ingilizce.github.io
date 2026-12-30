@@ -45,6 +45,20 @@ function boardsAt(x: number, z: number): number | null {
 
 export const heightAt = (x: number, z: number) => Math.max(boardsAt(x, z) ?? -Infinity, groundAt(x, z));
 
+/** On the deck or the bridge, not on grass. */
+export const isOnBoards = (x: number, z: number) => (boardsAt(x, z) ?? -Infinity) >= groundAt(x, z);
+
+/** Metres from where the water is no longer heard. */
+const EARSHOT = 9;
+const AROUND = Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)]);
+
+/** How near the water is: 1 over it, 0 out of earshot. */
+export function waterNear(x: number, z: number) {
+  for (let far = 0; far < EARSHOT; far += 0.75)
+    if (AROUND.some(([dx, dz]) => groundAt(x + dx * far, z + dz * far) < 0)) return 1 - far / EARSHOT;
+  return 0;
+}
+
 const isFree = (x: number, z: number) =>
   heightAt(x, z) > DRY && !blocks.some(([bx, bz, r]) => (x - bx) ** 2 + (z - bz) ** 2 < (r + BODY) ** 2);
 

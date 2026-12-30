@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import forest from './forest.json';
-import { canStep, findPath, groundAt, heightAt, move, type Point } from './walk';
+import { canStep, findPath, groundAt, heightAt, isOnBoards, move, waterNear, type Point } from './walk';
 
 const spawn = (): Point => ({ x: forest.spawn[0], z: forest.spawn[1] });
 const [clearingX, clearingZ] = forest.clearing;
@@ -8,6 +8,15 @@ const [clearingX, clearingZ] = forest.clearing;
 describe('walking', () => {
   it('starts on dry ground', () => {
     expect(heightAt(forest.spawn[0], forest.spawn[1])).toBeGreaterThan(0.2);
+  });
+
+  it('knows what is under your feet and how near the water is', () => {
+    expect(isOnBoards(...(forest.spawn as [number, number]))).toBe(true);
+    expect(isOnBoards(clearingX, clearingZ + 2.6)).toBe(false);
+    const [hillX, hillZ] = forest.folk.badger;
+    expect(waterNear(forest.spawn[0], forest.spawn[1])).toBeGreaterThan(0.8);
+    expect(waterNear(hillX, hillZ)).toBeLessThan(waterNear(clearingX, clearingZ) + 0.2);
+    for (const far of [0, 5, 10, 15, 20, 25]) expect(waterNear(far, far)).toBeGreaterThanOrEqual(0);
   });
 
   it('never enters the water or anything solid, whichever way you run', () => {

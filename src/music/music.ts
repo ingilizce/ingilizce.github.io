@@ -1,16 +1,10 @@
 /** The music as the page sees it: say how loud it should be, and it plays, ducks or stops. */
 import { sharedContext, wakeContext } from '../voice/context';
 import { claimSession } from '../voice/session';
+import { FADE_OUT, LEVEL, PACE, type Volume } from '../voice/volume';
 import { createConductor } from './conductor';
 import { createSynth } from './synth';
 
-export type Volume = 'off' | 'low' | 'full';
-
-const LEVEL: Record<Volume, number> = { off: 0, low: 0.3, full: 1 };
-/** How fast it gets there: seconds until about two thirds of the way. */
-const PACE: Record<Volume, number> = { off: 0.02, low: 0.12, full: 0.8 };
-/** Seconds until 'off' is silent. The microphone waits for it. */
-export const FADE_OUT = 0.15;
 /** Milliseconds between two looks at the clock. */
 const TICK = 300;
 

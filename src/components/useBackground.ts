@@ -1,9 +1,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { setMusic } from '../music/music';
+import { setNature } from '../nature/nature';
 import { useGame } from '../stores/game';
 import { useVoice } from '../stores/voice';
 import { useWorld } from '../stores/world';
 import { wakeContext } from '../voice/context';
+import type { Volume } from '../voice/volume';
 import { useSaved } from './useSaved';
 
 const onVisibility = (change: () => void) => {
@@ -11,9 +13,16 @@ const onVisibility = (change: () => void) => {
   return () => document.removeEventListener('visibilitychange', change);
 };
 
-/** Plays the tune in the background, and decides how loud it may be right now. The menu does not change it, so its switch can be heard. */
-export function useMusic(isMuted: boolean) {
-  const [isOff, setIsOff] = useSaved('ingilizce.musicOff');
+/** One thing that plays in the background, with its own switch in the menu. */
+function useSwitch(key: string, volume: Volume, set: (volume: Volume) => void) {
+  const [isOff, setIsOff] = useSaved(key);
+  const mine = isOff ? 'off' : volume;
+  useEffect(() => set(mine), [set, mine]);
+  return { isOn: !isOff, setOn: (isOn: boolean) => setIsOff(!isOn) };
+}
+
+/** Plays the tune and the sounds of the forest, and decides how loud they may be right now. The menu does not change that, so its switches can be heard. */
+export function useBackground(isMuted: boolean) {
   const [available, setAvailable] = useState(false);
   // Without the forest, the map shows the title page again.
   const hasFailed = useWorld((s) => s.hasFailed);
@@ -22,18 +31,20 @@ export function useMusic(isMuted: boolean) {
   const isSpeaking = useVoice((s) => s.isSpeaking);
   const isListening = useVoice((s) => s.isListening);
   const isHidden = useSyncExternalStore(onVisibility, () => document.hidden, () => false);
-  const isPlaying = available && isInside && !isMuted && !isOff && !isListening && !isHidden;
+  const isPlaying = available && isInside && !isMuted && !isListening && !isHidden;
   const volume = !isPlaying ? 'off' : isSpeaking ? 'low' : 'full';
 
   useEffect(() => setAvailable(typeof AudioContext === 'function'), []);
-  useEffect(() => setMusic(volume), [volume]);
+  const music = useSwitch('ingilizce.musicOff', volume, setMusic);
+  const nature = useSwitch('ingilizce.natureOff', volume, setNature);
   // A browser may refuse the first sound, or stop it for a phone call. The next touch or key brings it back.
+  const isHeard = isPlaying && (music.isOn || nature.isOn);
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isHeard) return;
     const events = ['click', 'touchend', 'keydown'];
     events.forEach((event) => window.addEventListener(event, wakeContext));
     return () => events.forEach((event) => window.removeEventListener(event, wakeContext));
-  }, [isPlaying]);
+  }, [isHeard]);
 
-  return { available, isOn: !isOff, setOn: (isOn: boolean) => setIsOff(!isOn) };
+  return { available, music, nature };
 }

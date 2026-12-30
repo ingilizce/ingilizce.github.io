@@ -1,5 +1,5 @@
 /** Records one answer from the microphone. The sound never leaves the device. */
-import { FADE_OUT } from '../music/music';
+import { FADE_OUT } from '../voice/volume';
 import { claimSession } from '../voice/session';
 import { createSilence } from './silence';
 

@@ -7,6 +7,7 @@ const NEEDS = {
   voice: 'playback',
   /** Obeys the ring switch, and lets the visitor's own music go on. */
   music: 'ambient',
+  nature: 'ambient',
 };
 type User = keyof typeof NEEDS;
 

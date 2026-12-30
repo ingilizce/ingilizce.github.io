@@ -51,6 +51,7 @@ src/stores/name.ts  what the others call you
 src/stores/menu.ts  which page of the game menu is open
 src/stores/voice.ts what is being heard right now, for the mouths
 src/music/          the tune in the background, made with Web Audio
+src/nature/         wind, water, birds and footsteps, also made with Web Audio
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
 assets/share/       the script that sets up the picture of a shared link (not served)
@@ -121,7 +122,9 @@ In a **reply** round the learner may say an answer instead of tapping it. [Moons
 
 ## Music
 
-`src/music/` makes a quiet tune with Web Audio while one plays; there are no audio files. `tune.ts` is the composition, `conductor.ts` the timing, `synth.ts` the instruments. `useMusic.ts` decides how loud it is: off on the title page, in a hidden tab and while the microphone is open, lower while somebody speaks (`isListening` and `isSpeaking` in `src/stores/voice.ts`). Voices and music share one `AudioContext`; an iPhone's audio session is set only through `src/voice/session.ts`.
+`src/music/` makes a quiet tune with Web Audio while one plays; there are no audio files. `tune.ts` is the composition, `conductor.ts` the timing, `synth.ts` the instruments. `useBackground.ts` decides how loud it is: off on the title page, in a hidden tab and while the microphone is open, lower while somebody speaks (`isListening` and `isSpeaking` in `src/stores/voice.ts`). Voices and music share one `AudioContext`; an iPhone's audio session is set only through `src/voice/session.ts`.
+
+`src/nature/` makes the sounds of the forest the same way, under the same rules and with its own switch in the menu. They must stay barely audible: quieter than the music, which is quieter than the voices (`sounds.ts` has the levels, balanced by measuring). `Player.tsx` tells `nature.ts` directly when a foot lands and how near the water is, because that happens within a frame.
 
 ## 3D asset workflow
 

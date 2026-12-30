@@ -9,6 +9,7 @@ import Icon from './Icon';
 import { NameForm } from './NameTag';
 import Places from './Places';
 import { T } from './text';
+import type { useBackground } from './useBackground';
 import Words from './Words';
 import { hush } from './useSpeech';
 
@@ -23,7 +24,7 @@ const TITLE: Record<MenuPage, Bilingual> = {
 
 type Settings = {
   sound: { available: boolean; muted: boolean; setMuted: (muted: boolean) => void };
-  music: { available: boolean; isOn: boolean; setOn: (isOn: boolean) => void };
+  background: ReturnType<typeof useBackground>;
   fullscreen: { available: boolean; isOn: boolean; needsHomeScreen: boolean; setOn: (isOn: boolean) => void };
   turkish: boolean;
   setTurkish: (turkish: boolean) => void;
@@ -53,7 +54,14 @@ function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }
   );
 }
 
-function Home({ sound, music, fullscreen, turkish, setTurkish }: Settings) {
+const NeedsSound = () => (
+  <small>
+    <T en="You hear it when Sound is on." tr="Ses açıkken duyarsın." />
+  </small>
+);
+
+function Home({ sound, background, fullscreen, turkish, setTurkish }: Settings) {
+  const { music, nature } = background;
   const screen = useGame((s) => s.screen);
   const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
   const name = useName((s) => s.name);
@@ -106,15 +114,17 @@ function Home({ sound, music, fullscreen, turkish, setTurkish }: Settings) {
             <T en="Sound" tr="Ses" />
           </Switch>
         )}
-        {music.available && (
-          <Switch icon="music" isOn={music.isOn} onClick={() => music.setOn(!music.isOn)}>
-            <T en="Music" tr="Müzik" />
-            {music.isOn && sound.muted && (
-              <small>
-                <T en="You hear it when Sound is on." tr="Ses açıkken duyarsın." />
-              </small>
-            )}
-          </Switch>
+        {background.available && (
+          <>
+            <Switch icon="music" isOn={music.isOn} onClick={() => music.setOn(!music.isOn)}>
+              <T en="Music" tr="Müzik" />
+              {music.isOn && sound.muted && <NeedsSound />}
+            </Switch>
+            <Switch icon="tree" isOn={nature.isOn} onClick={() => nature.setOn(!nature.isOn)}>
+              <T en="Forest sounds" tr="Orman sesleri" />
+              {nature.isOn && sound.muted && <NeedsSound />}
+            </Switch>
+          </>
         )}
         {fullscreen.available && (
           <Switch icon="whole" isOn={fullscreen.isOn} onClick={() => fullscreen.setOn(!fullscreen.isOn)}>

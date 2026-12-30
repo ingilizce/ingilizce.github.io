@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
 import { findKeyword, folk } from '../game/content';
+import { hearStep, hearWater } from '../nature/nature';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { useWords } from '../stores/words';
@@ -14,7 +15,7 @@ import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { leavesLeft } from './Leaves';
 import { placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
-import { findPath, heightAt, move, rayToGround } from './walk';
+import { findPath, heightAt, isOnBoards, move, rayToGround, waterNear } from './walk';
 
 const PACE = 2.5;
 
@@ -278,9 +279,16 @@ export function Player({ live }: { live: Live }) {
       if (live.path.length && came < you.speed * delta * 0.1) live.path = [];
       you.at.x = at.x;
       you.at.z = at.z;
-      me.step = (me.step + came / gaitAt(you.speed).stride) % 1;
+      const next = me.step + came / gaitAt(you.speed).stride;
+      // A foot lands at every half: the left one at 0, the right one between.
+      if (Math.floor(next * 2) !== Math.floor(me.step * 2) && you.speed > 0.3) {
+        hearStep(isOnBoards(at.x, at.z) ? 'wood' : 'grass', Math.floor(next * 2) % 2 ? 1 : -1, 0.4 + 0.6 * Math.min(1, you.speed / PACE));
+        hearWater(waterNear(at.x, at.z));
+      }
+      me.step = next % 1;
       wake(live, 0.6);
     } else me.turn = 0;
+    if (isSeated && !me.wasSeated) hearWater(waterNear(chairX, chairZ));
     me.wasSeated = isSeated;
     if (!isSeated) {
       const ground = heightAt(you.at.x, you.at.z);
