@@ -1,6 +1,7 @@
 /** The contract between engine, interface and 3D scene. All three meet only in src/stores/game.ts. */
 import type { Tone } from './roomSchema';
 import type { Bilingual, Situation, TrapKind } from './schema';
+import type { TuneScene } from './tuneSchema';
 
 export type Screen = 'map' | 'briefing' | 'meeting' | 'result';
 
@@ -38,7 +39,8 @@ export type Round =
   /** Answer them. Every choice has a consequence. */
   | (Base & { kind: 'reply'; options: Option[] })
   | RoomRound
-  | AskRound;
+  | AskRound
+  | TuneRound;
 
 /** All three versions of `intent` are good English; `correct` marks the one that fits this listener and this moment. */
 export type RoomRound = Base & {
@@ -73,8 +75,15 @@ export type AskRound = Omit<Base, 'phraseId'> & {
   /** All are good English. Each wrong one `ignores` what one useful question, given by its text, would tell you. */
   commitments: { id: string; text: string; correct: boolean; ignores: string | null; why: Bilingual; reaction: Bilingual }[];
 };
+/** One sentence of yours, and pieces that make it softer or harder. Trying them costs nothing, and it teaches no phrase. */
+export type TuneRound = Omit<Base, 'phraseId'> & {
+  kind: 'tune';
+  phraseId: null;
+  /** Every sentence that lands well. The first is the one worth keeping. */
+  lands: string[];
+} & Pick<TuneScene, 'intent' | 'stakes' | 'sentence' | 'range' | 'outcomes'>;
 /** Every round that practises a phrase. */
-export type PhraseRound = Exclude<Round, AskRound>;
+export type PhraseRound = Exclude<Round, AskRound | TuneRound>;
 
 export type Feedback = {
   correct: boolean;
@@ -182,6 +191,8 @@ export type GameState = {
   revealed: number[];
   /** In an ask round: what you have asked so far, in order. */
   asked: AskQuestion[];
+  /** In a tune round: ids of the pieces that are switched on. */
+  pieces: string[];
   /** Set once the round is answered. */
   feedback: Feedback | null;
   /** Phrase ids missed in this meeting. */
@@ -216,7 +227,9 @@ export type GameState = {
   /** Put a tile at `at` (end by default). Also moves a tile that is already placed. */
   placeTile: (tileId: string, at?: number) => void;
   removeTile: (tileId: string) => void;
-  /** Answer a build round with the tiles placed so far. */
+  /** In a tune round: switch a piece on or off. Only a try, so nobody answers. */
+  toggle: (pieceId: string) => void;
+  /** Answer a build round with the tiles placed so far, or a tune round with the pieces that are on. */
   say: () => void;
   /** Answer a recall round with what you typed. */
   recall: (text: string) => void;

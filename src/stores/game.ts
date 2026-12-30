@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import puzzled from '../content/puzzled.json';
-import { howItWent, MAX_QUESTIONS, planAsk } from '../game/ask';
+import { howItWent, MAX_QUESTIONS } from '../game/ask';
 import { findSituation } from '../game/content';
 import { canNap, DREAM, isPleased, planDream, turnOver } from '../game/dream';
-import { addExtra } from '../game/extra';
+import { addExtra, planExtra } from '../game/extra';
 import { beginFloor, findFloor, floorEvent, goOn, heardIn, listenOn, makePoint, MOOD_OF, stepIn, tryOpener } from '../game/floor';
 import type { FloorEnding } from '../game/floorSchema';
 import { matches } from '../game/judge';
@@ -14,6 +14,7 @@ import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import { answerStory, beginStory, endingOf, findStory } from '../game/story';
+import { landingOf, piecesOf, sentenceOf } from '../game/tune';
 import type { Ending, Feedback, Floor, GameState, Mood, PhraseRound, Progress, Round, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
@@ -68,6 +69,10 @@ export const useGame = create<GameState>((set, get) => {
   const openAsk = () => {
     const round = openRound();
     return round?.kind === 'ask' ? round : null;
+  };
+  const openTune = () => {
+    const round = openRound();
+    return round?.kind === 'tune' ? round : null;
   };
   /** Everybody's mood after one of them has warmed or cooled by a step. */
   const moodsAfter = (who: string, step: 1 | -1) => {
@@ -154,6 +159,7 @@ export const useGame = create<GameState>((set, get) => {
     built: [],
     revealed: [],
     asked: [],
+    pieces: [],
     feedback: null,
     missed: [],
     misread: [],
@@ -189,7 +195,7 @@ export const useGame = create<GameState>((set, get) => {
         if (mode === 'dream') return planDream(situation, progress, Math.random);
         const usual = planMeeting(situation, progress, Date.now(), Math.random);
         if (mode !== 'talk') return usual;
-        return addExtra(mixRooms(usual, roomsFor(situation.id), Math.random), planAsk(situation.id, progress, Math.random), Math.random);
+        return addExtra(mixRooms(usual, roomsFor(situation.id), Math.random), planExtra(situation.id, progress, Math.random), Math.random);
       };
       const scene = mode === 'floor' ? findFloor(situation.id) : null;
       const floor = scene && beginFloor(scene);
@@ -203,6 +209,7 @@ export const useGame = create<GameState>((set, get) => {
         built: [],
         revealed: [],
         asked: [],
+        pieces: [],
         feedback: null,
         missed: [],
         misread: [],
@@ -298,7 +305,30 @@ export const useGame = create<GameState>((set, get) => {
       if (openBuild()) set({ built: get().built.filter((id) => id !== tileId) });
     },
 
+    toggle: (pieceId) => {
+      const round = openTune();
+      const { pieces } = get();
+      if (!round || !piecesOf(round).some((piece) => piece.id === pieceId)) return;
+      set({ pieces: pieces.includes(pieceId) ? pieces.filter((id) => id !== pieceId) : [...pieces, pieceId] });
+    },
+
     say: () => {
+      const tune = openTune();
+      if (tune) {
+        const { speaker, lands, outcomes } = tune;
+        const answer = sentenceOf(tune, get().pieces);
+        const landing = landingOf(tune, get().pieces);
+        const { say, why } = outcomes[landing]!;
+        const correct = landing === 'lands';
+        // The English is always right, so no phrase moves, and there is nothing to repair.
+        get().remember(tune.id, landing);
+        return set({
+          feedback: { correct, answer, phraseId: null, why, reaction: { speaker, line: say } },
+          moods: moodsAfter(speaker, correct ? 1 : -1),
+          // One that does not land is not worth hearing: they react, and then you hear one that does.
+          utterance: speak(correct ? answer : lands[0], 'you'),
+        });
+      }
       const round = openBuild();
       const { built, index } = get();
       if (!round || built.length === 0) return;
@@ -375,7 +405,7 @@ export const useGame = create<GameState>((set, get) => {
       if (floor) return showFloor(goOn(floor, Math.random));
       const round = rounds[index + 1];
       if (round) {
-        set({ index: index + 1, built: [], revealed: [], asked: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
+        set({ index: index + 1, built: [], revealed: [], asked: [], pieces: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
         return;
       }
       if (mode === 'dream') {

@@ -7,6 +7,7 @@ import { NOTHING } from '../game/recall';
 import { lastAnswer } from '../game/repair';
 import { bestOf, fitOf } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
+import { verdictOnTune } from '../game/tune';
 import type { Feedback, PhraseRound, Round } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
@@ -21,6 +22,7 @@ import { Intent } from './Room';
 import Speak from './Speak';
 import { useSubject } from './Story';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
+import Tune, { Tuned } from './Tune';
 import { useGuard } from './useGuard';
 
 type ChoiceRound = Extract<Round, { options: unknown }>;
@@ -213,6 +215,7 @@ export function Next({ about, isSkip = false }: { about: string; isSkip?: boolea
 function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
   const phrase = useGame((s) => s.situation!.phrases.find((p) => p.id === feedback.phraseId));
   const asked = useGame((s) => s.asked);
+  const pieces = useGame((s) => s.pieces);
   const repair = useGame((s) => s.repair);
   const { name } = useMember(round.speaker);
   const [isRepairing, setIsRepairing] = useState(false);
@@ -220,6 +223,7 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
   const isChoosing = isRepairing && !repair?.chosen;
   const isRoom = round.kind === 'room';
   const isAsk = round.kind === 'ask';
+  const isTune = round.kind === 'tune';
   const isDream = useIsDream();
 
   return (
@@ -227,8 +231,8 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
       {repair?.chosen && <Mended chosen={repair.chosen} />}
       <div id="why" className="why">
         <h2 className="verdict">
-          <Icon name={feedback.correct ? 'right' : isRoom || isAsk ? 'almost' : 'wrong'} />
-          <T {...(isAsk ? verdictOnAsk(round, asked, feedback.answer) : isRoom ? fitOf(round, feedback, name) : verdictOn(round, feedback, isDream))} />
+          <Icon name={feedback.correct ? 'right' : isRoom || isAsk || isTune ? 'almost' : 'wrong'} />
+          <T {...(isAsk ? verdictOnAsk(round, asked, feedback.answer) : isTune ? verdictOnTune(round, pieces, name) : isRoom ? fitOf(round, feedback, name) : verdictOn(round, feedback, isDream))} />
         </h2>
         <Flip text={feedback.why} />
         {feedback.note && (
@@ -238,6 +242,7 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
         )}
       </div>
       {isAsk && <Lesson round={round} answer={feedback.answer} />}
+      {isTune && <Tuned round={round} answer={feedback.answer} isGood={feedback.correct} />}
       {phrase && (
         <div className="phrase">
           {isDream && (
@@ -291,9 +296,9 @@ export default function Meeting({ round }: { round: Round }) {
   return (
     <>
       <div className="task" data-answered={feedback ? true : undefined}>
-        {round.kind !== 'ask' && <Question round={round} />}
+        {round.kind !== 'ask' && round.kind !== 'tune' && <Question round={round} />}
         {round.kind === 'room' && <Intent round={round} />}
-        {round.kind === 'build' ? <Build round={round} /> : round.kind === 'recall' ? <Recall round={round} /> : round.kind === 'ask' ? <Ask round={round} /> : <Choices round={round} />}
+        {round.kind === 'build' ? <Build round={round} /> : round.kind === 'recall' ? <Recall round={round} /> : round.kind === 'ask' ? <Ask round={round} /> : round.kind === 'tune' ? <Tune round={round} /> : <Choices round={round} />}
         {(round.kind === 'reply' || round.kind === 'room') && <Speak round={round} />}
       </div>
       {feedback && <Outcome round={round} feedback={feedback} />}

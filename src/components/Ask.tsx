@@ -11,13 +11,13 @@ import { restingScroll } from './useRestingScroll';
 
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** The answer is in the picture, and with all the notes one may have scrolled away from it. */
-const lookUp = () => window.scrollTo({ top: restingScroll(), behavior: isStill() ? 'auto' : 'smooth' });
+export const lookUp = () => window.scrollTo({ top: restingScroll(), behavior: isStill() ? 'auto' : 'smooth' });
 const ICON = { useful: 'right', trap: 'wrong', idle: 'almost' } as const;
 
 const useSpeaker = (round: AskRound) => useGame((s) => s.situation!.cast.find((member) => member.id === round.speaker)!);
 
 /** Each step starts here for keyboards and screen readers, as a round does. */
-function Heading({ children }: { children: ReactNode }) {
+export function Heading({ children }: { children: ReactNode }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
   return (

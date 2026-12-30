@@ -42,6 +42,13 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
     },
   },
   {
+    title: { en: 'Soften or sharpen', tr: 'Yumuşat ya da keskinleştir' },
+    text: {
+      en: 'Switch small pieces like “a bit” on and off and watch the face. Trying costs nothing. The face shows how hard it sounds, but not whether every piece fits.',
+      tr: '“A bit” gibi küçük parçaları açıp kapat, karşındakinin yüzünü izle. Denemek bedava. Yüz ne kadar sert duyulduğunu gösterir, her parçanın yerinde olup olmadığını göstermez.',
+    },
+  },
+  {
     title: { en: 'Save the moment', tr: 'Durumu toparla' },
     text: {
       en: 'After a bad answer you can try to put it right, twice in a meeting. Short and calm works best.',

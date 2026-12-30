@@ -32,7 +32,7 @@ export function Listeners() {
 }
 
 /** What you want to say, and the note about this listener one tap away. */
-export function Intent({ round }: { round: RoomRound }) {
+export function Intent({ round }: { round: Pick<RoomRound, 'intent' | 'speaker'> }) {
   const { name, seat } = useGame((s) => s.situation!.cast.find((member) => member.id === round.speaker)!);
   const [isOpen, setIsOpen] = useState(false);
   const how = listeningOf(round.speaker);

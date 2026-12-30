@@ -1,0 +1,138 @@
+/* "Soften or sharpen": the sentence as it is now, the listener's face, and the pieces in their places */
+.tune {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tune-text {
+  display: grid;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.tune-text > p {
+  grid-area: 1 / 1;
+}
+.tune-text > [aria-hidden='true'] {
+  visibility: hidden;
+}
+.tune-face {
+  min-height: 44px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--person-dark);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.small-face {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.small-face circle {
+  fill: var(--person-light);
+}
+.tune-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 7px;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.piece {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px 9px 10px;
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+  color: var(--quiet);
+  text-align: left;
+  line-height: 1.3;
+  transition:
+    background 120ms,
+    color 120ms;
+}
+.piece[aria-pressed='true'] {
+  background: var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+.piece[aria-pressed='true'] .number {
+  color: inherit;
+}
+.tune-note {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.tuned {
+  display: grid;
+  gap: 12px;
+}
+.tuned-mine {
+  font-weight: 600;
+}
+.tuned-pieces {
+  display: grid;
+  gap: 8px;
+}
+.tuned-pieces strong {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 750;
+}
+.tuned-pieces .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+}
+
+@media (min-width: 820px) {
+  .tune-text {
+    font-size: 27px;
+  }
+  .tune-parts {
+    font-size: 20px;
+  }
+  .tuned .phrase-text {
+    font-size: 23px;
+  }
+}
+/* What a phone shows between its own toolbars */
+@media (max-height: 740px) and (max-width: 639px) {
+  .tune {
+    gap: 7px;
+  }
+  .tune-text {
+    font-size: 19px;
+  }
+}
+@media (hover: hover) {
+  .piece:not([aria-pressed='true']):hover {
+    box-shadow: inset 0 0 0 2px var(--ink);
+    color: var(--ink);
+  }
+}
+/* In Windows' high contrast the colours go, and the state must not go with them */
+@media (forced-colors: active) {
+  .piece {
+    border: 1px solid;
+  }
+  .piece[aria-pressed='true'] {
+    border-width: 4px;
+  }
+}

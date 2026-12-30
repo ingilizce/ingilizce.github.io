@@ -5,7 +5,7 @@ import type { Phrase, Situation } from './schema';
 import type { Option, Progress, Round, Tile } from './types';
 
 /** Rooms are mixed in later: see room.ts. So is the extra round: see extra.ts. */
-type Kind = Exclude<Round['kind'], 'room' | 'ask'>;
+type Kind = Exclude<Round['kind'], 'room' | 'ask' | 'tune'>;
 type Random = () => number;
 
 const MIN_ROUNDS = 10;
