@@ -81,7 +81,7 @@ export function Subtitles({ round }: { round: Pick<Round, 'speaker' | 'line'> & 
 export function Announcer() {
   const you = useName((s) => s.name);
   const line = useGame((s) => {
-    const round = s.screen === 'meeting' && (s.floor ? heardIn(s.floor) : s.rounds[s.index]);
+    const round = s.screen === 'meeting' && (s.trade ? s.trade.heard : s.floor ? heardIn(s.floor) : s.rounds[s.index]);
     if (!round) return '';
     const { speaker, line } = lastAnswer(s)?.reaction ?? round;
     const { name } = s.situation!.cast.find((member) => member.id === speaker)!;
@@ -168,7 +168,7 @@ function Choices({ round }: { round: ChoiceRound }) {
   );
 }
 
-const TRAP: Record<TrapKind, Bilingual> = {
+export const TRAP: Record<TrapKind, Bilingual> = {
   grammar: { en: 'Grammar slip', tr: 'Dil bilgisi hatası' },
   'too-blunt': { en: 'Too blunt', tr: 'Fazla sert' },
   'too-weak': { en: 'Too weak', tr: 'Fazla zayıf' },

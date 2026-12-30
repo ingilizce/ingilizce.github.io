@@ -136,8 +136,8 @@ export type Progress = {
   diary: Record<string, Memory>;
 };
 
-/** How a situation is played: the usual practice, one connected story, a dream where everything is upside down, or a conversation nobody asks you into. */
-export type Mode = 'talk' | 'story' | 'dream' | 'floor';
+/** How a situation is played: the usual practice, one connected story, a dream where everything is upside down, a conversation nobody asks you into, or a negotiation. */
+export type Mode = 'talk' | 'story' | 'dream' | 'floor' | 'trade';
 
 /** A story as it is being told. `facts` hold what stands on the table and what people remember. */
 export type Tale = {
@@ -167,6 +167,43 @@ export type Floor = {
   /** Id of the ending, once it is over. */
   ending: string | null;
 };
+
+/** A negotiation with two colleagues who have both said no. */
+export type Trade = {
+  /** Id in trade.json. */
+  scene: string;
+  /** Goes up with every turn you begin, for the picture and the panel. */
+  beat: number;
+  /** You hear the second no, choose what to do, look for the words of a question or an offer (first which thing), answer a demand, or close. */
+  step: 'hear' | 'choose' | 'ask' | 'offer' | 'word' | 'push' | 'close';
+  /** Whom you turn to: a cast id. */
+  who: string | null;
+  /** The thing you are about to offer. */
+  item: string | null;
+  /** Ids of the wordings, in the order you see them. Empty where you choose no words. */
+  options: string[];
+  /** The last thing one of them said. */
+  heard: { speaker: string; line: Bilingual };
+  /** How many times you have spoken. */
+  turns: number;
+  /** By cast id: how many of their reasons you have heard. */
+  known: Record<string, number>;
+  /** Wordings and offers that have failed and are not shown again. */
+  tried: string[];
+  /** Cast ids, in the order they said yes. */
+  agreed: string[];
+  /** Cast ids of those who have had enough. */
+  left: string[];
+  /** What you no longer have. `deal` is what they said yes for. */
+  gone: { item: string; to: string; how: 'deal' | 'gift' }[];
+  /** What your last words did, and the line that would have worked after a poor one. */
+  outcome: { kind: TradeOutcome; trap: TrapKind | null; needed: string | null } | null;
+  /** Phrase ids said well. */
+  used: string[];
+  /** Id of the ending, once it is over. */
+  ending: string | null;
+};
+export type TradeOutcome = 'hinted' | 'opened' | 'yes' | 'early' | 'no' | 'gift' | 'refused' | 'gave-in' | 'mistake' | 'closed' | 'parted' | 'overpaid';
 
 export type GameState = {
   screen: Screen;
@@ -199,6 +236,8 @@ export type GameState = {
   tale: Tale | null;
   /** Set while you play "Take the floor" and on its result; null in every other mode. There are no rounds then. */
   floor: Floor | null;
+  /** Set while you negotiate and on its result; null in every other mode. There are no rounds then either. */
+  trade: Trade | null;
   utterance: Utterance | null;
   progress: Progress;
 
@@ -207,7 +246,7 @@ export type GameState = {
   openMap: () => void;
   openBriefing: (situationId: string, mode?: Mode) => void;
   start: () => void;
-  /** Answer a decode, reply or room round, or say an opener or a point in "Take the floor". */
+  /** Answer a decode, reply or room round, say an opener or a point in "Take the floor", or choose anything in a negotiation. */
   choose: (optionId: string) => void;
   /** "Take the floor": let them go on, also when you have already taken a breath. */
   keepListening: () => void;

@@ -1,0 +1,538 @@
+{
+  "whys": {
+    "early": {
+      "en": "The sentence is right, and thanks to the 'if' you still have what you offered. But it was a guess: you don't know yet what is really behind the no.",
+      "tr": "Cümle doğru, 'if' sayesinde teklif ettiğin şey de hâlâ sende. Ama bu bir tahmindi: Bu hayırın arkasında aslında ne var, henüz bilmiyorsun."
+    },
+    "no": {
+      "en": "Well linked, so you have lost nothing. But think of what you've heard: this doesn't solve that problem.",
+      "tr": "Teklifi koşula güzel bağladın, o yüzden bir şey kaybetmedin. Ama duyduklarını düşün: Bu, o derdi çözmüyor."
+    },
+    "gift": {
+      "en": "Kind, and good English. But there is no 'if' in it: you gave something and asked for nothing. People can thank you and still say no.",
+      "tr": "Nazik bir cümle, İngilizcesi de doğru. Ama içinde 'if' yok: Bir şey verdin, karşılığında bir şey istemedin. İnsan teşekkür edip yine hayır diyebilir."
+    }
+  },
+  "slips": [
+    {
+      "id": "if-will",
+      "trap": "grammar",
+      "why": { "en": "In an offer like this, no 'will' after 'if': 'If I move...', not 'If I will move...'. Nobody understood the deal, so you still have what you offered.", "tr": "Böyle bir teklifte 'if'ten sonra 'will' gelmez: 'If I will move' değil, 'If I move'. Teklifi kimse anlamadı, o yüzden teklif ettiğin şey hâlâ sende." },
+      "reactions": {
+        "victor": { "say": { "en": "You will, or you won't? Come back when you know.", "tr": "Yapacak mısın, yapmayacak mısın? Karar verince gel." } },
+        "helen": { "say": { "en": "Is that a plan or a wish? They go in different columns.", "tr": "Bu bir plan mı, dilek mi? İkisi ayrı sütuna yazılıyor." } },
+        "maya": { "say": { "en": "Wait, is that happening or not? I'm lost!", "tr": "Bir dakika, bu oluyor mu, olmuyor mu? Ben koptum!" } }
+      }
+    },
+    {
+      "id": "if-would",
+      "trap": "grammar",
+      "why": { "en": "'Yapsam' feels like 'would', but the 'if' part doesn't take it: say 'If we paint...', and keep 'could' for your question.", "tr": "'Yapsam' insana 'would' dedirtiyor ama 'if'li kısma 'would' gelmez. 'If we paint...' de, 'could'u soruna sakla." },
+      "reactions": {
+        "helen": { "say": { "en": "Would, could, if. I need a verb that does something.", "tr": "Yapsa, etse, olsa. Bana iş gören bir fiil lazım." } },
+        "maya": { "say": { "en": "You would? If? When? That sentence has too many doors!", "tr": "Yapsan mı? Ne zaman? Bu cümlenin çok fazla kapısı var!" } }
+      }
+    },
+    {
+      "id": "you-must",
+      "trap": "too-blunt",
+      "why": { "en": "The 'if' is right, but 'you must' and 'you have to' turn an offer into an order. Ask 'could you...?', and it is easy to say yes.", "tr": "'If' doğru ama 'you must' ve 'you have to' teklifi emre çeviriyor. 'Could you...?' diye sor ki evet demek kolay olsun." },
+      "reactions": {
+        "helen": { "say": { "en": "The only thing I have to do is pay taxes.", "tr": "Benim tek mecburiyetim vergi ödemek." } },
+        "maya": { "say": { "en": "I must? Ooh, now I really don't want to!", "tr": "Mecbur muyum? Ay, şimdi hiç istemiyorum!" } }
+      }
+    },
+    {
+      "id": "give-and-take",
+      "trap": "word-for-word",
+      "why": { "en": "'Ben vereyim, sen de ver' works at the market. In English these bare half sentences sound like coins on a counter. Link them calmly: 'If I..., could you...?'", "tr": "'Ben vereyim, sen de ver' pazarda iş görür. İngilizcede bu yarım cümleler tezgâha bozuk para saymak gibi duyulur. İkisini sakince bağla: 'If I..., could you...?'" },
+      "reactions": {
+        "victor": { "say": { "en": "Do I look like a tomato stand?", "tr": "Ben domates tezgâhına mı benziyorum?" } },
+        "helen": { "say": { "en": "At the market they'd at least add some parsley.", "tr": "Pazarda olsa yanına bari maydanoz verirlerdi." } },
+        "maya": { "say": { "en": "Are we swapping stickers now? No deal!", "tr": "Çıkartma mı değiş tokuş ediyoruz? Yok öyle!" } }
+      }
+    }
+  ],
+  "enough": {
+    "victor": { "say": { "en": "That's enough, {name}. The answer is no, and I'm closed for today.", "tr": "Yeter artık, {name}. Cevabım hayır, bugünlük de dükkânı kapattım." } },
+    "helen": { "say": { "en": "I think we'll stop here, {name}. My patience had a budget, too.", "tr": "Bence burada duralım, {name}. Sabrımın da bir bütçesi vardı." } },
+    "maya": { "say": { "en": "No, I'm done, {name}! I'm turning my chair around! Slowly, it's heavy!", "tr": "Yok, ben bitirdim, {name}! Sandalyemi çeviriyorum! Yavaş yavaş, çünkü ağır!" } }
+  },
+  "closings": {
+    "deal": [
+      {
+        "id": "sum-up",
+        "say": "Let me just sum up what we've agreed.",
+        "why": { "en": "One calm sentence at the end, and nobody remembers a different deal tomorrow.", "tr": "Sonda sakin tek bir cümle, böylece yarın kimse başka bir anlaşma hatırlamaz." },
+        "reactions": {
+          "victor": { "say": { "en": "Good. Short, please. I've already agreed once.", "tr": "İyi. Kısa olsun. Bir kere kabul ettim zaten." } },
+          "helen": { "say": { "en": "A summary. You're my favourite kind of colleague.", "tr": "Özet. En sevdiğim iş arkadaşı türüsün." } },
+          "maya": { "say": { "en": "Yes! And say my part twice!", "tr": "Evet! Benim kısmımı iki kere söyle!" } }
+        }
+      },
+      {
+        "id": "we-are-agree",
+        "text": "So we are agree, yes?",
+        "trap": "grammar",
+        "why": { "en": "'Agree' is already a verb, so there is no 'are': 'So we agree?' or 'So we have a deal?' They understood you, and the deal stands.", "tr": "'Agree' zaten fiil, o yüzden 'are' almaz: 'So we agree?' ya da 'So we have a deal?' Seni anladılar, anlaşma da duruyor." },
+        "reactions": {
+          "victor": { "say": { "en": "We are what? Never mind. Yes.", "tr": "Biz ne? Neyse. Evet." } },
+          "helen": { "say": { "en": "We agree, yes. One word less, and it's cheaper.", "tr": "Evet, anlaştık. Bir kelime eksiği daha ucuz." } },
+          "maya": { "say": { "en": "We are! I mean, we do! Now I'm doing it, too!", "tr": "Öyleyiz! Yani anlaştık! Bak, bana da bulaştı!" } }
+        }
+      },
+      {
+        "id": "one-more-thing",
+        "say": "And because you've been so kind, I'll add one more thing for free.",
+        "why": { "en": "The deal was done, and you made it worse for yourself. 'Bu da benden olsun' is charming in a shop. Here it says that you had offered too little.", "tr": "Anlaşma tamamdı, sen kendi aleyhine bozdun. 'Bu da benden olsun' dükkânda hoş durur. Burada ise baştan eksik teklif vermişsin gibi duyulur." },
+        "reactions": {
+          "victor": { "say": { "en": "For free? I'd already said yes. But fine, thank you.", "tr": "Bedava mı? Zaten evet demiştim. Ama olur, sağ ol." } },
+          "helen": { "say": { "en": "We were finished, {name}. But I never argue with 'free'.", "tr": "İşimiz bitmişti, {name}. Ama 'bedava' ile asla tartışmam." } },
+          "maya": { "say": { "en": "A present? After I've said yes? Do it again!", "tr": "Hediye mi? Hem de ben evet dedikten sonra? Bir daha yap!" } }
+        }
+      }
+    ],
+    "none": [
+      {
+        "id": "come-back",
+        "say": "I understand. Could we come back to this next week?",
+        "why": { "en": "No deal today, but no broken door either. You accept the no and keep the conversation alive.", "tr": "Bugün anlaşma çıkmadı ama kapı da kırılmadı. Hayırı kabul ettin, konuyu da açık bıraktın." },
+        "reactions": {
+          "victor": { "say": { "en": "Next week. Fine. I'm easy to find. I'm large.", "tr": "Haftaya. Olur. Beni bulmak kolay. Büyüğüm." } },
+          "helen": { "say": { "en": "Next week. You'll find me behind the numbers.", "tr": "Haftaya. Beni rakamların arkasında bulursun." } },
+          "maya": { "say": { "en": "Of course! I've never been angry for a whole week!", "tr": "Tabii ki! Ben hiç bir hafta küs kalmadım!" } }
+        }
+      },
+      {
+        "id": "dont-need-you",
+        "text": "Fine. Then I don't need your help.",
+        "trap": "too-blunt",
+        "why": { "en": "It feels good for one second. But next month you'll need something again, and they will remember this sentence.", "tr": "Bir saniyeliğine iyi geliyor. Ama gelecek ay yine bir şey lazım olacak, onlar da bu cümleyi hatırlayacak." },
+        "reactions": {
+          "victor": { "say": { "en": "Good. That saves us both some time.", "tr": "İyi. İkimiz de vakit kazandık." } },
+          "helen": { "say": { "en": "Then this was a very cheap meeting.", "tr": "O zaman bu çok ucuz bir toplantı oldu." } },
+          "maya": { "say": { "en": "Ouch! And I was going to save you a biscuit!", "tr": "Ay! Bir de sana bisküvi ayıracaktım!" } }
+        }
+      },
+      {
+        "id": "forget-it",
+        "text": "OK, no problem, forget it. It isn't important.",
+        "trap": "too-weak",
+        "why": { "en": "'Boş ver, önemli değil' is kind, but it was important. Now they believe you, and next time they won't take you seriously.", "tr": "'Boş ver, önemli değil' kibarca ama önemliydi. Artık sana inandılar, bir dahakine de ciddiye almazlar." },
+        "reactions": {
+          "victor": { "say": { "en": "Not important? Then why am I sitting here?", "tr": "Önemli değil mi? O zaman ben niye oturuyorum burada?" } },
+          "helen": { "say": { "en": "Gladly. That's one thing less in my day.", "tr": "Seve seve. Günümden bir iş eksildi." } },
+          "maya": { "say": { "en": "Forget what? See? Already gone!", "tr": "Neyi unutayım? Gördün mü? Gitti bile!" } }
+        }
+      }
+    ]
+  },
+  "fates": {
+    "agreed": { "en": "You found it out and offered the right thing, with an 'if'.", "tr": "Bunu öğrendin ve doğru şeyi 'if' ile bağlayarak teklif ettin." },
+    "given": { "en": "But the one thing that would have helped was already given away, with nothing asked for it.", "tr": "Ama işe yarayacak tek şeyi, karşılığını istemeden çoktan vermiştin." },
+    "left": { "en": "But by then there was no patience left.", "tr": "Ama ona sıra gelmeden sabır bitti." },
+    "unasked": { "en": "You never found this out.", "tr": "Bunu hiç öğrenemedin." },
+    "unused": { "en": "You knew this, but you didn't make the offer that fits.", "tr": "Bunu biliyordun ama buna uyan teklifi yapmadın." }
+  },
+  "scenes": [
+    {
+      "id": "second-rope",
+      "situation": "meeting-disagree",
+      "title": { "en": "One more rope", "tr": "Bir ip daha" },
+      "teaser": { "en": "Two people say no. Find out why. A good one to begin with.", "tr": "İki kişi hayır diyor. Nedenini bul. Başlamak için ideal." },
+      "brief": { "en": "The Nut Express hangs on one rope, and you want a second one, for the day when the first one breaks. For that, Victor has to sign the order today, and Helen has to pay for it. You've asked them both, and both have said no.", "tr": "Fındık Ekspresi tek bir ipe bağlı, sen de o ip koparsa diye ikinci bir ip istiyorsun. Bunun için Victor'un siparişi bugün imzalaması, Helen'ın da parayı vermesi lazım. İkisine de sordun, ikisi de hayır dedi." },
+      "goal": { "en": "Get the signature from Victor and the money from Helen. Find out what each of them really needs, and don't give everything away.", "tr": "Victor'dan imzayı, Helen'dan parayı al. Her birinin asıl derdini öğren, elindeki her şeyi de verme." },
+      "people": [
+        {
+          "id": "victor",
+          "position": { "say": { "en": "Another rope? I sign nothing before June, {name}.", "tr": "Bir ip daha mı? Hazirandan önce hiçbir şey imzalamam, {name}." } },
+          "layers": [
+            {
+              "good": {
+                "say": "What worries you about signing it now?",
+                "why": { "en": "You ask about the worry, not for an excuse. And it's short, just as Victor likes it.", "tr": "Mazeret değil, içini kurcalayan şeyi soruyorsun. Üstelik kısa, tam Victor'un sevdiği gibi." },
+                "reaction": { "say": { "en": "The mayor watches your demo on Friday. If it fails, I'm the fool who bought more rope.", "tr": "Başkan cuma günü senin demonu izliyor. Bir aksilik olursa, üstüne bir de ip alan enayi ben olurum." } }
+              },
+              "note": { "en": "The mayor watches the demo on Friday. Victor is afraid of looking foolish.", "tr": "Belediye başkanı cuma günü demoyu izliyor. Victor gülünç duruma düşmekten korkuyor." },
+              "bad": [
+                {
+                  "text": "Why?",
+                  "trap": "too-blunt",
+                  "why": { "en": "A bare 'Why?' sounds like an attack here: explain yourself! Ask about the reason with a few more words.", "tr": "Tek başına 'Why?' burada hesap sormak gibi duyulur. Nedenini birkaç kelime daha ekleyerek sor." },
+                  "reaction": { "say": { "en": "Why? Because the pen is mine.", "tr": "Neden mi? Çünkü kalem benim." } }
+                },
+                {
+                  "text": "Why you don't want to sign?",
+                  "trap": "grammar",
+                  "why": { "en": "The question needs 'don't' before 'you': 'Why don't you want to...?' And even then it pushes. Ask what the worry is.", "tr": "Soruda 'don't', 'you'dan önce gelir: 'Why don't you want to...?' O hâliyle bile sıkıştırır. İçini neyin rahatsız ettiğini sor." },
+                  "reaction": { "say": { "en": "Is that a question? It sounds like half of one.", "tr": "Bu bir soru mu? Yarım kalmış gibi." } }
+                }
+              ]
+            }
+          ],
+          "truth": { "en": "It was never about June. The mayor watches the demo on Friday, and Victor was afraid of looking foolish. On Monday nobody is watching.", "tr": "Mesele haziran değildi. Başkan cuma günü demoyu izliyor, Victor da gülünç duruma düşmekten korkuyordu. Pazartesi ise izleyen kimse yok." }
+        },
+        {
+          "id": "helen",
+          "position": { "say": { "en": "We have a rope, {name}. A second one is a luxury.", "tr": "Bir ipimiz var, {name}. İkincisi lüks." } },
+          "layers": [
+            {
+              "good": {
+                "say": "I'd like to understand. What makes it difficult right now?",
+                "why": { "en": "First you show that you want to understand, then you ask what is difficult. Helen can explain, and doesn't have to defend herself.", "tr": "Önce anlamak istediğini gösteriyor, sonra zorluğu soruyorsun. Helen kendini savunmak yerine anlatabiliyor." },
+                "reaction": { "say": { "en": "I pay for the net this month. Two big bills in one month, and the bank comes to visit.", "tr": "Bu ay ağın parasını ödüyorum. Bir ayda iki büyük fatura olursa banka ziyarete geliyor." } }
+              },
+              "note": { "en": "Helen pays for the net this month. She must not get a second big bill in the same month.", "tr": "Helen bu ay ağın parasını ödüyor. Aynı ay içinde ikinci bir büyük fatura gelmemeli." },
+              "bad": [
+                {
+                  "text": "Why not? It's only a rope!",
+                  "trap": "too-blunt",
+                  "why": { "en": "'Only' says that her problem is small, before you know what it is. Then she won't tell you.", "tr": "'Only' daha derdini bilmeden onu küçümsüyor. O zaman sana anlatmaz." },
+                  "reaction": { "say": { "en": "And this is only a no.", "tr": "Bu da sadece bir hayır." } }
+                },
+                {
+                  "text": "OK, what is your last price?",
+                  "trap": "word-for-word",
+                  "why": { "en": "'Son fiyat ne olur?' belongs in a shop, and in English it's 'your best price'. Helen isn't selling anything. She has a problem, and you haven't asked about it.", "tr": "'Son fiyat ne olur?' dükkânda sorulur, İngilizcesi de 'your best price'. Helen bir şey satmıyor. Bir derdi var, sen de onu sormadın." },
+                  "reaction": { "say": { "en": "I'm not selling anything. That's rather the problem.", "tr": "Ben bir şey satmıyorum. Zaten sorun da biraz o." } }
+                }
+              ]
+            }
+          ],
+          "truth": { "en": "Helen didn't think that the rope was a luxury. She must not pay two big bills in one month. A bill next month is no problem.", "tr": "Helen aslında ipi lüks bulmuyordu. Bir ay içinde iki büyük fatura ödememesi lazım. Gelecek ay gelen fatura ise sorun değil." }
+        }
+      ],
+      "items": [
+        {
+          "id": "demo",
+          "name": { "en": "The demo: it can be on Monday instead of Friday", "tr": "Demo: cuma yerine pazartesi de olabilir" },
+          "offers": {
+            "victor": {
+              "if": { "say": "If I move the demo to Monday, could you sign today?" },
+              "gift": { "say": "I'll move the demo to Monday.", "reaction": { "say": { "en": "Monday? Good. Thank you. Then I can wait for June in peace.", "tr": "Pazartesi mi? Güzel. Sağ ol. O zaman haziranı rahat rahat beklerim." } } },
+              "slip": { "id": "if-will", "text": "If I will move the demo to Monday, could you sign today?" },
+              "early": { "say": { "en": "What has your demo got to do with my pen?", "tr": "Senin demonun benim kalemimle ne ilgisi var?" } },
+              "yes": {
+                "say": { "en": "Monday. By then the mayor has gone home. Give me the pen.", "tr": "Pazartesi. O zamana başkan evine dönmüş olur. Ver kalemi." },
+                "why": { "en": "You took the mayor out of the picture, and you asked for the signature in the same breath: no signature, no Monday.", "tr": "Başkanı aradan çıkardın, aynı nefeste imzayı da istedin: İmza yoksa pazartesi de yok." }
+              }
+            },
+            "helen": {
+              "if": { "say": "If I move the demo to Monday, could you pay for the rope?" },
+              "gift": { "say": "I'll move the demo to Monday.", "reaction": { "say": { "en": "Monday. I'll write it down. Thank you. And still no rope.", "tr": "Pazartesi. Yazdım. Teşekkürler. Ama ip hâlâ yok." } } },
+              "slip": { "id": "give-and-take", "text": "I move the demo, you pay for the rope. Deal?" },
+              "no": { "say": { "en": "A Monday costs exactly the same as a Friday, {name}.", "tr": "Pazartesinin fiyatı cumayla tıpatıp aynı, {name}." } }
+            }
+          }
+        },
+        {
+          "id": "bill",
+          "name": { "en": "The bill: the rope maker can send it next month", "tr": "Fatura: ipçi onu gelecek ay da gönderebilir" },
+          "offers": {
+            "victor": {
+              "if": { "say": "If the bill comes next month, could you sign today?" },
+              "gift": { "say": "I'll ask for the bill to come next month.", "reaction": { "say": { "en": "Good for you. Thank you. My June stays where it is.", "tr": "İyi yaparsın. Sağ ol. Benim haziran yerinde duruyor." } } },
+              "slip": { "id": "if-will", "text": "If the bill will come next month, could you sign today?" },
+              "no": { "say": { "en": "Bills are for Helen. I only do signatures. In June.", "tr": "Faturalar Helen'ın işi. Ben sadece imza atarım. Haziranda." } }
+            },
+            "helen": {
+              "if": { "say": "If the bill comes next month, could you pay for the rope?" },
+              "gift": { "say": "I'll ask for the bill to come next month.", "reaction": { "say": { "en": "How thoughtful, thank you. Then I'll think about it next month. Maybe.", "tr": "Ne düşüncelisin, teşekkürler. O zaman gelecek ay düşünürüm. Belki." } } },
+              "slip": { "id": "you-must", "text": "If the bill comes next month, you have to pay for the rope." },
+              "early": { "say": { "en": "Next month a luxury is still a luxury.", "tr": "Lüks, gelecek ay da lükstür." } },
+              "yes": {
+                "say": { "en": "One bill now, one bill later. I'll sleep, and you'll have your rope.", "tr": "Bir fatura şimdi, bir fatura sonra. Ben uyurum, senin de ipin olur." },
+                "why": { "en": "You didn't ask for less money. You moved the bill to the month where it doesn't hurt, and tied it to her yes.", "tr": "Daha az para istemedin. Faturayı, can yakmadığı aya kaydırdın ve bunu onun evetine bağladın." }
+              }
+            }
+          }
+        },
+        {
+          "id": "coffee",
+          "name": { "en": "Your team's coffee machine", "tr": "Ekibinin kahve makinesi" },
+          "offers": {
+            "victor": {
+              "if": { "say": "If you get our coffee machine, could you sign today?" },
+              "gift": { "say": "You can have our coffee machine.", "reaction": { "say": { "en": "Thank you. It'll make June come faster.", "tr": "Sağ ol. Haziran daha çabuk gelir artık." } } },
+              "slip": { "id": "give-and-take", "text": "I give you our coffee machine, you give me a signature. Deal?" },
+              "no": { "say": { "en": "For coffee I'd think about it. Thinking isn't signing.", "tr": "Kahve için düşünürüm. Düşünmek imzalamak değil." } }
+            },
+            "helen": {
+              "if": { "say": "If you get our coffee machine, could you pay for the rope?" },
+              "gift": { "say": "You can have our coffee machine.", "reaction": { "say": { "en": "Thank you. I'll sell it. And I won't buy a rope with that, either.", "tr": "Teşekkürler. Satarım. O parayla da ip almam." } } },
+              "slip": { "id": "if-would", "text": "If I would give you our coffee machine, could you pay for the rope?" },
+              "no": { "say": { "en": "It eats six acorns a day. I'd be paying you to say yes.", "tr": "Günde altı palamut yiyor. Evet demek için üstüne para vermiş olurum." } }
+            }
+          }
+        }
+      ],
+      "push": {
+        "who": "victor",
+        "ask": { "say": { "en": "Your team has a coffee machine. Put it in my office, and I'll think about it.", "tr": "Ekibinin bir kahve makinesi var. Odama koy, ben de bir düşüneyim." } },
+        "takes": "coffee",
+        "open": {
+          "say": "I'm afraid that won't work for my team. But I'm sure we can find something.",
+          "phrase": "afraid-that-wont-work",
+          "why": { "en": "A clear no to the machine and a clear yes to the talk. And you noticed: he only promised to think.", "tr": "Makineye net bir hayır, konuşmaya net bir evet. Üstelik fark ettin: Victor sadece düşünmeye söz verdi." },
+          "reaction": { "say": { "en": "Hm. A no with manners. Go on, then.", "tr": "Hm. Terbiyeli bir hayır. Peki, devam et." } }
+        },
+        "give": {
+          "say": "OK, no problem. You can have it.",
+          "why": { "en": "Too fast. He promised only to think, and you paid for it with a real machine.", "tr": "Acele ettin. O sadece düşünmeye söz verdi, sen ona gerçek bir makineyle ödedin." },
+          "reaction": { "say": { "en": "Thank you. I'm thinking. I'll be finished in June.", "tr": "Sağ ol. Düşünüyorum. Haziranda biter." } }
+        },
+        "slam": {
+          "text": "No way. Buy your own machine.",
+          "trap": "too-blunt",
+          "why": { "en": "You may say no, of course. But this no also ends the conversation. Refuse the thing, not the person.", "tr": "Hayır diyebilirsin tabii. Ama bu hayır konuşmayı da bitiriyor. Kişiyi değil, isteği geri çevir." },
+          "reaction": { "say": { "en": "Fine. And you buy your own signature.", "tr": "Olur. Sen de imzanı kendin satın al." } }
+        }
+      },
+      "interrupt": { "who": "maya", "say": { "en": "Rope, rope, rope! I need this table for my glitter, {name}! Can you finish?", "tr": "İp, ip, ip! Bu masa bana simlerim için lazım, {name}! Toparlar mısın?" } },
+      "endings": {
+        "kept": {
+          "headline": { "en": "Two ropes, and your own coffee.", "tr": "İki ip, bir de kendi kahven." },
+          "story": { "en": "Victor signs, Helen pays next month, and the second rope lies ready. On Monday the demo goes wrong twice, and only a duck sees it. Your team laughs about it over its own coffee.", "tr": "Victor imzalıyor, Helen gelecek ay ödüyor, ikinci ip de hazır bekliyor. Pazartesi günkü demoda iki kere aksilik çıkıyor, bunu gören tek kişi bir ördek. Ekibin kendi kahvesini içerken buna gülüyor." }
+        },
+        "paid": {
+          "headline": { "en": "Two ropes, and hot water.", "tr": "İki ip, bir de sıcak su." },
+          "story": { "en": "Victor signs, Helen pays, and you have your rope. But the coffee machine has moved out, and nobody had to give you anything for it. Your team drinks hot water and looks at you over the cups.", "tr": "Victor imzalıyor, Helen ödüyor, ipin de var. Ama kahve makinesi taşındı, karşılığında kimse sana bir şey vermedi. Ekibin sıcak su içiyor ve fincanların üstünden sana bakıyor." }
+        },
+        "one": {
+          "victor": {
+            "headline": { "en": "Signed, but not paid.", "tr": "İmza var, para yok." },
+            "story": { "en": "The order has a beautiful signature and no acorns. The rope maker hangs the paper on the wall and sells the rope to a circus.", "tr": "Siparişin altında harika bir imza var, palamut yok. İpçi kâğıdı duvara asıyor, ipi de bir sirke satıyor." }
+          },
+          "helen": {
+            "headline": { "en": "Paid for, but not signed.", "tr": "Para var, imza yok." },
+            "story": { "en": "Helen has the acorns ready, but the order lies on Victor's desk and waits for June. In June, the same rope costs twice as much.", "tr": "Helen'ın palamutları hazır ama sipariş Victor'un masasında haziranı bekliyor. Haziranda aynı ip iki katı fiyata satılıyor." }
+          }
+        },
+        "none": {
+          "headline": { "en": "One rope, eleven knots.", "tr": "Bir ip, on bir düğüm." },
+          "story": { "en": "There is no second rope. When the first one breaks, your team ties it together again. And again. Now the baskets jump at every knot, and Maya calls it 'the adventure line'.", "tr": "İkinci ip yok. İlk ip kopunca ekibin onu bağlıyor. Sonra bir daha. Artık sepetler her düğümde zıplıyor, Maya da buna 'macera hattı' diyor." }
+        }
+      }
+    },
+    {
+      "id": "squeak",
+      "situation": "small-talk",
+      "title": { "en": "Something squeaks", "tr": "Bir yer gıcırdıyor" },
+      "teaser": { "en": "Two people say no, and one of them hides the reason well.", "tr": "İki kişi hayır diyor, biri de asıl nedeni iyi saklıyor." },
+      "brief": { "en": "Something in the Nut Express squeaks, and nobody knows where. On Thursday at five your team wants to stop, listen and find it. But Maya's karaoke night is right under the rope, and Helen has the only key to the station. It's coffee time, and both have just said no.", "tr": "Fındık Ekspresi'nde bir yer gıcırdıyor ama neresi, bilen yok. Ekibin perşembe günü beşte durup dinlemek ve sesi bulmak istiyor. Ama Maya'nın karaoke gecesi tam ipin altında, istasyonun tek anahtarı da Helen'da. Kahve molasındasınız, ikisi de az önce hayır dedi." },
+      "goal": { "en": "Get Maya to move karaoke to Friday, and Helen to lend you the key. Their first reason may not be the real one. Don't give everything away.", "tr": "Maya karaokeyi cumaya alsın, Helen da anahtarı ödünç versin. İlk söyledikleri neden, asıl neden olmayabilir. Elindeki her şeyi de verme." },
+      "people": [
+        {
+          "id": "maya",
+          "position": { "say": { "en": "Karaoke on Friday? No way, {name}! Thursday is karaoke night!", "tr": "Karaoke cuma günü mü? Asla, {name}! Perşembe karaoke gecesi!" } },
+          "layers": [
+            {
+              "good": {
+                "say": "Karaoke is a great idea. What makes Thursday so important?",
+                "why": { "en": "First a kind word for her idea, then an open question. Now Maya talks, and she says more than she has to.", "tr": "Önce fikrine güzel bir söz, sonra ucu açık bir soru. Maya artık anlatıyor, hem de gerekenden fazlasını." },
+                "reaction": { "say": { "en": "It's on all the posters! And I moved a party once, {name}. Never again!", "tr": "Bütün posterlerde yazıyor! Hem bir kere parti ertelemiştim, {name}. Bir daha asla!" } }
+              },
+              "note": { "en": "The posters say Thursday. And Maya once moved a party. What happened there?", "tr": "Posterlerde perşembe yazıyor. Bir de Maya bir keresinde bir partiyi ertelemiş. Orada ne oldu acaba?" },
+              "bad": [
+                {
+                  "text": "Why? It's only karaoke.",
+                  "trap": "too-blunt",
+                  "why": { "en": "'Why?' attacks, and 'only' makes her evening small. People don't explain themselves to somebody who has already laughed.", "tr": "'Why?' hesap soruyor, 'only' da gecesini küçümsüyor. İnsan, kendisini baştan hafife alana derdini anlatmaz." },
+                  "reaction": { "say": { "en": "Only? I've ironed a cape for this!", "tr": "Sadece mi? Ben bunun için pelerin ütüledim!" } }
+                },
+                {
+                  "text": "Why it must be on Thursday?",
+                  "trap": "grammar",
+                  "why": { "en": "In a question the verb comes first: 'Why must it be...?' And 'What makes Thursday so important?' sounds much friendlier.", "tr": "Soruda önce yardımcı fiil gelir: 'Why must it be...?' Hem 'What makes Thursday so important?' çok daha sıcak duyulur." },
+                  "reaction": { "say": { "en": "Why it what? Shake that sentence and try again!", "tr": "Neden o ne? O cümleyi bir çalkala, tekrar dene!" } }
+                }
+              ]
+            },
+            {
+              "good": {
+                "phrase": "chat-how-did-that-go",
+                "why": { "en": "She had left a door open: 'I moved a party once.' You heard it and asked. That's where the real reason was.", "tr": "Bir kapı aralık bırakmıştı: 'I moved a party once.' Duydun ve sordun. Asıl neden de oradaydı." },
+                "reaction": { "say": { "en": "Nobody came! I sang all night for one moth! And it only came for the lamp!", "tr": "Kimse gelmedi! Bütün gece tek bir güveye şarkı söyledim! O da lamba için gelmişti!" } }
+              },
+              "note": { "en": "Nobody came to the party that Maya moved. She is afraid of singing to an empty place again.", "tr": "Maya'nın ertelediği partiye kimse gelmemiş. Yine boş yere şarkı söylemekten korkuyor." },
+              "bad": [
+                {
+                  "text": "OK, so the posters are the only problem.",
+                  "trap": "too-weak",
+                  "why": { "en": "You answered for her, and she took the easy way out. She had said one thing more. Ask about that.", "tr": "Onun yerine sen cevap verdin, o da işin kolayına kaçtı. Oysa bir şey daha söylemişti. Onu sor." },
+                  "reaction": { "say": { "en": "Yes! The posters! Exactly! Is there more coffee?", "tr": "Evet! Posterler! Aynen! Kahve kaldı mı?" } }
+                },
+                {
+                  "text": "Tell me the real reason. Be honest.",
+                  "trap": "too-blunt",
+                  "why": { "en": "You're right that there is more. But 'be honest' says that she has lied, so she closes the door.", "tr": "Dahası var, orada haklısın. Ama 'be honest' ona yalancı demek gibi, o da kapıyı kapatıyor." },
+                  "reaction": { "say": { "en": "I'm always honest! I'm just not always finished!", "tr": "Ben hep dürüstüm! Sadece lafım her zaman bitmiş olmuyor!" } }
+                }
+              ]
+            }
+          ],
+          "truth": { "en": "The posters were only the easy answer. The last time Maya moved a party, nobody came. She needed to know that Friday will be full.", "tr": "Posterler işin kolay cevabıydı. Maya en son bir parti ertelediğinde kimse gelmemişti. Cumanın dolu geçeceğini bilmesi gerekiyordu." }
+        },
+        {
+          "id": "helen",
+          "position": { "say": { "en": "The key goes home with me at five, {name}. It's a rule. The rule has a form.", "tr": "Anahtar beşte benimle eve gider, {name}. Kural bu. Kuralın formu da var." } },
+          "layers": [
+            {
+              "good": {
+                "say": "I don't want to cause you any trouble. What's difficult about Thursday?",
+                "why": { "en": "You show that you care about her evening, not only about the key. So she can stop talking about rules.", "tr": "Sadece anahtarı değil, onun akşamını da düşündüğünü gösteriyorsun. O da kuralların arkasına saklanmayı bırakıyor." },
+                "reaction": { "say": { "en": "I teach tango until half past seven. The rule is only there so that nobody asks.", "tr": "Yedi buçuğa kadar tango dersi veriyorum. Kural da kimse sormasın diye var." } }
+              },
+              "note": { "en": "Helen teaches tango on Thursday until half past seven. The rule was an excuse.", "tr": "Helen perşembe günleri yedi buçuğa kadar tango dersi veriyor. Kural bahaneymiş." },
+              "bad": [
+                {
+                  "text": "Why? Don't you trust me?",
+                  "trap": "too-blunt",
+                  "why": { "en": "Now it's about you, and she has to defend herself. The question sounds hurt and brings you no reason.", "tr": "Konu bir anda sen oldun, o da kendini savunmak zorunda kaldı. Soru alınganlık gibi duyuluyor, nedeni de getirmiyor." },
+                  "reaction": { "say": { "en": "I trust everybody. That's why I count afterwards.", "tr": "Herkese güvenirim. Sonradan saymam da ondan." } }
+                },
+                {
+                  "text": "Give it to me, what will happen?",
+                  "trap": "word-for-word",
+                  "why": { "en": "'Versen ne olur?' is friendly in Turkish. In English it's an order plus a strange question about the future. Ask what's difficult for her.", "tr": "'Versen ne olur?' Türkçede samimi. İngilizcede bir emir, bir de gelecekle ilgili tuhaf bir soru oluyor. Onu neyin zorladığını sor." },
+                  "reaction": { "say": { "en": "What will happen? In my experience, everything.", "tr": "Ne mi olur? Tecrübelerime göre her şey." } }
+                }
+              ]
+            }
+          ],
+          "truth": { "en": "There was no real rule. Helen teaches tango on Thursday until half past seven, and nobody else has the key. From eight on, it was no problem at all.", "tr": "Aslında öyle bir kural yoktu. Helen perşembe günleri yedi buçuğa kadar tango dersi veriyor, anahtar da bir tek onda. Sekizden sonrası hiç sorun değildi." }
+        }
+      ],
+      "items": [
+        {
+          "id": "team",
+          "name": { "en": "Your team on Friday evening: twenty loud builders", "tr": "Ekibinin cuma akşamı: yirmi gür sesli usta" },
+          "offers": {
+            "maya": {
+              "if": { "say": "If my whole team comes on Friday, could you move karaoke?" },
+              "gift": { "say": "My whole team will come and sing with you on Friday.", "reaction": { "say": { "en": "On Friday, too? Then I'll do it twice! Thursday AND Friday! Thank you!", "tr": "Cuma günü de mi? O zaman iki kere yaparım! Perşembe VE cuma! Sağ ol!" } } },
+              "slip": { "id": "if-will", "text": "If my whole team will come on Friday, could you move karaoke?" },
+              "early": { "say": { "en": "Everybody can come on Thursday, too! No need to move anything!", "tr": "Perşembe günü de herkes gelebilir! Bir şey değiştirmeye gerek yok!" } },
+              "yes": {
+                "say": { "en": "All twenty? On Friday? I'll need a second microphone! It's a deal!", "tr": "Yirmisi birden mi? Cuma günü? İkinci bir mikrofon lazım! Anlaştık!" },
+                "why": { "en": "She didn't need posters, she needed people. You offered twenty of them, but only for Friday.", "tr": "Maya'ya poster değil, insan lazımdı. Sen de yirmi kişi teklif ettin, ama sadece cuma için." }
+              }
+            },
+            "helen": {
+              "if": { "say": "If my whole team helps you on Friday, could you lend me the key?" },
+              "gift": { "say": "My whole team will come and help you on Friday.", "reaction": { "say": { "en": "That's kind, thank you. I'll hide the calculator. And the key.", "tr": "Çok naziksin, teşekkürler. Hesap makinesini saklarım. Anahtarı da." } } },
+              "slip": { "id": "give-and-take", "text": "My team helps you, you give me the key. Deal?" },
+              "no": { "say": { "en": "Twenty builders in my office? The last one sat on the calculator.", "tr": "Odamda yirmi usta mı? Sonuncusu hesap makinesinin üstüne oturdu." } }
+            }
+          }
+        },
+        {
+          "id": "start",
+          "name": { "en": "The start on Thursday: eight o'clock also works", "tr": "Perşembe başlama saati: sekiz de olur" },
+          "offers": {
+            "maya": {
+              "if": { "say": "If we start at eight, could you move karaoke to Friday?" },
+              "gift": { "say": "We'll start at eight, then.", "reaction": { "say": { "en": "Eight? Perfect! Then you can all join in for the loud part!", "tr": "Sekizde mi? Harika! O zaman hepiniz gürültülü kısma yetişirsiniz!" } } },
+              "slip": { "id": "you-must", "text": "If we start at eight, you must move karaoke to Friday." },
+              "no": { "say": { "en": "At eight I'm on the high note! You won't hear anything else!", "tr": "Sekizde tam tiz notadayım! Başka hiçbir şey duyamazsınız!" } }
+            },
+            "helen": {
+              "if": { "say": "If we start at eight, could you lend me the key?" },
+              "gift": { "say": "We'll start at eight, then.", "reaction": { "say": { "en": "Eight. Very thoughtful, thank you. The key is still coming home with me.", "tr": "Sekiz. Çok düşüncelisin, teşekkürler. Anahtar yine benimle eve geliyor." } } },
+              "slip": { "id": "if-would", "text": "If we would start at eight, could you lend me the key?" },
+              "early": { "say": { "en": "Five or eight, a rule doesn't look at the clock.", "tr": "Beş ya da sekiz, kural saate bakmaz." } },
+              "yes": {
+                "say": { "en": "Eight. That gives me time to change my shoes. You'll have the key.", "tr": "Sekiz. Ayakkabımı değiştirmeye vaktim kalır. Anahtar senindir." },
+                "why": { "en": "You listened to the time: she is free at half past seven, so eight works. And the key was part of the same sentence.", "tr": "Saati dikkatle dinledin: Yedi buçukta işi bitiyor, yani sekiz uyuyor. Anahtarı da aynı cümlede istedin." }
+              }
+            }
+          }
+        },
+        {
+          "id": "paint",
+          "name": { "en": "One day of painting by your team", "tr": "Ekibinden bir günlük boya işi" },
+          "offers": {
+            "maya": {
+              "if": { "say": "If we paint new posters, could you move karaoke to Friday?" },
+              "gift": { "say": "We'll paint new posters for you.", "reaction": { "say": { "en": "New posters! With THURSDAY in big gold letters! Thank you!", "tr": "Yeni posterler! Üstünde kocaman altın harflerle PERŞEMBE! Sağ ol!" } } },
+              "slip": { "id": "if-would", "text": "If we would paint new posters, could you move karaoke to Friday?" },
+              "early": { "say": { "en": "I love new posters! But no! A poster has never sung along!", "tr": "Yeni postere bayılırım! Ama olmaz! Posterin şarkıya eşlik ettiğini hiç görmedim!" } },
+              "no": { "say": { "en": "They'd be lovely! But moths can't read, {name}.", "tr": "Çok güzel olurlardı! Ama güveler okuma bilmez, {name}." } }
+            },
+            "helen": {
+              "if": { "say": "If we paint your office, could you lend me the key?" },
+              "gift": { "say": "We'll paint your office.", "reaction": { "say": { "en": "How nice. Grey, please. My answer keeps its colour, too.", "tr": "Ne güzel. Gri olsun lütfen. Cevabımın rengi de aynı kalıyor." } } },
+              "slip": { "id": "if-will", "text": "If we will paint your office, could you lend me the key?" },
+              "no": { "say": { "en": "My office is grey. Grey has never surprised me. No, thank you.", "tr": "Odam gri. Gri beni bugüne kadar hiç şaşırtmadı. Yok, sağ ol." } }
+            }
+          }
+        },
+        {
+          "id": "form",
+          "name": { "en": "Your patience: you can fill in any form", "tr": "Sabrın: her formu doldurabilirsin" },
+          "offers": {
+            "maya": {
+              "if": { "say": "If I fill in a form for you, could you move karaoke to Friday?" },
+              "gift": { "say": "I'll fill in all your forms for you.", "reaction": { "say": { "en": "All of them? You're an angel! There are ninety! See you on Thursday!", "tr": "Hepsini mi? Sen bir meleksin! Doksan tane var! Perşembe görüşürüz!" } } },
+              "slip": { "id": "give-and-take", "text": "I fill in your forms, you move karaoke. Deal?" },
+              "no": { "say": { "en": "A form? It's karaoke, {name}, not a passport!", "tr": "Form mu? Bu karaoke, {name}, pasaport değil!" } }
+            },
+            "helen": {
+              "if": { "say": "If I fill in the form, could you lend me the key?" },
+              "gift": { "say": "I'll fill in the form for you.", "reaction": { "say": { "en": "All six pages? Thank you. I'll keep them safe. Next to the key.", "tr": "Altı sayfanın hepsini mi? Teşekkürler. İyi saklarım. Anahtarın yanında." } } },
+              "slip": { "id": "you-must", "text": "If I fill in the form, you must give me the key." },
+              "early": { "say": { "en": "Six pages, very neat, I'm sure. And at the end it says 'no'.", "tr": "Altı sayfa, eminim çok düzgün olur. Sonunda da 'hayır' yazıyor." } },
+              "no": { "say": { "en": "A form can't teach my class, {name}. I've checked.", "tr": "Form benim yerime ders veremez, {name}. Kontrol ettim." } }
+            }
+          }
+        }
+      ],
+      "push": {
+        "who": "maya",
+        "ask": { "say": { "en": "Your team could paint my stage pink, {name}! Then I'll think about it! Maybe!", "tr": "Ekibin sahnemi pembeye boyayabilir, {name}! O zaman bir düşünürüm! Belki!" } },
+        "takes": "paint",
+        "open": {
+          "say": "That's a lot of pink! I can't promise that, but let's keep talking.",
+          "why": { "en": "You smile, you say no to the pink, and you stay at the table. 'I'll think about it, maybe' isn't worth a day of work.", "tr": "Gülümsedin, pembeye hayır dedin ama masadan kalkmadın. 'Bir düşünürüm, belki' lafı bir günlük işe değmez." },
+          "reaction": { "say": { "en": "Fine! A small no! I can live with a small one!", "tr": "Peki! Küçük bir hayır! Küçüğüne dayanırım!" } }
+        },
+        "give": {
+          "say": "OK, OK, we'll paint it. No problem.",
+          "why": { "en": "You gave a whole day of work for the word 'maybe'. Before you give anything, ask what you get for it.", "tr": "'Belki' lafına koca bir günlük iş verdin. Bir şey vermeden önce karşılığında ne alacağını sor." },
+          "reaction": { "say": { "en": "Pink! Thank you! I'm thinking already! It may take weeks!", "tr": "Pembe! Sağ ol! Düşünmeye başladım bile! Haftalar sürebilir!" } }
+        },
+        "slam": {
+          "text": "No. We are builders, not painters.",
+          "trap": "too-blunt",
+          "why": { "en": "It's true, but it shuts the door. A no in a negotiation needs a second half: what else is possible.", "tr": "Doğru ama kapıyı kapatıyor. Pazarlıkta hayırın bir de ikinci yarısı olmalı: Başka ne mümkün?" },
+          "reaction": { "say": { "en": "And I'm an artist, not a calendar! Thursday!", "tr": "Ben de sanatçıyım, takvim değil! Perşembe!" } }
+        }
+      },
+      "interrupt": { "who": "victor", "say": { "en": "The cups are empty, {name}. A break without coffee is a meeting. Finish.", "tr": "Fincanlar boşaldı, {name}. Kahvesiz mola toplantıdır. Bitir." } },
+      "endings": {
+        "kept": {
+          "headline": { "en": "Found it: one small singer.", "tr": "Bulundu: küçük bir şarkıcı." },
+          "story": { "en": "On Thursday at eight it's quiet, and you hear it at once. A mouse lives in wheel three, and it practises. On Friday twenty builders and one mouse sing with Maya until midnight. Helen dances, but only on the beat.", "tr": "Perşembe sekizde ortalık sessiz, sesi hemen duyuyorsunuz. Üçüncü çarkta bir fare yaşıyor ve prova yapıyor. Cuma gecesi yirmi usta ile bir fare, Maya'yla gece yarısına kadar şarkı söylüyor. Helen dans ediyor, ama sadece ritme uygun." }
+        },
+        "paid": {
+          "headline": { "en": "No squeak, and no free days.", "tr": "Gıcırtı yok, boş gün de yok." },
+          "story": { "en": "On Thursday you find the squeak. It was a mouse. After that your team sings, your team paints, and you sit there with a pile of forms. Nobody had even asked for half of it.", "tr": "Perşembe günü gıcırtıyı buluyorsunuz. Bir fareymiş. Sonra ekibin şarkı söylüyor, boya yapıyor, sen de bir yığın formla oturuyorsun. Yarısını kimse istememişti bile." }
+        },
+        "one": {
+          "maya": {
+            "headline": { "en": "Quiet, but locked.", "tr": "Sessiz ama kilitli." },
+            "story": { "en": "Maya sings on Friday, so Thursday is wonderfully quiet. You can hear the squeak very well. It's behind the locked door.", "tr": "Maya cuma günü söylüyor, o yüzden perşembe şahane bir sessizlik var. Gıcırtıyı çok net duyuyorsunuz. Kilitli kapının arkasından geliyor." }
+          },
+          "helen": {
+            "headline": { "en": "Open, but very loud.", "tr": "Açık ama çok gürültülü." },
+            "story": { "en": "Helen opens the station at eight, and under the rope Maya is singing. You do hear squeaks. They know all the words.", "tr": "Helen sekizde istasyonu açıyor, ipin altında da Maya şarkı söylüyor. Gıcırtı duyuyorsunuz, evet. Bütün sözleri biliyor." }
+          }
+        },
+        "none": {
+          "headline": { "en": "It still squeaks.", "tr": "Hâlâ gıcırdıyor." },
+          "story": { "en": "On Thursday Maya sings, the station is locked, and the Nut Express squeaks along. After a week people think that it's music. Maya has given it a name and a solo.", "tr": "Perşembe günü Maya şarkı söylüyor, istasyon kilitli, Fındık Ekspresi de gıcırdayarak eşlik ediyor. Bir hafta sonra herkes bunu müzik sanıyor. Maya ona bir isim, bir de solo vermiş." }
+        }
+      }
+    }
+  ]
+}

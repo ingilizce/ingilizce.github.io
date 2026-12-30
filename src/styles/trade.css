@@ -1,0 +1,75 @@
+/* A negotiation: what you know and what you hold, and at the end what it was really about. The rest is that of a meeting and of "Ask first". */
+.menu .track .ready--trade {
+  margin-top: 7px;
+}
+.trade-how {
+  margin-top: 8px;
+}
+.trade-notes .learned {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.trade-notes .learned .flip {
+  font-weight: 650;
+}
+.notes-state {
+  color: var(--quiet);
+  font-size: 15px;
+}
+.trade-notes b {
+  flex: none;
+}
+.notes .holdings li {
+  display: inline;
+}
+.holdings li + li::before {
+  content: ' · ';
+}
+.holdings [data-gone],
+.notes-state {
+  color: var(--quiet);
+}
+.choice--away:not(:active) {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--quiet);
+}
+.trade-after {
+  display: grid;
+  gap: 12px;
+}
+
+.truths h2,
+.truths h3 {
+  font-weight: 750;
+}
+.truths > ul > li {
+  padding: 10px 0 11px 12px;
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  border-left: 4px solid var(--person);
+}
+.truths > ul h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--person-dark);
+}
+.truths h3 .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+}
+.gifts {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 820px) {
+  /* Up to five things to do, or the things you hold, side by side */
+  .choices--short .choice {
+    padding-inline: 14px;
+    font-size: 18px;
+  }
+}

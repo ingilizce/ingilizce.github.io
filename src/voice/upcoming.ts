@@ -5,6 +5,7 @@ import { silence } from '../game/recall';
 import { bestOf } from '../game/room';
 import type { Folk } from '../game/schema';
 import { storyLines } from '../game/story';
+import { tradeLines } from '../game/trade';
 import type { GameState } from '../game/types';
 
 /** `voice` is a voice of Kitten TTS, or 'you'. `name` is yours, if the line calls you by it. */
@@ -16,6 +17,7 @@ export function upcoming(state: GameState): Line[] {
   if (screen !== 'meeting' || !situation) return [];
   const voiceOf = (id: string) => situation.cast.find((member) => member.id === id)!.voice;
   if (state.floor) return floorLines(state.floor, !!feedback).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
+  if (state.trade) return tradeLines(state.trade, state.moods, !!feedback).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
   if (state.tale && !feedback) return storyLines(state).map(({ text, voice }) => ({ text, voice: voice === 'you' ? voice : voiceOf(voice) }));
   const round = rounds[index];
   const next = rounds[index + 1];

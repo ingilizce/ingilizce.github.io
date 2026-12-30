@@ -215,7 +215,9 @@ function lookTarget(out: Vector3, screen: string, ending: string | null, seat: S
   }
   if (screen === 'map') return Math.hypot(you.at.x - forest.clearing[0], you.at.z - forest.clearing[1]) < 4.5 ? out.copy(you.head) : gossip();
   if (screen === 'briefing') return out.copy(you.head);
-  const { floor, feedback } = useGame.getState();
+  const { floor, trade, feedback } = useGame.getState();
+  // Whoever has had enough of the negotiation has turned away from you.
+  if (screen === 'meeting' && trade?.left.includes(tableSituation.cast.find((one) => one.seat === seat)!.id) && !feedback) return gossip();
   if (screen === 'meeting' && floor) {
     // They talk to each other, and turn to you when you step in.
     const { cast } = tableSituation;

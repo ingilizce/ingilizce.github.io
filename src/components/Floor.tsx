@@ -8,6 +8,7 @@ import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
 import Icon from './Icon';
 import { Next } from './Meeting';
+import Other from './Other';
 import { Phrases } from './Story';
 import { Flip, Say, T } from './text';
 import { useGuard } from './useGuard';
@@ -83,6 +84,7 @@ export function FloorBriefing() {
             <T en="Last time:" tr="Son sefer:" /> <T {...last} />
           </p>
         )}
+        <Other to="trade" situationId={scene.situation} />
       </div>
       <div className="actions">
         <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>

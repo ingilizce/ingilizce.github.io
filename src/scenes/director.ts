@@ -42,10 +42,12 @@ export function seatHeard(s: GameState, heard: Heard | null, now: number): Voice
   return (s.situation ?? tableSituation).cast.find((c) => c.id === id)?.seat ?? null;
 }
 
-/** The person this round is about, or whoever spoke last while you look for a moment to get in. */
+/** The person this round is about, whom you turn to in a negotiation, or whoever spoke last while you look for a moment to get in. */
 export function partner(s: GameState): Seat | null {
   if (s.screen !== 'meeting') return null;
-  const seat = seatOf(s, s.floor ? (s.feedback?.reaction ?? heardIn(s.floor)).speaker : s.rounds[s.index].speaker);
+  const { trade, floor, feedback } = s;
+  const id = trade ? (trade.who ?? trade.heard.speaker) : floor ? (feedback?.reaction ?? heardIn(floor)).speaker : s.rounds[s.index].speaker;
+  const seat = seatOf(s, id);
   return seat === 'you' ? null : seat;
 }
 

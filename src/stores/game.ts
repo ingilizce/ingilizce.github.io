@@ -14,7 +14,9 @@ import { bestOf, mixRooms, provesPhrase, roomsFor } from '../game/room';
 import type { Bilingual, TrapKind } from '../game/schema';
 import { planMeeting, scheduleReturn } from '../game/session';
 import { answerStory, beginStory, endingOf, findStory } from '../game/story';
-import type { Ending, Feedback, Floor, GameState, Mood, PhraseRound, Progress, Round, Utterance } from '../game/types';
+import { beginTrade, findTrade, goOnTrade, sayTrade, TRADE_MOOD, tradeEvent, tradeOptions, turnTrade } from '../game/trade';
+import type { TradeEnding } from '../game/tradeSchema';
+import type { Ending, Feedback, Floor, GameState, Mood, PhraseRound, Progress, Round, Trade, Utterance } from '../game/types';
 
 type BuildRound = Extract<Round, { kind: 'build' }>;
 type RecallRound = Extract<Round, { kind: 'recall' }>;
@@ -141,6 +143,36 @@ export const useGame = create<GameState>((set, get) => {
     return screen === 'meeting' && !feedback ? floor : null;
   };
 
+  /** The next turn of a negotiation, or its end. Only new lines are said. */
+  const showTrade = (trade: Trade) => {
+    const { situation, trade: before, utterance } = get();
+    if (trade.ending) {
+      get().remember(tradeEvent(findTrade(situation!.id)!), trade.ending);
+      return set({ screen: 'result', ending: TRADE_MOOD[trade.ending as TradeEnding], trade, feedback: null, utterance: null });
+    }
+    const { speaker, line } = trade.heard;
+    set({ trade, feedback: null, utterance: trade.heard === before?.heard ? utterance : speak(line.en, speaker) });
+  };
+  /** The negotiation while you may still choose something. */
+  const openTrade = () => {
+    const { screen, trade, feedback } = get();
+    return screen === 'meeting' && !feedback ? trade : null;
+  };
+  const chooseInTrade = (now: Trade, id: string) => {
+    if (!tradeOptions(now).some((option) => option.id === id)) return;
+    const turned = turnTrade(now, id, Math.random);
+    if (turned) return showTrade(turned);
+    const { moods, missed, progress } = get();
+    const { said, proof, ...change } = sayTrade(now, moods, id);
+    if (proof) keep(recordAnswer(progress, proof.phrase, proof.isKnown, Date.now()));
+    const { speaker, line } = change.feedback.reaction!;
+    set({
+      ...change,
+      missed: !proof || proof.isKnown || missed.includes(proof.phrase) ? missed : [...missed, proof.phrase],
+      utterance: said === null ? speak(line.en, speaker) : speak(said, 'you'),
+    });
+  };
+
   /** What ends with a dream. */
   const awake = (): Partial<GameState> => (get().mode === 'dream' ? { mode: 'talk', ending: null } : {});
 
@@ -163,6 +195,7 @@ export const useGame = create<GameState>((set, get) => {
     ending: null,
     tale: null,
     floor: null,
+    trade: null,
     utterance: null,
     progress: emptyProgress(),
 
@@ -193,8 +226,10 @@ export const useGame = create<GameState>((set, get) => {
       };
       const scene = mode === 'floor' ? findFloor(situation.id) : null;
       const floor = scene && beginFloor(scene);
-      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: floor ? [] : plan(), tale: null };
-      const { speaker, line } = floor ? heardIn(floor) : rounds[0];
+      const deal = mode === 'trade' ? findTrade(situation.id) : null;
+      const trade = deal && beginTrade(deal);
+      const { rounds, tale } = story ? beginStory(story, situation, Math.random) : { rounds: floor || trade ? [] : plan(), tale: null };
+      const { speaker, line } = trade ? trade.heard : floor ? heardIn(floor) : rounds[0];
       set({
         screen: 'meeting',
         rounds,
@@ -212,11 +247,14 @@ export const useGame = create<GameState>((set, get) => {
         ending: null,
         tale,
         floor,
+        trade,
         utterance: speak(line.en, speaker),
       });
     },
 
     choose: (optionId) => {
+      const negotiation = openTrade();
+      if (negotiation) return chooseInTrade(negotiation, optionId);
       const now = openFloor();
       if (now) {
         if (now.step === 'listen' || !now.options.includes(optionId)) return;
@@ -370,9 +408,10 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     next: () => {
-      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale, floor } = get();
+      const { screen, situation, mode, rounds, index, moods, feedback, progress, tale, floor, trade } = get();
       if (screen !== 'meeting' || !feedback) return;
       if (floor) return showFloor(goOn(floor, Math.random));
+      if (trade) return showTrade(goOnTrade(trade, Math.random));
       const round = rounds[index + 1];
       if (round) {
         set({ index: index + 1, built: [], revealed: [], asked: [], feedback: null, repair: null, utterance: speak(round.line.en, round.speaker) });
@@ -399,8 +438,9 @@ export const useGame = create<GameState>((set, get) => {
     repeat: () => {
       const { utterance } = get();
       const floor = openFloor();
-      if (floor) {
-        const { speaker, line } = heardIn(floor);
+      const trade = openTrade();
+      if (floor || trade) {
+        const { speaker, line } = trade ? trade.heard : heardIn(floor!);
         return set({ utterance: speak(line.en, speaker) });
       }
       if (utterance) set({ utterance: speak(utterance.text, utterance.voice) });

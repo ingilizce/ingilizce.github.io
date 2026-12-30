@@ -19,6 +19,7 @@ import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
 import { OnTable, StoryBriefing, StoryResult, useStoryTitle } from './Story';
 import { T, Turkish } from './text';
+import Trade, { TradeBriefing, TradeResult, useTradeTitle } from './Trade';
 import { restingScroll, useRestingScroll } from './useRestingScroll';
 import { useFullscreen } from './useFullscreen';
 import { useBackground } from './useBackground';
@@ -46,9 +47,11 @@ export default function Game() {
   const index = useGame((s) => s.index);
   const count = useGame(roundCount);
   const floor = useGame((s) => (s.screen === 'meeting' ? s.floor : null));
-  const said = floor ? heardIn(floor) : round;
+  const trade = useGame((s) => (s.screen === 'meeting' ? s.trade : null));
+  const said = trade ? trade.heard : floor ? heardIn(floor) : round;
   const storyTitle = useStoryTitle();
   const floorTitle = useFloorTitle();
+  const tradeTitle = useTradeTitle();
   const ending = useGame((s) => s.ending);
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
@@ -78,14 +81,14 @@ export default function Game() {
   // A new shot starts at the top. (scrollTo returns a promise in new browsers, so no short arrow here.)
   useLayoutEffect(() => {
     window.scrollTo(0, restingScroll());
-  }, [screen, round?.id, floor?.line, floor?.step === 'point']);
+  }, [screen, round?.id, floor?.line, floor?.step === 'point', trade?.beat]);
 
   const isMap = screen === 'map' || !situation;
   // After a meeting you are back on your feet, not on the title page.
   useEffect(() => {
     if (!isMap) useWorld.getState().enter();
   }, [isMap]);
-  const shot = round?.id ?? (floor ? `floor-${floor.line}-${floor.step === 'point'}` : screen);
+  const shot = round?.id ?? (floor ? `floor-${floor.line}-${floor.step === 'point'}` : trade ? `trade-${trade.beat}` : screen);
 
   return (
     <Turkish value={turkish}>
@@ -158,7 +161,7 @@ export default function Game() {
               ) : (
                 <h1 className="subtitles subtitles--title">
                   <span className="line">
-                    <T {...(storyTitle ?? floorTitle ?? (screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title))} />
+                    <T {...(storyTitle ?? floorTitle ?? tradeTitle ?? (screen === 'result' && ending ? (isDream ? dream.headlines : HEADLINE)[ending] : (isDream ? dream : situation).title))} />
                   </span>
                 </h1>
               )}
@@ -170,6 +173,10 @@ export default function Game() {
                 <Meeting round={round} />
               ) : floor ? (
                 <Floor floor={floor} />
+              ) : trade ? (
+                <Trade trade={trade} />
+              ) : tradeTitle ? (
+                screen === 'briefing' ? <TradeBriefing /> : <TradeResult />
               ) : floorTitle ? (
                 screen === 'briefing' ? <FloorBriefing /> : <FloorResult />
               ) : storyTitle ? (

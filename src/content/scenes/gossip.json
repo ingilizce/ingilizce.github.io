@@ -624,5 +624,131 @@
         }
       }
     ]
+  },
+  {
+    "id": "rope-both-names",
+    "who": "pip",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "kept"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Victor's name and Helen's acorns on one paper, {name}? I walked slowly. People wanted to see it.",
+          "tr": "Aynı kâğıtta Victor'un imzası, Helen'ın palamutları mı, {name}? Yavaş yürüdüm. Millet görmek istedi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-hot-water",
+    "who": "greta",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "paid"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "Your team came to HR with empty cups, {name}. I have a form for everything. Not for coffee.",
+          "tr": "Ekibin İK'ya boş fincanlarla geldi, {name}. Bende her şeyin formu var. Kahvenin yok."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-half-yes",
+    "who": "otto",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "one"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "One yes and one no, I hear, {name}. The fish does that, too. First he nods, then he swims away.",
+          "tr": "Bir evet, bir hayır almışsın, {name}. Balık da öyle yapıyor. Önce başını sallıyor, sonra yüzüp gidiyor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "rope-knots",
+    "who": "pip",
+    "when": {
+      "event": "trade-second-rope",
+      "how": [
+        "none"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "That rope has eleven knots now, {name}. I've stopped sending eggs.",
+          "tr": "O ipte artık on bir düğüm var, {name}. Yumurta göndermeyi bıraktım."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-missed",
+    "who": "otto",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "kept"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You've found the squeak, {name}? I'll miss it. It was the only thing here that was always on time.",
+          "tr": "Gıcırtıyı bulmuşsun, {name}. Özleyeceğim. Buralarda hep vaktinde gelen tek şey oydu."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-if-course",
+    "who": "greta",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "paid"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "You gave everything and asked for nothing, {name}? HR has a course for that. It's one word: 'if'.",
+          "tr": "Her şeyi verip hiçbir şey istememişsin, {name}. İK'da bunun bir kursu var. Tek kelime: 'if'."
+        }
+      }
+    ]
+  },
+  {
+    "id": "squeak-rude",
+    "who": "pip",
+    "when": {
+      "event": "trade-squeak",
+      "how": [
+        "none"
+      ]
+    },
+    "lines": [
+      {
+        "say": {
+          "en": "The Express still squeaks, {name}. The mice say it's very rude, in their language.",
+          "tr": "Ekspres hâlâ gıcırdıyor, {name}. Fareler, kendi dillerinde bunun çok ayıp olduğunu söylüyor."
+        }
+      }
+    ]
   }
 ]
