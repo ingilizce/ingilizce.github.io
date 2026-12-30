@@ -78,3 +78,32 @@ export default function Help() {
     </div>
   );
 }
+
+const STEPS: Bilingual[] = [
+  {
+    en: '1. In Safari, tap the Share button. On newer iPhones it is behind the three dots.',
+    tr: '1. Safari’de Paylaş düğmesine dokun. Yeni iPhone’larda üç noktanın altında.',
+  },
+  { en: '2. Choose “Add to Home Screen”. You may have to tap “View More” first.', tr: '2. “Ana Ekrana Ekle”yi seç. Göremezsen listenin devamını aç.' },
+  { en: '3. Open the game from its new icon.', tr: '3. Oyunu yeni simgesinden aç.' },
+  {
+    en: 'There your progress starts from zero. To take it along, save it to a file under “Places and your progress” and load it there.',
+    tr: 'Orada ilerlemen sıfırdan başlar. Yanında götürmek için “Yerler ve ilerlemen” sayfasında dosyaya kaydet, sonra orada yükle.',
+  },
+];
+
+/** Safari on an iPhone gives the whole screen only to what is on the Home Screen. */
+export function HomeScreenHelp() {
+  return (
+    <div className="help">
+      <p data-wood="light">
+        <T en="On an iPhone, the game fills the screen when you open it from your Home Screen." tr="iPhone’da oyun, Ana Ekran’dan açınca bütün ekranı kaplar." />
+      </p>
+      {STEPS.map((step) => (
+        <p key={step.en} data-wood="light">
+          <T {...step} />
+        </p>
+      ))}
+    </div>
+  );
+}

@@ -3,7 +3,7 @@ import type { Bilingual } from '../game/schema';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu, type MenuPage } from '../stores/menu';
 import { tableSituation, useWorld } from '../stores/world';
-import Help from './Help';
+import Help, { HomeScreenHelp } from './Help';
 import Icon from './Icon';
 import Places from './Places';
 import { T } from './text';
@@ -13,10 +13,12 @@ const TITLE: Record<MenuPage, Bilingual> = {
   home: { en: 'Menu', tr: 'Menü' },
   places: { en: 'Places in the forest', tr: 'Ormandaki yerler' },
   help: { en: 'How to play', tr: 'Nasıl oynanır?' },
+  fullscreen: { en: 'Full screen', tr: 'Tam ekran' },
 };
 
 type Settings = {
   sound: { available: boolean; muted: boolean; setMuted: (muted: boolean) => void };
+  fullscreen: { available: boolean; isOn: boolean; needsHomeScreen: boolean; setOn: (isOn: boolean) => void };
   turkish: boolean;
   setTurkish: (turkish: boolean) => void;
 };
@@ -45,7 +47,7 @@ function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }
   );
 }
 
-function Home({ sound, turkish, setTurkish }: Settings) {
+function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
   const screen = useGame((s) => s.screen);
   const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
   const { openMap, openBriefing } = useGame.getState();
@@ -87,6 +89,16 @@ function Home({ sound, turkish, setTurkish }: Settings) {
           <Switch icon={sound.muted ? 'muted' : 'sound'} isOn={!sound.muted} onClick={() => sound.setMuted(!sound.muted)}>
             <T en="Sound" tr="Ses" />
           </Switch>
+        )}
+        {fullscreen.available && (
+          <Switch icon="whole" isOn={fullscreen.isOn} onClick={() => fullscreen.setOn(!fullscreen.isOn)}>
+            <T {...TITLE.fullscreen} />
+          </Switch>
+        )}
+        {fullscreen.needsHomeScreen && (
+          <Item icon="whole" onClick={() => open('fullscreen')}>
+            <T {...TITLE.fullscreen} />
+          </Item>
         )}
         <Switch icon="language" isOn={turkish} onClick={() => setTurkish(!turkish)}>
           <span lang="tr">Türkçe</span>
@@ -161,7 +173,10 @@ export default function Menu(settings: Settings) {
               </span>
             </button>
           </div>
-          {page === 'home' ? <Home {...settings} /> : page === 'places' ? <Places /> : <Help />}
+          {page === 'home' && <Home {...settings} />}
+          {page === 'places' && <Places />}
+          {page === 'help' && <Help />}
+          {page === 'fullscreen' && <HomeScreenHelp />}
         </div>
       )}
     </dialog>

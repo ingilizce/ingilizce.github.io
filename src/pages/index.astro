@@ -21,7 +21,18 @@ const icon =
     <meta name="google" content="notranslate" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3ead2" />
+    <meta name="theme-color" content="#8fb4c6" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="İngilizce" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    {/* The forest reaches up behind the clock and the notch. */}
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <script is:inline>
+      // Opened from the Home Screen of an iPhone; the styles need to know before the first picture.
+      if (navigator.standalone) document.documentElement.classList.add('from-home-screen');
+    </script>
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" type="image/svg+xml" href={icon} />
     <link rel="preload" as="font" type="font/woff2" href={latin} crossorigin />

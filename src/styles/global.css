@@ -4,11 +4,19 @@
   --quiet: #5e5568;
   --line: rgb(50 43 61 / 0.2);
   --edge: 16px;
+  /* What the notch, the clock and the home bar cover */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* What is left between them */
+  --screen: 100svh;
+  --room: calc(var(--screen) - var(--safe-top) - var(--safe-bottom));
   --bar: 48px;
   --radius: 14px;
   --lift: 0 2px 0 rgb(50 43 61 / 0.12), 0 6px 18px rgb(50 43 61 / 0.12);
   /* The words come first: the picture takes what the longest round leaves over. */
-  --stage-height: clamp(172px, 100svh - 552px, 440px);
+  --stage-height: clamp(172px, var(--room) - 552px, 440px);
   --settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -35,6 +43,15 @@
   box-sizing: border-box;
 }
 
+/* There iOS leaves the height of the clock out of the small and dynamic units */
+:root.from-home-screen {
+  --screen: 100lvh;
+  --whole: 100lvh;
+}
+html {
+  /* No pulling the page down to load it again while you look around */
+  overscroll-behavior: none;
+}
 body {
   margin: 0;
   background: var(--stage);
@@ -42,6 +59,10 @@ body {
   font: 450 17px/1.35 'Bricolage Grotesque Variable', system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+}
+/* Safari paints the edges around the page in this colour */
+body:has(.walk) {
+  background: #a9c3cd;
 }
 
 h1,
@@ -173,15 +194,15 @@ h2:focus-visible,
 }
 
 .page {
-  min-height: 100svh;
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
+  min-height: var(--screen);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
 }
 .bar {
   position: relative;
   z-index: 2;
-  height: var(--bar);
-  padding: 0 var(--edge);
+  height: calc(var(--bar) + var(--safe-top));
+  padding: var(--safe-top) var(--edge) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -279,7 +300,7 @@ h2:focus-visible,
   background: #cfd6d6;
 }
 .page--set .world {
-  inset: var(--bar) 0 auto;
+  inset: calc(var(--bar) + var(--safe-top)) 0 auto;
   height: calc(var(--stage-height) + var(--radius));
 }
 .page--set .set {
@@ -484,7 +505,7 @@ h2:focus-visible,
   z-index: 1;
   bottom: 0;
   margin-top: auto;
-  padding: 8px 0 max(14px, env(safe-area-inset-bottom));
+  padding: 8px 0 max(14px, var(--safe-bottom));
   display: grid;
   justify-items: stretch;
   background: var(--stage);
@@ -557,7 +578,7 @@ h2:focus-visible,
   flex-wrap: wrap;
   gap: 4px 14px;
   align-items: center;
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  padding-bottom: max(14px, var(--safe-bottom));
 }
 .mic {
   --level: 0;
@@ -732,14 +753,14 @@ h2:focus-visible,
 
 /* The walk */
 .page--forest {
-  height: 100svh;
+  height: var(--whole, 100dvh);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 .page--forest .bar {
   height: auto;
-  padding: 10px var(--edge) 0;
+  padding: calc(10px + var(--safe-top)) var(--edge) 0;
   align-items: flex-start;
   pointer-events: none;
 }
@@ -775,7 +796,7 @@ h2:focus-visible,
   width: min(100%, 560px);
   max-height: 100%;
   margin-top: auto;
-  padding: 20px var(--edge) max(18px, env(safe-area-inset-bottom));
+  padding: 20px var(--edge) max(18px, var(--safe-bottom));
   display: grid;
   gap: 12px;
   overflow-y: auto;
@@ -826,7 +847,7 @@ h2:focus-visible,
 .walk {
   width: 100%;
   margin-top: auto;
-  padding: 0 var(--edge) max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  padding: 0 var(--edge) max(24px, calc(var(--safe-bottom) + 12px));
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -897,7 +918,7 @@ h2:focus-visible,
   display: none;
   position: absolute;
   left: 20px;
-  bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  bottom: max(24px, calc(var(--safe-bottom) + 12px));
   width: 112px;
   height: 112px;
   place-items: center;
@@ -929,14 +950,14 @@ h2:focus-visible,
   }
   /* Speech and buttons stand above the stick */
   .walk {
-    padding-bottom: calc(152px + env(safe-area-inset-bottom));
+    padding-bottom: calc(152px + var(--safe-bottom));
   }
 }
 
 /* The menu and its pages */
 .menu {
   width: min(100% - 24px, 620px);
-  max-height: calc(100svh - 24px);
+  max-height: calc(var(--screen) - 24px);
   padding: 0;
   border: 0;
   border-radius: 24px;
@@ -1068,12 +1089,12 @@ h2:focus-visible,
   background: none;
 }
 .page--wooden .menu .menu-page {
-  width: min(100% - 32px, 560px);
-  padding: 24px 0 40px;
+  width: min(100% - 32px - var(--safe-left) - var(--safe-right), 560px);
+  padding: calc(24px + var(--safe-top)) 0 calc(40px + var(--safe-bottom));
   background: none;
 }
 .page--wooden .menu.menu--home .menu-page {
-  width: min(100% - 48px, 400px);
+  width: min(100% - 48px - var(--safe-left) - var(--safe-right), 400px);
 }
 /* The colour stays readable for the painter; only the page's own ink is gone */
 [data-carved],
@@ -1211,7 +1232,7 @@ h2:focus-visible,
   height: 22px;
 }
 .page--forest.page--wooden .bar {
-  padding-top: 18px;
+  padding-top: calc(18px + var(--safe-top));
 }
 .page--set.page--wooden .bar > .tool {
   padding: 0 28px 0 26px;
@@ -1247,17 +1268,17 @@ h2:focus-visible,
 @media (min-height: 521px), (max-width: 639px) {
   .page--set.page--wooden .world {
     top: 0;
-    height: calc(var(--bar) + var(--stage-height) + var(--radius));
+    height: calc(var(--safe-top) + var(--bar) + var(--stage-height) + var(--radius));
   }
   .page--set.page--wooden {
     --bar: 58px;
-    --stage-height: clamp(162px, 100svh - 562px, 440px);
+    --stage-height: clamp(162px, var(--room) - 562px, 440px);
   }
 }
 @media (min-height: 521px) and (min-width: 820px) {
   .page--set.page--wooden {
     --bar: 66px;
-    --stage-height: clamp(230px, 100svh - 434px, 700px);
+    --stage-height: clamp(230px, var(--room) - 434px, 700px);
   }
 }
 @media (max-width: 599px) {
@@ -1443,7 +1464,7 @@ details[open] > summary .icon {
   :root {
     --edge: 32px;
     --bar: 56px;
-    --stage-height: clamp(240px, 100svh - 424px, 700px);
+    --stage-height: clamp(240px, var(--room) - 424px, 700px);
   }
   body {
     font-size: 18px;
@@ -1565,7 +1586,7 @@ details[open] > summary .icon {
     padding: 9px 28px;
   }
   .actions {
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    padding-bottom: max(8px, var(--safe-bottom));
   }
 }
 
@@ -1605,11 +1626,18 @@ details[open] > summary .icon {
 /* Phones on their side and strong zoom: picture and answers next to each other */
 @media (max-height: 520px) and (min-width: 640px) {
   :root {
-    --stage-height: calc(100svh - 48px - 84px);
+    --stage-height: calc(var(--room) - 48px - 84px);
     --bar: 48px;
   }
+  /* The middle of what the notch leaves, which may be on one side only */
   .page--set .world {
-    right: 50%;
+    right: calc(50% + (var(--safe-right) - var(--safe-left)) / 2);
+  }
+  /* The paper goes on under the notch */
+  .cast {
+    width: auto;
+    margin-left: calc(-1 * var(--safe-left));
+    padding-left: calc(var(--safe-left) + var(--edge) - 8px);
   }
   .opening {
     margin-bottom: 0;
@@ -1620,7 +1648,7 @@ details[open] > summary .icon {
     font-size: 24px;
   }
   .walk {
-    padding-bottom: 16px;
+    padding-bottom: max(16px, var(--safe-bottom));
   }
   .set {
     grid-template: var(--stage-height) 1fr / minmax(0, 1fr) minmax(0, 1fr);
@@ -1645,8 +1673,24 @@ details[open] > summary .icon {
   .briefing {
     display: flex;
   }
+  /* No words beside the button while they scroll behind it */
+  .outcome .actions,
+  .briefing .actions {
+    align-self: stretch;
+  }
+  .subtitles--title {
+    font-size: 26px;
+  }
   .result {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Beside the stick, not over it */
+@media (max-height: 520px) and (min-width: 640px) and (pointer: coarse) {
+  .walk {
+    padding-left: 148px;
+    padding-right: 148px;
   }
 }
 
