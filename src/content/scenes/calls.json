@@ -1,0 +1,527 @@
+{
+  "stand": [14.1, 5.45],
+  "calls": [
+    {
+      "id": "see-the-invoice",
+      "who": "helen",
+      "say": { "en": "Lemme see the invoice before you pay it.", "tr": "Ödemeden önce şu faturaya bir bakayım." },
+      "careful": { "say": "Let me see the invoice before you pay it." },
+      "short": [
+        {
+          "word": "Lemme",
+          "full": "Let me",
+          "how": {
+            "en": "The “t” of “let” disappears into the “m” of “me”: “lemme”.",
+            "tr": "“Let”in “t”si, “me”nin “m”si içinde kayboluyor: “lemme”."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Helen wants to look at the invoice first.",
+          "why": {
+            "en": "“Lemme see” is “let me see”. No nut leaves the house before Helen has seen the numbers.",
+            "tr": "“Lemme see”, yani “let me see”. Helen rakamları görmeden kasadan tek fındık çıkmaz."
+          }
+        },
+        {
+          "text": "Helen wants you to show it to the others.",
+          "why": {
+            "en": "That would be “let 'em see”: “let them see”, with a “t” in the middle and an “m” at the end. “Lemme” has no “t” and ends in a vowel.",
+            "tr": "O “let 'em see” olurdu, yani “let them see”: ortada “t”, sonda “m” duyulurdu. “Lemme”de “t” yok, sonu da ünlüyle bitiyor."
+          }
+        },
+        {
+          "text": "Helen wants to be left alone.",
+          "why": {
+            "en": "“Leave me” has a long “ee” and a “v”. And people who want to be left alone don't ask for invoices.",
+            "tr": "“Leave me”de uzun bir “i” ve bir “v” var. Hem rahat bırakılmak isteyen biri fatura istemez."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mayor-is-stuck",
+      "who": "victor",
+      "say": { "en": "I gotta go. The mayor's stuck on the rope again.", "tr": "Gitmem lazım. Belediye başkanı yine ipte kaldı." },
+      "careful": { "say": "I've got to go. The mayor's stuck on the rope again." },
+      "short": [
+        {
+          "word": "I",
+          "full": "I've",
+          "how": {
+            "en": "The “'ve” of “I've” is so short that people often leave it out.",
+            "tr": "“I've”deki “'ve” o kadar kısa ki çoğu zaman hiç söylenmiyor."
+          }
+        },
+        {
+          "word": "gotta",
+          "full": "got to",
+          "how": {
+            "en": "“Got to” becomes one word, and its “t” sounds like a quick “d”. It means “must”.",
+            "tr": "“Got to” tek kelime oluyor, “t”si de çabuk bir “d” gibi çıkıyor. Anlamı “-mek zorunda olmak”."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Victor has to leave now.",
+          "why": {
+            "en": "“I gotta go” is “I've got to go”. Somebody has to get the mayor down, and it's always Victor.",
+            "tr": "“I gotta go”, yani “I've got to go”. Başkanı birinin indirmesi lazım, o da hep Victor oluyor."
+          }
+        },
+        {
+          "text": "Victor has got a goat on the rope.",
+          "why": {
+            "en": "“Goat” would end in a “t”. This is “go”, and before a verb “gotta” is “got to”. The one on the rope is the mayor.",
+            "tr": "“Goat” olsaydı sonunda “t” olurdu. Burada “go” var, fiilden önceki “gotta” da “got to” demek. İpte kalan keçi değil, belediye başkanı."
+          }
+        },
+        {
+          "text": "Victor went to see the mayor.",
+          "why": {
+            "en": "“Got” looks like the past, but “gotta go” is about now: “I must go”. Victor is still on the line.",
+            "tr": "“Got” geçmiş zaman gibi duruyor ama “gotta go” şu anı anlatıyor: “gitmem lazım”. Victor hâlâ hatta."
+          }
+        }
+      ]
+    },
+    {
+      "id": "basket-ride",
+      "who": "maya",
+      "say": { "en": "I'm gonna ride in the basket. You wanna come?", "tr": "Ben sepete bineceğim. Sen de gelmek ister misin?" },
+      "careful": { "say": "I'm going to ride in the basket. Do you want to come?" },
+      "short": [
+        {
+          "word": "gonna",
+          "full": "going to",
+          "how": {
+            "en": "“Going to” shrinks to “gonna”, but only before a verb. “I'm going to the post office” stays whole.",
+            "tr": "“Going to” kısalıp “gonna” oluyor, ama sadece fiilden önce. “I'm going to the post office” olduğu gibi kalır."
+          }
+        },
+        {
+          "word": "You",
+          "full": "Do you",
+          "how": {
+            "en": "“Do” is dropped at the start of the question. The rising voice does its work.",
+            "tr": "Sorunun başındaki “do” düşüyor. Onun işini yükselen ses görüyor."
+          }
+        },
+        {
+          "word": "wanna",
+          "full": "want to",
+          "how": {
+            "en": "“Want to” loses both “t”s: “wanna”.",
+            "tr": "“Want to” iki “t”sini de kaybediyor: “wanna”."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Maya is planning a ride and invites you.",
+          "why": {
+            "en": "“I'm gonna” is a plan, and “you wanna come?” is “do you want to come?”. Take an umbrella.",
+            "tr": "“I'm gonna” bir plan, “you wanna come?” da “do you want to come?” demek. Yanına şemsiye al."
+          }
+        },
+        {
+          "text": "Maya is sorry that you won't come.",
+          "why": {
+            "en": "“Wanna” ends in a vowel, “won't” doesn't. And the voice goes up at the end: it's a question.",
+            "tr": "“Wanna” ünlüyle bitiyor, “won't” bitmiyor. Üstelik ses sonda yükseliyor, yani bu bir soru."
+          }
+        },
+        {
+          "text": "Maya is in the basket right now.",
+          "why": {
+            "en": "That would be “I'm riding”. “I'm gonna ride” is “I'm going to ride”: Maya is still on the ground.",
+            "tr": "O “I'm riding” olurdu. “I'm gonna ride”, yani “I'm going to ride”: Maya'nın ayakları hâlâ yerde."
+          }
+        }
+      ]
+    },
+    {
+      "id": "just-the-express",
+      "who": "victor",
+      "say": { "en": "We're outta nuts. So now it's just the Express.", "tr": "Fındık bitti. Yani artık sadece Ekspres." },
+      "careful": { "say": "We're out of nuts. So now it's just the Express." },
+      "short": [
+        {
+          "word": "outta",
+          "full": "out of",
+          "how": {
+            "en": "“Out of” becomes “outta”: the “t” sounds like a quick “d”, and the end of “of” is gone.",
+            "tr": "“Out of” “outta” oluyor: “t” çabuk bir “d” gibi çıkıyor, “of”un sonu da düşüyor."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "There are no nuts left.",
+          "why": {
+            "en": "“We're outta nuts” is “we're out of nuts”: we had some, and now we have none. Half of the company name is gone.",
+            "tr": "“We're outta nuts”, yani “we're out of nuts”: vardı, bitti. Şirketin adının yarısı gitti."
+          }
+        },
+        {
+          "text": "The nuts are outside.",
+          "why": {
+            "en": "Then the nuts would be out. Here “we” are out of nuts, and that means we have no more.",
+            "tr": "Öyle olsa “out” olan fındıklar olurdu. Burada “we're out of nuts” deniyor, yani elimizde kalmadı."
+          }
+        },
+        {
+          "text": "We ought to carry more nuts.",
+          "why": {
+            "en": "“Oughta” (“ought to”) sounds close, but it needs a verb after it. “Nuts” is a thing.",
+            "tr": "“Oughta” (“ought to”) kulağa yakın geliyor ama arkasından fiil ister. “Nuts” ise bir isim."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiet-crows",
+      "who": "maya",
+      "say": {
+        "en": "I dunno who ate the samples, but the crows are kinda quiet today.",
+        "tr": "Numuneleri kim yedi bilmiyorum ama kargalar bugün biraz sessiz."
+      },
+      "careful": { "say": "I don't know who ate the samples, but the crows are kind of quiet today." },
+      "short": [
+        {
+          "word": "dunno",
+          "full": "don't know",
+          "how": {
+            "en": "“Don't know” shrinks to “dunno”. The weight is on the end: “duh-NO”.",
+            "tr": "“Don't know” kısalıp “dunno” oluyor. Vurgu sonda: “dı-NO”."
+          }
+        },
+        {
+          "word": "kinda",
+          "full": "kind of",
+          "how": {
+            "en": "“Kind of” loses its last sound: “kinda”. Here it means “a little”.",
+            "tr": "“Kind of” son sesini kaybediyor: “kinda”. Burada “biraz” demek."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Maya isn't sure, but suspects the crows.",
+          "why": {
+            "en": "“I dunno” is “I don't know”. But crows that are “kinda quiet” have something in their beaks.",
+            "tr": "“I dunno”, yani “I don't know”. Ama kargalar “kinda quiet” ise ağızlarında bir şey vardır."
+          }
+        },
+        {
+          "text": "Maya knows that the crows did it.",
+          "why": {
+            "en": "The “know” you hear is the end of “dunno”: “don't know”. The small “duh” before it changes everything.",
+            "tr": "Duyduğun “know”, “dunno”nun sonu, yani “don't know”. Öndeki küçücük “dı” her şeyi değiştiriyor."
+          }
+        },
+        {
+          "text": "The crows were kind and left some.",
+          "why": {
+            "en": "“Kinda” is “kind of”, here “a little”. It says nothing about how nice the crows are.",
+            "tr": "“Kinda”, “kind of” demek, burada da “biraz”. Kargaların ne kadar nazik olduğuyla ilgisi yok."
+          }
+        }
+      ]
+    },
+    {
+      "id": "budget-on-friday",
+      "who": "helen",
+      "say": {
+        "en": "We hafta move the budget meeting. Whatcha doing on Friday?",
+        "tr": "Bütçe toplantısını başka güne almamız lazım. Cuma günü ne yapıyorsun?"
+      },
+      "careful": { "say": "We have to move the budget meeting. What are you doing on Friday?" },
+      "short": [
+        {
+          "word": "hafta",
+          "full": "have to",
+          "how": {
+            "en": "Before “to”, the “v” of “have” turns into an “f”: “hafta”.",
+            "tr": "“To”dan önce “have”in “v”si “f”ye dönüyor: “hafta”. Haftayla ilgisi yok."
+          }
+        },
+        {
+          "word": "Whatcha",
+          "full": "What are you",
+          "how": {
+            "en": "“Are” disappears, and “t” and “y” melt into a “ch”: “whatcha”.",
+            "tr": "“Are” kayboluyor, “t” ile “y” de kaynaşıp “ç” oluyor: “whatcha”."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "The meeting needs a new day, maybe Friday.",
+          "why": {
+            "en": "“We hafta” is “we have to”, and “whatcha doing?” is “what are you doing?”. Say you're busy now, or never.",
+            "tr": "“We hafta”, yani “we have to”; “whatcha doing?” da “what are you doing?”. Doluysan şimdi söyle, yoksa geç olur."
+          }
+        },
+        {
+          "text": "The budget meeting is next week.",
+          "why": {
+            "en": "“Hafta” only sounds like the Turkish word for “week”. In English it's a fast “have to”.",
+            "tr": "“Hafta” sadece bizim haftaya benziyor. İngilizcede hızlı söylenmiş bir “have to”."
+          }
+        },
+        {
+          "text": "You have to watch the meeting on Friday.",
+          "why": {
+            "en": "“Whatcha” sounds like “watch”, but it's “what are you”. And it's “we” who have to do something.",
+            "tr": "“Whatcha” kulağa “watch” gibi geliyor ama aslında “what are you”. Bir şey yapması gereken de “we”, yani hepimiz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-ride",
+      "who": "maya",
+      "say": {
+        "en": "The visitors are here! Did ya tell 'em the ride's free?",
+        "tr": "Ziyaretçiler geldi! Onlara yolculuğun bedava olduğunu söyledin mi?"
+      },
+      "shown": "The visitors are here! Didja tell 'em the ride's free?",
+      "careful": { "say": "The visitors are here! Did you tell them the ride's free?" },
+      "short": [
+        {
+          "word": "Didja",
+          "full": "Did you",
+          "how": {
+            "en": "“You” shrinks to “ya” and sticks to “did”. Said very fast, “d” and “y” become a “j”: “didja”.",
+            "tr": "“You” kısalıp “ya” oluyor ve “did”e yapışıyor. Çok hızlı söylenince “d” ile “y” kaynaşıp “c” oluyor: “didja”."
+          }
+        },
+        {
+          "word": "'em",
+          "full": "them",
+          "how": {
+            "en": "“Them” loses its “th” and sticks to the word before: “tell 'em” sounds like one word.",
+            "tr": "“Them” baştaki “th”yi kaybedip önceki kelimeye yapışıyor: “tell 'em” tek kelime gibi."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Maya asks if the visitors know it's free.",
+          "why": {
+            "en": "“Didja tell 'em” is “did you tell them”: a question about something you did, or forgot.",
+            "tr": "“Didja tell 'em”, yani “did you tell them”: yaptığın ya da unuttuğun bir şeyi soruyor."
+          }
+        },
+        {
+          "text": "Maya wants you to go and tell them now.",
+          "why": {
+            "en": "“Didja” is “did you”, so it asks about the past. To ask you for something, Maya would say “can you tell 'em?”.",
+            "tr": "“Didja”, “did you” demek, yani geçmişi soruyor. Maya senden bir şey isteseydi “can you tell 'em?” derdi."
+          }
+        },
+        {
+          "text": "Maya asks if you told the mayor.",
+          "why": {
+            "en": "“'Em” is “them”, so more than one: the visitors. “Him” gets short too, but then it's “'im”.",
+            "tr": "“'Em”, “them” demek, yani birden fazla kişi: ziyaretçiler. “Him” de kısalır ama o zaman “'im” olur."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nearly-hit",
+      "who": "victor",
+      "say": {
+        "en": "The basket could've hit the mayor. He's gonna wanna know why.",
+        "tr": "Sepet az kalsın başkana çarpıyordu. Nedenini öğrenmek isteyecek."
+      },
+      "careful": { "say": "The basket could have hit the mayor. He's going to want to know why." },
+      "short": [
+        {
+          "word": "could've",
+          "full": "could have",
+          "how": {
+            "en": "“Have” shrinks to “'ve” and sounds like “of”. But never write “could of”.",
+            "tr": "“Have” kısalıp “'ve” oluyor ve kulağa “of” gibi geliyor. Ama sakın “could of” yazma."
+          }
+        },
+        {
+          "word": "gonna",
+          "full": "going to",
+          "how": {
+            "en": "“Going to” before a verb: “gonna”.",
+            "tr": "Fiilden önce “going to”: “gonna”."
+          }
+        },
+        {
+          "word": "wanna",
+          "full": "want to",
+          "how": {
+            "en": "“Want to” becomes “wanna”. After “gonna” it rhymes, and both go by in half a second.",
+            "tr": "“Want to”, “wanna” oluyor. “Gonna”yla kafiyeli, ikisi birden yarım saniyede geçip gidiyor."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "The mayor is fine, but will ask questions.",
+          "why": {
+            "en": "“Could've hit” is “could have hit”: it was possible, but it didn't happen. “Gonna wanna know” is “going to want to know”.",
+            "tr": "“Could've hit”, yani “could have hit”: olabilirdi ama olmadı. “Gonna wanna know” da “going to want to know”."
+          }
+        },
+        {
+          "text": "The basket may hit the mayor any minute.",
+          "why": {
+            "en": "That would be “could hit”. The small “'ve” puts it in the past, so the mayor can come out again.",
+            "tr": "O “could hit” olurdu. Küçücük “'ve” işi geçmişe taşıyor, yani başkan artık dışarı çıkabilir."
+          }
+        },
+        {
+          "text": "The mayor won't find out why.",
+          "why": {
+            "en": "“Wanna know” is “want to know”. “Won't know” is nearly the opposite, and Victor would sound happier.",
+            "tr": "“Wanna know”, “want to know” demek. “Won't know” neredeyse tam tersi olurdu, Victor'un sesi de daha neşeli çıkardı."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ask-me-first",
+      "who": "helen",
+      "say": {
+        "en": "You should've asked me first, 'cause I would've said no.",
+        "tr": "Önce bana sormalıydın, çünkü hayır derdim."
+      },
+      "careful": { "say": "You should have asked me first, because I would have said no." },
+      "short": [
+        {
+          "word": "should've",
+          "full": "should have",
+          "how": {
+            "en": "“Should have” becomes “should've”. It was the right thing to do, but it didn't happen.",
+            "tr": "“Should have”, “should've” oluyor. Yapılması gereken buydu ama yapılmadı."
+          }
+        },
+        {
+          "word": "'cause",
+          "full": "because",
+          "how": {
+            "en": "“Because” loses its first half. Only “'cause” is left.",
+            "tr": "“Because” ilk yarısını kaybediyor. Geriye “'cause” kalıyor."
+          }
+        },
+        {
+          "word": "would've",
+          "full": "would have",
+          "how": {
+            "en": "“Would have” becomes “would've”. This “no” is only imagined.",
+            "tr": "“Would have”, “would've” oluyor. Bu “no” sadece hayalî."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "You didn't ask, and Helen is against it.",
+          "why": {
+            "en": "“Should've asked” means that you didn't. “Would've said no” means that you know the answer now.",
+            "tr": "“Should've asked”, sormadığını söylüyor. “Would've said no” sayesinde cevabı da artık biliyorsun."
+          }
+        },
+        {
+          "text": "You should go and ask Helen now.",
+          "why": {
+            "en": "That would be “you should ask”. With “'ve” and “asked” it's about the past, and it's too late.",
+            "tr": "O “you should ask” olurdu. “'ve” ve “asked” işi geçmişe taşıyor, yani artık çok geç."
+          }
+        },
+        {
+          "text": "You asked, and Helen said no.",
+          "why": {
+            "en": "“Would've said” is not “said”. Helen never had the chance to say no, and that's the real problem.",
+            "tr": "“Would've said”, “said” değil. Helen hayır deme fırsatını bulamadı, asıl sorun da bu."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fly-them-home",
+      "who": "maya",
+      "say": {
+        "en": "What do ya mean, they gotta walk? I kinda told 'em we'd fly 'em home.",
+        "tr": "Nasıl yani, yürümek zorundalar mı? Ben onlara, sizi uçurarak eve bırakırız gibi bir şey söyledim."
+      },
+      "shown": "Whaddaya mean, they gotta walk? I kinda told 'em we'd fly 'em home.",
+      "careful": { "say": "What do you mean, they've got to walk? I kind of told them we'd fly them home." },
+      "short": [
+        {
+          "word": "Whaddaya",
+          "full": "What do you",
+          "how": {
+            "en": "Three words run into one: “whaddaya”. “Whaddaya mean” is not a real question here, it shows surprise.",
+            "tr": "Üç kelime birbirine giriyor: “whaddaya”. “Whaddaya mean” burada gerçek bir soru değil, şaşkınlık."
+          }
+        },
+        {
+          "word": "they",
+          "full": "they've",
+          "how": {
+            "en": "The “'ve” is left out, as in “I gotta go”.",
+            "tr": "“'ve” düşüyor, “I gotta go”da olduğu gibi."
+          }
+        },
+        {
+          "word": "gotta",
+          "full": "got to",
+          "how": {
+            "en": "“Got to” becomes “gotta”: they have no choice.",
+            "tr": "“Got to”, “gotta” oluyor: başka çareleri yok."
+          }
+        },
+        {
+          "word": "kinda",
+          "full": "kind of",
+          "how": {
+            "en": "“Kind of” before a verb makes it smaller: I did it, but please don't be angry.",
+            "tr": "Fiilden önceki “kind of” işi küçültüyor: yaptım ama ne olur kızma."
+          }
+        },
+        {
+          "word": "'em",
+          "full": "them",
+          "how": {
+            "en": "“Them” loses its “th” and sticks to the verb: “told 'em”, “fly 'em”.",
+            "tr": "“Them” baştaki “th”yi kaybedip fiile yapışıyor: “told 'em”, “fly 'em”."
+          }
+        }
+      ],
+      "answers": [
+        {
+          "text": "Maya promised them a flight home.",
+          "why": {
+            "en": "“I kinda told 'em” is “I kind of told them”. Now “they gotta walk”, and somebody has to explain it to them.",
+            "tr": "“I kinda told 'em”, yani “I kind of told them”. Şimdi “they gotta walk”, bunu onlara birinin anlatması gerekecek."
+          }
+        },
+        {
+          "text": "They have got a nice walk planned.",
+          "why": {
+            "en": "“Got a walk” and “gotta walk” do sound the same. But “whaddaya mean” is surprise, and nobody is shocked by a nice walk.",
+            "tr": "“Got a walk” ile “gotta walk” gerçekten aynı duyuluyor. Ama “whaddaya mean” şaşkınlık anlatıyor, güzel bir yürüyüş de kimseyi şaşırtmaz."
+          }
+        },
+        {
+          "text": "Somebody kind is taking Maya home.",
+          "why": {
+            "en": "“Kinda” is “kind of”, not “kind”. And “fly 'em” is “fly them”: Maya isn't the one who needs a lift.",
+            "tr": "“Kinda”, “kind of” demek, “kind” değil. “Fly 'em” de “fly them”: eve bırakılacak olan Maya değil."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,9 +2,11 @@ import { useGLTF } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
+import { PHONE, isAtPhone, stand } from '../game/calls';
 import { findKeyword, folk } from '../game/content';
 import { findSpot, overheard, spotNear } from '../game/overhear';
 import { hearStep, hearWater } from '../nature/nature';
+import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { isCaught, useOverhear } from '../stores/overhear';
@@ -19,6 +21,7 @@ import { errandPartner } from './ErrandMark';
 import { leavesLeft } from './Leaves';
 import { placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
+import { can } from './telephone';
 import { findPath, heightAt, isOnBoards, move, rayToGround, waterNear } from './walk';
 
 const PACE = 2.5;
@@ -154,14 +157,14 @@ function useControls(live: Live) {
 const [tableX, tableZ] = forest.clearing;
 const [chairX, chairZ] = forest.seats[3];
 
-/** Who is close enough to talk to, or else where you can hide. */
+/** Who is close enough to talk to, or else where you can hide or pick up the telephone. */
 function whoIsNear(x: number, z: number) {
   const reachOf = (animal: string) => (animal === 'frog' ? 3.6 : 1.6);
   const one = folk.find(({ animal }) => {
     const place = placeOf(animal);
     return Math.hypot(place.x - x, place.z - z) < reachOf(animal);
   });
-  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : spotNear(x, z));
+  return one?.id ?? (Math.hypot(tableX - x, tableZ - z) < 2.3 ? MEETING : spotNear(x, z) ?? (isAtPhone(x, z) ? PHONE : null));
 }
 
 /** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
@@ -179,7 +182,7 @@ function lookForLeaves(x: number, z: number) {
 
 /** Someone or a leaf under the finger: you then walk to them, not to the ground behind them. */
 function tapped(from: Vector3, direction: Vector3) {
-  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }, ...overheard.spots.map(({ at }) => ({ x: at[0], z: at[1], r: 0.9 }))];
+  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }, ...overheard.spots.map(({ at }) => ({ x: at[0], z: at[1], r: 0.9 })), { x: stand[0], z: stand[1], r: 0.9 }];
   let nearest: { x: number; z: number } | null = null;
   let nearestDistance = Infinity;
   for (const { x, z, r } of spots) {
@@ -241,7 +244,7 @@ export function Player({ live }: { live: Live }) {
     const { now: listening } = useOverhear.getState();
     const spot = findSpot(listening?.spot ?? null);
     live.hides = !!spot;
-    live.partner = partner ? placeOf(partner.animal) : spot ? centreOf(spot.place) : errandPartner(near);
+    live.partner = partner ? placeOf(partner.animal) : spot ? centreOf(spot.place) : useCalls.getState().now?.isThere ? can : errandPartner(near);
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
       you.heading += turnTo(you.heading, towards) * (still ? 1 : 1 - Math.exp(-7 * delta));

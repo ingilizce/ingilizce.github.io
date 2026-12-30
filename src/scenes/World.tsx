@@ -21,6 +21,7 @@ import { Daylight, Land } from './Land';
 import { Leaves } from './Leaves';
 import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
+import { Phone } from './Phone';
 import { Player } from './Player';
 import { blendSky, time } from './shaders/light';
 import { Plain, Woodwork } from './Woodwork';
@@ -203,6 +204,7 @@ function Scene({ live, onReady }: { live: Live; onReady: () => void }) {
       ))}
       <Leaves live={live} />
       <Bushes live={live} />
+      <Phone live={live} />
       <Beacon live={live} />
       <ErrandMark live={live} />
     </>

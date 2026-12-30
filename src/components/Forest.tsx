@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/world';
+import { PHONE } from '../game/calls';
 import { folk } from '../game/content';
 import { findSpot } from '../game/overhear';
+import { useCalls } from '../stores/calls';
 import { isFor, isOpen, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useName } from '../stores/name';
 import { useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
+import Call from './Call';
 import Errand, { Carried, GiveTo, JoinToo } from './Errand';
 import { WalkKeys } from './Help';
 import Found from './Found';
@@ -138,6 +141,7 @@ function Walk() {
   // With the menu open, its own page shows these.
   const practice = useWords((s) => (s.practice?.who === near ? s.practice : null));
   const listening = useOverhear((s) => (s.now?.spot ? s.now : null));
+  const calling = useCalls((s) => (s.now?.isThere ? s.now : null));
   const isMenuOpen = useMenu((s) => s.page !== null);
   const hasWords = useGame((s) => Object.keys(s.progress.keywords).length > 0);
   const one = folk.find(({ id }) => id === near);
@@ -151,6 +155,7 @@ function Walk() {
         <div aria-live="polite" className="speech">
           {find && !isMenuOpen && <Found find={find} />}
           {listening && !isMenuOpen && <Overhear now={listening} />}
+          {calling && !isMenuOpen && <Call now={calling} />}
           {!find && practice && !isMenuOpen && <Practice practice={practice} />}
           {!find && !practice && isAsking && !isMenuOpen && <Errand errand={errand} />}
           {!find && !practice && !isAsking && said && one && (
@@ -173,7 +178,7 @@ function Walk() {
             <kbd aria-hidden="true">P</kbd>
           </button>
         )}
-        {near && !find && !practice && !listening && !isAsking && (
+        {near && !find && !practice && !listening && !calling && !isAsking && (
           <button type="button" className="primary act" onClick={act}>
             {isDelivery ? (
               <GiveTo errand={errand!} />
@@ -181,6 +186,8 @@ function Walk() {
               <T en="Join the meeting" tr="Toplantıya katıl" />
             ) : findSpot(near) ? (
               <T en="Hide and listen" tr="Saklan ve dinle" />
+            ) : near === PHONE ? (
+              <T en="Pick up the tin can" tr="Teneke telefonu aç" />
             ) : !said ? (
               <T en={`Talk to ${one!.name}`} tr={`${one!.name} ile konuş`} />
             ) : said.isLast ? (

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { findKeyword, folk } from '../game/content';
 import { callsYou } from '../game/name';
 import { partsOf } from '../game/repair';
+import { ringing } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { linesAhead, useGossip } from '../stores/gossip';
 import { useName } from '../stores/name';
@@ -134,7 +135,7 @@ export function useSpeech() {
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);
       if (one) kitten?.prepare(helloLines(one, linesAhead(one.id)).map(named));
-      const overheard = near === before.near ? [] : awaiting(near);
+      const overheard = near === before.near ? [] : [...awaiting(near), ...ringing(near)];
       if (overheard.length) kitten?.prepare(overheard.map(lineOf));
       if (talk === before.talk) return;
       const said = helloLine(talk);

@@ -86,6 +86,12 @@ export default function Help() {
       </p>
       <p data-wood="light">
         <T
+          en="A tin can hangs on the rope post at the end of the bridge: a telephone with a bad line. Listen to a fast sentence without its words, and uncover only those you can't catch."
+          tr="Köprünün ucundaki halat direğinde bir teneke kutu asılı: hattı cızırtılı bir telefon. Hızlı söylenen bir cümleyi yazısını görmeden dinle, sadece yakalayamadığın kelimeleri aç."
+        />
+      </p>
+      <p data-wood="light">
+        <T
           en="A parcel in the air shows who has a favour to ask, or who gets what you carry. You can always say no."
           tr="Havadaki paket, kimin senden bir ricası olduğunu ya da taşıdığın şeyin kime gideceğini gösterir. Her zaman hayır diyebilirsin."
         />
