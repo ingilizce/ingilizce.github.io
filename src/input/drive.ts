@@ -17,6 +17,8 @@ import { isSilenced, wakeContext } from '../voice/context';
 import { choose, chosen, closest, firstChoice, isUsable, onTop, step, usable } from './focus';
 import { createRepeater, directionOf, familyOf, readPad, type Button, type Direction, type Reading } from './pad';
 
+/** Seconds of walking and of looking around, after which nobody needs to be told how. */
+const LEARNED = 3;
 /** Milliseconds: a press this soon after the focus has jumped was meant for what was there before. */
 const GUARD = 250;
 /** Some consoles also send a press as a key or move a pointer. For this long, that is an echo. */
@@ -82,19 +84,20 @@ function backNow(): { hint: Hint; go: () => void } | null {
 
 const isBusyInForest = () => !!document.querySelector('.walk .practice, .walk .bubble');
 
-function hintsNow(isFullscreenRefused: boolean): Hint[] {
+function hintsNow(isFullscreenRefused: boolean, knowsWalking: boolean): Hint[] {
   if (isLoading()) return [];
   const hints: Hint[] = [];
   const isAbroad = isOut();
   const back = backNow();
   const hasKeys = usable('.pad-keys button').length > 0;
-  if (isAbroad && !picksAnswer()) hints.push('walk', 'look');
-  else if (hasKeys) hints.push('type');
+  if (isAbroad && !picksAnswer()) {
+    if (!knowsWalking) hints.push('walk', 'look');
+  } else if (hasKeys) hints.push('type');
   else hints.push('choose');
   if (usable('.sentence .tile').length > 0) hints.push('move');
   if (usable('[data-turn]').length > 0) hints.push('page');
   if (back && back.hint !== 'menu' && (back.hint !== 'away' || isBusyInForest())) hints.push(back.hint);
-  if (isAbroad && !isBusyInForest()) {
+  if (isAbroad && knowsWalking && !isBusyInForest()) {
     hints.push('places');
     if (!buttonFor('x')) hints.push('words');
   }
@@ -124,6 +127,10 @@ export function drive(): () => void {
   let activeAt = -Infinity;
   let refreshAt = 0;
   let refusedUntil = 0;
+  /** Seconds. */
+  let walked = 0;
+  let looked = 0;
+  let last = 0;
   let isChanged = true;
   let focused: Element | null = null;
   /** Where one was in the menu before going deeper. */
@@ -141,7 +148,7 @@ export function drive(): () => void {
 
   const showHints = (time: number) => {
     refreshAt = time + REFRESH;
-    const hints = hintsNow(time < refusedUntil);
+    const hints = hintsNow(time < refusedUntil, walked > LEARNED && looked > LEARNED / 3);
     if (hints.join() !== usePad.getState().hints.join()) usePad.setState({ hints });
   };
 
@@ -249,6 +256,10 @@ export function drive(): () => void {
 
   const poll = (time: number) => {
     frame = requestAnimationFrame(poll);
+    const passed = Math.min(0.1, (time - last) / 1000);
+    last = time;
+    if (stick.x || stick.y) walked += passed;
+    if (gaze.x || gaze.y) looked += passed;
     for (const pad of navigator.getGamepads()) {
       const now = pad?.connected ? readPad(pad) : null;
       if (!pad || !now) continue;
