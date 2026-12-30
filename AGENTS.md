@@ -12,7 +12,12 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 - **Read the room**: two rounds in every practice meeting show one message in three tones, all good English; which one fits depends on the listener (Victor: short, Helen: a reason, Maya: her idea first) and on the stakes. A poor fit costs a mood but is never a miss.
 - **Repair**: after a bad spoken answer, at most twice per meeting, you may save the moment. It brings back the mood, not the phrase.
 - **The launch meeting** (`mode: 'story'`): one branching meeting whose ending stays on the rope in the forest. **The dream** (`mode: 'dream'`): the rudest reply is right; open once a situation has been played.
+- **Ask first** and **Soften or sharpen** take turns as the one extra round of a practice meeting (`src/game/extra.ts`). In the first, somebody wants a promise and says it vaguely; you may ask two questions before you choose one of three promises. In the second, you switch four or five pieces of one sentence on and off. The listener's face shows only how hard it sounds; whether a piece was out of place or missing comes out after you say it. In both, a poor answer costs a mood, never a phrase, and there is no repair.
+- **Take the floor** (`mode: 'floor'`): the others talk to each other and nobody asks you. After each line you keep listening or step in; the moment and the opener decide what it costs, and your point decides the rest. One scene per situation, opened from "Places".
+- **Promises**: after a practice meeting a colleague sometimes asks for something. A firm promise is a tight knot on the rope beside the table, a loose one a loose knot, a polite no none. Fetch the thing from a neighbour and bring it to the table, or be asked about it at a later briefing. The date moves once; after a month it is only a joke.
 - **In the forest**: neighbours ask you to carry things (errands review phrases that are due), they gossip about what you did, and behind three bushes you can listen to colleagues and work out what they meant.
+- **Pass it on**: somebody gives you a message for somebody else, and you choose the words. The sender tells you later how it arrived: a neighbour at the next chat, the table before the next meeting.
+- **No subtitles**: on a tin-can telephone at the lower rope post, a colleague says one fast line ("Whaddaya mean, they gotta walk?"). You hear it without words, uncover only those you can't catch, say what the caller means, and see what fast speech did to each word. It is a first taste of the movie track; the "Catch fast speech" stop stays a placeholder.
 - Fun comes from consequences: people react, moods shift, the meeting ends well or badly. No points, badges or confetti.
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
 - The meeting happens at a tree-stump table in the clearing. HR (Greta), the post (Pip) and Otto in his boat say hello and practise keywords with you.
@@ -41,13 +46,14 @@ GitHub Pages serves files and runs no server code.
 ## Layout
 
 ```
-src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json, situations/<id>.json and scenes/ (rooms, repairs, story, dream, errands, gossip, overheard)
+src/content/        static JSON: roadmap.json, forest-folk.json (who says hello), keywords.json, situations/<id>.json and scenes/ (rooms, repairs, story, dream, errands, gossip, overheard, ask-first, tune, floor, promises, messages, calls)
 src/game/           content schema, round building, judging, progress (no React)
 src/stores/game.ts  the rules of a meeting
 src/stores/words.ts finding keywords and practising them
 src/stores/world.ts the walk between meetings: who is near, who is talking
 src/stores/spoken.ts lines said outside a meeting: which one is being said, and whether anybody can be heard
 src/stores/errands.ts, gossip.ts, overhear.ts  what happens in the forest; their rules are in src/game/ under the same names
+src/stores/promises.ts, messages.ts, calls.ts  promises, messages to pass on and the telephone; rules in src/game/ likewise
 src/components/     React interface
 src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and shaders/ do not use React
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
@@ -80,6 +86,14 @@ public/models/      exported .glb files
 - Recall forgives one typo in a word of five or more letters, never grammar. When adding phrases, extend `OTHER_WORDS` in `src/game/recall.ts` with real words that are one letter away. An answer with half or more of its words shown as hints counts as not remembered.
 - Errands without their own `wrong` list use the traps of their phrase, so those reactions must fit the scene. An errand is offered only while a phrase you have met is due.
 - Overheard scenes use only people who are at that place, and never the learner's name: they do not know you are there.
+- You carry one thing at a time: an errand, a promised thing or a message (`isFull` in `stores/errands.ts`).
+- Ask first (`ask-first.json`): each `poor` promise fails because of exactly one fact, the first because of the first `useful` question, the second because of the second. All three must sound equally possible without the facts, and no detail may appear in two of them.
+- Tune (`tune.json`): every combination of pieces must be correct English. After a change, read `src/game/tune.sentences.txt` again and update it with `pnpm exec vitest run -u`. `lands` lists every sentence that lands well, because only those are spoken; a test compares it with the weights.
+- Take the floor (`floor.json`): the `cue` of a line must be readable from the line itself. After every line exactly one offered opener is good English that gets you in. `src/game/floor.ts` works out what an opener does, so the content never says it. Openers and the reactions in `people` are shared by all scenes, and trap points must fit both the `half` and the `without` ending. Tests walk every path.
+- Promises (`promises.json`): `trap.means` is what they hear (`firm` or `declined`). `bad` must also fit after the date has moved, and `due.loose` is milder than `due.firm`. Lines must stay true however many days later they are said. All state is in the diary as `promise-<id>`; waiting times are in `src/game/promises.ts`.
+- Messages (`messages.json`): the original holds something that should stay private. `whole` and `raw` keep every fact, `soft` loses those in `loses`, `slip` keeps them but has a mistake, blame or a side taken. `later` must be funny at any time of day. A message never goes from the table to the table.
+- Calls (`calls.json`): `say` is the spelling the voices read, `shown` the one on the screen where the voices need another. With every `short` word in full, the shown line must be exactly `careful`; a test checks this. The right answer comes first, and the wrong ones come from mishearing a short word. Uncovering a word never costs anything, and hidden words must not appear in labels.
+- Gossip may refer to `promise-<id>` and `floor-<id>`.
 - To call the learner by name, write `, {name}` in a line or a reaction, in both languages. The line must also read well without it, because the name is optional, so never add a Turkish suffix to it. Never use it in phrases, traps' own texts or explanations; a test checks this. Show such text through `Say`, `T` or `Flip`, or `address()`.
 - Only one order of `chunks` may be correct, decoys included.
 - English explanations use simple words. Turkish is written, not translated, and uses "sen".
@@ -123,6 +137,7 @@ People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts
 - The download is about 13 MB compressed (24 MB as files), so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
 - GitHub Pages cannot send the headers WebAssembly threads need, so there is one thread. `src/voice/upcoming.ts` lists what may be said next, and those lines are made while the visitor thinks.
 - Mouths follow the real sound (`live.sound`). With the browser's own voices or no sound, `planBeats` estimates from the text.
+- Voices speak a little slowly, for learners. A line with `isFast` does not (only the telephone uses it); `FAST` in `kitten.ts` and `device.ts` has the speeds.
 
 ## Hearing
 
