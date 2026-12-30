@@ -5,7 +5,7 @@
  *
  *   const { audit } = await import('/assets/fit/audit.js'); await audit()
  *
- * `audit({ sizes, languages, only, plays })` narrows it down. The progress of that browser is not touched.
+ * `audit({ sizes, languages, only, plays })` narrows it down, and an object given as `found` fills up while it runs. The progress of that browser is not touched.
  */
 export const SIZES = {
   tv: [1920, 1080], hd: [1280, 720], laptop: [1440, 789], small: [1024, 640], tablet: [820, 1180], deck: [1280, 800],
@@ -31,7 +31,7 @@ export function check(view) {
   for (const e of [scope, ...scope.querySelectorAll('*')]) {
     if (e.closest('.sr-only, .loading, svg, canvas, .tile--flying') || !e.getClientRects().length) continue;
     const style = view.getComputedStyle(e);
-    if (style.visibility === 'hidden' || e.querySelector(':scope > canvas') || (style.position === 'absolute' && style.clipPath !== 'none')) continue;
+    if (style.visibility === 'hidden' || (e.closest('.world') && e.querySelector('canvas')) || (style.position === 'absolute' && style.clipPath !== 'none')) continue;
     const over = e.scrollHeight - e.clientHeight;
     if (over > 1 && e.clientHeight && style.overflowY !== 'visible') wrong.push(`${nameOf(e)} ${style.overflowY === 'hidden' ? 'cuts off' : 'scrolls by'} ${over}`);
     const isWords = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim());
@@ -87,12 +87,11 @@ async function play({ view, stores }, see) {
   }
 }
 
-export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2 } = {}) {
-  const found = {};
+export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2, found = {} } = {}) {
   const run = async (size, turkish) => {
       const game = await open(SIZES[size], turkish);
       const { useGame } = game.stores;
-      const fits = {};
+      const fits = (found[`${size}${turkish ? ' tr' : ''} | smallest words and most pages`] = {});
       for (const mode of only)
         for (const situation of SITUATIONS[mode])
           for (let n = 0; n < plays; n++) {
