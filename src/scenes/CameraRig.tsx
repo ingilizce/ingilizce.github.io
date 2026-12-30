@@ -61,7 +61,8 @@ const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(ta
 function raiseNow(aspect: number) {
   const { now } = useStroll.getState();
   const isReading = now?.isThere ? now.talk && !now.isMoving : isTalking(useMessages.getState().message);
-  return isReading ? (aspect < 0.8 ? 0.24 : 0.2) : now?.isThere ? 0.08 : 0;
+  // Almost square, the words take the most of it.
+  return isReading ? (aspect < 0.8 ? 0.24 : aspect < 1.1 ? 0.32 : 0.2) : now?.isThere ? 0.08 : 0;
 }
 
 const probe = new Vector3();
