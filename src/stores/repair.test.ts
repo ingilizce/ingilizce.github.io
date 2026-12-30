@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { seeded } from '../game/fixture';
+import { seeded, waysToSay } from '../game/fixture';
+import { landingOf } from '../game/tune';
 import type { Mode, Round } from '../game/types';
 import { moodOf, planBeats } from '../scenes/director';
 import { upcoming } from '../voice/upcoming';
@@ -26,6 +27,10 @@ function begin(mode?: Mode) {
 function answer(correct: boolean) {
   const r = round();
   if (r.kind === 'ask') return s().commit(r.commitments.find((one) => one.correct === correct)!.id);
+  if (r.kind === 'tune') {
+    useGame.setState({ pieces: waysToSay(r).find((on) => (landingOf(r, on) === 'lands') === correct)! });
+    return s().say();
+  }
   if ('options' in r) return s().choose(r.options.find((o) => o.correct === correct)!.id);
   if (r.kind !== 'build') throw new Error('a new player has nothing to recall');
   const { chunks } = s().situation!.phrases.find((p) => p.id === r.phraseId)!;
@@ -108,7 +113,7 @@ test('a bad repair changes nothing, and skipping is always possible', () => {
   expect(moodOf(s(), seatOf(round().speaker)).mood).toBeLessThan(0);
   s().next();
   expect(s().index).toBe(index + 1);
-  goTo((r) => r.kind !== 'decode' && r.kind !== 'ask');
+  goTo((r) => r.kind !== 'decode' && r.phraseId !== null);
   answer(false);
   expect(s().repair).not.toBeNull();
   s().next();
@@ -132,7 +137,7 @@ test('nobody at the lowest mood is lifted by a repair', () => {
   expect(s().moods[round().speaker]).toBe(-2);
 });
 
-test('at most twice in a meeting, never the same words, and not in a decode or ask round', () => {
+test('at most twice in a meeting, never the same words, and not in a decode, ask or tune round', () => {
   for (let seed = 0; seed < 60; seed++) {
     vi.mocked(Math.random).mockImplementation(seeded(seed));
     s().openMap();
@@ -140,7 +145,7 @@ test('at most twice in a meeting, never the same words, and not in a decode or a
     const heard: string[] = [];
     for (let n = 0; s().screen === 'meeting'; n++) {
       if (n > 25) throw new Error('the meeting does not end');
-      const isOther = round().kind === 'decode' || round().kind === 'ask';
+      const isOther = round().kind === 'decode' || round().phraseId === null;
       answer(false);
       expect(s().repair !== null).toBe(!isOther && heard.length < 2);
       if (s().repair) {

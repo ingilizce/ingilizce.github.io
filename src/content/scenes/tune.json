@@ -1,0 +1,470 @@
+{
+  "scenes": [
+    {
+      "id": "slogan-too-long",
+      "situation": "meeting-disagree",
+      "listener": "maya",
+      "stakes": false,
+      "line": {
+        "say": { "en": "My slogan is ready, {name}! The woodpeckers start carving it in ten minutes!", "tr": "Sloganım hazır, {name}! Ağaçkakanlar on dakikaya oymaya başlıyor!" }
+      },
+      "intent": { "en": "The slogan is too long. It has to change now.", "tr": "Slogan fazla uzun. Şimdi değişmesi lazım." },
+      "sentence": [
+        {
+          "id": "idea",
+          "text": "I love the idea, but",
+          "weight": 2,
+          "kind": "needed",
+          "does": { "en": "Shows Maya that you like the idea. After that, Maya is ready to hear a 'but'.", "tr": "Fikri beğendiğini gösterir. Maya ancak ondan sonra bir 'ama' duymaya hazır olur." }
+        },
+        {
+          "id": "wonder",
+          "text": "I wonder if",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Turns your opinion into a thought that you share. It's kind, but you sound less sure.", "tr": "Fikrini yüksek sesle düşünüyormuş gibi söylersin. Kibar durur ama pek emin değilmişsin izlenimi verir." }
+        },
+        "the slogan is",
+        {
+          "id": "bit",
+          "text": "a bit",
+          "weight": 1,
+          "kind": "plain",
+          "does": { "en": "Makes the problem sound smaller, so it's easier to accept.", "tr": "Sorunu daha küçük gösterir, kabul etmesi kolaylaşır." }
+        },
+        "too long",
+        {
+          "id": "again",
+          "text": "again",
+          "weight": -1,
+          "kind": "spoiler",
+          "does": { "en": "Says that it has happened before. Now it's about all the old slogans, too.", "tr": "Daha önce de olduğunu söyler. Artık konu sadece bu slogan değil, eskilerin hepsi." }
+        },
+        ".",
+        {
+          "id": "up",
+          "text": "It's up to you.",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Leaves the decision to Maya. Next to other soft pieces, it sounds as if nothing has to change.", "tr": "Kararı Maya'ya bırakır. Yanında başka yumuşatıcılar da varsa, hiçbir şeyin değişmesi gerekmiyormuş gibi duyulur." }
+        }
+      ],
+      "range": [1, 4],
+      "lands": [
+        { "say": "I love the idea, but the slogan is a bit too long." },
+        { "say": "I love the idea, but the slogan is too long." },
+        { "say": "I love the idea, but I wonder if the slogan is too long." },
+        { "say": "I love the idea, but the slogan is too long. It's up to you." }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "You love it! Woodpeckers, wait! Which word can go?", "tr": "Bayıldın! Ağaçkakanlar, durun! Hangi kelime gitsin?" },
+          "why": { "en": "Maya hears first that you like the idea, and then clearly that the slogan is too long. There is still time to change it.", "tr": "Maya önce fikri beğendiğini, sonra da sloganın uzun olduğunu açıkça duydu. Değiştirmek için hâlâ vakit var." }
+        },
+        "hard": {
+          "say": { "en": "Too long. Okay. Shall I throw the pencil away, too?", "tr": "Uzun. Peki. Kalemi de atayım mı?" },
+          "why": { "en": "It's clear, but Maya is proud of this slogan, and your sentence only says what is bad about it.", "tr": "Cümlen net ama Maya bu sloganla gurur duyuyor, sen ise sadece kötü yanını söyledin." }
+        },
+        "soft": {
+          "say": { "en": "So it's a yes! Woodpeckers, start!", "tr": "Demek ki evet! Ağaçkakanlar, başlayın!" },
+          "why": { "en": "Each piece is polite, but together they hide the message. In ten minutes the slogan will be in the tree.", "tr": "Parçaların her biri kibar ama bir araya gelince asıl diyeceğini saklıyorlar. On dakika sonra slogan ağaca kazınmış olacak." }
+        },
+        "spoilt": {
+          "say": { "en": "'Again'? Do you keep a list of my slogans?", "tr": "'Yine' mi? Sloganlarımın listesini mi tutuyorsun?" },
+          "why": { "en": "The tone is fine, but 'again' brings up old slogans. Talk about this one only, and Maya can change it.", "tr": "Tonunda sorun yok ama 'again' eski defterleri açıyor. Sadece bu sloganı konuşursan Maya onu değiştirebilir." }
+        },
+        "missing": {
+          "say": { "en": "Okay, but do you like it? You didn't say!", "tr": "Peki ama beğendin mi? Onu söylemedin!" },
+          "why": { "en": "It isn't too hard. But Maya wants to hear something good about the idea first, and that's missing.", "tr": "Sert değil. Ama Maya önce fikri hakkında güzel bir şey duymak ister, o da cümlende yok." }
+        }
+      }
+    },
+    {
+      "id": "brake-in-your-hand",
+      "situation": "meeting-disagree",
+      "listener": "victor",
+      "stakes": true,
+      "line": {
+        "say": { "en": "Baskets full, ropes tight. We go in ten seconds, {name}.", "tr": "Sepetler dolu, halatlar gergin. On saniyeye kalkıyoruz, {name}." }
+      },
+      "intent": { "en": "The brake has just come off in your hand. Nobody can leave now.", "tr": "Fren az önce elinde kaldı. Şu an kimse yola çıkamaz." },
+      "sentence": [
+        {
+          "id": "stop",
+          "text": "Stop.",
+          "weight": -4,
+          "kind": "plain",
+          "does": { "en": "One word, and everybody looks at you. In danger, nothing works faster.", "tr": "Tek kelimeyle herkes sana bakar. Tehlike anında bundan hızlısı yok." }
+        },
+        {
+          "id": "afraid",
+          "text": "I'm afraid",
+          "weight": 1,
+          "kind": "plain",
+          "does": { "en": "Brings bad news politely. In danger it only works next to a strong word.", "tr": "Kötü haberi kibarca verir. Tehlike anında ancak yanında güçlü bir kelime varsa işe yarar." }
+        },
+        "there's",
+        {
+          "id": "possibly",
+          "text": "possibly",
+          "weight": 1,
+          "kind": "spoiler",
+          "does": { "en": "Says that you aren't sure. But the brake is in your hand, so you are.", "tr": "Emin olmadığını söyler. Ama fren elinde, yani gayet eminsin." }
+        },
+        "a",
+        {
+          "id": "serious",
+          "text": "serious",
+          "weight": -4,
+          "kind": "plain",
+          "does": { "en": "Tells Victor how big the problem is. Without it, 'a problem' can be anything.", "tr": "Victor'a sorunun ne kadar büyük olduğunu söyler. O olmayınca 'a problem' her şey olabilir." }
+        },
+        "problem with the brake."
+      ],
+      "range": [-8, -2],
+      "lands": [
+        { "say": "Stop. There's a serious problem with the brake." },
+        { "say": "Stop. There's a problem with the brake." },
+        { "say": "There's a serious problem with the brake." },
+        { "say": "Stop. I'm afraid there's a serious problem with the brake." },
+        { "say": "Stop. I'm afraid there's a problem with the brake." },
+        { "say": "I'm afraid there's a serious problem with the brake." }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "Everybody out. Is that the brake in your hand?", "tr": "Herkes insin. O elindeki fren mi?" },
+          "why": { "en": "In danger, be firm with everyone. Nobody can miss this sentence, and it doesn't blame anybody.", "tr": "Tehlike varsa kime olursa olsun net konuş. Bu cümleyi kimse kaçırmaz, kimseyi de suçlamıyor." }
+        },
+        "soft": {
+          "say": { "en": "There's always a problem with something. Nine. Eight.", "tr": "Hep bir şeyde bir sorun çıkar. Dokuz. Sekiz." },
+          "why": { "en": "It's true and polite, but it sounds like any small problem. In danger, you have to sharpen it.", "tr": "Hem doğru hem kibar ama sıradan bir aksaklık gibi duyuluyor. Tehlike anında cümleyi keskinleştirmen gerek." }
+        },
+        "spoilt": {
+          "say": { "en": "'Possibly'. We don't stop for 'possibly'. Seven. Six.", "tr": "'Belki'. Biz 'belki' için durmayız. Yedi. Altı." },
+          "why": { "en": "The sentence is strong enough, but 'possibly' turns a fact into a guess. Victor wants to know, not to guess.", "tr": "Cümle yeterince güçlü ama 'possibly' bir gerçeği tahmine çeviriyor. Victor tahmin değil, bilgi ister." }
+        }
+      }
+    },
+    {
+      "id": "contract-zero",
+      "situation": "greetings",
+      "listener": "helen",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Your contract, {name}. Sign here, and I'll lock it away for ten years.", "tr": "Sözleşmen, {name}. Şurayı imzala, ben de on yıllığına kasaya kilitleyeyim." }
+      },
+      "intent": { "en": "A zero is missing from your wages. Helen has to correct it before you sign.", "tr": "Maaşında bir sıfır eksik. Sen imzalamadan Helen'ın bunu düzeltmesi lazım." },
+      "sentence": [
+        {
+          "id": "difficult",
+          "text": "Sorry to be difficult, but",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Says that you know you're making extra work for somebody. Once is enough.", "tr": "Karşındakine iş çıkardığının farkında olduğunu gösterir. Bir kere söylemek yeter." }
+        },
+        {
+          "id": "afraid",
+          "text": "I'm afraid",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Warns politely that bad news is coming. You sound calm, not angry.", "tr": "Kötü haberin geldiğini kibarca belli eder. Kızgın değil, sakin duyulursun." }
+        },
+        "there's",
+        {
+          "id": "just",
+          "text": "just",
+          "weight": 1,
+          "kind": "spoiler",
+          "does": { "en": "Makes a thing small and unimportant. A missing zero is neither.", "tr": "Bir şeyi küçük ve önemsiz gösterir. Eksik bir sıfır ise ne küçük ne önemsiz." }
+        },
+        "one",
+        {
+          "id": "big",
+          "text": "big",
+          "weight": -2,
+          "kind": "plain",
+          "does": { "en": "Makes the mistake heavier, and Helen wrote the contract. It needs a soft piece in front of it.", "tr": "Hatayı ağırlaştırır, üstelik sözleşmeyi Helen yazdı. Önüne yumuşak bir parça ister." }
+        },
+        "mistake",
+        {
+          "id": "zero",
+          "text": ": a zero is missing",
+          "weight": -1,
+          "kind": "needed",
+          "does": { "en": "Says exactly what is wrong. That's a fact, and Helen can check it at once.", "tr": "Neyin yanlış olduğunu tam olarak söyler. Bu bir bilgi, Helen hemen bakıp görebilir." }
+        },
+        "."
+      ],
+      "range": [-1, 3],
+      "lands": [
+        { "say": "I'm afraid there's one mistake: a zero is missing." },
+        { "say": "There's one mistake: a zero is missing." },
+        { "say": "Sorry to be difficult, but there's one mistake: a zero is missing." },
+        { "say": "Sorry to be difficult, but I'm afraid there's one mistake: a zero is missing." },
+        { "say": "I'm afraid there's one big mistake: a zero is missing." },
+        { "say": "Sorry to be difficult, but there's one big mistake: a zero is missing." },
+        { "say": "Sorry to be difficult, but I'm afraid there's one big mistake: a zero is missing." }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "A zero. So it's yours. I had one too many last night.", "tr": "Sıfır. Demek seninmiş. Dün gece bende bir tane fazla çıktı." },
+          "why": { "en": "You name the mistake with a fact and without a fight. Helen can correct it before you sign.", "tr": "Hatayı kavga çıkarmadan, somut bir bilgiyle gösterdin. Helen sen imzalamadan düzeltebilir." }
+        },
+        "hard": {
+          "say": { "en": "Big? I wrote it with my best pen.", "tr": "Büyük mü? En iyi kalemimle yazdım ben onu." },
+          "why": { "en": "Helen hears 'big' before anything else, and takes it as a judgement on careful work.", "tr": "Helen'ın kulağına önce 'big' gidiyor. O kadar özendiği iş yargılanıyormuş gibi geliyor." }
+        },
+        "soft": {
+          "say": { "en": "So many soft words. It can't be serious. Sign here.", "tr": "Bu kadar yumuşak laf. Demek ciddi bir şey değil. Şurayı imzala." },
+          "why": { "en": "You're so careful that the mistake sounds like nothing. With one soft piece less, Helen would look again.", "tr": "O kadar temkinlisin ki hata hiçbir şeymiş gibi duyuluyor. Bir yumuşatıcı eksik olsa Helen dönüp bakardı." }
+        },
+        "spoilt": {
+          "say": { "en": "'Just'? I once lost a night's sleep over a comma.", "tr": "'Sadece' mi? Ben bir virgül yüzünden bütün gece uyumadım." },
+          "why": { "en": "The tone is fine, but 'just' makes a serious matter small. For Helen there are no small mistakes in a contract.", "tr": "Tonunda sorun yok ama 'just' ciddi bir konuyu küçültüyor. Helen'a göre sözleşmede küçük hata olmaz." }
+        },
+        "missing": {
+          "say": { "en": "Which line? There are sixty.", "tr": "Hangi satırda? Altmış satır var." },
+          "why": { "en": "The tone is fine, but Helen needs a fact to work with. This mistake could be anywhere.", "tr": "Tonunda sorun yok ama Helen'a somut bir bilgi lazım. Bu hata her yerde olabilir." }
+        }
+      }
+    },
+    {
+      "id": "on-your-foot",
+      "situation": "greetings",
+      "listener": "victor",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Welcome, {name}. Around here, everybody stands on their own feet.", "tr": "Hoş geldin, {name}. Burada herkes kendi ayakları üzerinde durur." }
+      },
+      "intent": { "en": "Victor is standing on your foot. You'd like it back.", "tr": "Victor senin ayağına basıyor. Ayağını geri istiyorsun." },
+      "sentence": [
+        {
+          "id": "sorry",
+          "text": "Sorry, but",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "One small word before the bad news. Even for a boss, that's enough.", "tr": "Kötü haberden önce küçücük bir kelime. Karşındaki patron bile olsa yeter." }
+        },
+        {
+          "id": "think",
+          "text": "I think",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Leaves a little room for doubt, so nobody looks silly.", "tr": "Küçük bir şüphe payı bırakır, böylece kimse mahcup olmaz." }
+        },
+        "you're",
+        {
+          "id": "actually",
+          "text": "actually",
+          "weight": -1,
+          "kind": "spoiler",
+          "does": { "en": "Often corrects what somebody has just said. Here that is Victor's speech about feet.", "tr": "Çoğu zaman az önce söylenen bir şeyi düzeltir. Burada düzelttiğin, Victor'un ayaklar üzerine sözü oluyor." }
+        },
+        {
+          "id": "kind-of",
+          "text": "kind of",
+          "weight": 5,
+          "kind": "plain",
+          "does": { "en": "Makes a fact less exact. For Victor it needs something sharp next to it.", "tr": "Net bir şeyi bulanıklaştırır. Victor'la konuşurken yanına keskin bir şey ister." }
+        },
+        "on my foot",
+        {
+          "id": "hurts",
+          "text": ", and it hurts",
+          "weight": -1,
+          "kind": "plain",
+          "does": { "en": "Shows why it can't wait. It makes the sentence sharper.", "tr": "Neden bekleyemeyeceğini gösterir. Cümleyi keskinleştirir." }
+        },
+        "."
+      ],
+      "range": [1, 4],
+      "lands": [
+        { "say": "Sorry, but you're on my foot." },
+        { "say": "I think you're on my foot." },
+        { "say": "Sorry, but I think you're on my foot." },
+        { "say": "Sorry, but you're on my foot, and it hurts." },
+        { "say": "I think you're on my foot, and it hurts." },
+        { "say": "Sorry, but I think you're on my foot, and it hurts." },
+        { "say": "You're kind of on my foot, and it hurts." }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "I wondered why the ground was so soft. Sorry. Welcome.", "tr": "Ben de yer niye bu kadar yumuşak diyordum. Pardon. Hoş geldin." },
+          "why": { "en": "Short, friendly and clear. Nobody looks silly, and you have your foot back.", "tr": "Kısa, sıcak ve net. Kimse mahcup olmadı, ayağın da geri geldi." }
+        },
+        "hard": {
+          "say": { "en": "Hm. There. You can have it back. What a start.", "tr": "Hm. Al, senin olsun. Ne başlangıç ama." },
+          "why": { "en": "It's clear, and Victor likes that. But on your first day, in front of everybody, it sounds like a complaint about the boss.", "tr": "Net, Victor bunu sever. Ama ilk gününde, herkesin önünde, patrondan şikâyet eder gibi duyuluyor." }
+        },
+        "soft": {
+          "say": { "en": "Kind of? Am I on it or not?", "tr": "Basar gibi mi? Basıyor muyum, basmıyor muyum?" },
+          "why": { "en": "Victor wants it short and straight. 'Kind of' makes a plain fact unclear, and your foot has to wait.", "tr": "Victor kısa ve net ister. 'Kind of' apaçık bir şeyi bulandırıyor, ayağın da beklemek zorunda kalıyor." }
+        },
+        "spoilt": {
+          "say": { "en": "'Actually'. Day one, and I'm being corrected.", "tr": "'Aslında'. Daha ilk günden düzeltiliyorum." },
+          "why": { "en": "The tone is fine, but 'actually' sounds as if you want to correct Victor's speech. You only want your foot back.", "tr": "Tonunda sorun yok ama 'actually' deyince Victor'un sözünü düzeltiyor gibi oluyorsun. Oysa tek istediğin ayağın." }
+        }
+      }
+    },
+    {
+      "id": "comedy-tonight",
+      "situation": "small-talk",
+      "listener": "maya",
+      "stakes": false,
+      "line": {
+        "say": { "en": "Are you coming to my comedy show tonight, {name}? Three hours, no break!", "tr": "Bu akşam stand-up gösterime geliyor musun, {name}? Üç saat, ara yok!" }
+      },
+      "intent": { "en": "You can't go tonight. But you'd like Maya to ask you again.", "tr": "Bu akşam gidemezsin. Ama Maya seni bir daha çağırsın istiyorsun." },
+      "sentence": [
+        {
+          "id": "love",
+          "text": "I'd love to, but",
+          "weight": 2,
+          "kind": "needed",
+          "does": { "en": "Says yes to the idea and no to the evening. Maya hears 'love' first.", "tr": "Fikre evet, bu akşama hayır der. Maya önce 'love' kelimesini duyar." }
+        },
+        {
+          "id": "afraid",
+          "text": "I'm afraid",
+          "weight": 1,
+          "kind": "plain",
+          "does": { "en": "Makes a no polite. It doesn't say that you were happy to be asked.", "tr": "Olumsuz cevabı kibarlaştırır. Ama davete sevindiğini söylemez." }
+        },
+        "I",
+        {
+          "id": "probably",
+          "text": "probably",
+          "weight": 5,
+          "kind": "plain",
+          "does": { "en": "Leaves the door open. That's good if you don't know yet, but here the answer is no.", "tr": "Açık kapı bırakır. Henüz bilmiyorsan iyidir ama burada cevap hayır." }
+        },
+        "can't come tonight",
+        {
+          "id": "anyway",
+          "text": "anyway",
+          "weight": 0,
+          "kind": "spoiler",
+          "does": { "en": "Here it means 'so it doesn't matter'. Turkish 'zaten' is harmless in this place, 'anyway' is not.", "tr": "Burada 'yani fark etmez' demek olur. Türkçede 'zaten gelemem' kimseyi kırmaz ama 'anyway' kırar." }
+        },
+        ".",
+        {
+          "id": "next",
+          "text": "When's the next one?",
+          "weight": 1,
+          "kind": "needed",
+          "does": { "en": "Asks about the next time, so the no is only about tonight.", "tr": "Bir sonrakini sorar, böylece sadece bu akşama hayır demiş olursun." }
+        }
+      ],
+      "range": [1, 4],
+      "lands": [
+        { "say": "I'd love to, but I can't come tonight. When's the next one?" },
+        { "say": "I'd love to, but I can't come tonight." },
+        { "say": "I'd love to, but I'm afraid I can't come tonight." },
+        { "say": "I can't come tonight. When's the next one?" },
+        { "say": "I'm afraid I can't come tonight. When's the next one?" },
+        { "say": "I'd love to, but I'm afraid I can't come tonight. When's the next one?" }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "Next Tuesday, then! I'll learn a second joke!", "tr": "O zaman haftaya salı! İkinci bir şaka öğrenirim!" },
+          "why": { "en": "The no is clear, and so is your interest. Maya will ask you again.", "tr": "Cevabın net, ilgin de belli. Maya seni yine çağırır." }
+        },
+        "hard": {
+          "say": { "en": "Oh. That was shorter than my shortest joke.", "tr": "Ya. En kısa şakamdan bile kısaydı." },
+          "why": { "en": "It's a clear no and good English. But nothing in it tells Maya that you were happy to be asked.", "tr": "Net bir hayır, İngilizcesi de iyi. Ama Maya'ya, davete sevindiğini gösteren hiçbir şey yok." }
+        },
+        "soft": {
+          "say": { "en": "Probably? So there's hope! I'm keeping you a seat!", "tr": "Büyük ihtimalle mi? Demek umut var! Sana yer ayırıyorum!" },
+          "why": { "en": "With 'probably', your no sounds like a maybe. Tonight there will be an empty seat in the front row.", "tr": "'Probably' deyince cevabın 'belki' gibi duyuluyor. Bu akşam ön sırada bir sandalye boş kalacak." }
+        },
+        "spoilt": {
+          "say": { "en": "'Anyway'? It's my show, not the weather!", "tr": "'Zaten' mi? Hava durumu değil bu, benim gösterim!" },
+          "why": { "en": "The tone is fine, but 'anyway' sounds as if the show makes no difference to you. Leave it out.", "tr": "Tonunda sorun yok ama 'anyway' deyince gösteri umurunda değilmiş gibi duyuluyor. Onu çıkar." }
+        },
+        "missing": {
+          "say": { "en": "You're afraid? Of me, or of the jokes?", "tr": "Korkuyor musun? Benden mi, şakalardan mı?" },
+          "why": { "en": "It's polite, but it only brings bad news. Maya is waiting for one warm word about the show.", "tr": "Kibar ama sadece kötü haber veriyor. Maya gösterisi için tek bir sıcak söz bekliyor." }
+        }
+      }
+    },
+    {
+      "id": "leaves-on-the-oak",
+      "situation": "small-talk",
+      "listener": "helen",
+      "stakes": false,
+      "line": {
+        "say": { "en": "I've counted every leaf on the oak, {name}. Would you like to see the table?", "tr": "Meşenin bütün yapraklarını saydım, {name}. Tabloyu görmek ister misin?" }
+      },
+      "intent": { "en": "You have no time for that now. The baskets leave at three.", "tr": "Şimdi buna vaktin yok. Sepetler üçte kalkıyor." },
+      "sentence": [
+        {
+          "id": "sorry",
+          "text": "Sorry, but",
+          "weight": 2,
+          "kind": "plain",
+          "does": { "en": "Shows that you know your answer isn't the one Helen hoped for.", "tr": "Helen'ın beklediği cevabı vermediğinin farkında olduğunu gösterir." }
+        },
+        {
+          "id": "of-course",
+          "text": "of course",
+          "weight": -1,
+          "kind": "spoiler",
+          "does": { "en": "Means 'everybody knows that', so the question looks silly. Turkish 'tabii' is much softer.", "tr": "'Bunu bilmeyen mi var?' demek olur, soruyu da saçma gösterir. Türkçedeki 'tabii' çok daha yumuşaktır." }
+        },
+        "I don't",
+        {
+          "id": "really",
+          "text": "really",
+          "weight": 5,
+          "kind": "plain",
+          "does": { "en": "After 'don't', it makes the no weaker. The strong one is 'I really don't have time'.", "tr": "'Don't' kelimesinden sonra gelince cevabını zayıflatır. Güçlü olanı 'I really don't have time'." }
+        },
+        "have time",
+        {
+          "id": "now",
+          "text": "now",
+          "weight": 1,
+          "kind": "plain",
+          "does": { "en": "Says no to this moment, not to the table. Later is still possible.", "tr": "Tabloya değil, sadece bu ana hayır der. Sonrası hâlâ mümkün." }
+        },
+        {
+          "id": "because",
+          "text": ", because the baskets leave at three",
+          "weight": 1,
+          "kind": "needed",
+          "does": { "en": "Gives Helen a reason with a number in it. That makes a no easy to accept.", "tr": "Helen'a içinde rakam olan bir sebep verir. Böyle bir cevabı kabul etmek kolaydır." }
+        },
+        "."
+      ],
+      "range": [1, 4],
+      "lands": [
+        { "say": "Sorry, but I don't have time now, because the baskets leave at three." },
+        { "say": "I don't have time now, because the baskets leave at three." },
+        { "say": "Sorry, but I don't have time, because the baskets leave at three." },
+        { "say": "I don't have time, because the baskets leave at three." }
+      ],
+      "outcomes": {
+        "lands": {
+          "say": { "en": "Three o'clock. Then the leaves can wait until four.", "tr": "Saat üç. O zaman yapraklar dörde kadar bekler." },
+          "why": { "en": "A clear no with a reason. Helen doesn't need more than that, and will find you another time.", "tr": "Net bir hayır, yanında da sebebi. Helen'a bu kadarı yeter, sana başka bir saat bulur." }
+        },
+        "hard": {
+          "say": { "en": "I see. Then I'll show it to the oak.", "tr": "Anlıyorum. O zaman meşeye gösteririm." },
+          "why": { "en": "It's a clear no, but it sounds as if the table isn't worth a kind word.", "tr": "Net bir hayır ama tablo tek bir nazik söze bile değmezmiş gibi duyuluyor." }
+        },
+        "soft": {
+          "say": { "en": "Not really? So a little. Let's start with the lowest branch.", "tr": "Pek yok mu? Demek biraz var. En alttaki daldan başlayalım." },
+          "why": { "en": "'Not really' can mean 'a little'. Helen counts that, too, and you'll miss the baskets.", "tr": "'Not really' bazen 'biraz var' demektir. Helen onu da sayar, sen de sepetleri kaçırırsın." }
+        },
+        "spoilt": {
+          "say": { "en": "'Of course'? Was there a notice about it?", "tr": "'Tabii ki' mi? Duyurusu mu yapıldı?" },
+          "why": { "en": "The tone is fine, but 'of course' says that Helen should have known. Nobody likes to hear that.", "tr": "Tonunda sorun yok ama 'of course' deyince Helen'ın bunu bilmesi gerekirmiş gibi oluyor. Bunu duymak kimsenin hoşuna gitmez." }
+        },
+        "missing": {
+          "say": { "en": "Why not? My table has a column for that.", "tr": "Neden? Tabloda bunun için bir sütun var." },
+          "why": { "en": "It isn't too hard, but Helen always wants the reason. Without one, a no is only half an answer.", "tr": "Sert değil ama Helen her zaman sebebini duymak ister. Sebepsiz bir hayır, yarım cevaptır." }
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 /** Asking before you promise, played with the real content. */
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { seeded } from '../game/fixture';
+import { recordEvent } from '../game/progress';
 import { lastAnswer, partsOf } from '../game/repair';
+import { tuneEvent, tuneScenes } from '../game/tune';
 import type { AskQuestion, AskRound, Mode } from '../game/types';
 import { moodOf, planBeats } from '../scenes/director';
 import { upcoming } from '../voice/upcoming';
@@ -24,7 +26,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+/** The other kind of extra round has had its turn last. */
+const tuned = () => recordEvent(s().progress, tuneEvent(tuneScenes('meeting-disagree')[0].id), 'lands', Date.now() + 1);
+
 function begin(mode?: Mode) {
+  useGame.setState({ progress: tuned() });
   s().openBriefing('meeting-disagree', mode);
   s().start();
 }
@@ -34,7 +40,7 @@ function open() {
   useGame.setState({ index: s().rounds.findIndex((r) => r.kind === 'ask') });
 }
 
-test('every usual meeting has one, a story and a dream have none', () => {
+test('a usual meeting has one, a story and a dream have none', () => {
   begin();
   expect(s().rounds.filter((r) => r.kind === 'ask')).toHaveLength(1);
   for (const mode of ['story', 'dream'] as const) {

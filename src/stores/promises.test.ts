@@ -34,6 +34,7 @@ function play(mode: Mode = 'talk') {
     const { rounds, index } = game();
     const round = rounds[index];
     if (round.kind === 'ask') game().commit(round.commitments[0].id);
+    else if (round.kind === 'tune') game().say();
     else if ('options' in round) game().choose(round.options[0].id);
     else if (round.kind === 'build') {
       game().placeTile(round.tiles[0].id);
