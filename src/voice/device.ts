@@ -1,7 +1,8 @@
 /** The browser's own voices. They speak until Kitten is ready, and where it cannot run. */
+import { address } from '../game/name';
 
 export type Role = 'left' | 'middle' | 'right' | 'you';
-export type DevicePart = { text: string; role: Role; pitch?: number };
+export type DevicePart = { text: string; name: string; role: Role; pitch?: number };
 
 const RATE = 0.92;
 
@@ -43,9 +44,10 @@ export function deviceSpeak(parts: DevicePart[]) {
   if (!hasDevice()) return;
   speechSynthesis.cancel();
   const all = speechSynthesis.getVoices();
-  queue = parts.map(({ text, role, pitch }) => {
+  queue = parts.map(({ text, name, role, pitch }) => {
     const chosen = voiceFor(role, all);
-    const line = new SpeechSynthesisUtterance(text);
+    // Some voices run on a server, and your name must not leave this device.
+    const line = new SpeechSynthesisUtterance(address(text, chosen?.localService ? name : ''));
     if (chosen) line.voice = chosen;
     line.lang = chosen?.lang.replace('_', '-') ?? 'en-US';
     line.pitch = pitch ?? CASTING[role].pitch;

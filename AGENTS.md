@@ -13,6 +13,8 @@ Interactive 3D website for the `ingilizce` GitHub organization, served at https:
 - You are a rabbit in a tie and walk through a small forest. Everybody at the company is an animal. The team is building the *Nut Express*, a rope-and-basket delivery line. The humour is dry and for adults: the animals have real office problems.
 - The meeting happens at a tree-stump table in the clearing. HR (Greta), the post (Pip) and Otto in his boat say hello and practise keywords with you.
 - **Keywords**: 12 useful words (business words, phrasal verbs, linking words, strong words) are written on glowing leaves in the forest. Walk into a leaf to keep it. A neighbour then says something, and you complete the answer with one of three keywords. Wrong ones are explained. The wooden rack at the bottom right (bottom left on touch screens, where the stick is on the right) shows a leaf for each: a hollow until found, then larger the better it is known. It is a picture of what you know, not a score.
+- **Your name**: asked once on the way in, on a name tag; it can be skipped, and changed in the menu. Colleagues and neighbours call you by it.
+- A loading screen covers the game until the forest is drawn: a Nut Express basket moves along its rope with the download. After 8 seconds one may go in without waiting.
 - The look is a painted low-poly forest: facets, paper grain, violet shadows, olive and gold trees, teal roofs, lavender water. In the interface, colour belongs to the characters. All designs are our own.
 - Next, in this order unless the owner decides otherwise: more work situations, longer branching scenes, the movie track with recorded audio, a small in-browser model that judges free answers (it would replace the inside of `src/game/judge.ts`).
 - Ask before adding situations or changing the visual direction.
@@ -45,6 +47,7 @@ src/scenes/         React Three Fiber scene; walk.ts (where one can walk) and sh
 src/scenes/forest.json  heights, obstacles and places; written by the Blender script
 src/voice/          Kitten TTS in a web worker, and the browser's own voices as a fallback
 src/hearing/        Moonshine in a web worker: tells which answer the learner said
+src/stores/name.ts  what the others call you
 src/stores/menu.ts  which page of the game menu is open
 src/stores/voice.ts what is being heard right now, for the mouths
 src/pages/          Astro routes
@@ -60,6 +63,7 @@ public/models/      exported .glb files
 - Rounds are drawn in random order, so every line must make sense alone, and the phrase must be the clearly best reply to each of its cues.
 - Traps are real mistakes of Turkish speakers. If a competent speaker could defend one, it is not a trap. Say "sounds rude here" when that is the truth, not "wrong".
 - Keywords: an id is permanent too. Each has one `uses` entry for every neighbour, and its two `rivals` must be clearly impossible in that gap, by grammar or meaning. `at` is its place in the forest; a test checks that one can walk there. Levels are our estimate.
+- To call the learner by name, write `, {name}` in a line or a reaction, in both languages. The line must also read well without it, because the name is optional, so never add a Turkish suffix to it. Never use it in phrases, traps' own texts or explanations; a test checks this. Show such text through `Say`, `T` or `Flip`, or `address()`.
 - Only one order of `chunks` may be correct, decoys included.
 - English explanations use simple words. Turkish is written, not translated, and uses "sen".
 - Have new content reviewed by a fluent speaker of both languages before it goes live.
@@ -82,6 +86,7 @@ public/models/      exported .glb files
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
+- The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`; version 1 is still read). Call `hydrate()` after mount; the prerendered page has no progress.
 - Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link, cut from `still.webp`.
 - Default to `.astro` components; use React only where there is interactivity.
@@ -95,7 +100,7 @@ public/models/      exported .glb files
 
 People speak with [Kitten TTS 2 Nano](https://huggingface.co/KittenML/kitten-tts-2-nano) (English, int4 weights, Apache 2.0), which runs in the visitor's browser on WebAssembly through ONNX Runtime Web.
 
-- **After changing any spoken English line or a `voice`, run `uv run assets/voice/build_voice.py`** and commit `src/voice/`. A test fails if you forget. The script works out every pronunciation, because Kitten's text front end needs Python; the browser only makes the sound. Text that is not known in advance cannot be spoken by Kitten yet.
+- **After changing any spoken English line or a `voice`, run `uv run assets/voice/build_voice.py`** and commit `src/voice/`. A test fails if you forget. The script works out every pronunciation, because Kitten's text front end needs Python; the browser only makes the sound. Text that is not known in advance cannot be spoken by Kitten yet, except the learner's name: `src/voice/pronounce.ts` reads it by Turkish spelling and puts it into the prepared line. A name in another alphabet is shown but not spoken.
 - Each cast member and neighbour has a `voice` in the content; yours is in the script.
 - The download is about 13 MB compressed (24 MB as files), so it starts only when a visitor enters with sound on, and not in data-saver mode. Until it is ready, and wherever it fails, the browser's own voices speak.
 - GitHub Pages cannot send the headers WebAssembly threads need, so there is one thread. `src/voice/upcoming.ts` lists what may be said next, and those lines are made while the visitor thinks.

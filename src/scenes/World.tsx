@@ -1,4 +1,4 @@
-import { useGLTF } from '@react-three/drei';
+import { useGLTF, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { MeshBasicMaterial, NoToneMapping, Vector3, type Mesh } from 'three';
@@ -22,6 +22,17 @@ import { blendSky, time } from './shaders/light';
 import { Plain, Woodwork } from './Woodwork';
 
 const animals = ['rabbit' as const, ...tableSituation.cast.map((c) => c.animal), ...folk.map((f) => f.animal)];
+/** The animals, the land and the plants. */
+const FILES = new Set(animals).size + 2;
+/** This code itself is a good part of the download, and it is here now. */
+const CODE = 0.3;
+const showLoaded = (share: number) => {
+  const loaded = CODE + (1 - CODE) * Math.min(1, share);
+  if (loaded > useWorld.getState().loaded) useWorld.setState({ loaded });
+};
+showLoaded(0);
+// More files turn up while the first ones load; the basket never goes back.
+useProgress.subscribe(({ loaded, total }) => showLoaded(loaded / Math.max(total, FILES)));
 animals.forEach((animal) => useGLTF.preload(modelUrl(animal), false, true));
 
 /** Wind and water need few frames while nobody moves. After a long wait even that ends. */

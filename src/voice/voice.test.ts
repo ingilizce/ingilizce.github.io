@@ -2,6 +2,7 @@ import { expect, test, vi } from 'vitest';
 import folk from '../content/forest-folk.json';
 import puzzled from '../content/puzzled.json';
 import { findSituation, keywords, roadmap } from '../game/content';
+import { address } from '../game/name';
 import { fill } from '../game/practice';
 import { emptyProgress } from '../game/progress';
 import { planMeeting } from '../game/session';
@@ -9,6 +10,7 @@ import type { GameState } from '../game/types';
 import { heardAt, levelAt } from '../stores/voice';
 import { createKitten } from './kitten';
 import data from './lines.json';
+import { pronounce, soundsOfName } from './pronounce';
 import { even, levelsOf, tokensOf, trim, type Clip } from './sound';
 import { helloLines, upcoming } from './upcoming';
 
@@ -28,13 +30,37 @@ test('everything that can be said has a pronunciation and a voice', () => {
       ]),
     ),
   ];
-  expect(Object.keys(data.lines).sort(), REBUILD).toEqual([...new Set(spoken)].sort());
-  for (const phonemes of Object.values(data.lines)) {
+  const all = spoken.flatMap((text) => [text, address(text, '')]);
+  expect(Object.keys(data.lines).sort(), REBUILD).toEqual([...new Set(all)].sort());
+  for (const text of Object.keys(data.lines)) {
+    const phonemes = pronounce(data.lines, text, 'Ece')!;
     for (const symbol of phonemes) expect(data.vocab).toHaveProperty([symbol]);
     expect(tokensOf(phonemes, data.vocab).length).toBeLessThanOrEqual(data.rows);
   }
   const voices = [data.you, ...folk.map((one) => one.voice), ...situations.flatMap((s) => s.cast.map((c) => c.voice))];
   for (const voice of voices) expect(data.voices, REBUILD).toContain(voice);
+});
+
+test('a name is read as Turkish, with sounds the voices know', () => {
+  expect(soundsOfName('Mehmet')).toBe('mɛhmˈɛt');
+  expect(soundsOfName('Çağla')).toBe('ʧɑlˈɑ');
+  expect(soundsOfName('Işıl')).toBe('ɪʃˈɪl');
+  expect(soundsOfName('Ayşe Nur')).toBe('Iʃˈɛ nˈuɹ');
+  expect(soundsOfName('Zeynep')).toBe('zAnˈɛp');
+  expect(soundsOfName('Emma')).toBe('ɛmˈɑ');
+  expect(soundsOfName('José')).toBe('ʒɔsˈɛ');
+  expect(soundsOfName('Анна')).toBeNull();
+  expect(soundsOfName('')).toBeNull();
+  for (const symbol of soundsOfName('abcçdefgğhıijklmnoöpqrsştuüvwxyz')!) expect(data.vocab).toHaveProperty([symbol]);
+});
+
+test('a name that cannot be read is left out of the sound', () => {
+  const line = 'Good morning, {name}. You\'re early.';
+  expect(pronounce(data.lines, line, 'Can')).toBe(data.lines[line].replace('{name}', 'ʤˈɑn'));
+  const without = data.lines["Good morning. You're early."];
+  expect(pronounce(data.lines, line, 'Анна')).toBe(without);
+  expect(pronounce(data.lines, line)).toBe(without);
+  expect(pronounce(data.lines, 'unknown')).toBeUndefined();
 });
 
 test('whatever a round can lead to is prepared', () => {
@@ -89,6 +115,16 @@ test('lines are made one at a time, and a new list replaces the old one', async 
   expect(asked()).toEqual(['a', 'c']);
   await expect(c).resolves.toBe(clip);
   await expect(kitten.clip(line('a'))).resolves.toBe(clip);
+});
+
+test('a new name needs a new clip', async () => {
+  const { kitten, worker, answer } = setup();
+  const hello = { text: 'Hi, {name}!', voice: 'grace' };
+  answer({ ready: true });
+  kitten.prepare([{ ...hello, name: 'Ece' }]);
+  answer({ clip });
+  kitten.prepare([{ ...hello, name: 'Ece' }, { ...hello, name: 'Can' }]);
+  expect(worker.postMessage.mock.calls.map(([order]: any) => order.name)).toEqual(['Ece', 'Can']);
 });
 
 test('a failure frees everybody who waits', async () => {

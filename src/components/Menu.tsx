@@ -2,9 +2,11 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import type { Bilingual } from '../game/schema';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu, type MenuPage } from '../stores/menu';
+import { useName } from '../stores/name';
 import { tableSituation, useWorld } from '../stores/world';
 import Help, { HomeScreenHelp } from './Help';
 import Icon from './Icon';
+import { NameForm } from './NameTag';
 import Places from './Places';
 import { T } from './text';
 import Words from './Words';
@@ -14,6 +16,7 @@ const TITLE: Record<MenuPage, Bilingual> = {
   home: { en: 'Menu', tr: 'Menü' },
   places: { en: 'Places in the forest', tr: 'Ormandaki yerler' },
   words: { en: 'Your words', tr: 'Kelimelerin' },
+  name: { en: 'Your name', tr: 'Adın' },
   help: { en: 'How to play', tr: 'Nasıl oynanır?' },
   fullscreen: { en: 'Full screen', tr: 'Tam ekran' },
 };
@@ -52,6 +55,7 @@ function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }
 function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
   const screen = useGame((s) => s.screen);
   const isWalking = useWorld((s) => s.mode === 'walking' && !s.hasFailed);
+  const name = useName((s) => s.name);
   const { openMap, openBriefing } = useGame.getState();
   const { open, close } = useMenu.getState();
   return (
@@ -89,6 +93,10 @@ function Home({ sound, fullscreen, turkish, setTurkish }: Settings) {
             <T {...TITLE.words} />
           </Item>
         )}
+        <Item icon="tag" onClick={() => open('name')}>
+          <T {...TITLE.name} />
+          {name && <small>{name}</small>}
+        </Item>
         <Item icon="help" onClick={() => open('help')}>
           <T {...TITLE.help} />
         </Item>
@@ -185,6 +193,17 @@ export default function Menu(settings: Settings) {
           {page === 'home' && <Home {...settings} />}
           {page === 'places' && <Places />}
           {page === 'words' && <Words />}
+          {page === 'name' && (
+            <div className="help">
+              <p data-wood="light">
+                <T
+                  en="Your colleagues call you by this name. It stays on this device. Leave it empty to go without one."
+                  tr="İş arkadaşların sana bu adla seslenir. Bu cihazdan çıkmaz. İsimsiz devam etmek için boş bırak."
+                />
+              </p>
+              <NameForm inMenu onDone={() => open()} />
+            </div>
+          )}
           {page === 'help' && <Help />}
           {page === 'fullscreen' && <HomeScreenHelp />}
         </div>

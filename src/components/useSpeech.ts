@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { findKeyword, folk } from '../game/content';
+import { callsYou } from '../game/name';
 import { useGame } from '../stores/game';
+import { useName } from '../stores/name';
 import { useVoice } from '../stores/voice';
 import { useWords, sceneOf } from '../stores/words';
 import { helloLine, useWorld } from '../stores/world';
@@ -31,11 +33,11 @@ const savesData = () => !!(navigator as { connection?: { saveData?: boolean } })
 const wait = (seconds: number) => new Promise<null>((resolve) => setTimeout(resolve, seconds * 1000, null));
 
 const memberOf = (id: string) => useGame.getState().situation?.cast.find((member) => member.id === id);
-const lineOf = ({ text, voice }: Part): Line => ({
-  text,
-  voice: (memberOf(voice) ?? folk.find((one) => one.id === voice))?.voice ?? YOU,
-});
-const forDevice = ({ text, voice }: Part) => ({ text, ...(HELLO[voice] ?? { role: memberOf(voice)?.seat ?? YOU }) });
+/** Lines that call you by your name are made for that name. */
+const named = (line: Line): Line => (callsYou(line.text) ? { ...line, name: useName.getState().name } : line);
+const lineOf = ({ text, voice }: Part): Line =>
+  named({ text, voice: (memberOf(voice) ?? folk.find((one) => one.id === voice))?.voice ?? YOU });
+const forDevice = ({ text, voice }: Part) => ({ text, name: useName.getState().name, ...(HELLO[voice] ?? { role: memberOf(voice)?.seat ?? YOU }) });
 
 /** Loaded once per visit, and only if somebody is going to speak. */
 let kitten: Kitten | null = null;
@@ -60,7 +62,7 @@ async function say(parts: Part[], next: Line[] = []) {
   }
   player.unlock();
   useVoice.setState({ isLive: true });
-  kitten.prepare([...parts.map(lineOf), ...next]);
+  kitten.prepare([...parts.map(lineOf), ...next.map(named)]);
   for (const [i, part] of parts.entries()) {
     const clip = await Promise.race([kitten.clip(lineOf(part)), wait(PATIENCE)]);
     if (mine !== turn) return;
@@ -119,7 +121,7 @@ export function useSpeech() {
     });
     const unsubscribeWorld = useWorld.subscribe(({ talk, near }, before) => {
       const one = near !== before.near && folk.find(({ id }) => id === near);
-      if (one) kitten?.prepare(helloLines(one));
+      if (one) kitten?.prepare(helloLines(one).map(named));
       if (talk === before.talk) return;
       const said = helloLine(talk);
       if (said) say([{ text: said.line.en, voice: talk!.id }], helloLines(folk.find(({ id }) => id === talk!.id)!));

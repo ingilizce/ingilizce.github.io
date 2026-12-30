@@ -171,8 +171,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "How was your weekend? People never tell me anything.",
-            "tr": "Hafta sonun nasıldı? Bana kimse bir şey anlatmıyor."
+            "en": "How was your weekend, {name}? People never tell me anything.",
+            "tr": "Hafta sonun nasıldı, {name}? Bana kimse bir şey anlatmıyor."
           },
           "reaction": {
             "en": "Quiet. I came to the office to be alone.",
@@ -182,8 +182,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "How was your holiday? Tell me everything!",
-            "tr": "Tatilin nasıldı? Her şeyi anlat!"
+            "en": "How was your holiday, {name}? Tell me everything!",
+            "tr": "Tatilin nasıldı, {name}? Her şeyi anlat!"
           },
           "reaction": {
             "en": "Amazing! I'm not allowed back at the hotel!",
@@ -193,8 +193,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "How was your evening? You left at five. I noticed.",
-            "tr": "Akşamın nasıldı? Beşte çıktın. Fark ettim."
+            "en": "How was your evening, {name}? You left at five. I noticed.",
+            "tr": "Akşamın nasıldı, {name}? Beşte çıktın. Fark ettim."
           },
           "reaction": {
             "en": "I found two missing acorns. A perfect evening.",
@@ -682,8 +682,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Stay for one more coffee! I have news about the owls.",
-            "tr": "Bir kahve daha iç! Baykuşlardan haberlerim var."
+            "en": "Stay for one more coffee, {name}! I have news about the owls.",
+            "tr": "Bir kahve daha iç, {name}! Baykuşlardan haberlerim var."
           },
           "reaction": {
             "en": "Your loss. It involves a lawyer.",
@@ -693,8 +693,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Sit down. Do you want to hear about my first bridge?",
-            "tr": "Otur. İlk köprümün hikâyesini dinlemek ister misin?"
+            "en": "Sit down, {name}. Do you want to hear about my first bridge?",
+            "tr": "Otur, {name}. İlk köprümün hikâyesini dinlemek ister misin?"
           },
           "reaction": {
             "en": "Next time, then. It's a long bridge.",
@@ -1198,8 +1198,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Who did you vote for, the owl or the hedgehog?",
-            "tr": "Kime oy verdin, baykuşa mı kirpiye mi?"
+            "en": "Who did you vote for, {name}, the owl or the hedgehog?",
+            "tr": "Kime oy verdin, {name}, baykuşa mı kirpiye mi?"
           },
           "reaction": {
             "en": "Fair enough. I voted for myself.",

@@ -751,6 +751,84 @@ h2:focus-visible,
   font-weight: 600;
 }
 
+/* Until the forest is drawn. Not fixed, or Safari would stop the picture behind its bars. */
+.loading {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  padding: var(--safe-top) var(--edge) var(--safe-bottom);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--stage);
+  color: #6d4636;
+  font-weight: 600;
+  text-align: center;
+}
+.loading[data-over] {
+  opacity: 0;
+  visibility: hidden;
+  /* The basket arrives first */
+  transition: opacity 400ms 300ms, visibility 0s 700ms;
+}
+.loading-name {
+  font-size: 34px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.loading-slow {
+  min-height: 44px;
+}
+.line-ride {
+  position: relative;
+  width: min(100%, 380px);
+  height: 92px;
+  padding: 0 32px;
+}
+/* The two posts */
+.line-ride::before,
+.line-ride::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  border-radius: 3px;
+  background: #6d4636;
+}
+.line-ride::after {
+  left: auto;
+  right: 0;
+}
+.line-rope {
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  border-radius: 2px;
+  background: #a87b4a;
+}
+/* As long as the way of the basket, so that 100% of it is the end */
+.line-track {
+  position: absolute;
+  top: 9px;
+  left: 16px;
+  right: 64px;
+}
+.line-car {
+  display: block;
+  transition: transform 500ms var(--settle);
+}
+.line-car svg {
+  display: block;
+  width: 48px;
+  height: 60px;
+}
+
 /* The walk */
 .page--forest {
   height: var(--whole, 100dvh);
@@ -1167,6 +1245,72 @@ h2:focus-visible,
   .rack {
     right: auto;
     left: var(--edge);
+  }
+}
+
+/* The name tag */
+.naming h1:focus-visible {
+  outline: none;
+}
+.name-form {
+  display: grid;
+  gap: 10px;
+}
+.name-form > .plain {
+  text-align: center;
+}
+.name-tag {
+  padding: 8px 8px 9px;
+  display: grid;
+  gap: 7px;
+  border-radius: var(--radius);
+  background: #6d4636;
+  box-shadow: var(--lift);
+  color: #fff1d3;
+  font-weight: 650;
+  text-align: center;
+}
+.name-tag input {
+  width: 100%;
+  min-height: 64px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fffdf6;
+  color: var(--ink);
+  font: inherit;
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+.name-tag input:focus-visible {
+  outline: 3px solid #e6b43c;
+  outline-offset: 0;
+}
+.name-note {
+  color: #9a3320;
+  font-weight: 600;
+  text-align: center;
+}
+.name-note:empty {
+  display: none;
+}
+.menu .name-note {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  background: #fffdf6;
+}
+.page--wooden .menu .name-form .primary {
+  color: #fff8e6;
+}
+/* The keyboard of a phone comes from below */
+@media (pointer: coarse) and (max-width: 819px) {
+  .naming {
+    margin: 12px auto auto;
+    width: min(100% - 2 * var(--edge), 560px);
+    padding-bottom: 18px;
+    border-radius: 24px;
   }
 }
 
@@ -1962,7 +2106,8 @@ details[open] > summary .icon {
   .from-home-screen .page--set.page--wooden {
     --bar: 48px;
   }
-  .behind-bars .page--forest .world {
+  .behind-bars .page--forest .world,
+  .behind-bars .loading {
     inset: calc(-1 * var(--peek-top)) 0 calc(-1 * var(--peek-bottom));
   }
   .behind-bars .page--set.page--wooden .world {

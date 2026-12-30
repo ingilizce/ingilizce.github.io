@@ -22,7 +22,8 @@
 """Prepares the voices of the game: `uv run assets/voice/build_voice.py`. Run it after changing any spoken English line.
 
 Everything people say is known in advance, so the pronunciation is worked out here with Kitten's own text front end
-and the browser only makes the sound. Writes to src/voice/:
+and the browser only makes the sound. Only your name is not: a line with `, {name}` keeps that mark in its phonemes for
+src/voice/pronounce.ts to fill, and is also written without it. Writes to src/voice/:
 
   lines.json    how each line is pronounced, the token of each phoneme, and the voices in voices.bin
   voices.bin    float32 [voice, row, 256]: the style of each voice for a line of `row` tokens
@@ -39,6 +40,8 @@ from kittenml.kittentts2_tiny import KittenTTS2Tiny
 MODEL = "KittenML/kitten-tts-2-nano"
 REVISION = "0843ae614780b04e4260c91b601e374c4b81250d"
 YOU = "danny"
+# Stands for your name while a line is worked out: a word the front end always says the same way.
+CALL, STAND_IN, STAND_IN_SOUNDS = ", {name}", "Emma", "ˈɛmə"
 
 root = Path(__file__).resolve().parents[2]
 content, out = root / "src/content", root / "src/voice"
@@ -57,6 +60,7 @@ for phrase in (phrase for situation in situations for phrase in situation["phras
     spoken.append(phrase["text"])
     spoken += [cue[part]["en"] for cue in phrase["cues"] for part in ("line", "reaction")]
     spoken += [trap["reaction"]["en"] for trap in phrase["traps"]]
+spoken += [text.replace(CALL, "") for text in spoken if CALL in text]
 spoken = sorted(set(spoken))
 voices = sorted({YOU, *(one["voice"] for one in folk), *(one["voice"] for s in situations for one in s["cast"])})
 
@@ -66,7 +70,7 @@ tts = KittenTTS2Tiny(str(repo), weights="int4")
 
 lines = {}
 for text in spoken:
-    chunks, report = tts.frontend(text, "en")
+    chunks, report = tts.frontend(text.replace("{name}", STAND_IN), "en")
     if len(chunks) != 1 or report.skipped or report.dropped:
         raise SystemExit(f"cannot pronounce {text!r}: {chunks} {report}")
     if any(symbol not in tts.vocab for symbol in chunks[0]):
@@ -74,6 +78,10 @@ for text in spoken:
     if report.fallback:
         print("check the pronunciation:", text, report.fallback)
     lines[text] = chunks[0]
+    if CALL in text:
+        if chunks[0].count(STAND_IN_SOUNDS) != 1:
+            raise SystemExit(f"cannot find the name in {chunks[0]!r}")
+        lines[text] = chunks[0].replace(STAND_IN_SOUNDS, "{name}")
 
 # One row per length, and nothing longer than the longest line: start, end and closing tokens add three.
 rows = max(map(len, lines.values())) + 3

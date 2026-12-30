@@ -70,8 +70,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Four weeks of testing? It's a basket on a rope! One week is enough.",
-            "tr": "Dört hafta test mi? Altı üstü ipte bir sepet! Bir hafta yeter."
+            "en": "Four weeks of testing, {name}? It's a basket on a rope! One week is enough.",
+            "tr": "Dört hafta test mi, {name}? Altı üstü ipte bir sepet! Bir hafta yeter."
           },
           "reaction": {
             "en": "Okay, so how long do you really need?",
@@ -85,8 +85,8 @@
             "tr": "Birkaç gevşek düğümden bir şey olmaz. Kullanıcılar fark etmez bile."
           },
           "reaction": {
-            "en": "All right. Tell me what I'm missing.",
-            "tr": "Tamam. Neyi atladığımı söyle."
+            "en": "All right, {name}. Tell me what I'm missing.",
+            "tr": "Tamam, {name}. Neyi atladığımı söyle."
           }
         },
         {
@@ -95,7 +95,7 @@
             "en": "Let's launch now. We can fix any problems later.",
             "tr": "Hemen açalım. Sorun olursa sonra düzeltiriz."
           },
-          "reaction": { "en": "Go on, then. I'm listening.", "tr": "Anlat o zaman. Dinliyorum." }
+          "reaction": { "en": "Go on, then, {name}. I'm listening.", "tr": "Anlat o zaman, {name}. Dinliyorum." }
         }
       ],
       "traps": [
@@ -118,7 +118,7 @@
             "en": "The grammar is fine, but it sounds rude here. 'You're wrong' hits the person, not the idea.",
             "tr": "Dil bilgisi doğru ama burada kaba kaçıyor. 'You're wrong' fikri değil, kişiyi hedef alıyor."
           },
-          "reaction": { "en": "Wow. Good morning to you too.", "tr": "Vay. Sana da günaydın." }
+          "reaction": { "en": "Wow. Good morning to you too, {name}.", "tr": "Vay. Sana da günaydın, {name}." }
         },
         {
           "text": "I don't join this idea.",
@@ -168,8 +168,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "The Blossom Fair is in April. Let's launch there!",
-            "tr": "Çiçek Şenliği nisanda. Açılışı orada yapalım!"
+            "en": "The Blossom Fair is in April, {name}. Let's launch there!",
+            "tr": "Çiçek Şenliği nisanda, {name}. Açılışı orada yapalım!"
           },
           "reaction": {
             "en": "Okay. Which date feels safe to you?",
@@ -182,7 +182,7 @@
             "en": "The pigeons start their own service in April. I want us to be first.",
             "tr": "Güvercinler nisanda kendi servislerini kuruyor. İlk biz olalım istiyorum."
           },
-          "reaction": { "en": "Go on. What could go wrong?", "tr": "Devam et. Ne ters gidebilir?" }
+          "reaction": { "en": "Go on, {name}. What could go wrong?", "tr": "Devam et, {name}. Ne ters gidebilir?" }
         },
         {
           "speaker": "helen",
@@ -277,8 +277,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Posters are a waste of acorns. A good service sells itself.",
-            "tr": "Afiş, palamudu sokağa atmaktır. İyi hizmet kendini satar."
+            "en": "Posters are a waste of acorns, {name}. A good service sells itself.",
+            "tr": "Afiş, palamudu sokağa atmaktır, {name}. İyi hizmet kendini satar."
           },
           "reaction": {
             "en": "Okay, which part don't you believe?",
@@ -318,8 +318,8 @@
             "tr": "'And you know it' burada kaba kaçıyor. Karşındakine 'bile bile yanlış söylüyorsun' demiş oluyorsun."
           },
           "reaction": {
-            "en": "Excuse me? Are you calling me a liar?",
-            "tr": "Pardon? Bana yalancı mı diyorsun?"
+            "en": "Excuse me, {name}? Are you calling me a liar?",
+            "tr": "Pardon, {name}? Bana yalancı mı diyorsun?"
           }
         },
         {
@@ -422,8 +422,8 @@
             "tr": "'You have to' burada emir gibi kaçıyor. 'What if we...?' aynı fikri sunar ama karşındakine söz hakkı bırakır."
           },
           "reaction": {
-            "en": "I have to? Who decided that?",
-            "tr": "Mecbur muyum? Kim karar verdi buna?"
+            "en": "I have to, {name}? Who decided that?",
+            "tr": "Mecbur muyum, {name}? Kim karar verdi buna?"
           }
         },
         {
@@ -523,8 +523,8 @@
             "tr": "'You must' patrondan gelen bir emir gibi. 'Could we...?' ile aynı şeyi kimseyi germeden istersin."
           },
           "reaction": {
-            "en": "I must? Since when do you give the orders?",
-            "tr": "Öyle mi? Ne zamandan beri emirleri sen veriyorsun?"
+            "en": "I must, {name}? Since when do you give the orders?",
+            "tr": "Öyle mi, {name}? Ne zamandan beri emirleri sen veriyorsun?"
           }
         },
         {
@@ -774,8 +774,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "Can you promise me the line will be ready in April?",
-            "tr": "Hattın nisanda hazır olacağına söz verebilir misin?"
+            "en": "Can you promise me the line will be ready in April, {name}?",
+            "tr": "Hattın nisanda hazır olacağına söz verebilir misin, {name}?"
           },
           "reaction": {
             "en": "Honest answer. When will you know?",
@@ -796,8 +796,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "Can you do this launch with half the acorns?",
-            "tr": "Bu açılışı palamutların yarısıyla yapabilir misin?"
+            "en": "Can you do this launch with half the acorns, {name}?",
+            "tr": "Bu açılışı palamutların yarısıyla yapabilir misin, {name}?"
           },
           "reaction": {
             "en": "Fair enough. Send me your numbers first.",
@@ -904,8 +904,8 @@
             "tr": "Açılış günü eski patikayı kapatalım. Net ve basit."
           },
           "reaction": {
-            "en": "Good question. Make me a list.",
-            "tr": "Güzel soru. Bana bir liste çıkar."
+            "en": "Good question, {name}. Make me a list.",
+            "tr": "Güzel soru, {name}. Bana bir liste çıkar."
           }
         }
       ],
@@ -983,8 +983,8 @@
             "tr": "Açılışı geciktirirsek herkes bizi unutur!"
           },
           "reaction": {
-            "en": "You're not going to move on this, are you?",
-            "tr": "Bu konuda geri adım atmayacaksın, değil mi?"
+            "en": "You're not going to move on this, are you, {name}?",
+            "tr": "Bu konuda geri adım atmayacaksın, değil mi, {name}?"
           }
         },
         {
@@ -994,8 +994,8 @@
             "tr": "Daha fazla zaman istediğini biliyorum ama güvercinler beklemez."
           },
           "reaction": {
-            "en": "All right. You clearly mean it.",
-            "tr": "Peki. Ciddi olduğun belli."
+            "en": "All right, {name}. You clearly mean it.",
+            "tr": "Peki, {name}. Ciddi olduğun belli."
           }
         },
         {
@@ -1084,8 +1084,8 @@
             "tr": "Açılışa kadar ekibinin her hafta sonu çalışmasını istiyorum."
           },
           "reaction": {
-            "en": "Understood. What would work, then?",
-            "tr": "Anlaşıldı. Peki size ne uyar?"
+            "en": "Understood, {name}. What would work, then?",
+            "tr": "Anlaşıldı, {name}. Peki size ne uyar?"
           }
         },
         {

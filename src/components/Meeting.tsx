@@ -1,12 +1,14 @@
 import { useContext, useEffect, useRef, useState } from 'react';
+import { address } from '../game/name';
 import type { Bilingual, TrapKind } from '../game/schema';
 import type { Feedback, Round } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
+import { useName } from '../stores/name';
 import Build from './Build';
 import Icon from './Icon';
 import Speak from './Speak';
-import { Flip, LanguageTag, T, Turkish } from './text';
+import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
 type ChoiceRound = Exclude<Round, { kind: 'build' }>;
@@ -20,7 +22,7 @@ function Caption({ name, seat, line, className }: { name: string; seat: string; 
   return (
     <button type="button" className={className} data-seat={seat} onClick={() => setFlipped(!flipped)}>
       <span className="line">
-        <b>{name}:</b> {turkish ? <span lang="tr">{line.tr}</span> : line.en} <LanguageTag turkish={turkish} />
+        <b>{name}:</b> <Say text={line} turkish={turkish} /> <LanguageTag turkish={turkish} />
       </span>
     </button>
   );
@@ -64,6 +66,7 @@ export function Subtitles({ round }: { round: Round }) {
 
 /** Reads each new line to screen readers. It must stay in the page: text that arrives with its live region is not read. */
 export function Announcer() {
+  const you = useName((s) => s.name);
   const line = useGame((s) => {
     const round = s.screen === 'meeting' && s.rounds[s.index];
     if (!round) return '';
@@ -72,7 +75,7 @@ export function Announcer() {
   });
   return (
     <p className="sr-only" aria-live="polite">
-      {line}
+      {address(line, you)}
     </p>
   );
 }

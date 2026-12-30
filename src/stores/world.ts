@@ -13,6 +13,8 @@ export const MEETING = 'meeting';
 type WorldState = {
   /** 'opening' shows the title over the forest; 'walking' gives you the rabbit. */
   mode: 'opening' | 'walking';
+  /** How much of the forest has arrived, from 0 to 1. */
+  loaded: number;
   /** False until the first picture is drawn. */
   isReady: boolean;
   /** The 3D scene cannot run here; everything is then reached through the list of places. */
@@ -31,6 +33,7 @@ type WorldState = {
 
 export const useWorld = create<WorldState>((set, get) => ({
   mode: 'opening',
+  loaded: 0,
   isReady: false,
   hasFailed: false,
   near: null,

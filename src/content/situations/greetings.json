@@ -274,7 +274,7 @@
       "cues": [
         {
           "speaker": "helen",
-          "line": { "en": "Good morning. How's it going?", "tr": "Günaydın. Nasıl gidiyor?" },
+          "line": { "en": "Good morning, {name}. How's it going?", "tr": "Günaydın, {name}. Nasıl gidiyor?" },
           "reaction": {
             "en": "Fine. Every acorn is still where I left it.",
             "tr": "İyi. Bütün palamutlar bıraktığım yerde."
@@ -282,7 +282,7 @@
         },
         {
           "speaker": "victor",
-          "line": { "en": "Morning. How are things?", "tr": "Günaydın. İşler nasıl?" },
+          "line": { "en": "Morning, {name}. How are things?", "tr": "Günaydın, {name}. İşler nasıl?" },
           "reaction": {
             "en": "Busy. But thank you for asking. Nobody does.",
             "tr": "Yoğun. Ama sorduğun için sağ ol. Kimse sormuyor."
@@ -369,7 +369,7 @@
       "cues": [
         {
           "speaker": "victor",
-          "line": { "en": "Good morning. You're early.", "tr": "Günaydın. Erkencisin." },
+          "line": { "en": "Good morning, {name}. You're early.", "tr": "Günaydın, {name}. Erkencisin." },
           "reaction": {
             "en": "It's going. Don't ask me where.",
             "tr": "Gidiyor işte. Nereye diye sorma."
@@ -377,7 +377,7 @@
         },
         {
           "speaker": "maya",
-          "line": { "en": "There you are! Good morning!", "tr": "İşte geldin! Günaydın!" },
+          "line": { "en": "There you are, {name}! Good morning!", "tr": "İşte geldin, {name}! Günaydın!" },
           "reaction": { "en": "Great! This is my third coffee!", "tr": "Harika! Bu üçüncü kahvem!" }
         },
         {
@@ -484,8 +484,8 @@
         {
           "speaker": "maya",
           "line": {
-            "en": "Welcome to the team! We made you a card. It's mostly my photo!",
-            "tr": "Ekibe hoş geldin! Sana kart yaptık. Çoğu benim fotoğrafım!"
+            "en": "Welcome to the team, {name}! We made you a card. It's mostly my photo!",
+            "tr": "Ekibe hoş geldin, {name}! Sana kart yaptık. Çoğu benim fotoğrafım!"
           },
           "reaction": {
             "en": "Lovely! Now say that again for my poster.",
@@ -563,8 +563,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "It's six o'clock. Why are you still here?",
-            "tr": "Saat altı oldu. Sen neden hâlâ buradasın?"
+            "en": "It's six o'clock, {name}. Why are you still here?",
+            "tr": "Saat altı oldu, {name}. Sen neden hâlâ buradasın?"
           },
           "reaction": {
             "en": "Good. Go, before I find you a task.",
@@ -578,8 +578,8 @@
             "tr": "Lambaları söndürüyorum. Işık palamut yakıyor."
           },
           "reaction": {
-            "en": "Good night. You've just saved us half an acorn.",
-            "tr": "İyi akşamlar. Bize yarım palamut kazandırdın."
+            "en": "Good night, {name}. You've just saved us half an acorn.",
+            "tr": "İyi akşamlar, {name}. Bize yarım palamut kazandırdın."
           }
         },
         {
@@ -672,8 +672,8 @@
         {
           "speaker": "victor",
           "line": {
-            "en": "We met yesterday. Don't tell me you've forgotten my name.",
-            "tr": "Dün tanıştık. Sakın adımı unuttum deme."
+            "en": "We met yesterday, {name}. Don't tell me you've forgotten my name.",
+            "tr": "Dün tanıştık, {name}. Sakın adımı unuttum deme."
           },
           "reaction": {
             "en": "Victor. It's on the big sign behind you.",
@@ -1073,8 +1073,8 @@
         {
           "speaker": "helen",
           "line": {
-            "en": "This form takes five minutes. You've had it for two days.",
-            "tr": "Bu form beş dakikalık iş. İki gündür sende."
+            "en": "This form takes five minutes, {name}. You've had it for two days.",
+            "tr": "Bu form beş dakikalık iş, {name}. İki gündür sende."
           },
           "reaction": {
             "en": "All right. Nobody understands that form. I wrote it.",

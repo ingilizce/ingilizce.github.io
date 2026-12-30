@@ -3,9 +3,11 @@ import { MEETING, helloLine, stick, tableSituation, useWorld } from '../stores/w
 import { findKeyword, folk } from '../game/content';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { useName } from '../stores/name';
 import { useWords } from '../stores/words';
 import { WalkKeys } from './Help';
 import Icon from './Icon';
+import NameTag from './NameTag';
 import Practice from './Practice';
 import { Flip, T } from './text';
 import { FoundCard, Rack } from './Words';
@@ -15,6 +17,11 @@ function Opening({ onPlaces }: { onPlaces: () => void }) {
   const { enter } = useWorld.getState();
   const hasFailed = useWorld((s) => s.hasFailed);
   const openBriefing = useGame((s) => s.openBriefing);
+  /** Where you were going when we asked for your name. */
+  const [goal, setGoal] = useState<'forest' | 'meeting' | null>(null);
+  const go = (to: 'forest' | 'meeting') => (to === 'forest' ? enter() : openBriefing(tableSituation.id));
+  const start = (to: 'forest' | 'meeting') => (useName.getState().isAsked ? go(to) : setGoal(to));
+  if (goal) return <NameTag onDone={() => go(goal)} />;
   return (
     <div className="opening">
       <h1>
@@ -31,14 +38,14 @@ function Opening({ onPlaces }: { onPlaces: () => void }) {
       </p>
       <div className="opening-actions">
         {!hasFailed && (
-          <button type="button" className="primary" onClick={enter}>
+          <button type="button" className="primary" onClick={() => start('forest')}>
             <T en="Enter the forest" tr="Ormana gir" />
           </button>
         )}
         <button
           type="button"
           className={hasFailed ? 'primary' : 'primary primary--quiet'}
-          onClick={() => openBriefing(tableSituation.id)}
+          onClick={() => start('meeting')}
         >
           <T en="Go straight to the meeting" tr="Doğrudan toplantıya geç" />
         </button>
@@ -179,13 +186,13 @@ function Walk() {
 }
 
 /** The forest between meetings: the title, then the walk, with the list of places always one step away. */
-export default function Forest() {
+export default function Forest({ isWaiting }: { isWaiting: boolean }) {
   const mode = useWorld((s) => s.mode);
   const hasFailed = useWorld((s) => s.hasFailed);
   const openPlaces = () => useMenu.getState().open('places');
   const isWalking = mode === 'walking' && !hasFailed;
   return (
-    <main className="forest">
+    <main className="forest" inert={isWaiting}>
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
       {isWalking && <Rack />}
       {isWalking && (

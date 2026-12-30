@@ -8,7 +8,7 @@ const SPEED = 0.92;
 /** Clips kept for a repeat: about 15 MB. */
 const KEEP = 40;
 
-const keyOf = ({ text, voice }: Line) => `${voice}|${text}`;
+const keyOf = ({ text, voice, name = '' }: Line) => `${voice}|${name}|${text}`;
 
 export type Kitten = ReturnType<typeof createKitten>;
 

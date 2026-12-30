@@ -1,15 +1,20 @@
 import { createContext, useContext, useState } from 'react';
+import { address } from '../game/name';
 import type { Bilingual } from '../game/schema';
+import { useName } from '../stores/name';
 
 /** True when the visitor wants the interface in Turkish. */
 export const Turkish = createContext(false);
 
-const say = (text: Bilingual, turkish: boolean) =>
-  turkish ? <span lang="tr">{text.tr}</span> : <span lang="en">{text.en}</span>;
+/** One language of a text. Everything people say is shown through this, so that they call you by your name. */
+export function Say({ text, turkish }: { text: Bilingual; turkish: boolean }) {
+  const name = useName((s) => s.name);
+  return turkish ? <span lang="tr">{address(text.tr, name)}</span> : <span lang="en">{address(text.en, name)}</span>;
+}
 
 /** Text in the visitor's chosen language. */
 export function T(text: Bilingual) {
-  return say(text, useContext(Turkish));
+  return <Say text={text} turkish={useContext(Turkish)} />;
 }
 
 /** Text that a tap turns into the other language. */
@@ -18,7 +23,7 @@ export function Flip({ text }: { text: Bilingual }) {
   const turkish = useContext(Turkish) !== flipped;
   return (
     <button type="button" className="flip" onClick={() => setFlipped(!flipped)}>
-      {say(text, turkish)} <LanguageTag turkish={turkish} />
+      <Say text={text} turkish={turkish} /> <LanguageTag turkish={turkish} />
     </button>
   );
 }

@@ -1,12 +1,14 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { useName } from '../stores/name';
 import { useWorld } from '../stores/world';
 import Backdrop from './Backdrop';
 import Briefing from './Briefing';
 import Cast from './Cast';
 import Forest from './Forest';
 import Icon from './Icon';
+import Loading from './Loading';
 import Menu from './Menu';
 import Meeting, { Announcer, Goal, Subtitles } from './Meeting';
 import Result, { HEADLINE } from './Result';
@@ -42,13 +44,20 @@ export default function Game() {
   useRestingScroll();
   /** The forest draws the bar and the menu in wood. Without it, or before, they are plain. */
   const isWooden = useWorld((s) => s.isReady && !s.hasFailed);
+  const isDrawn = useWorld((s) => s.isReady || s.hasFailed);
+  const [isSkipped, setIsSkipped] = useState(false);
+  const isLoading = !isDrawn && !isSkipped;
   const [turkish, setTurkish] = useSaved('ingilizce.turkish');
 
   useEffect(() => {
-    hydrate();
+    const read = () => {
+      hydrate();
+      useName.getState().hydrate();
+    };
+    read();
     // Another tab has saved: carry on from there, or the next answer here would undo it.
-    window.addEventListener('storage', hydrate);
-    return () => window.removeEventListener('storage', hydrate);
+    window.addEventListener('storage', read);
+    return () => window.removeEventListener('storage', read);
   }, [hydrate]);
   useBackButton(screen !== 'map');
   // A new shot starts at the top. (scrollTo returns a promise in new browsers, so no short arrow here.)
@@ -67,7 +76,8 @@ export default function Game() {
     <Turkish value={turkish}>
       <div className={`page ${isMap ? 'page--forest' : 'page--set'} ${isWooden ? 'page--wooden' : ''}`}>
         <Backdrop />
-        <header className="bar">
+        <Loading isOver={!isLoading} onSkip={() => setIsSkipped(true)} />
+        <header className="bar" inert={isLoading}>
           {isMap ? (
             <p className="brand" data-wood="dark" lang="tr">
               Pragmatik İngilizce
@@ -116,7 +126,7 @@ export default function Game() {
         </header>
 
         {isMap ? (
-          <Forest />
+          <Forest isWaiting={isLoading} />
         ) : (
           <main className="set">
             <div className="stage">
@@ -145,7 +155,7 @@ export default function Game() {
             <Announcer />
           </main>
         )}
-        <Menu sound={speech} fullscreen={fullscreen} turkish={turkish} setTurkish={setTurkish} />
+        {!isLoading && <Menu sound={speech} fullscreen={fullscreen} turkish={turkish} setTurkish={setTurkish} />}
       </div>
     </Turkish>
   );

@@ -4,6 +4,7 @@ import roadmapJson from '../content/roadmap.json';
 import keywordsJson from '../content/keywords.json';
 import forest from '../scenes/forest.json';
 import { canStep, findPath } from '../scenes/walk';
+import { address, callsYou, MAX_NAME } from './name';
 import { folkSchema, keywordsSchema, roadmapSchema, situationSchema } from './schema';
 
 const files = import.meta.glob<unknown>('../content/situations/*.json', {
@@ -21,6 +22,8 @@ const plain = (text: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}' ]/gu, '')
     .trim();
+/** The longest a line can get on the screen. */
+const lengthOf = (text: string) => address(text, 'M'.repeat(MAX_NAME)).length;
 const expectUnique = (values: string[]) => expect(values).toEqual([...new Set(values)]);
 
 it('finds at least one situation', () => {
@@ -64,14 +67,14 @@ describe.each(situations)('situation $file', ({ file, data }) => {
 
     it('fits in a subtitle', () => {
       for (const { line, reaction } of phrase.cues) {
-        expect(line.en.length).toBeLessThanOrEqual(90);
-        expect(line.tr.length).toBeLessThanOrEqual(90);
-        expect(reaction.en.length).toBeLessThanOrEqual(70);
-        expect(reaction.tr.length).toBeLessThanOrEqual(70);
+        expect(lengthOf(line.en)).toBeLessThanOrEqual(90);
+        expect(lengthOf(line.tr)).toBeLessThanOrEqual(90);
+        expect(lengthOf(reaction.en)).toBeLessThanOrEqual(70);
+        expect(lengthOf(reaction.tr)).toBeLessThanOrEqual(70);
       }
       for (const { reaction } of phrase.traps) {
-        expect(reaction.en.length).toBeLessThanOrEqual(70);
-        expect(reaction.tr.length).toBeLessThanOrEqual(70);
+        expect(lengthOf(reaction.en)).toBeLessThanOrEqual(70);
+        expect(lengthOf(reaction.tr)).toBeLessThanOrEqual(70);
       }
     });
   });
@@ -103,8 +106,8 @@ describe('forest folk', () => {
 
   it('fits in a speech bubble', () => {
     for (const { en, tr } of folk.flatMap((one) => one.lines)) {
-      expect(en.length).toBeLessThanOrEqual(120);
-      expect(tr.length).toBeLessThanOrEqual(120);
+      expect(lengthOf(en)).toBeLessThanOrEqual(120);
+      expect(lengthOf(tr)).toBeLessThanOrEqual(120);
     }
   });
 });
@@ -154,6 +157,27 @@ describe('roadmap', () => {
   it('only points to situations that exist', () => {
     const known = situations.map(({ file }) => file);
     for (const { situation } of stops) if (situation) expect(known).toContain(situation);
+  });
+});
+
+describe('your name', () => {
+  /** Every text in a file, with the path to it. */
+  const textsOf = (value: unknown, path = ''): [string, string][] =>
+    typeof value === 'string' ? [[path, value]] : Object.entries(value ?? {}).flatMap(([key, one]) => textsOf(one, `${path}/${key}`));
+  const said = [...situations.map(({ data }) => data), folkJson, keywordsJson].flatMap((data) => textsOf(data)).filter(([, text]) => /[{}]/.test(text));
+
+  it('is said only by the others, once in a line, after a comma', () => {
+    expect(said.length).toBeGreaterThan(0);
+    for (const [path, text] of said) {
+      expect(path).toMatch(/\/cues\/\d+\/(line|reaction)\/(en|tr)$|\/traps\/\d+\/reaction\/(en|tr)$|^\/\d+\/lines\/\d+\/(en|tr)$/);
+      expect(callsYou(text)).toBe(true);
+      expect(address(text, '')).not.toMatch(/[{}]/);
+    }
+  });
+
+  it('is said in both languages or in neither', () => {
+    const linesIn = (language: string) => said.filter(([path]) => path.endsWith(`/${language}`)).map(([path]) => path.slice(0, -3));
+    expect(linesIn('en')).toEqual(linesIn('tr'));
   });
 });
 

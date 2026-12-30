@@ -3,6 +3,7 @@ import { InferenceSession, Tensor, env } from 'onnxruntime-web/wasm';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import modelUrl from './kitten.onnx?url';
 import data from './lines.json';
+import { pronounce } from './pronounce';
 import { even, levelsOf, tokensOf, trim, type Clip } from './sound';
 import type { Line } from './upcoming';
 import voicesUrl from './voices.bin?url';
@@ -33,11 +34,12 @@ async function load() {
   return { session, styles: new Float32Array(voices) };
 }
 
-async function say({ text, voice, speed }: Order): Promise<Clip | null> {
+async function say({ text, voice, name, speed }: Order): Promise<Clip | null> {
   const { session, styles } = await loaded;
   const person = data.voices.indexOf(voice === YOU ? data.you : voice);
-  if (!lines[text] || person < 0) return null;
-  const tokens = tokensOf(lines[text], data.vocab);
+  const phonemes = pronounce(lines, text, name);
+  if (!phonemes || person < 0) return null;
+  const tokens = tokensOf(phonemes, data.vocab);
   const row = (person * data.rows + Math.min(tokens.length, data.rows) - 1) * STYLE;
   const { waveform, durations } = await session.run({
     input_ids: new Tensor('int64', BigInt64Array.from(tokens, BigInt), [1, tokens.length]),
