@@ -150,6 +150,7 @@ export function drive(): () => void {
   const settle = (time: number) => {
     isChanged = false;
     const now = useMenu.getState().page;
+    if (page === null) cameFrom = -1;
     const isBack = now === 'home' && page !== null && page !== 'home' && cameFrom >= 0;
     if (!chosen()) {
       const first = (isBack && usable()[cameFrom]) || firstChoice();

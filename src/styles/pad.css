@@ -171,6 +171,9 @@
   .pad-line[data-over] .pad-note {
     color: inherit;
   }
+  :root.is-pad .page .menu:not(.menu--home, .menu--name) .menu-page {
+    padding-bottom: calc(var(--safe-bottom) + 3.25rem);
+  }
   :root.is-pad:has(.page--set) {
     --room: calc(var(--screen) - var(--safe-top) - var(--safe-bottom) - 2.25rem);
   }
