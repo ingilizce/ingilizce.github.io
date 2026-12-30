@@ -53,6 +53,7 @@ src/stores/voice.ts what is being heard right now, for the mouths
 src/music/          the tune in the background, made with Web Audio
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
+assets/share/       the script that sets up the picture of a shared link (not served)
 assets/voice/       the scripts that prepare pronunciations, voices and hearing (not served)
 public/models/      exported .glb files
 ```
@@ -90,7 +91,7 @@ public/models/      exported .glb files
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
 - The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`; version 1 is still read). Call `hydrate()` after mount; the prerendered page has no progress.
-- Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link, cut from `still.webp`.
+- Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link. `assets/share/picture.js` sets it up in the running game; after a change, raise its `v` in `index.astro`.
 - Default to `.astro` components; use React only where there is interactivity.
 - WebGL cannot render at build time: load the scene lazily and mount it only in the browser, as `Backdrop.tsx` does.
 - React context does not cross Astro islands. Share state between islands through a Zustand store.
