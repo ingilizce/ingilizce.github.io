@@ -1045,13 +1045,13 @@ h2:focus-visible,
   margin: 0;
 }
 /* The wooden sign: the page keeps its place, its focus and its clicks, and the forest draws it (Sign.tsx) */
-.page:has(.menu--wooden[open]) .world {
+.page--wooden:has(.menu[open]) .world {
   position: fixed;
   z-index: 3;
   inset: 0;
   height: auto;
 }
-.menu--wooden[open] {
+.page--wooden .menu[open] {
   width: 100%;
   max-width: none;
   height: 100%;
@@ -1064,121 +1064,226 @@ h2:focus-visible,
   animation: none;
   scrollbar-width: none;
 }
-.menu--wooden::backdrop {
+.page--wooden .menu::backdrop {
   background: none;
 }
-.menu--wooden .menu-page {
+.page--wooden .menu .menu-page {
   width: min(100% - 32px, 560px);
   padding: 24px 0 40px;
   background: none;
 }
-.menu--wooden.menu--home .menu-page {
+.page--wooden .menu.menu--home .menu-page {
   width: min(100% - 48px, 400px);
 }
 /* The colour stays readable for the painter; only the page's own ink is gone */
-.menu--wooden [data-wood],
-.menu--wooden [data-wood] * {
+[data-carved],
+[data-carved] * {
   -webkit-text-fill-color: transparent;
   text-decoration-color: transparent !important;
   border-color: transparent !important;
 }
-.menu--wooden :is(.icon, .cells, .switch) {
+[data-carved] :is(.icon, .cells, .switch, .tick) {
   opacity: 0;
 }
-.menu--wooden [data-wood] {
+[data-carved][data-wood] {
   border-radius: 8px;
   background: none;
   box-shadow: none;
 }
-.menu--wooden :focus-visible {
+[data-carved]:focus-visible {
   outline-color: #ffe9b8;
 }
-.menu--wooden h2:focus-visible {
+.page--wooden .menu h2:focus-visible {
   outline: none;
 }
-.menu--wooden .menu-head {
+.page--wooden .menu .menu-head {
   min-height: 62px;
   margin-bottom: 12px;
   padding: 0 28px 0 30px;
   color: #fff1d3;
 }
-.menu--wooden .menu-head .tool {
+.page--wooden .menu .menu-head .tool {
   width: 46px;
   height: 46px;
   justify-content: center;
 }
-.menu--wooden .menu-head .tool:first-child {
+.page--wooden .menu .menu-head .tool:first-child {
   margin: 0 12px 0 -4px;
 }
-.menu--wooden .menu-continue {
+.page--wooden .menu .menu-continue {
   min-height: 60px;
   margin: 0;
   color: #fff8e6;
   font-size: 20px;
 }
-.menu--wooden .menu-item {
+.page--wooden .menu .menu-item {
   min-height: 60px;
   margin-top: 10px;
   padding: 8px 32px 8px 30px;
 }
-.menu--wooden .menu-item small {
+.page--wooden .menu .menu-item small {
   color: #57403f;
   font-weight: 550;
 }
-.menu--wooden :is(.track, .help) h3 {
+.page--wooden .menu :is(.track, .help) h3 {
   width: fit-content;
   min-width: 46%;
   margin: 18px 0 8px;
   padding: 9px 30px 10px;
   color: #fff1d3;
 }
-.menu--wooden .track li + li {
+.page--wooden .menu .track li + li {
   margin-top: 7px;
   border: 0;
 }
-.menu--wooden .later {
+.page--wooden .menu .later {
   min-height: 46px;
   padding: 10px 30px;
   color: #3c2a30;
   font-weight: 550;
 }
-.menu--wooden .ready {
+.page--wooden .menu .ready {
   width: 100%;
   margin: 0;
   padding: 16px 30px 18px;
 }
-.menu--wooden .saves {
+.page--wooden .menu .saves {
   margin-top: 18px;
   padding: 0;
   border: 0;
 }
-.menu--wooden .saves summary {
+.page--wooden .menu .saves summary {
   min-height: 50px;
   padding: 0 30px;
   font-size: 17px;
 }
-.menu--wooden .saves-page {
+.page--wooden .menu .saves-page {
   margin-top: 8px;
   padding: 14px 30px 18px;
   font-weight: 550;
 }
-.menu--wooden .saves .row {
+.page--wooden .menu .saves .row {
   gap: 10px 12px;
   padding: 10px 0 4px;
 }
-.menu--wooden .saves .plain {
+.page--wooden .menu .saves .plain {
   padding: 8px 24px;
   color: #fff1d3;
 }
-.menu--wooden .help h3 {
+.page--wooden .menu .help h3 {
   margin: 10px 0 0;
 }
-.menu--wooden .help :is(p, dl > div) {
+.page--wooden .menu .help :is(p, dl > div) {
   padding: 13px 32px 16px;
   font-weight: 540;
 }
-.menu--wooden .later .number {
+.page--wooden .menu .later .number {
   color: #57403f;
+}
+
+/* The bar in wood: a plank or a slice of a log for each thing, on ropes from above the picture */
+.page--wooden .bar {
+  gap: 8px;
+}
+.page--wooden .tools {
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  background: none;
+  box-shadow: none;
+}
+.page--wooden .bar .tool[data-wood='light'],
+.page--wooden .bar .tool[data-wood='teal'] {
+  padding: 0 16px;
+  font-weight: 650;
+}
+.page--wooden .bar .tool[data-carved][data-wood='teal'] {
+  color: #fff8e6;
+}
+.page--wooden .tool[data-wood='slice'],
+.page--wooden .replay {
+  width: 46px;
+  height: 46px;
+}
+.page--wooden .tool[data-wood='slice'] .icon,
+.page--wooden .replay .icon {
+  width: 22px;
+  height: 22px;
+}
+.page--forest.page--wooden .bar {
+  padding-top: 18px;
+}
+.page--set.page--wooden .bar > .tool {
+  padding: 0 28px 0 26px;
+}
+.page--forest.page--wooden .brand {
+  min-height: 52px;
+  padding: 0 30px;
+  color: #fff1d3;
+  font-size: 19px;
+}
+.page--wooden .places-button {
+  top: 14px;
+  min-height: 46px;
+  padding: 0 28px;
+}
+.page--wooden .rounds {
+  height: 32px;
+  padding: 0 22px;
+  align-items: center;
+}
+.page--wooden .tick {
+  height: 11px;
+}
+.page--wooden .aim button {
+  min-width: 108px;
+  padding: 0 24px;
+}
+.page--wooden .aim p {
+  padding: 14px 28px 16px;
+  font-weight: 550;
+}
+/* The picture of a meeting reaches up behind the bar */
+@media (min-height: 521px), (max-width: 639px) {
+  .page--set.page--wooden .world {
+    top: 0;
+    height: calc(var(--bar) + var(--stage-height) + var(--radius));
+  }
+  .page--set.page--wooden {
+    --bar: 58px;
+    --stage-height: clamp(162px, 100svh - 562px, 440px);
+  }
+}
+@media (min-height: 521px) and (min-width: 820px) {
+  .page--set.page--wooden {
+    --bar: 66px;
+    --stage-height: clamp(230px, 100svh - 434px, 700px);
+  }
+}
+@media (max-width: 599px) {
+  /* Two short lines leave room for the rest */
+  .page--forest.page--wooden .brand {
+    width: 142px;
+    min-height: 62px;
+    padding: 0 24px;
+    font-size: 17px;
+    line-height: 1.15;
+  }
+  .page--wooden .bar .tool[data-wood='light'],
+  .page--wooden .bar .tool[data-wood='teal'] {
+    padding: 0 12px;
+  }
+  .page--set.page--wooden .stage:has(.aim p) .subtitles {
+    visibility: hidden;
+  }
+  .page--set.page--wooden .bar,
+  .page--set.page--wooden .tools {
+    gap: 6px;
+  }
+  .page--wooden .rounds {
+    padding: 0 9px;
+    gap: 2px;
+  }
 }
 
 .track h3 {

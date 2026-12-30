@@ -165,7 +165,7 @@ export default function Forest() {
     <main className="forest">
       {isWalking ? <Walk /> : <Opening onPlaces={openPlaces} />}
       {isWalking && (
-        <button type="button" className="places-button" onClick={openPlaces}>
+        <button type="button" className="places-button" data-wood="light" onClick={openPlaces}>
           <Icon name="map" />
           <T en="Places" tr="Yerler" />
         </button>

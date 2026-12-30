@@ -36,6 +36,8 @@ export default function Game() {
   const ending = useGame((s) => s.ending);
   const { hydrate, openMap, repeat } = useGame.getState();
   const speech = useSpeech();
+  /** The forest draws the bar and the menu in wood. Without it, or before, they are plain. */
+  const isWooden = useWorld((s) => s.isReady && !s.hasFailed);
   const [turkish, setTurkish] = useSaved('ingilizce.turkish');
 
   useEffect(() => {
@@ -59,15 +61,15 @@ export default function Game() {
 
   return (
     <Turkish value={turkish}>
-      <div className={isMap ? 'page page--forest' : 'page page--set'}>
+      <div className={`page ${isMap ? 'page--forest' : 'page--set'} ${isWooden ? 'page--wooden' : ''}`}>
         <Backdrop />
         <header className="bar">
           {isMap ? (
-            <p className="brand" lang="tr">
+            <p className="brand" data-wood="dark" lang="tr">
               Herkes için İngilizce
             </p>
           ) : (
-            <button type="button" className="tool" onClick={openMap}>
+            <button type="button" className="tool" data-wood="light" onClick={openMap}>
               <Icon name="back" />
               <span className="tool-name">
                 {screen === 'meeting' ? <T en="Leave" tr="Çık" /> : <T en="Forest" tr="Orman" />}
@@ -75,7 +77,7 @@ export default function Game() {
             </button>
           )}
           {round && (
-            <div className="rounds">
+            <div className="rounds" data-wood="dark">
               <span className="sr-only">
                 Round {index + 1} of {count}
               </span>
@@ -85,13 +87,14 @@ export default function Game() {
             </div>
           )}
           <div className="tools">
-            <button type="button" className="tool" aria-pressed={turkish} onClick={() => setTurkish(!turkish)}>
+            <button type="button" className="tool" data-wood={turkish ? 'teal' : 'light'} aria-pressed={turkish} onClick={() => setTurkish(!turkish)}>
               <span lang="tr">Türkçe</span>
             </button>
             {speech.available && (
               <button
                 type="button"
                 className="tool"
+                data-wood="slice"
                 aria-label="Sound"
                 aria-pressed={!speech.muted}
                 onClick={() => speech.setMuted(!speech.muted)}
@@ -99,7 +102,7 @@ export default function Game() {
                 <Icon name={speech.muted ? 'muted' : 'sound'} />
               </button>
             )}
-            <button type="button" className="tool" aria-haspopup="dialog" onClick={() => useMenu.getState().open()}>
+            <button type="button" className="tool" data-wood="slice" aria-haspopup="dialog" onClick={() => useMenu.getState().open()}>
               <Icon name="menu" />
               <span className="sr-only">
                 <T en="Menu" tr="Menü" />
@@ -116,7 +119,7 @@ export default function Game() {
               {round ? (
                 <>
                   {speech.available && !speech.muted && (
-                    <button type="button" className="replay" aria-label="Play the line again" onClick={repeat}>
+                    <button type="button" className="replay" data-wood="slice" aria-label="Play the line again" onClick={repeat}>
                       <Icon name="repeat" />
                     </button>
                   )}

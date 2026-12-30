@@ -3,11 +3,14 @@ import {
   BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, CylinderGeometry, Float32BufferAttribute, Group, LatheGeometry,
   Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, TubeGeometry, Vector2, Vector3, type Material,
 } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { paint } from './shaders/paint';
 
 /** One pixel of the page. A plank is then about as large as those of the dock. */
 export const PIXEL = 1 / 240;
 const THICK = 0.11;
+/** In pixels: a narrower piece hangs from one rope and needs no nails. */
+export const NARROW = 100;
 
 const TONES = { light: '#e6bf8c', pale: '#c79f7d', dark: '#8a5a45', teal: '#3f8576', slice: '#efcf9d' } as const;
 export type Tone = keyof typeof TONES;
@@ -120,14 +123,14 @@ function acorn(size: number) {
   );
 }
 
-export type Switch = { knob: Group; reach: number; slot: Mesh; isOn: boolean; at: number };
+export type Switch = { knob: Group; reach: number; isOn: boolean; at: number };
 
 function makeSwitch(w: number, h: number, isOn: boolean, random: () => number): Switch & { group: Group } {
   const slot = solid(plankGeometry(w, h * 0.62, isOn ? TONES.teal : '#5d4238', random, 0.03));
   slot.position.z = 0.03;
   const knob = acorn(h * 0.95);
   knob.position.z = 0.09;
-  return { group: new Group().add(slot, knob), slot, knob, reach: w / 2 - h * 0.4, isOn, at: isOn ? 1 : -1 };
+  return { group: new Group().add(slot, knob), knob, reach: w / 2 - h * 0.4, isOn, at: isOn ? 1 : -1 };
 }
 
 /** An icon laid from twigs along the lines of its drawing. */
@@ -172,7 +175,8 @@ function lettering(element: Element, box: DOMRect, isMine: (node: Node) => boole
   let isEmpty = true;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement!;
-    if (!isMine(node) || parent.closest('.sr-only')) continue;
+    // Words for screen readers only are squeezed into one pixel.
+    if (!isMine(node) || (parent.closest('.sr-only, .tool-name')?.getBoundingClientRect().width ?? 2) <= 1) continue;
     const style = getComputedStyle(parent);
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
@@ -205,6 +209,29 @@ function lettering(element: Element, box: DOMRect, isMine: (node: Node) => boole
   return mesh;
 }
 
+/** Joins what shares a material, so that a plank with all its parts is drawn in two or three strokes. */
+function fuse(group: Group, apart?: Group) {
+  group.updateMatrixWorld(true);
+  const parts = new Map<Material, Mesh[]>([[wood, []], [smooth, []]]);
+  group.traverse((o) => {
+    if (o instanceof Mesh && !apart?.getObjectById(o.id)) parts.get(o.material)?.push(o);
+  });
+  for (const [material, meshes] of parts) {
+    if (meshes.length < 2) continue;
+    const pieces = meshes.map((mesh) => {
+      const piece = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+      piece.deleteAttribute('uv');
+      return piece.applyMatrix4(mesh.matrixWorld);
+    });
+    group.add(solid(mergeGeometries(pieces), material));
+    pieces.forEach((piece) => piece.dispose());
+    meshes.forEach((mesh) => {
+      mesh.geometry.dispose();
+      mesh.removeFromParent();
+    });
+  }
+}
+
 export type Carving = { group: Group; toggle: Switch | null };
 
 /** Builds what the page shows in `element`. Pieces with their own `data-wood` inside it are left to themselves. */
@@ -219,7 +246,7 @@ export function carve(element: HTMLElement, seed: number): Carving {
     part.position.y = (box.top + box.height / 2 - at.top - at.height / 2) * PIXEL;
     group.add(part);
   };
-  const group = tone === 'slice' ? slice(Math.min(w, h)) : board(w, h, tone, !element.parentElement!.closest('[data-wood]'), random);
+  const group = tone === 'slice' ? slice(Math.min(w, h)) : board(w, h, tone, box.width >= NARROW && !element.parentElement!.closest('[data-wood]'), random);
   const words = lettering(element, box, isMine);
   if (words) group.add(words);
 
@@ -230,14 +257,15 @@ export function carve(element: HTMLElement, seed: number): Carving {
     if (tone === 'slice') icon.position.z = 0.05;
     place(icon, at);
   }
-  // How well each phrase is known: a peg that fills with gold.
-  for (const cell of element.querySelectorAll<HTMLElement>('.cells > span')) {
+  // How well each phrase is known, or how far the meeting is: a peg that fills with gold.
+  for (const cell of element.querySelectorAll<HTMLElement>('.cells > span, .tick')) {
     const at = cell.getBoundingClientRect();
-    const filled = parseFloat(getComputedStyle(cell).getPropertyValue('--filled')) / 100 || 0;
+    const { state } = cell.dataset;
+    const filled = state ? 1 : parseFloat(getComputedStyle(cell).getPropertyValue('--filled')) / 100 || 0;
     const [cw, ch] = [at.width * PIXEL, at.height * PIXEL];
-    const peg = new Group().add(solid(plankGeometry(cw, ch, '#2f5f56', random, 0.03)));
+    const peg = new Group().add(solid(plankGeometry(cw, ch, tone === 'teal' ? '#2f5f56' : '#5b3a30', random, 0.03)));
     if (filled) {
-      const gold = solid(plankGeometry(cw, ch * filled, GOLD, random, 0.05));
+      const gold = solid(plankGeometry(cw, ch * filled, state === 'now' ? '#fff1d3' : GOLD, random, 0.05));
       gold.position.set(0, (ch * (filled - 1)) / 2, 0.02);
       peg.add(gold);
     }
@@ -252,17 +280,19 @@ export function carve(element: HTMLElement, seed: number): Carving {
     place(made.group, at);
     toggle = made;
   }
+  fuse(group, toggle?.knob);
   return { group, toggle };
 }
 
 /** Two strands around each other, hanging down from y = 0. */
-export function rope(length: number) {
+export function rope(length: number, hasKnot = true) {
   const group = new Group();
   const count = Math.max(8, Math.round(length / 0.035));
   for (const turn of [0, Math.PI]) {
     const points = Array.from({ length: count + 1 }, (_, i) => new Vector3(Math.cos(i * 0.75 + turn) * 0.011, (-length * i) / count, Math.sin(i * 0.75 + turn) * 0.011));
     group.add(solid(dye(new TubeGeometry(new CatmullRomCurve3(points), count, 0.014, 4), turn ? '#dcb987' : '#c79c68'), smooth));
   }
+  if (!hasKnot) return group;
   const knot = solid(dye(new CylinderGeometry(0.03, 0.036, 0.06, 7), '#c79c68'), smooth);
   knot.position.y = -length;
   return group.add(knot);

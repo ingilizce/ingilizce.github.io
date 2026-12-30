@@ -69,7 +69,8 @@ public/models/      exported .glb files
 - Scene and interface never talk directly: both read and call the stores in `src/stores/`. Rules belong there or in `src/game/`, with tests.
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
 - One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
-- With the 3D scene, that menu is a wooden sign on ropes. The HTML dialog stays the layout, the focus and the clicks, but its ink is transparent: `Sign.tsx` reads where each `[data-wood="light|pale|dark|teal|slice"]` element is, and `carve.ts` builds a plank there with its words, icons, switch and progress pegs. So a new menu item needs only HTML and a `data-wood`. Set text colours in CSS; the painter reads them. Without WebGL the same dialog is a plain sheet: check both.
+- With the 3D scene, the top bar, "Places", "Your goal" and the menu are made of wood. The HTML stays the layout, the focus and the clicks: `Woodwork.tsx` reads where each `[data-wood="light|pale|dark|teal|slice"]` element is, and `carve.ts` builds a plank or a slice of a log there with its words, icons, switch and pegs. So a new item needs only HTML and a `data-wood`.
+- `Woodwork.tsx` marks what it draws with `data-carved`, and only then does the page hide its own ink. Set text colours in CSS; the painter reads them. Without WebGL, and in the bar of a meeting on a phone held sideways, the same HTML shows plainly: check both.
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.

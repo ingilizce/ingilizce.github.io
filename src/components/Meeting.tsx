@@ -86,11 +86,11 @@ export function Goal() {
       <h1 className="sr-only">
         <T {...title} />
       </h1>
-      <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+      <button type="button" data-wood="light" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
         <T en="Your goal" tr="Hedefin" />
       </button>
       {isOpen && (
-        <p>
+        <p data-wood="light">
           <T {...goal} />
         </p>
       )}

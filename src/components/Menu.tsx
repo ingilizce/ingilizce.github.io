@@ -104,8 +104,6 @@ export default function Menu(settings: Settings) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const isOpen = page !== null;
-  /** The forest draws the menu as a wooden sign. Without it, the same menu is a plain sheet. */
-  const isWooden = useWorld((s) => s.isReady && !s.hasFailed);
 
   useEffect(() => {
     if (!isOpen) return dialog.current?.close();
@@ -137,7 +135,7 @@ export default function Menu(settings: Settings) {
   return (
     <dialog
       ref={dialog}
-      className={`menu ${page === 'home' ? 'menu--home' : ''} ${isWooden ? 'menu--wooden' : ''}`}
+      className={`menu ${page === 'home' ? 'menu--home' : ''}`}
       aria-labelledby="menu-title"
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && close()}
