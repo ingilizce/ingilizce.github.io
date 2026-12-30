@@ -48,7 +48,7 @@ function Progress({ situationId }: { situationId: string }) {
 function ReadyStop({ stop, number }: { stop: Stop; number: number }) {
   const openBriefing = useGame((s) => s.openBriefing);
   return (
-    <button type="button" className="ready" onClick={() => openBriefing(stop.situation!)}>
+    <button type="button" className="ready" data-wood="teal" onClick={() => openBriefing(stop.situation!)}>
       <span className="number">{number}</span>
       <span className="ready-title">
         <T {...stop.title} />
@@ -62,7 +62,7 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
   const firstLater = stops.findIndex((stop) => !stop.situation);
   return (
     <section className="track">
-      <h3>
+      <h3 data-wood="dark">
         <T {...title} />
       </h3>
       <ol>
@@ -71,7 +71,7 @@ function Track({ title, stops }: Roadmap['tracks'][number]) {
             {stop.situation ? (
               <ReadyStop stop={stop} number={i + 1} />
             ) : (
-              <span className="later">
+              <span className="later" data-wood="pale">
                 <span className="number">{i + 1}</span>
                 <span>
                   <T {...stop.title} />

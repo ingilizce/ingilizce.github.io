@@ -25,7 +25,7 @@ type ItemProps = { icon: Parameters<typeof Icon>[0]['name']; onClick: () => void
 function Item({ icon, onClick, children }: ItemProps) {
   return (
     <li>
-      <button type="button" className="menu-item" onClick={onClick}>
+      <button type="button" className="menu-item" data-wood="light" onClick={onClick}>
         <Icon name={icon} />
         <span>{children}</span>
       </button>
@@ -36,7 +36,7 @@ function Item({ icon, onClick, children }: ItemProps) {
 function Switch({ icon, isOn, onClick, children }: ItemProps & { isOn: boolean }) {
   return (
     <li>
-      <button type="button" role="switch" aria-checked={isOn} className="menu-item" onClick={onClick}>
+      <button type="button" role="switch" aria-checked={isOn} className="menu-item" data-wood="light" onClick={onClick}>
         <Icon name={icon} />
         <span>{children}</span>
         <span className="switch" aria-hidden="true" />
@@ -52,7 +52,7 @@ function Home({ sound, turkish, setTurkish }: Settings) {
   const { open, close } = useMenu.getState();
   return (
     <>
-      <button type="button" className="primary menu-continue" onClick={close}>
+      <button type="button" className="primary menu-continue" data-wood="teal" onClick={close}>
         <T en="Continue" tr="Devam et" />
       </button>
       <ul>
@@ -104,11 +104,15 @@ export default function Menu(settings: Settings) {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const isOpen = page !== null;
+  /** The forest draws the menu as a wooden sign. Without it, the same menu is a plain sheet. */
+  const isWooden = useWorld((s) => s.isReady && !s.hasFailed);
 
   useEffect(() => {
     if (!isOpen) return dialog.current?.close();
     hush();
     dialog.current?.showModal();
+    useMenu.setState({ element: dialog.current });
+    return () => useMenu.setState({ element: null });
   }, [isOpen]);
   // A new page starts at its title for keyboards and screen readers.
   useEffect(() => {
@@ -133,16 +137,16 @@ export default function Menu(settings: Settings) {
   return (
     <dialog
       ref={dialog}
-      className={page === 'home' ? 'menu menu--home' : 'menu'}
+      className={`menu ${page === 'home' ? 'menu--home' : ''} ${isWooden ? 'menu--wooden' : ''}`}
       aria-labelledby="menu-title"
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       {page && (
         <div className="menu-page">
-          <div className="menu-head">
+          <div className="menu-head" data-wood="dark">
             {page !== 'home' && (
-              <button type="button" className="tool" onClick={() => open()}>
+              <button type="button" className="tool" data-wood="slice" onClick={() => open()}>
                 <Icon name="back" />
                 <span className="sr-only">
                   <T {...TITLE.home} />
@@ -152,7 +156,7 @@ export default function Menu(settings: Settings) {
             <h2 id="menu-title" ref={heading} tabIndex={-1}>
               <T {...TITLE[page]} />
             </h2>
-            <button type="button" className="tool" onClick={close}>
+            <button type="button" className="tool" data-wood="slice" onClick={close}>
               <Icon name="wrong" />
               <span className="sr-only">
                 <T en="Close" tr="Kapat" />

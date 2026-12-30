@@ -5,12 +5,15 @@ export type MenuPage = 'home' | 'places' | 'help';
 
 type MenuState = {
   page: MenuPage | null;
+  /** The open menu in the page. The scene reads its layout to build the wooden sign. */
+  element: HTMLElement | null;
   open: (page?: MenuPage) => void;
   close: () => void;
 };
 
 export const useMenu = create<MenuState>((set) => ({
   page: null,
+  element: null,
   open: (page = 'home') => set({ page }),
   close: () => set({ page: null }),
 }));

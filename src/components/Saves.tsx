@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import type { Bilingual } from '../game/schema';
 import { useGame } from '../stores/game';
+import Icon from './Icon';
 import { T } from './text';
 
 const FILE_NAME = 'ingilizce-progress.json';
@@ -49,61 +50,64 @@ export default function Saves() {
 
   return (
     <details className="saves">
-      <summary>
+      <summary data-wood="light">
+        <Icon name="more" />
         <T en="Your progress" tr="İlerlemen" />
       </summary>
-      <p>
-        <T
-          en="It is saved in this browser only. Save a file to keep it safe or move it to another device."
-          tr="Yalnızca bu tarayıcıda kayıtlı. Kaybetmemek ya da başka bir cihaza taşımak için dosya olarak kaydet."
-        />
-      </p>
-      <div className="row">
-        <button type="button" className="plain" onClick={save}>
-          <T en="Save to a file" tr="Dosyaya kaydet" />
-        </button>
-        <button type="button" className="plain" onClick={() => file.current?.click()}>
-          <T en="Load a file" tr="Dosyadan yükle" />
-        </button>
-        <input ref={file} type="file" accept=".json,application/json" hidden onChange={load} />
-        <button
-          ref={reset}
-          type="button"
-          className="plain"
-          aria-expanded={isAsking}
-          onClick={() => {
-            setNote(null);
-            setIsAsking(true);
-          }}
-        >
-          <T en="Start from zero" tr="Sıfırdan başla" />
-        </button>
-      </div>
-      {isAsking && (
-        <div className="row" role="group" aria-labelledby="reset-question">
-          <p id="reset-question">
-            <T
-              en="Delete everything you have learned here? You cannot undo this."
-              tr="Buradaki bütün ilerlemen silinsin mi? Bunu geri alamazsın."
-            />
-          </p>
-          <button ref={keep} type="button" className="plain" onClick={close}>
-            <T en="Keep it" tr="Kalsın" />
+      <div className="saves-page" data-wood="light">
+        <p>
+          <T
+            en="It is saved in this browser only. Save a file to keep it safe or move it to another device."
+            tr="Yalnızca bu tarayıcıda kayıtlı. Kaybetmemek ya da başka bir cihaza taşımak için dosya olarak kaydet."
+          />
+        </p>
+        <div className="row">
+          <button type="button" className="plain" data-wood="dark" onClick={save}>
+            <T en="Save to a file" tr="Dosyaya kaydet" />
           </button>
+          <button type="button" className="plain" data-wood="dark" onClick={() => file.current?.click()}>
+            <T en="Load a file" tr="Dosyadan yükle" />
+          </button>
+          <input ref={file} type="file" accept=".json,application/json" hidden onChange={load} />
           <button
+            ref={reset}
             type="button"
-            className="plain plain--danger"
+            className="plain" data-wood="dark"
+            aria-expanded={isAsking}
             onClick={() => {
-              resetProgress();
-              setNote(DELETED);
-              close();
+              setNote(null);
+              setIsAsking(true);
             }}
           >
-            <T en="Delete" tr="Sil" />
+            <T en="Start from zero" tr="Sıfırdan başla" />
           </button>
         </div>
-      )}
-      <p role="status">{note && <T {...note} />}</p>
+        {isAsking && (
+          <div className="row" role="group" aria-labelledby="reset-question">
+            <p id="reset-question">
+              <T
+                en="Delete everything you have learned here? You cannot undo this."
+                tr="Buradaki bütün ilerlemen silinsin mi? Bunu geri alamazsın."
+              />
+            </p>
+            <button ref={keep} type="button" className="plain" data-wood="dark" onClick={close}>
+              <T en="Keep it" tr="Kalsın" />
+            </button>
+            <button
+              type="button"
+              className="plain plain--danger" data-wood="dark"
+              onClick={() => {
+                resetProgress();
+                setNote(DELETED);
+                close();
+              }}
+            >
+              <T en="Delete" tr="Sil" />
+            </button>
+          </div>
+        )}
+        <p role="status">{note && <T {...note} />}</p>
+      </div>
     </details>
   );
 }

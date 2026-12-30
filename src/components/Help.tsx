@@ -45,18 +45,18 @@ export function WalkKeys() {
 export default function Help() {
   return (
     <div className="help">
-      <h3>
+      <h3 data-wood="dark">
         <T en="In the forest" tr="Ormanda" />
       </h3>
-      <p>
+      <p data-wood="light">
         <WalkKeys /> <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
       </p>
-      <h3>
+      <h3 data-wood="dark">
         <T en="In a meeting" tr="Toplantıda" />
       </h3>
       <dl>
         {MEETING.map(({ title, text }) => (
-          <div key={title.en}>
+          <div key={title.en} data-wood="light">
             <dt>
               <T {...title} />
             </dt>
@@ -66,13 +66,13 @@ export default function Help() {
           </div>
         ))}
       </dl>
-      <p>
+      <p data-wood="light">
         <T
           en="The mark under each name shows how they feel about you. A phrase you miss comes back later."
           tr="İsimlerin altındaki işaret, sana karşı ne hissettiklerini gösterir. Kaçırdığın kalıp daha sonra yine karşına çıkar."
         />
       </p>
-      <p>
+      <p data-wood="light">
         <T en="Tap a line marked TR or EN to see it in the other language." tr="TR ya da EN yazan bir cümleye dokunursan öbür dilde görürsün." />
       </p>
     </div>

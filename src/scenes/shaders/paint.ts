@@ -44,7 +44,7 @@ type Paint = {
 };
 
 /** Lambert light on vertex colours, with paper grain, folded faces, a rim of sky light and wind. */
-function paint({ facet, wind = 0, rim = 0.12, grain = 0.9, through = 0 }: Paint) {
+export function paint({ facet, wind = 0, rim = 0.12, grain = 0.9, through = 0 }: Paint) {
   const material = new MeshLambertMaterial({ vertexColors: true, side: wind ? DoubleSide : FrontSide });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { uTime: time, uPaper: paper, uRim: { value: light.sun } });

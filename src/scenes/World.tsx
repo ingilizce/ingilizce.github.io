@@ -17,6 +17,7 @@ import { ease, newLive, seconds, wake, type Live } from './live';
 import { Neighbour } from './Neighbour';
 import { Player } from './Player';
 import { blendSky, time } from './shaders/light';
+import { Plain, Sign } from './Sign';
 
 const animals = ['rabbit' as const, ...tableSituation.cast.map((c) => c.animal), ...folk.map((f) => f.animal)];
 animals.forEach((animal) => useGLTF.preload(modelUrl(animal), false, true));
@@ -222,7 +223,8 @@ export default function World() {
       </Suspense>
       <CameraRig live={live} />
       <Daylight focus={focus} />
-      {!isPlain && <Glow />}
+      {isPlain ? <Plain /> : <Glow />}
+      <Sign live={live} />
     </Canvas>
   );
 }
