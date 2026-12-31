@@ -72,6 +72,8 @@ export async function open([width, height], turkish = false, pad = false) {
   return { view, stores, wait };
 }
 
+const drawn = (view) => new Promise((done) => view.requestAnimationFrame(() => view.requestAnimationFrame(done)));
+
 const isShown = (e) => e.getClientRects().length > 0 && e.checkVisibility({ visibilityProperty: true });
 
 /** Presses random buttons of a conversation until it is over. */
@@ -80,7 +82,7 @@ async function play({ view, stores }, see) {
   const page = view.document;
   for (let i = 0; i < 160; i++) {
     await wait(12);
-    see();
+    await see();
     if (useGame.getState().screen === 'result') return;
     const input = page.querySelector('.panel input[type=text], .panel textarea');
     if (input && isShown(input) && !input.disabled && Math.random() < 0.6) {
@@ -101,7 +103,7 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
       for (const mode of only)
         for (const situation of SITUATIONS[mode])
           for (let n = 0; n < plays; n++) {
-            const see = () => {
+            const see = async () => {
               const { screen, rounds, index, feedback } = useGame.getState();
               const part = `${mode} ${screen}${screen === 'meeting' ? ` ${rounds[index]?.kind ?? ''}${feedback ? ' answered' : ''}` : ''}`;
               const panel = game.view.document.querySelector('.panel');
@@ -109,7 +111,15 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
               const before = (fits[part] ??= { fit: 1, pages: 1 });
               if (now.fit < before.fit) (found.worst ??= {})[`${size} ${part}`] = `${now.fit} ${panel.innerText.replace(/\s+/g, ' ').slice(0, 700)}`;
               fits[part] = { fit: Math.min(before.fit, now.fit), pages: Math.max(before.pages, now.pages) };
-              for (const one of check(game.view)) {
+              let wrong = check(game.view);
+              // The last touch comes just before the picture is drawn, so only what is still wrong after that counts.
+              if (wrong.length) {
+                await drawn(game.view);
+                const still = check(game.view);
+                for (const one of wrong) if (!still.includes(one)) found.passing = (found.passing ?? 0) + 1;
+                wrong = still;
+              }
+              for (const one of wrong) {
                 const key = `${size}${turkish ? ' tr' : ''} | ${part} | ${one.replace(/-?\d+/g, '#')}`;
                 found[key] ??= { times: 0, example: one, text: panel?.innerText.slice(0, 160) };
                 found[key].times++;
@@ -118,12 +128,12 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
             useGame.getState().openMap();
             useGame.getState().openBriefing(situation, mode);
             await wait(30);
-            see();
+            await see();
             if (useGame.getState().screen !== 'briefing') throw new Error(`${mode} of ${situation} does not open`);
             useGame.getState().start();
             await play(game, see);
             await wait(30);
-            see();
+            await see();
           }
       found[`${size}${turkish ? ' tr' : ''} | smallest words and most pages`] = Object.fromEntries(Object.entries(fits).filter(([, { fit, pages }]) => fit < 1 || pages > 1).map(([part, { fit, pages }]) => [part, `${fit} ${pages}`]));
       game.view.frameElement.remove();
@@ -137,7 +147,7 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
 }
 
 /** The same in few lines: how often each thing is wrong, by size. */
-export const brief = ({ worst, ...found }) => Object.entries(found).map(([key, one]) => (one.times ? `${one.times}x ${key} (${one.example.match(/-?\d+/g)?.join(' ') ?? ''})` : `${key}: ${JSON.stringify(one)}`));
+export const brief = ({ worst, passing, ...found }) => Object.entries(found).map(([key, one]) => (one.times ? `${one.times}x ${key} (${one.example.match(/-?\d+/g)?.join(' ') ?? ''})` : `${key}: ${JSON.stringify(one)}`));
 
 /** Goes on in a meeting until a round of this kind stands on the screen; `answered` shows what came of it. */
 export async function goTo({ view, stores }, situation, mode, kind, answered = false) {

@@ -501,6 +501,13 @@ h2:focus-visible,
   flex: 1;
   position: relative;
 }
+/* Where nothing else comes below the answers, they keep clear of the edge and of the home bar */
+.task:not(:has(.speak, .actions))::after,
+.task:has(.listener [aria-expanded='true'])::after {
+  content: '';
+  flex: none;
+  height: max(1px, calc(var(--safe-bottom) - 0.625rem));
+}
 .task[data-answered] {
   display: none;
 }
