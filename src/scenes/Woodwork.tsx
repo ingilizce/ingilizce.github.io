@@ -237,8 +237,8 @@ export function Woodwork({ live }: { live: Live }) {
   const followBar = (page: HTMLElement, frame: DOMRect) => {
     // On a phone on its side the picture of a meeting does not reach the bar, which then stays plain.
     const pieces = [...page.querySelectorAll<HTMLElement>('[data-wood]')].filter((piece) => {
-      // What lies on the paper of a meeting is not made of wood.
-      if (!piece.offsetWidth || piece.closest('dialog, .panel')) return false;
+      // The sheet of a meeting and the cards over the walk are paper, and so are the buttons on them.
+      if (!piece.offsetWidth || piece.closest('dialog, .panel, .speech')) return false;
       const box = piece.getBoundingClientRect();
       return box.right <= frame.right + 1 && box.bottom > frame.top;
     });

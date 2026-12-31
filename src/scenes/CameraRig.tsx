@@ -2,9 +2,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { animate, motionValue } from 'motion';
 import { useState } from 'react';
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three';
+import { useCalls } from '../stores/calls';
+import { isOpen, useErrands } from '../stores/errands';
 import { useGame } from '../stores/game';
 import { isTalking, useMessages } from '../stores/messages';
+import { useOverhear } from '../stores/overhear';
+import { isHandover, usePromises } from '../stores/promises';
 import { useStroll } from '../stores/stroll';
+import { useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
 import { partner } from './director';
 import forest from './forest.json';
@@ -57,12 +62,38 @@ const blend = (a: Shot, b: Shot, t: number) => {
 /** Field of view that shows `tall` metres at the target. */
 const fovFor = (tall: number, shot: Shot) => 2 * MathUtils.radToDeg(Math.atan(tall / 2 / shot.from.distanceTo(shot.at)));
 
-/** How much of the height the picture moves up, so that faces that tell you something stay above the replies. */
-function raiseNow(aspect: number) {
-  const { now } = useStroll.getState();
-  const isReading = now?.isThere ? now.talk && !now.isMoving : isTalking(useMessages.getState().message);
+/** The same as in the CSS: here the words are on the right, not below. */
+const LOW = { height: 520, width: 640 };
+/** On an upright screen lower than this, the signs hang in front of faces that are higher up. */
+const SMALL = 700;
+/** The part of the width that they leave free. */
+const BESIDE = 0.41;
+type Size = { width: number; height: number };
+const isLow = ({ width, height }: Size) => height <= LOW.height && width >= LOW.width;
+
+/**
+ * How far the picture moves to the left and up, as shares of its size, so that faces that tell you something are not
+ * behind the words. With the words on the right it moves down a little, out from behind the signs.
+ */
+function shiftNow(size: Size): { x: number; y: number } {
+  const { now: walk } = useStroll.getState();
+  const { talk } = useWorld.getState();
+  const isWalk = !!walk?.isThere;
+  /** Messages and walks are the longest, and the listener's face is part of the answer. */
+  const isReading = isWalk ? walk.talk && !walk.isMoving : isTalking(useMessages.getState().message);
+  const isAnswering = !!useWords.getState().practice || isOpen(useErrands.getState().errand) || isHandover(usePromises.getState().fetched);
+  const isListening = !!useOverhear.getState().now?.spot;
+  const isCalling = !!useCalls.getState().now?.isThere;
+  const isWords = isWalk || isReading || isAnswering || isListening || isCalling || talk;
+  if (isLow(size)) return isWords || useWords.getState().find ? { x: 0.5 - BESIDE / 2, y: -0.06 } : { x: 0, y: 0 };
+  const aspect = size.width / size.height;
+  const isUpright = aspect < 0.8;
   // Almost square, the words take the most of it.
-  return isReading ? (aspect < 0.8 ? 0.24 : aspect < 1.1 ? 0.32 : 0.2) : now?.isThere ? 0.08 : 0;
+  if (isReading) return { x: 0, y: isUpright ? (size.height < SMALL ? 0.19 : 0.24) : aspect < 1.1 ? 0.32 : 0.2 };
+  if (isAnswering || isCalling) return { x: 0, y: isUpright ? 0.24 : 0.1 };
+  if (isListening) return { x: 0, y: isUpright ? 0.12 : 0 };
+  if (isWalk) return { x: 0, y: 0.08 };
+  return { x: 0, y: talk && isUpright ? 0.16 : 0 };
 }
 
 const probe = new Vector3();
@@ -100,6 +131,7 @@ export function CameraRig({ live }: { live: Live }) {
     turn: glide(0),
     pace: glide(0),
     lift: glide(0),
+    aside: glide(0),
     raise: glide(0),
     slip: { x: glide(0), z: glide(0) },
     focus: { x: glide(live.you.at.x), y: glide(live.you.at.y), z: glide(live.you.at.z) },
@@ -132,6 +164,8 @@ export function CameraRig({ live }: { live: Live }) {
     }
     const aspect = size.width / size.height;
     const { shot, other } = rig;
+    const { x, y: raise } = isMap && !postcard ? shiftNow(size) : { x: 0, y: 0 };
+    let aside = x;
 
     // Behind the rabbit
     const { you, view, partner: listener } = live;
@@ -155,11 +189,23 @@ export function CameraRig({ live }: { live: Live }) {
 
     // In a conversation both are in the picture: from the side, on whichever side the camera already is.
     const talk = glideTo(rig.talk, listener ? 1 : 0, 0.6, live);
+    const apart = listener ? Math.hypot(you.at.x - listener.x, you.at.z - listener.z) : 0;
+    // Whoever talks to you from a boat is further away than others.
+    const back = Math.max(0, apart - 1.7) * (aspect < 1.1 ? 0.55 : 0.2);
+    const field = aspect < 0.8 ? 52 : 44;
+    if (listener && aspect < 1.1) {
+      // You are nearer to the camera than somebody in a boat, and so further from the middle of the picture.
+      const isRight = (you.at.x - listener.x) * Math.cos(view.yaw) > (you.at.z - listener.z) * Math.sin(view.yaw);
+      aside += Math.min(0.12, back * 0.2) * (isRight ? 1 : -1);
+    }
     if (listener && live.now - view.touchedAt > 0.6) {
       const behind = Math.atan2(you.at.x - listener.x, you.at.z - listener.z);
       const side = turnTo(behind, view.yaw) < 0 ? -1 : 1;
+      // As much from the side as the picture has room for both of you.
+      const breadth = 2 * (full - 0.6 + back) * Math.tan(MathUtils.degToRad(field / 2)) * aspect * (isLow(size) ? BESIDE : 1);
+      const angle = Math.min(1.05, Math.asin(Math.min(1, (breadth * (isLow(size) ? 0.4 : 0.5)) / Math.max(apart, 0.1))));
       // From behind the bush you look over your own shoulder. An upright screen has room for everybody only straight ahead.
-      view.yaw += turnTo(view.yaw, behind + side * (live.hides ? (aspect < 0.8 ? 0.08 : 0.3) : 1.05)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
+      view.yaw += turnTo(view.yaw, behind + side * (live.hides ? (aspect < 0.8 ? 0.08 : 0.3) : angle)) * (live.still ? 1 : 1 - Math.exp(-3 * live.delta));
       view.pitch = ease(view.pitch, live.hides ? 0.3 : 0.16, 3, live);
     } else if (!listener && follow > 0.05) {
       // Back up a little after a conversation or a look at the sky; a view you chose in between stays.
@@ -186,7 +232,7 @@ export function CameraRig({ live }: { live: Live }) {
       glideTo(focus.z, you.at.z + ((listener?.z ?? 0) - you.at.z) * mid, soft, live) + leadZ + glideTo(rig.beside.z, beside ? (beside.z - you.at.z) * 0.45 : 0, 0.8, live),
     );
     // It sees obstacles a moment before you pass them, so there is time to come closer gently.
-    const wanted = full + talk * (live.hides && aspect < 0.8 ? 1.2 : -0.6);
+    const wanted = full + talk * (live.hides ? (aspect < 0.8 ? 1.2 : -0.6) : back - 0.6);
     const soon = ahead.copy(shot.at).addScaledVector(heading.set(aheadX, 0, aheadZ), you.speed * 0.45);
     const roomAt = (tilt: number) => Math.min(roomBehind(shot.at, yaw, level + tilt, wanted), roomBehind(soon, yaw + rig.turn.at * 0.3, level + tilt, wanted));
     if (roomAt(0) > wanted - 0.05) rig.dodgeTo = 0;
@@ -213,7 +259,7 @@ export function CameraRig({ live }: { live: Live }) {
     shot.from.z += glideTo(rig.slip.z, slipZ, 0.25, live);
     const low = heightAt(shot.from.x, shot.from.z) + 0.35 - shot.from.y;
     shot.from.y += Math.max(glideTo(rig.lift, Math.max(0, low), 0.2, live), low - 0.2);
-    shot.fov = (aspect < 0.8 ? 52 : 44) + (live.still ? 0 : pace * 4);
+    shot.fov = field + (live.still ? 0 : pace * 4);
 
     // The postcard: dock, boat and boathouse, seen from the shore
     const p = rig.postcard.get();
@@ -250,14 +296,14 @@ export function CameraRig({ live }: { live: Live }) {
 
     shot.from.y = Math.max(shot.from.y, heightAt(shot.from.x, shot.from.z) + 0.3);
     // Draw every frame until the walking camera has come to rest.
-    if (isMap && p < 0.001 && !live.still && (shot.from.distanceTo(rig.before) > 0.02 * live.delta || (rig.raise.at > 0.001 && Math.abs(rig.raise.at - raiseNow(aspect)) > 0.001))) wake(live, 0.2);
+    if (isMap && p < 0.001 && !live.still && (shot.from.distanceTo(rig.before) > 0.02 * live.delta || Math.abs(rig.raise.at - raise) > 0.001 || Math.abs(rig.aside.at - aside) > 0.001)) wake(live, 0.2);
     rig.before.copy(shot.from);
     camera.position.copy(shot.from);
     camera.lookAt(shot.at);
     camera.fov = shot.fov;
     camera.aspect = aspect;
-    const raise = glideTo(rig.raise, isMap && !postcard ? raiseNow(aspect) : 0, 0.7, live);
-    if (raise > 0.001) camera.setViewOffset(size.width, size.height, 0, raise * size.height, size.width, size.height);
+    const [left, up] = [glideTo(rig.aside, aside, 0.7, live), glideTo(rig.raise, raise, 0.7, live)];
+    if (Math.max(Math.abs(left), Math.abs(up)) > 0.001) camera.setViewOffset(size.width, size.height, left * size.width, up * size.height, size.width, size.height);
     else if (camera.view?.enabled) camera.clearViewOffset();
     camera.updateProjectionMatrix();
   });

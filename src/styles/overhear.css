@@ -1,8 +1,12 @@
 /* Listening from a bush. The bubbles, options and buttons are those of a practice. */
-.walk .overhear > .overheard {
+.overhear > .overheard {
   flex: 0 1 auto;
-  min-height: 3.75rem;
-  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.overheard > :not(.pages) {
+  flex: none;
 }
 .overheard-note {
   margin-bottom: 0.5rem;
@@ -24,18 +28,32 @@
 }
 .overheard-lines {
   display: grid;
-  gap: 0.5rem;
+  align-content: start;
+  gap: 0.375rem 1.75rem;
   font-size: 1.0625rem;
+  line-height: 1.3;
 }
-.overheard-lines .who {
-  margin: 0;
+.overheard-line {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  align-items: baseline;
+}
+.overheard-line > strong {
+  font-size: 0.9375rem;
+  font-weight: 750;
+}
+.overheard-key {
+  grid-column: 2;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+.overheard-lesson {
+  margin-top: 0.375rem;
+  font-size: 1rem;
 }
 .overheard-lines .is-key .flip {
   color: #9a3320;
   font-weight: 750;
-}
-.overheard .lesson {
-  margin-top: 0.75rem;
 }
 .overheard-question {
   font-size: 1.125rem;
@@ -91,5 +109,18 @@
   .overhear .practice-actions .primary {
     padding: 0.625rem 1rem;
     font-size: 1rem;
+  }
+}
+/* Wide: what it was about stands beside their words */
+@media (min-width: 820px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
+  .walk .overheard-lines:has(.overheard-lesson) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .walk .overheard-lines:has(.overheard-lesson) > .overheard-line {
+    grid-column: 1;
+  }
+  .walk .overheard-lesson {
+    grid-area: 1 / 2 / span 6;
+    margin: 0;
   }
 }

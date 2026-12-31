@@ -11,9 +11,11 @@ import { useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
 import Icon from './Icon';
+import Pages from './Pages';
 import { Card, Line } from './Promises';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 import '../styles/messages.css';
 
 type Props = {
@@ -63,7 +65,7 @@ function Offer({ message, inMenu = false }: Props) {
     if (inMenu) deliver();
   };
   return (
-    <div className="practice">
+    <div className="practice shows-face">
       <div className="bubble" data-wood={wood('light')}>
         <p ref={heading} tabIndex={-1} className="who">
           <strong>{nameOf(from)}</strong>{' '}
@@ -77,7 +79,7 @@ function Offer({ message, inMenu = false }: Props) {
         <button type="button" className="primary" data-wood={wood('teal')} onClick={take}>
           <T en="I'll pass it on" tr="İletirim" />
         </button>
-        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
+        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} data-back onClick={() => isReady() && drop()}>
           <T en="Not now" tr="Şimdi olmaz" />
         </button>
       </div>
@@ -95,6 +97,9 @@ function Delivery({ message, inMenu = false }: Props) {
   const isReady = useGuard();
   const heading = useFocus<HTMLParagraphElement>();
   const wood = (tone: string) => (inMenu ? tone : undefined);
+
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
 
   const recall = () => {
     if (!isOpen) again();
@@ -115,20 +120,33 @@ function Delivery({ message, inMenu = false }: Props) {
   /** In the menu nobody has to walk back to a neighbour. Somebody at the table tells you before the next meeting. */
   const isBack = inMenu && !seatOf(from);
   const goOn = () => {
-    if (!isReady()) return;
+    if (!isReady() || readOn()) return;
     leave();
     if (isBack) useWorld.getState().talkTo(from);
   };
   return (
-    <div className="practice">
-      <div className="bubble" data-wood={wood('light')}>
-        <p ref={heading} tabIndex={-1} className="who">
-          <strong>{nameOf(to)}</strong>{' '}
-          <span>
-            · <T {...sentBy(from)} />
-          </span>
-        </p>
-        <Flip text={chosen ? chosen.reaction : one.line.say} />
+    <div ref={card} className="practice practice--sides shows-face">
+      <div className="them">
+        <div className="bubble" data-wood={wood('light')}>
+          <p ref={heading} tabIndex={-1} className="who">
+            <strong>{nameOf(to)}</strong>{' '}
+            <span>
+              · <T {...sentBy(from)} />
+            </span>
+          </p>
+          <Flip text={chosen ? chosen.reaction : one.line.say} />
+        </div>
+        {!chosen && (
+          <button type="button" className="message-again" data-wood={wood('dark')} data-back={isOpen ? '' : undefined} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
+            <T en={`What did ${nameOf(from)} say?`} tr={`${nameOf(from)} ne demişti?`} />
+            {!inMenu && <kbd aria-hidden="true">R</kbd>}
+          </button>
+        )}
+        {!chosen && isOpen && (
+          <div className="bubble message-original" data-wood={wood('pale')} aria-live="polite">
+            <Flip text={originalOf(one)} />
+          </div>
+        )}
       </div>
       {chosen ? (
         <>
@@ -140,29 +158,18 @@ function Delivery({ message, inMenu = false }: Props) {
           </div>
         </>
       ) : (
-        <>
-          <button type="button" className="message-again" data-wood={wood('dark')} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
-            <T en={`What did ${nameOf(from)} say?`} tr={`${nameOf(from)} ne demişti?`} />
-            {!inMenu && <kbd aria-hidden="true">R</kbd>}
-          </button>
-          {isOpen && (
-            <div className="bubble message-original" data-wood={wood('pale')} aria-live="polite">
-              <Flip text={originalOf(one)} />
-            </div>
-          )}
-          <ol className="practice-options errand-options message-options">
+        <div className="you">
+          <Pages className="errand-options message-options">
             {options.map((id, i) => (
-              <li key={id}>
-                <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(id)}>
-                  <span className="number" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span lang="en">{versionOf(one, id).text}</span>
-                </button>
-              </li>
+              <button key={id} type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(id)}>
+                <span className="number" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span lang="en">{versionOf(one, id).text}</span>
+              </button>
             ))}
-          </ol>
-        </>
+          </Pages>
+        </div>
       )}
     </div>
   );
@@ -173,11 +180,12 @@ function Outcome({ one, chosen, inMenu }: { one: Content; chosen: Version; inMen
   const { from, facts, slip, whole } = one;
   const name = nameOf(from);
   return (
-    <div className="bubble bubble--you" data-wood={inMenu ? 'pale' : undefined}>
-      <p lang="en">
-        <span className={chosen.isGood ? undefined : 'crossed'}>{chosen.text}</span>
-      </p>
-      <div className="lesson">
+    <div className="you">
+      <div className="bubble bubble--you" data-wood={inMenu ? 'pale' : undefined}>
+        <Pages className="lesson">
+        <p lang="en" className="said">
+          <span className={chosen.isGood ? undefined : 'crossed'}>{chosen.text}</span>
+        </p>
         <p>
           <strong>
             <T {...VERDICT[chosen.id === 'slip' ? slip.kind : chosen.id]} />
@@ -209,6 +217,7 @@ function Outcome({ one, chosen, inMenu }: { one: Content; chosen: Version; inMen
             )}
           </p>
         )}
+        </Pages>
       </div>
     </div>
   );
@@ -269,7 +278,7 @@ function Note({ id }: { id: string }) {
             <Flip text={originalOf(one)} />
           </div>
         )}
-        <button type="button" className="message-again" aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
+        <button type="button" className="message-again" data-back={isOpen ? '' : undefined} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
           {isOpen ? <T en="Fold it up" tr="Katla" /> : <T en="Read it again" tr="Tekrar oku" />} <kbd aria-hidden="true">R</kbd>
         </button>
       </div>

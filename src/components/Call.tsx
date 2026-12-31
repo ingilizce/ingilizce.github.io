@@ -6,8 +6,10 @@ import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { useSpoken } from '../stores/spoken';
 import { tableSituation } from '../stores/world';
+import Pages from './Pages';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 import '../styles/overhear.css';
 import '../styles/calls.css';
 
@@ -63,9 +65,11 @@ function Step({ now, inMenu = false }: Props) {
           ? null
           : { en: 'See every word', tr: 'Kelime kelime gör' };
 
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
   const wood = (tone: string) => (inMenu ? tone : undefined);
   return (
-    <div className="practice overhear call">
+    <div ref={card} className={`practice overhear call ${step === 'ask' ? 'practice--sides' : step === 'end' ? 'practice--broad' : ''}`}>
       {step === 'listen' && (
         // A screen reader must not talk over the voice.
         <div className="bubble overheard" data-wood={wood('light')} aria-live={playing ? 'off' : 'polite'}>
@@ -93,27 +97,32 @@ function Step({ now, inMenu = false }: Props) {
       )}
       {step === 'ask' && (
         <>
-          <div className="bubble" data-wood={wood('light')}>
-            <p ref={heading} tabIndex={-1} className="overheard-question">
-              <T {...question} />
-            </p>
+          <div className="them">
+            <div className="bubble" data-wood={wood('light')}>
+              <p ref={heading} tabIndex={-1} className="overheard-question">
+                <T {...question} />
+              </p>
+            </div>
           </div>
-          {!isOpen && <Outcome now={now} wood={wood} />}
+          <div className="you">
+            {isOpen ? (
+              <ol className="practice-options">
+                {options.map((index, i) => (
+                  <li key={index}>
+                    <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(index)}>
+                      <span className="number" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                      <span>{call.answers[index].text}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <Outcome now={now} wood={wood} />
+            )}
+          </div>
         </>
-      )}
-      {isOpen && (
-        <ol className="practice-options">
-          {options.map((index, i) => (
-            <li key={index}>
-              <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(index)}>
-                <span className="number" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>{call.answers[index].text}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
       )}
       {step === 'end' && (
         <div className="bubble overheard" data-wood={wood('light')}>
@@ -128,7 +137,7 @@ function Step({ now, inMenu = false }: Props) {
       )}
       <div className="practice-actions">
         {next && (
-          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && goOn()}>
+          <button type="button" className="primary" data-wood={wood('teal')} data-back={step === 'end' ? '' : undefined} onClick={() => isReady() && !readOn() && goOn()}>
             <T {...next} />
             <kbd aria-hidden="true">E</kbd>
           </button>
@@ -152,7 +161,7 @@ function Step({ now, inMenu = false }: Props) {
           </button>
         )}
         {inMenu && step !== 'end' && (
-          <button type="button" className="primary primary--quiet" data-wood="dark" onClick={leave}>
+          <button type="button" className="primary primary--quiet" data-wood="dark" data-back onClick={leave}>
             <T en="Hang up" tr="Telefonu kapat" />
           </button>
         )}
@@ -233,20 +242,18 @@ function Outcome({ now, wood }: { now: Calling; wood: (tone: string) => string |
   const isRight = now.answer === RIGHT;
   return (
     <div className="bubble bubble--you" data-wood={wood('pale')}>
-      <p>
-        <strong className={isRight ? undefined : 'crossed'}>{text}</strong>
-      </p>
-      <div className="lesson">
+      <Pages className="lesson">
+        <p className="said">
+          <strong className={isRight ? undefined : 'crossed'}>{text}</strong>
+        </p>
         <Flip text={why} />
         {!isRight && (
-          <>
-            <p>
-              <T en="The answer:" tr="Doğrusu:" /> <strong>{answers[RIGHT].text}</strong>
-            </p>
-            <Flip text={answers[RIGHT].why} />
-          </>
+          <p>
+            <T en="The answer:" tr="Doğrusu:" /> <strong>{answers[RIGHT].text}</strong>
+          </p>
         )}
-      </div>
+        {!isRight && <Flip text={answers[RIGHT].why} />}
+      </Pages>
     </div>
   );
 }
@@ -257,36 +264,34 @@ function Whole({ now }: { now: Calling }) {
   const { say, shown, careful, short } = call;
   const line = (version: Calling['playing']) => (now.playing === version ? 'is-now' : undefined);
   return (
-    <>
-      <dl className="call-lines">
-        <dt>
+    <Pages className="call-whole">
+      <p className={`call-line ${line('fast') ?? ''}`}>
+        <span className="call-label">
           <T en="As it sounds" tr="Kulağa geldiği gibi" />
-        </dt>
-        <dd lang="en" className={line('fast')}>
-          {shown ?? say.en}
-        </dd>
-        <dt>
+        </span>
+        <span lang="en">{shown ?? say.en}</span>
+      </p>
+      <p className={`call-line ${line('careful') ?? ''}`}>
+        <span className="call-label">
           <T en="Every word" tr="Tam hâli" />
-        </dt>
-        <dd lang="en" className={line('careful')}>
-          {careful.say}
-        </dd>
-        <dt>
+        </span>
+        <span lang="en">{careful.say}</span>
+      </p>
+      <p className="call-line">
+        <span className="call-label">
           <T en="In Turkish" tr="Türkçesi" />
-        </dt>
-        <dd lang="tr">{say.tr}</dd>
-      </dl>
-      <ul className="call-short">
-        {short.map(({ word, full, how }) => (
-          <li key={word}>
-            <p lang="en">
-              <strong>{word}</strong> = {full}
-            </p>
-            <Flip text={how} />
-          </li>
-        ))}
-      </ul>
-    </>
+        </span>
+        <span lang="tr">{say.tr}</span>
+      </p>
+      {short.map(({ word, full, how }) => (
+        <div key={word} className="call-short">
+          <p lang="en">
+            <strong>{word}</strong> = {full}
+          </p>
+          <Flip text={how} />
+        </div>
+      ))}
+    </Pages>
   );
 }
 

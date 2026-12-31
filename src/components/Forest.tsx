@@ -195,7 +195,7 @@ function Walk() {
           </button>
         )}
         {near && !find && !practice && !listening && !calling && !isAsking && (
-          <button type="button" className="primary act" onClick={act}>
+          <button type="button" className="primary act" data-back={said?.isLast ? '' : undefined} onClick={act}>
             {isDelivery ? (
               <GiveTo errand={errand!} />
             ) : isPromised ? (

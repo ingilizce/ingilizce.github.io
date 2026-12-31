@@ -42,7 +42,7 @@ function Step({ find, step, inMenu = false }: Props & { step: 'card' | 'puzzle' 
   }, [pieces, inMenu, place]);
 
   return (
-    <div className="practice">
+    <div className="practice is-leaf">
       <div className="bubble found" data-wood={wood('light')}>
         <p ref={heading} tabIndex={-1} className="who">
           {step === 'card' && (
