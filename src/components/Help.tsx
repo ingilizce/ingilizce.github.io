@@ -1,4 +1,6 @@
 import type { Bilingual } from '../game/schema';
+import Pages from './Pages';
+import { MenuBody, Sections } from './Sections';
 import { T } from './text';
 
 const MEETING: { title: Bilingual; text: Bilingual }[] = [
@@ -71,7 +73,7 @@ const MEETING: { title: Bilingual; text: Bilingual }[] = [
   },
 ];
 
-/** How to walk. Which one is shown depends on the pointer. */
+/** How to walk. Which one is shown depends on the pointer, and on whether a gamepad is in use. */
 export function WalkKeys() {
   return (
     <>
@@ -87,16 +89,20 @@ export function WalkKeys() {
           tr="Gitmek istediğin yere dokun ya da çubuğu kullan. Etrafa bakmak için sürükle, yakınlaşmak için iki parmağını aç."
         />
       </span>
+      <span className="for-pads">
+        <T
+          en="Walk with the left stick, look around with the right one, zoom with the triggers."
+          tr="Sol çubukla yürü, sağ çubukla etrafa bak, tetiklerle yakınlaş ya da uzaklaş."
+        />
+      </span>
     </>
   );
 }
 
-export default function Help() {
+/** What there is to do on the walk. */
+function InForest() {
   return (
-    <div className="help">
-      <h3 data-wood="dark">
-        <T en="In the forest" tr="Ormanda" />
-      </h3>
+    <>
       <p data-wood="light">
         <WalkKeys /> <T en="Your meeting is under the golden light." tr="Toplantın altın ışığın altında." />
       </p>
@@ -142,21 +148,30 @@ export default function Help() {
           tr="Toplantıdan sonra biri senden bir şey isteyebilir. Verdiğin söz büyük kütüğün yanındaki ipte asılı durur: Kesin sözün düğümü sıkı, “denerim”inki gevşektir. İstenen şeyi komşudan alıp kütüğe götür ya da yetişmeyecekse bunu vaktinde söyle."
         />
       </p>
-      <h3 data-wood="dark">
-        <T en="In a conversation" tr="Konuşurken" />
-      </h3>
-      <dl>
+      <p data-wood="light">
+        <T
+          en="You can play the whole game with a gamepad. Press any button and the signs on the screen change to its buttons. The stick or the cross chooses, the lower button presses, the right one goes back, and the menu button opens the menu."
+          tr="Oyunun tamamını oyun koluyla oynayabilirsin. Bir tuşa basınca ekrandaki işaretler kolun tuşlarına döner. Çubuk ya da yön tuşları seçer, alttaki tuş basar, sağdaki geri döner, menü tuşu menüyü açar."
+        />
+      </p>
+    </>
+  );
+}
+
+function InConversation() {
+  return (
+    <>
+      <ul>
         {MEETING.map(({ title, text }) => (
-          <div key={title.en} data-wood="light">
-            <dt>
+          <li key={title.en} data-wood="light">
+            <strong>
               <T {...title} />
-            </dt>
-            <dd>
-              <T {...text} />
-            </dd>
-          </div>
+            </strong>
+            <br />
+            <T {...text} />
+          </li>
         ))}
-      </dl>
+      </ul>
       <p data-wood="light">
         <T
           en="The mark under each name shows how they feel about you. A phrase you miss comes back later."
@@ -166,7 +181,20 @@ export default function Help() {
       <p data-wood="light">
         <T en="Tap a line marked TR or EN to see it in the other language." tr="TR ya da EN yazan bir cümleye dokunursan öbür dilde görürsün." />
       </p>
-    </div>
+    </>
+  );
+}
+
+export default function Help() {
+  return (
+    <MenuBody>
+      <Sections
+        sections={[
+          { id: 'forest', icon: 'tree', title: { en: 'In the forest', tr: 'Ormanda' }, content: <InForest /> },
+          { id: 'conversation', icon: 'talk', title: { en: 'In a conversation', tr: 'Konuşurken' }, content: <InConversation /> },
+        ]}
+      />
+    </MenuBody>
   );
 }
 
@@ -186,15 +214,17 @@ const STEPS: Bilingual[] = [
 /** Safari on an iPhone gives the whole screen only to what is on the Home Screen. */
 export function HomeScreenHelp() {
   return (
-    <div className="help">
-      <p data-wood="light">
-        <T en="On an iPhone, the game fills the screen when you open it from your Home Screen." tr="iPhone’da oyun, Ana Ekran’dan açınca bütün ekranı kaplar." />
-      </p>
-      {STEPS.map((step) => (
-        <p key={step.en} data-wood="light">
-          <T {...step} />
+    <MenuBody>
+      <Pages inMenu>
+        <p data-wood="light">
+          <T en="On an iPhone, the game fills the screen when you open it from your Home Screen." tr="iPhone’da oyun, Ana Ekran’dan açınca bütün ekranı kaplar." />
         </p>
-      ))}
-    </div>
+        {STEPS.map((step) => (
+          <p key={step.en} data-wood="light">
+            <T {...step} />
+          </p>
+        ))}
+      </Pages>
+    </MenuBody>
   );
 }

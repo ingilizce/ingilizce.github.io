@@ -5,6 +5,7 @@ import { useGame } from '../stores/game';
 import { NapOffer } from './Dream';
 import { MessageScene } from './Messages';
 import { PromiseScene } from './Promises';
+import Sheet from './Sheet';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 
@@ -46,7 +47,16 @@ export default function Result() {
     );
 
   return (
-    <div className="result">
+    <Sheet
+      className="result"
+      actions={
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Play again with other phrases" tr="Başka kalıplarla yeniden oyna" />
+          </button>
+        </div>
+      }
+    >
       <div ref={story} tabIndex={-1} className="story">
         <Flip text={situation.endings[ending]} />
       </div>
@@ -65,11 +75,6 @@ export default function Result() {
         used.filter((phrase) => !missed.includes(phrase.id) && !misread.includes(phrase.id)),
       )}
       <NapOffer situationId={situation.id} />
-      <div className="actions">
-        <button type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Play again with other phrases" tr="Başka kalıplarla yeniden oyna" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

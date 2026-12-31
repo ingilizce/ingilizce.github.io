@@ -5,13 +5,10 @@ import type { AskQuestion, AskRound } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import Icon from './Icon';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
-import { restingScroll } from './useRestingScroll';
 
-const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** The answer is in the picture, and with all the notes one may have scrolled away from it. */
-export const lookUp = () => window.scrollTo({ top: restingScroll(), behavior: isStill() ? 'auto' : 'smooth' });
 const ICON = { useful: 'right', trap: 'wrong', idle: 'almost' } as const;
 
 const useSpeaker = (round: AskRound) => useGame((s) => s.situation!.cast.find((member) => member.id === round.speaker)!);
@@ -86,6 +83,7 @@ function List({ items, onPick, other, onOther }: ListProps) {
         <div className="actions">
           <button type="button" className="primary primary--quiet" onClick={() => isReady() && onOther()}>
             {other}
+            <Key pad="x" />
           </button>
         </div>
       )}
@@ -103,10 +101,6 @@ export default function Ask({ round }: { round: AskRound }) {
   const isAsking = canAsk && !isDeciding;
   /** Each step starts afresh. The heading and the list are neighbours, so they need keys of their own. */
   const step = `${isAsking ? 'ask' : 'promise'}-${asked.length}`;
-
-  useEffect(() => {
-    if (asked.length > 0) lookUp();
-  }, [asked.length]);
 
   return (
     <>
@@ -148,7 +142,6 @@ export default function Ask({ round }: { round: AskRound }) {
 export function Lesson({ round, answer }: { round: AskRound; answer: string }) {
   const asked = useGame((s) => s.asked);
   const { title, questions, isNews } = lessonOf(round, asked, answer);
-  useEffect(() => void lookUp(), []);
   return (
     <div className="phrase lesson">
       <p>

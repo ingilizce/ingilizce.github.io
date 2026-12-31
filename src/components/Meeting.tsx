@@ -21,6 +21,7 @@ import Repair, { Mended } from './Repair';
 import { Intent } from './Room';
 import Speak from './Speak';
 import { useSubject } from './Story';
+import Sheet from './Sheet';
 import { Flip, LanguageTag, Say, T, Turkish } from './text';
 import Tune, { Tuned } from './Tune';
 import { useGuard } from './useGuard';
@@ -205,6 +206,7 @@ export function Next({ about, isSkip = false }: { about: string; isSkip?: boolea
       type="button"
       className={isSkip ? 'primary primary--quiet' : 'primary'}
       aria-describedby={about}
+      data-back={isSkip ? '' : undefined}
       onClick={() => isReady() && next()}
     >
       {isSkip ? <T en="Leave it" tr="Böyle kalsın" /> : <T en="Next" tr="Devam" />}
@@ -227,7 +229,24 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
   const isDream = useIsDream();
 
   return (
-    <div className="outcome">
+    <Sheet
+      key={isChoosing ? 'choosing' : 'told'}
+      className="outcome"
+      actions={
+        <div className={repair && !isRepairing ? 'actions actions--two' : 'actions'}>
+          {repair && !isRepairing && (
+            <button type="button" className="primary primary--quiet" onClick={() => isReady() && setIsRepairing(true)}>
+              <T en="Save the moment" tr="Durumu toparla" />
+            </button>
+          )}
+          <Next key={repair?.chosen ? 'mended' : isChoosing ? 'choosing' : 'answered'} about={repair?.chosen ? 'mended' : 'why'} isSkip={isChoosing} />
+        </div>
+      }
+    >
+      {isChoosing && repair ? (
+        <Repair repair={repair} name={name} />
+      ) : (
+        <>
       {repair?.chosen && <Mended chosen={repair.chosen} />}
       <div id="why" className="why">
         <h2 className="verdict">
@@ -262,20 +281,13 @@ function Outcome({ round, feedback }: { round: Round; feedback: Feedback }) {
           )}
         </div>
       )}
-      {isChoosing && repair && <Repair repair={repair} name={name} />}
-      <div className={repair && !isRepairing ? 'actions actions--two' : 'actions'}>
-        {repair && !isRepairing && (
-          <button type="button" className="primary primary--quiet" onClick={() => isReady() && setIsRepairing(true)}>
-            <T en="Save the moment" tr="Durumu toparla" />
-          </button>
-        )}
-        <Next key={repair?.chosen ? 'mended' : isChoosing ? 'choosing' : 'answered'} about={repair?.chosen ? 'mended' : 'why'} isSkip={isChoosing} />
-      </div>
-    </div>
+        </>
+      )}
+    </Sheet>
   );
 }
 
-/** Your side of a round. The question keeps its space while the outcome covers it, so nothing jumps. */
+/** Your side of a round. The question stays while the outcome is shown, only out of sight. */
 export default function Meeting({ round }: { round: Round }) {
   const feedback = useGame((s) => s.feedback);
   const choose = useGame((s) => s.choose);

@@ -21,6 +21,7 @@ import Icon from './Icon';
 import Message, { CarriedMessage, PassTo } from './Messages';
 import NameTag from './NameTag';
 import Overhear from './Overhear';
+import { Key } from './Pad';
 import Practice from './Practice';
 import { CarriedPromise, FetchToo, GivePromised, Handover } from './Promises';
 import Stroll from './Stroll';
@@ -75,22 +76,23 @@ function Opening({ onPlaces }: { onPlaces: () => void }) {
   );
 }
 
-const REACH = 44;
+/** How far the knob goes, as a share of the width of the stick. */
+const REACH = 0.39;
 
 /** For thumbs: push it the way you want to go. */
 function Stick() {
   const knob = useRef<HTMLSpanElement>(null);
   const pointer = useRef<number | null>(null);
-  const set = (x: number, y: number) => {
-    const far = Math.max(1, Math.hypot(x, y) / REACH);
-    stick.x = x / far / REACH;
-    stick.y = -y / far / REACH;
+  const set = (x: number, y: number, reach = 1) => {
+    const far = Math.max(1, Math.hypot(x, y) / reach);
+    stick.x = x / far / reach;
+    stick.y = -y / far / reach;
     knob.current!.style.transform = `translate(${x / far}px, ${y / far}px)`;
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (pointer.current !== e.pointerId) return;
     const box = e.currentTarget.getBoundingClientRect();
-    set(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+    set(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2, box.width * REACH);
   };
   const release = () => {
     pointer.current = null;
@@ -190,11 +192,11 @@ function Walk() {
         {!find && !practice && !isAsking && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
             <T en="Practise your words" tr="Kelimelerini çalış" />
-            <kbd aria-hidden="true">P</kbd>
+            <Key name="P" />
           </button>
         )}
         {near && !find && !practice && !listening && !calling && !isAsking && (
-          <button type="button" className="primary act" onClick={act}>
+          <button type="button" className="primary act" data-back={said?.isLast ? '' : undefined} onClick={act}>
             {isDelivery ? (
               <GiveTo errand={errand!} />
             ) : isPromised ? (
@@ -214,7 +216,7 @@ function Walk() {
             ) : (
               <T en="Go on" tr="Devam et" />
             )}
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
         )}
       </div>

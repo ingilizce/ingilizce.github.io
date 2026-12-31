@@ -6,8 +6,11 @@ import { isMenuOpen } from '../stores/menu';
 import { useWords } from '../stores/words';
 import { tableSituation, useWorld } from '../stores/world';
 import Icon from './Icon';
+import Pages from './Pages';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 import '../styles/errands.css';
 
 type Props = {
@@ -56,7 +59,7 @@ function Offer({ errand, inMenu = false }: Props) {
         <button type="button" className="primary" data-wood={wood('teal')} onClick={take}>
           <T en="I'll take it" tr="Götürürüm" />
         </button>
-        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && drop()}>
+        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} data-back onClick={() => isReady() && drop()}>
           <T en="Not now" tr="Şimdi olmaz" />
         </button>
       </div>
@@ -73,6 +76,8 @@ function Delivery({ errand, inMenu = false }: Props) {
   const heading = useHeading();
   const wood = (tone: string) => (inMenu ? tone : undefined);
   const neighbour = personOf(from).name;
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -85,39 +90,43 @@ function Delivery({ errand, inMenu = false }: Props) {
   }, [options, inMenu, answer]);
 
   const goBack = () => {
-    if (!isReady()) return;
+    if (!isReady() || readOn()) return;
     leave();
     if (inMenu) useWorld.getState().talkTo(from);
   };
   return (
-    <div className="practice">
-      <div className="bubble" data-wood={wood('light')}>
-        <p ref={heading} tabIndex={-1} className="who">
-          <strong>{personOf(to).name}</strong>{' '}
-          <span>
-            · <T {...item} />
-          </span>
-        </p>
-        <Flip text={chosen ? chosen.reaction : line.say} />
+    <div ref={card} className="practice practice--sides">
+      <div className="them">
+        <div className="bubble" data-wood={wood('light')}>
+          <p ref={heading} tabIndex={-1} className="who">
+            <strong>{personOf(to).name}</strong>{' '}
+            <span>
+              · <T {...item} />
+            </span>
+          </p>
+          <Flip text={chosen ? chosen.reaction : line.say} />
+        </div>
       </div>
       {chosen ? (
         <>
-          <div className="bubble bubble--you" data-wood={wood('pale')}>
-            <p>
-              <span className={chosen.isRight ? undefined : 'crossed'}>{chosen.text}</span>
-            </p>
-            <div className="lesson">
-              <Flip text={chosen.why} />
-              {!chosen.isRight && (
-                <p>
-                  <T en="You needed:" tr="Doğrusu:" /> <strong>{right.text}</strong>
+          <div className="you">
+            <div className="bubble bubble--you" data-wood={wood('pale')}>
+              <Pages className="lesson">
+                <p className="said">
+                  <span className={chosen.isRight ? undefined : 'crossed'}>{chosen.text}</span>
                 </p>
-              )}
-              {!inMenu && (
-                <p>
-                  <T en={`${neighbour} would like to hear how it went.`} tr={`${neighbour} nasıl geçtiğini merak ediyor.`} />
-                </p>
-              )}
+                <Flip text={chosen.why} />
+                {!chosen.isRight && (
+                  <p>
+                    <T en="You needed:" tr="Doğrusu:" /> <strong>{right.text}</strong>
+                  </p>
+                )}
+                {!inMenu && (
+                  <p>
+                    <T en={`${neighbour} would like to hear how it went.`} tr={`${neighbour} nasıl geçtiğini merak ediyor.`} />
+                  </p>
+                )}
+              </Pages>
             </div>
           </div>
           <div className="practice-actions">
@@ -127,18 +136,18 @@ function Delivery({ errand, inMenu = false }: Props) {
           </div>
         </>
       ) : (
-        <ol className="practice-options errand-options">
-          {options.map((text, i) => (
-            <li key={text}>
-              <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(text)}>
+        <div className="you">
+          <Pages inMenu={inMenu} className="errand-options">
+            {options.map((text, i) => (
+              <button key={text} type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(text)}>
                 <span className="number" aria-hidden="true">
                   {i + 1}
                 </span>
                 <span>{text}</span>
               </button>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </Pages>
+        </div>
       )}
     </div>
   );
@@ -164,7 +173,7 @@ export function JoinToo() {
   return (
     <button type="button" className="primary primary--quiet act act--second" onClick={join}>
       <T en="Join the meeting" tr="Toplantıya katıl" />
-      <kbd aria-hidden="true">J</kbd>
+      <Key name="J" />
     </button>
   );
 }

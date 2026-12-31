@@ -30,6 +30,8 @@ export type Find = {
 type WordsState = {
   find: Find | null;
   practice: Practice | null;
+  /** A leaf you have just put back. It stays where it is until you have walked away from it. */
+  left: string | null;
 
   /** Picks up a leaf that is not yours yet. */
   pickUp: (id: string) => void;
@@ -38,6 +40,8 @@ type WordsState = {
   place: (piece: string) => void;
   /** An unfinished leaf goes back to its place. */
   letGo: () => void;
+  /** The same without walking away. */
+  putBack: () => void;
   /** Starts with a neighbour, or goes on with the next keyword. Does nothing before the first find. */
   practise: (who: string) => void;
   answer: (id: string) => void;
@@ -47,6 +51,7 @@ type WordsState = {
 export const useWords = create<WordsState>((set, get) => ({
   find: null,
   practice: null,
+  left: null,
 
   pickUp: (id) => {
     if (useGame.getState().progress.keywords[id] || get().find?.word === id) return;
@@ -74,6 +79,10 @@ export const useWords = create<WordsState>((set, get) => ({
   },
   letGo: () => {
     if (get().find) set({ find: null });
+  },
+  putBack: () => {
+    const { find } = get();
+    if (find) set({ find: null, left: find.word });
   },
   practise: (who) => {
     const { practice } = get();

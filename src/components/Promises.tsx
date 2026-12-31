@@ -10,6 +10,7 @@ import { handoverLine, isGift, isHandover, thingFor, usePromises, wayOf, type Fe
 import { useWords } from '../stores/words';
 import { tableSituation, useWorld } from '../stores/world';
 import Icon from './Icon';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import '../styles/promises.css';
@@ -261,7 +262,7 @@ export function FetchToo({ near }: { near: string }) {
       <span>
         <T en="Get:" tr="Al:" /> <T {...thing.item} />
       </span>
-      <kbd aria-hidden="true">G</kbd>
+      <Key name="G" />
     </button>
   );
 }

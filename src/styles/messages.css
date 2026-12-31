@@ -2,29 +2,24 @@
 .message-again {
   justify-self: start;
   align-self: flex-start;
-  min-height: 44px;
-  padding: 8px 18px 9px;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem 0.5625rem;
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
-  border-radius: 22px;
+  border-radius: 1.375rem;
   background: rgb(255 253 246 / 0.92);
   box-shadow: var(--lift);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 650;
 }
 .page--wooden .menu .message-again {
-  padding: 8px 26px;
+  padding: 0.5rem 1.625rem;
   color: #fff1d3;
 }
 .bubble.message-original {
   background: #efe6cf;
-  font-size: 17px;
-}
-.walk .practice > .message-original {
-  flex: 0 1 auto;
-  min-height: 60px;
-  overflow-y: auto;
+  font-size: 1.0625rem;
 }
 .message-facts {
   display: grid;
@@ -32,14 +27,14 @@
 }
 .message-facts li {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
   font-weight: 650;
 }
 .message-facts .icon {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 1.25rem;
+  height: 1.25rem;
   stroke-width: 2.6;
 }
 .message-facts [data-lost] {
@@ -55,8 +50,8 @@
   padding-bottom: 0;
 }
 .carried-words {
-  padding: 6px 0 0 14px;
-  font-size: 16px;
+  padding: 0.375rem 0 0 0.875rem;
+  font-size: 1rem;
   font-weight: 550;
 }
 .carried--message .carried-words .flip {
@@ -67,21 +62,21 @@
 .carried--message .message-again {
   width: auto;
   height: auto;
-  min-height: 44px;
-  padding: 6px 14px 8px;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem 0.5rem;
   background: none;
   box-shadow: none;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .message-again kbd {
-  min-width: 22px;
-  padding: 0 6px;
-  border-radius: 6px;
+  min-width: 1.375rem;
+  padding: 0 0.375rem;
+  border-radius: 0.375rem;
   background: rgb(50 43 61 / 0.12);
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: center;
 }
 @media (pointer: coarse) {
@@ -93,38 +88,41 @@
 /* Around a meeting */
 .message-report {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .message-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
 }
 .promise p[tabindex='-1'] {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
-/* Low and wide */
+/* A phone on its side */
 @media (max-height: 520px) and (min-width: 640px) {
+  .carried--message > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .carried--message p {
+    padding-bottom: 0.625rem;
+  }
+  .carried-words {
+    grid-area: 2 / 1 / auto / -1;
+    padding: 0 0 0.75rem 0.875rem;
+    font-size: 0.9375rem;
+  }
   .message-again {
-    min-height: 44px;
-    padding-block: 5px 6px;
-    font-size: 15px;
+    min-height: 2.75rem;
+    padding-block: 0.3125rem 0.375rem;
+    font-size: 0.9375rem;
   }
 }
-/* Four versions want comparing: on a phone the rack and the stick step aside for as long as you choose */
 @media (max-width: 599px) {
-  .forest:has(.message-options) :is(.rack, .stick) {
-    display: none;
-  }
-  .walk:has(.message-options) {
-    padding-bottom: max(24px, calc(var(--safe-bottom) + 12px));
-  }
-  .walk .practice:has(.message-options) {
-    --below: 24px;
-  }
   .message-options .word-choice {
-    padding-block: 7px 8px;
-    font-size: 16px;
+    padding-block: 0.4375rem 0.5rem;
+    font-size: 1rem;
   }
 }

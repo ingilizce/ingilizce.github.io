@@ -1,8 +1,8 @@
 /* "Read the room" and saving the moment after a bad answer */
 .listeners {
   display: grid;
-  gap: 8px;
-  padding-top: 12px;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
   border-top: 1.5px solid var(--ink);
 }
 .listeners h2 {
@@ -10,7 +10,7 @@
 }
 .listeners ul {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .listeners strong {
   color: var(--person-dark);
@@ -21,8 +21,8 @@
 }
 .listener > div {
   display: grid;
-  gap: 6px;
-  padding-bottom: 6px;
+  gap: 0.375rem;
+  padding-bottom: 0.375rem;
 }
 .listener > div[hidden] {
   display: none;
@@ -30,30 +30,26 @@
 
 .repair {
   display: grid;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1.5px solid var(--ink);
-  /* The buttons stay at the lower edge and must not cover the last way */
-  scroll-margin-bottom: 96px;
+  gap: 0.625rem;
 }
 .mended {
-  padding-bottom: 12px;
+  padding-bottom: 0.75rem;
   border-bottom: 1.5px solid var(--ink);
 }
 /* The first verdict steps back behind the newer one */
 .mended ~ .why .verdict {
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 .actions--two {
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .actions--two .primary {
   min-width: 0;
-  padding-inline: 12px;
+  padding-inline: 0.75rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .listeners,
   .repair,
   .mended {
@@ -61,24 +57,40 @@
   }
   .listeners ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-  /* The words on top, the buttons at the bottom, and this between them */
-  .briefing:has(.listeners),
-  .outcome:has(.repair, .mended) {
-    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
   }
   .actions--two {
     grid-template-columns: auto auto;
     justify-content: start;
   }
   .actions--two .primary {
-    min-width: 170px;
+    min-width: 10.625rem;
   }
 }
 @media (max-height: 520px) and (min-width: 640px) {
   .listeners ul {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 0.5rem;
+  }
+}
+
+/* The note about a listener takes the place of what one does not need while reading it, so that nothing gets smaller */
+.task:has(.listener [aria-expanded='true']) > .speak,
+.tune:has(.listener [aria-expanded='true']) .tune-note {
+  display: none;
+}
+.tune-aside:has(.listener [aria-expanded='true']) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 820px) and (min-height: 521px) {
+  .listener > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    padding: 0;
+  }
+}
+@media (max-width: 639px), (max-height: 520px) {
+  .tune:has(.listener [aria-expanded='true']) > :is(.question, .intent, .tune-result) {
+    display: none;
   }
 }

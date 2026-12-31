@@ -4,14 +4,14 @@
 }
 .on-table {
   position: relative;
-  padding: 2px max(var(--edge), calc(50% - 548px)) 6px;
+  padding: 2px max(var(--edge), calc(50% - 34.25rem)) 0.375rem;
   background: var(--stage);
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-align: center;
   text-wrap: balance;
 }
 .on-table b {
-  margin-right: 5px;
+  margin-right: 0.3125rem;
   font-weight: 750;
 }
 .on-table-item + .on-table-item::before {
@@ -19,7 +19,7 @@
 }
 /* What has just changed is marked for a moment, after the reaction has appeared */
 .on-table-item > [data-changed] {
-  border-radius: 4px;
+  border-radius: 0.25rem;
   animation: mark 2.4s 500ms;
 }
 @keyframes mark {
@@ -31,36 +31,36 @@
 
 .actions:has(> .second-way) {
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .actions > .primary:has(+ .second-way),
 .actions > .second-way {
   min-width: 0;
-  padding-inline: 12px;
+  padding-inline: 0.75rem;
 }
 .last-time {
-  margin-top: 8px;
+  margin-top: 0.5rem;
   color: var(--quiet);
 }
 .story-end {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .menu .track .ready--story {
-  margin-top: 7px;
+  margin-top: 0.4375rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 820px) and (min-height: 521px) {
   .actions:has(> .second-way) {
     grid-template-columns: auto auto;
     justify-content: start;
-    gap: 12px;
+    gap: 0.75rem;
   }
   .actions > .primary:has(+ .second-way),
   .actions > .second-way {
-    min-width: 220px;
-    padding-inline: 28px;
+    min-width: 13.75rem;
+    padding-inline: 1.75rem;
   }
 }
 
@@ -74,11 +74,11 @@
     z-index: 1;
     align-self: start;
     padding-inline: var(--edge);
-    font-size: 14px;
+    font-size: 0.875rem;
     text-align: left;
     text-wrap: wrap;
   }
   .on-table + .panel {
-    padding-top: 46px;
+    padding-top: 2.875rem;
   }
 }

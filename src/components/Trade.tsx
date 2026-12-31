@@ -10,6 +10,7 @@ import Icon from './Icon';
 import { Next, TRAP } from './Meeting';
 import Other from './Other';
 import { Phrases } from './Story';
+import Sheet from './Sheet';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 
@@ -67,7 +68,19 @@ export function TradeBriefing() {
   const isReady = useGuard();
   useEffect(() => button.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="briefing">
+    <Sheet
+      className="briefing"
+      actions={
+        <div className="actions">
+          <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Start" tr="Başla" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
+            <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <Flip text={scene.brief} />
       <div className="goal">
         <h2>
@@ -87,15 +100,7 @@ export function TradeBriefing() {
         )}
         <Other to="floor" situationId={scene.situation} />
       </div>
-      <div className="actions">
-        <button ref={button} type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Start" tr="Başla" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
-          <T en="Practise the phrases first" tr="Önce kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -207,7 +212,7 @@ function Choices({ trade }: { trade: State }) {
       <ol className={trade.step === 'choose' || trade.step === 'offer' ? 'choices choices--short' : 'choices'}>
         {tradeOptions(trade).map(({ id, text }, i) => (
           <li key={id}>
-            <button type="button" className={id === BACK ? 'choice choice--away' : 'choice'} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && choose(id)}>
+            <button type="button" className={id === BACK ? 'choice choice--away' : 'choice'} data-back={id === BACK ? '' : undefined} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && choose(id)}>
               <span className="number" aria-hidden="true">
                 {i + 1}
               </span>
@@ -238,7 +243,14 @@ function Outcome({ trade, feedback }: { trade: State; feedback: Feedback }) {
   const { kind, trap, needed } = trade.outcome!;
   const { icon, text } = kind === 'mistake' ? { icon: 'wrong' as const, text: TRAP[trap!] } : VERDICT[kind];
   return (
-    <div className="outcome">
+    <Sheet
+      className="outcome"
+      actions={
+        <div className="actions">
+          <Next about="why" />
+        </div>
+      }
+    >
       <div id="why" className="why">
         <h2 className="verdict">
           <Icon name={icon} />
@@ -246,7 +258,6 @@ function Outcome({ trade, feedback }: { trade: State; feedback: Feedback }) {
         </h2>
         <Flip text={feedback.why} />
       </div>
-      <div className="trade-after">
         {needed && (
           <div className="phrase">
             <p>
@@ -258,11 +269,7 @@ function Outcome({ trade, feedback }: { trade: State; feedback: Feedback }) {
           </div>
         )}
         <Notes trade={trade} />
-      </div>
-      <div className="actions">
-        <Next about="why" />
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -297,15 +304,14 @@ function Truths({ trade }: { trade: State }) {
   const cast = useCast();
   const gifts = giftsOf(trade);
   return (
-    <section className="truths">
-      <h2>
+    <>
+      <h2 className="truths">
         <T en="What they really wanted" tr="Aslında ne istiyorlardı?" />
       </h2>
-      <ul>
         {truthsOf(trade).map(({ who, truth, fate, isAgreed, questions }) => {
           const { name, seat } = cast.find((member) => member.id === who)!;
           return (
-            <li key={who} data-seat={seat}>
+            <div key={who} className="truth" data-seat={seat}>
               <h3>
                 {isAgreed && <Icon name="right" />}
                 {name}
@@ -317,10 +323,9 @@ function Truths({ trade }: { trade: State }) {
                   <b lang="en">{text}</b>
                 </p>
               ))}
-            </li>
+            </div>
           );
         })}
-      </ul>
       {gifts.length > 0 && (
         <div className="gifts">
           <h3>
@@ -335,7 +340,7 @@ function Truths({ trade }: { trade: State }) {
           </ul>
         </div>
       )}
-    </section>
+    </>
   );
 }
 
@@ -348,21 +353,25 @@ export function TradeResult() {
   const words = useRef<HTMLDivElement>(null);
   useEffect(() => words.current?.focus({ preventScroll: true }), []);
   return (
-    <div className="result">
+    <Sheet
+      className="result"
+      actions={
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => isReady() && start()}>
+            <T en="Try another way" tr="Başka türlü dene" />
+          </button>
+          <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
+            <T en="Practise the phrases" tr="Kalıpları çalış" />
+          </button>
+        </div>
+      }
+    >
       <div ref={words} tabIndex={-1} className="story">
         <Flip text={tradeStory(trade).story} />
       </div>
       <Truths trade={trade} />
       <Phrases title={{ en: 'Practise again', tr: 'Bir daha çalış' }} ids={missed} />
       <Phrases title={{ en: 'You used these well', tr: 'Bunları yerinde kullandın' }} ids={trade.used.filter((id) => !missed.includes(id))} />
-      <div className="actions">
-        <button type="button" className="primary" onClick={() => isReady() && start()}>
-          <T en="Try another way" tr="Başka türlü dene" />
-        </button>
-        <button type="button" className="primary primary--quiet second-way" onClick={() => isReady() && openBriefing(scene.situation)}>
-          <T en="Practise the phrases" tr="Kalıpları çalış" />
-        </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

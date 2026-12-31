@@ -1,0 +1,35 @@
+/* Long lists in pages (Pages.tsx) */
+.pages {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.pages:focus {
+  outline: none;
+}
+/* What is in a section or a list takes part in the layout of the page by itself */
+.pages:not(.pages--whole) :is(section, section > ol, section > ul),
+.pages:not(.pages--whole) > :is(ol, ul) {
+  display: contents;
+}
+.pages [data-off-page] {
+  display: none !important;
+}
+.page-turner {
+  flex: none;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.page-turner p {
+  min-width: 4.5rem;
+  text-align: center;
+}
+.page-turner [aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}

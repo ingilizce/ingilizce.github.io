@@ -12,7 +12,7 @@ import { isMenuOpen } from '../stores/menu';
 import { isCaught, useOverhear } from '../stores/overhear';
 import { useWords } from '../stores/words';
 import { companion, isWaiting, useStroll } from '../stores/stroll';
-import { MEETING, stick, useWorld } from '../stores/world';
+import { MEETING, gaze, isWalking, stick, useWorld } from '../stores/world';
 import { LOST, PARTED, STROLL_PACE, THINK_PACE } from './beside';
 import { ANKLE, blinkNow, clampTurn, modelUrl, rigOf, setEars, setFace, setLeg, sitLegs } from './body';
 import forest from './forest.json';
@@ -37,11 +37,13 @@ const KEYS: Record<string, [number, number]> = {
   KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],
   KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0],
 };
+/** With the stick of a gamepad, per second. */
+const GAZE = { yaw: 2.6, pitch: 1.3, zoom: 1.1 };
+const PITCH = { min: 0.06, max: 1.1 };
 const ZOOM = { min: 0.55, max: 1.7 };
 const ZOOM_KEYS: Record<string, number> = { Equal: 0.85, NumpadAdd: 0.85, Minus: 1.18, NumpadSubtract: 1.18 };
 const isTyping = () => isMenuOpen() || !!document.activeElement?.closest('input, textarea, select');
 const isOnControl = () => !!document.activeElement?.closest('button, a, summary');
-const isWalking = () => useWorld.getState().mode === 'walking' && useGame.getState().screen === 'map';
 
 /** Keys, drags on the picture to look around, wheel or two fingers to come closer, and taps to walk somewhere. Returns the keys held down. */
 function useControls(live: Live) {
@@ -80,6 +82,8 @@ function useControls(live: Live) {
     };
     const onKeyUp = (e: KeyboardEvent) => held.delete(e.code);
     const letGo = () => held.clear();
+    // A gamepad is read elsewhere; it only wakes the picture.
+    const onPad = () => stir();
 
     let drag: { id: number; x: number; y: number; moved: number } | null = null;
     let second: { id: number; x: number; y: number } | null = null;
@@ -111,7 +115,7 @@ function useControls(live: Live) {
       if (drag.moved < 8) return;
       const { view } = live;
       view.yaw -= dx * 0.006;
-      view.pitch = Math.min(1.1, Math.max(0.06, view.pitch + dy * 0.004));
+      view.pitch = MathUtils.clamp(view.pitch + dy * 0.004, PITCH.min, PITCH.max);
       view.touchedAt = live.now;
       stir();
     };
@@ -145,6 +149,7 @@ function useControls(live: Live) {
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', letGo);
+    window.addEventListener('pad', onPad);
     canvas.addEventListener('pointerdown', onDown);
     canvas.addEventListener('pointermove', onMove);
     canvas.addEventListener('pointerup', onUp);
@@ -154,6 +159,7 @@ function useControls(live: Live) {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', letGo);
+      window.removeEventListener('pad', onPad);
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);
@@ -186,13 +192,14 @@ function whoIsNear(x: number, z: number) {
 
 /** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
 function lookForLeaves(x: number, z: number) {
-  const { find, pickUp, letGo } = useWords.getState();
+  const { find, left, pickUp, letGo } = useWords.getState();
   if (find) {
     const [leafX, leafZ] = findKeyword(find.word).at;
     if (Math.hypot(leafX - x, leafZ - z) > 3) letGo();
   }
   const leaf = leavesLeft().find((one) => Math.hypot(one.x - x, one.z - z) < 0.75);
-  if (!leaf || leaf.id === find?.word) return false;
+  if (left && leaf?.id !== left) useWords.setState({ left: null });
+  if (!leaf || leaf.id === find?.word || leaf.id === left) return false;
   pickUp(leaf.id);
   return true;
 }
@@ -267,6 +274,13 @@ export function Player({ live }: { live: Live }) {
     if (live.partner) {
       const towards = Math.atan2(live.partner.x - you.at.x, live.partner.z - you.at.z);
       you.heading += turnTo(you.heading, towards) * (still ? 1 : 1 - Math.exp(-7 * delta));
+    }
+
+    if (isWalking() && (gaze.x || gaze.y || gaze.zoom)) {
+      view.yaw -= gaze.x * GAZE.yaw * delta;
+      view.pitch = MathUtils.clamp(view.pitch - gaze.y * GAZE.pitch * delta, PITCH.min, PITCH.max);
+      view.zoom = MathUtils.clamp(view.zoom * Math.exp(gaze.zoom * GAZE.zoom * delta), ZOOM.min, ZOOM.max);
+      if (gaze.x || gaze.y) view.touchedAt = now;
     }
 
     // Where to

@@ -3,8 +3,11 @@ import { personOf } from '../game/errands';
 import { byeOf, chosenIn, findStroll, isYours, lineOf, repliesTo, stageOf, wayOf, wordsOf, type Talk } from '../game/stroll';
 import { isMenuOpen } from '../stores/menu';
 import { isWaiting, useStroll, type Strolling } from '../stores/stroll';
+import Pages from './Pages';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
+import { useReadOn } from './useReadOn';
 import '../styles/errands.css';
 import '../styles/overhear.css';
 import '../styles/stroll.css';
@@ -32,7 +35,7 @@ function Offer({ now, inMenu }: Required<Props>) {
   const heading = useHeading();
   const wood = (tone: string) => (inMenu ? tone : undefined);
   return (
-    <div className="practice overhear stroll">
+    <div className="practice overhear stroll shows-face">
       <div className="bubble" data-wood={wood('light')}>
         <p ref={heading} tabIndex={-1} className="who">
           <strong>{personOf(who).name}</strong>{' '}
@@ -45,9 +48,9 @@ function Offer({ now, inMenu }: Required<Props>) {
       <div className="practice-actions">
         <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && accept()}>
           <T en="Walk along" tr="Birlikte yürü" />
-          <kbd aria-hidden="true">E</kbd>
+          <Key name="E" />
         </button>
-        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && decline()}>
+        <button type="button" className="primary primary--quiet" data-wood={wood('dark')} data-back onClick={() => isReady() && decline()}>
           <T en="Not now" tr="Şimdi olmaz" />
         </button>
       </div>
@@ -71,6 +74,8 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
   const way = inMenu ? wayOf(talk) : null;
   const bye = byeOf(talk);
   const wood = (tone: string) => (inMenu ? tone : undefined);
+  const card = useRef<HTMLDivElement>(null);
+  const readOn = useReadOn(card, inMenu);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -85,80 +90,85 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  const hasYours = isOpen || (chosen && !isMoving);
   return (
-    <div className="practice overhear stroll">
-      <div className="bubble" data-wood={wood('light')}>
-        <p ref={heading} tabIndex={-1} className="who">
-          <strong>{name}</strong>{' '}
-          <span>
-            · <T {...to} />
-          </span>
-        </p>
-        {way && (
-          <p className="stroll-stage">
-            <T {...way} />
+    <div ref={card} className={`practice overhear stroll shows-face ${hasYours ? 'practice--sides' : ''} ${isMoving ? 'is-moving' : ''}`}>
+      <div className="them">
+        <div className="bubble" data-wood={wood('light')}>
+          <p ref={heading} tabIndex={-1} className="who">
+            <strong>{name}</strong>{' '}
+            <span>
+              · <T {...to} />
+            </span>
           </p>
-        )}
-        {talk.step === 'starting' ? (
-          <p className="stroll-stage">
-            <T en="You set out together." tr="Birlikte yola çıkıyorsunuz." />
-          </p>
-        ) : (
-          <Flip text={lineOf(talk)} />
-        )}
-        {bye && <Flip text={bye} />}
-        {stage && (
-          // Also in the forest: from behind, one sees the distance but not the face.
-          <p className="stroll-stage">
-            <T {...stage} />
-          </p>
-        )}
-        {isApart && !inMenu && (
-          <p className="stroll-stage">
-            <T en={`${name} is waiting for you.`} tr={`${name} seni bekliyor.`} />
-          </p>
-        )}
+          {way && (
+            <p className="stroll-stage">
+              <T {...way} />
+            </p>
+          )}
+          {talk.step === 'starting' ? (
+            <p className="stroll-stage">
+              <T en="You set out together." tr="Birlikte yola çıkıyorsunuz." />
+            </p>
+          ) : (
+            <Flip text={lineOf(talk)} />
+          )}
+          {bye && <Flip text={bye} />}
+          {stage && !isApart && (
+            // Also in the forest: from behind, one sees the distance but not the face.
+            <p className="stroll-stage">
+              <T {...stage} />
+            </p>
+          )}
+          {isApart && !inMenu && (
+            <p className="stroll-stage">
+              <T en={`${name} is waiting for you.`} tr={`${name} seni bekliyor.`} />
+            </p>
+          )}
+        </div>
       </div>
       {/* Once you walk on, there is something to look at. */}
       {chosen && !isMoving && (
-        <div className="bubble bubble--you" data-wood={wood('pale')}>
-          <p>
-            <span className={isYours(chosen) ? undefined : 'crossed'}>{wordsOf(chosen)}</span>
-          </p>
-          <div className="lesson">
-            <Flip text={chosen.why} />
-            {kind !== 'good' && (
-              <p>
-                {bye ? <T en="A good way out:" tr="İyi bir veda:" /> : <T en="This keeps it alive:" tr="Sohbeti canlı tutan cevap:" />} <strong>{wordsOf(replies!.good)}</strong>
+        <div className="you">
+          <div className="bubble bubble--you" data-wood={wood('pale')}>
+            <Pages className="lesson">
+              <p className="said">
+                <span className={isYours(chosen) ? undefined : 'crossed'}>{wordsOf(chosen)}</span>
               </p>
-            )}
+              <Flip text={chosen.why} />
+              {kind !== 'good' && (
+                <p>
+                  {bye ? <T en="A good way out:" tr="İyi bir veda:" /> : <T en="This keeps it alive:" tr="Sohbeti canlı tutan cevap:" />} <strong>{wordsOf(replies!.good)}</strong>
+                </p>
+              )}
+            </Pages>
           </div>
         </div>
       )}
       {isOpen && (
-        <ol className="practice-options errand-options">
-          {options.map((option, i) => (
-            <li key={option}>
-              <button type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(option)}>
+        <div className="you">
+          <Pages inMenu={inMenu} className="errand-options">
+            {options.map((option, i) => (
+              <button key={option} type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(option)}>
                 <span className="number" aria-hidden="true">
                   {i + 1}
                 </span>
                 <span>{wordsOf(replies![option])}</span>
               </button>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </Pages>
+        </div>
       )}
       {!isOpen && (
         <div className="practice-actions">
-          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && (isWaiting(talk) ? goOn() : leave())}>
+          <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && !readOn() && (isWaiting(talk) ? goOn() : leave())}>
             {isWaiting(talk) ? <T en="Go on" tr="Devam et" /> : <T en="Bye!" tr="Görüşürüz!" />}
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
           {canExcuse && (
-            <button type="button" className="primary primary--quiet" data-wood={wood('dark')} aria-keyshortcuts="g" onClick={() => isReady() && excuse()}>
+            <button type="button" className="primary primary--quiet" data-wood={wood('dark')} aria-keyshortcuts="g" data-back onClick={() => isReady() && excuse()}>
               <T en="I have to go" tr="Gitmem lazım" />
-              <kbd aria-hidden="true">G</kbd>
+              <Key name="G" />
             </button>
           )}
         </div>

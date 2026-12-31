@@ -1,17 +1,17 @@
 /* A walk with a neighbour. The bubbles, options and buttons are those of errands and overhearing. */
 .stroll .flip + .flip {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 .stroll-stage {
   color: var(--quiet);
-  font-size: 16px;
+  font-size: 1rem;
   text-wrap: pretty;
 }
 .stroll .flip + .stroll-stage {
-  margin-top: 6px;
+  margin-top: 0.375rem;
 }
 .stroll-stage + .flip {
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 .page--wooden .menu .stroll-stage {
   color: #3c2a30;
@@ -19,6 +19,6 @@
 /* Low and wide */
 @media (max-height: 520px) and (min-width: 640px) {
   .stroll-stage {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }

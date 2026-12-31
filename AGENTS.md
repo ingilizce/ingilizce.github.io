@@ -66,10 +66,12 @@ src/hearing/        Moonshine in a web worker: tells which answer the learner sa
 src/stores/name.ts  what the others call you
 src/stores/menu.ts  which page of the game menu is open
 src/stores/voice.ts what is being heard right now, for the mouths
+src/input/          the gamepad: reading it, moving the focus, letters on the screen (hints and signs are in components/Pad.tsx)
 src/music/          the tune in the background, made with Web Audio
 src/nature/         wind, water, birds and footsteps, also made with Web Audio
 src/pages/          Astro routes
 assets/blender/     .blend source files and the scripts that make them (not served)
+assets/fit/         plays the game at many screen sizes and lists what does not fit (not served)
 assets/share/       the script that sets up the picture of a shared link (not served)
 assets/voice/       the scripts that prepare pronunciations, voices and hearing (not served)
 public/models/      exported .glb files
@@ -111,6 +113,16 @@ public/models/      exported .glb files
 
 ## Web conventions
 
+- **Nothing scrolls.** It is a full-screen game: every screen shows all of its words and buttons at once, from a small phone to a television. Everything is laid out for 1280 x 720, and the size of `html` in `global.css` lets it grow with the screen, so write sizes in `rem` (media queries stay in px) and never count on 16 px in JavaScript.
+- What does not fit gets a better layout first, then pages: `Pages.tsx` packs its children into as many pages as they need, and `Sheet.tsx` is that with the buttons always in view (briefings, explanations, results). Give it many small children, not one tall one. Last, `useFit.ts` makes the words a little smaller, never below 0.7.
+- After changing a layout or adding longer texts, run the audits in `assets/fit/` in the browser: `audit.js` plays every kind of conversation at ten screen sizes in both languages, `menu.js` opens every page of the menu, and `forest.js` everything that can stand over the walk. They list what is cut off, sticks out or scrolls, and should list nothing. `audit({ pad: true })` does it with the hints of a gamepad.
+- After merging or editing a store, restart `pnpm dev` before an audit: otherwise the page and the script may hold two copies of it.
+- What is direct in `Pages` or in its sections and lists counts as one piece; those sections and lists have no box of their own (`display: contents`), except in a `Sheet`. `data-new-page` begins a new page.
+- A page of the menu uses `Pages inMenu` or `Sections`, inside `MenuBody` if a card can take its place. A page below another registers its way back with `useMenuBack`. Styles are in `src/styles/menu.css`, for wood (`.page--wooden`) and without.
+- A card over the walk has three layouts: upright, wide, and low (a phone on its side, where it stands on the right). Their words go in `.them`, yours in `.you`, long texts in `Pages`, and its "go on" button calls `readOn()` first, which turns the page. The limits of the low layout are in the CSS and in `CameraRig.tsx` (`LOW`, `BESIDE`): change both.
+- **The whole game can be played with a gamepad.** `src/input/drive.ts` only does what a person could do with the page: it moves the focus, presses buttons and pushes the stick of the walk. So whatever one can do must be a real button that can have the focus, and then it works by itself.
+- Marks for the gamepad: `data-back` on the way back or out (B), `data-turn="back"` and `"on"` on what turns pages (LB, RB), `data-pad-first` on what gets the focus first in a new step. Write the sign of a key as `<Key name="E" />`; it changes to the button of the gamepad in use, and that button presses it. `<Key pad="x" />` shows only with a gamepad.
+- `is-pad` on the root means that a gamepad is in use; a mouse, a finger or a key ends it. Try it without one through `assets/fit/fake-pad.js`. Browsers may not take its buttons for a gesture, so sound and full screen can need one touch or key first; a hint says so.
 - Scene and interface never talk directly: both read and call the stores in `src/stores/`. Rules belong there or in `src/game/`, with tests.
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
 - One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
@@ -124,7 +136,7 @@ public/models/      exported .glb files
 - Everything must also be reachable through the "Places" list, for keyboards, screen readers and devices without WebGL.
 - The game must stay fully playable without the 3D scene and without sound.
 - Neighbours can be away from home: use `placeOf` and `areHome` in `Neighbour.tsx`, never `forest.folk`.
-- Where a face or a distance answers the learner, it must stay above the words: `raiseNow` in `CameraRig.tsx` moves the picture up on the walk.
+- Where a face or a distance answers the learner, it must stay above the words: `shiftNow` in `CameraRig.tsx` moves the picture up on the walk, or to the side on a low screen.
 - A dragged tile stays exactly under the pointer, and the others make room. Tap and keyboard do everything drag does.
 - The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`, version 3 `diary`; older ones are still read). `diary` holds what happened, by event id: how often, how it ended last, and when. A dream writes only there, and a story only there and to its phrases. Call `hydrate()` after mount; the prerendered page has no progress.
