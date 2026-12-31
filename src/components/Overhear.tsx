@@ -9,6 +9,7 @@ import { isCaught, useOverhear, type Listening } from '../stores/overhear';
 import { useSpoken } from '../stores/spoken';
 import { tableSituation } from '../stores/world';
 import Pages from './Pages';
+import { Key } from './Pad';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
 import { useReadOn } from './useReadOn';
@@ -159,19 +160,19 @@ function Step({ now, inMenu = false }: Props) {
         {next && (
           <button type="button" className="primary" data-wood={wood('teal')} data-back={step === 'end' ? '' : undefined} onClick={() => isReady() && !readOn() && goOn()}>
             <T {...next} />
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
         )}
         {canAgain && (
           <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => isReady() && again()}>
             {canSpeak ? <T en="Listen again" tr="Tekrar dinle" /> : <T en="Read it again" tr="Tekrar oku" />}
-            <kbd aria-hidden="true">R</kbd>
+            <Key name="R" />
           </button>
         )}
         {canShow && (
           <button type="button" className="primary primary--quiet" data-wood={wood('dark')} onClick={() => showWords(!isRead)}>
             {isRead ? <T en="Hide the words" tr="Yazıyı gizle" /> : <T en="Show the words" tr="Yazıyı göster" />}
-            <kbd aria-hidden="true">T</kbd>
+            <Key name="T" />
           </button>
         )}
         {inMenu && step !== 'end' && (

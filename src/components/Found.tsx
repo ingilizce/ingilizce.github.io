@@ -3,6 +3,7 @@ import { findKeyword } from '../game/content';
 import { puzzleOf } from '../game/practice';
 import { isMenuOpen } from '../stores/menu';
 import { isKept, useWords, type Find } from '../stores/words';
+import { Key } from './Pad';
 import { Blank, Flip, T } from './text';
 import { useGuard } from './useGuard';
 import { KIND } from './Words';
@@ -107,7 +108,7 @@ function Step({ find, step, inMenu = false }: Props & { step: 'card' | 'puzzle' 
       ) : (
         <button type="button" className="primary act" data-wood={wood('teal')} onClick={() => isReady() && goOn()}>
           {step === 'card' ? <T en="Try it" tr="Dene" /> : <T en="Go on" tr="Devam et" />}
-          {!inMenu && <kbd aria-hidden="true">E</kbd>}
+          {!inMenu && <Key name="E" />}
         </button>
       )}
     </div>

@@ -7,6 +7,7 @@ import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useVoice } from '../stores/voice';
 import Icon from './Icon';
+import { Key } from './Pad';
 import { T } from './text';
 import { hush } from './useSpeech';
 
@@ -145,6 +146,7 @@ export default function Speak({ round }: { round: SpokenRound }) {
           <T {...LABEL[state]} />
           {isLoading && ` ${Math.floor(progress * 100)}%`}
         </span>
+        <Key pad="y" />
       </button>
       <p className="speak-note" aria-live="polite">
         {note && <T {...note} />}

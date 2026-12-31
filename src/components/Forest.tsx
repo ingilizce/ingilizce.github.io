@@ -21,6 +21,7 @@ import Icon from './Icon';
 import Message, { CarriedMessage, PassTo } from './Messages';
 import NameTag from './NameTag';
 import Overhear from './Overhear';
+import { Key } from './Pad';
 import Practice from './Practice';
 import { CarriedPromise, FetchToo, GivePromised, Handover } from './Promises';
 import Stroll from './Stroll';
@@ -191,7 +192,7 @@ function Walk() {
         {!find && !practice && !isAsking && one && hasWords && (
           <button type="button" className="primary primary--quiet act act--second" onClick={practise}>
             <T en="Practise your words" tr="Kelimelerini çalış" />
-            <kbd aria-hidden="true">P</kbd>
+            <Key name="P" />
           </button>
         )}
         {near && !find && !practice && !listening && !calling && !isAsking && (
@@ -215,7 +216,7 @@ function Walk() {
             ) : (
               <T en="Go on" tr="Devam et" />
             )}
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
         )}
       </div>

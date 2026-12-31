@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import type { Round, Tile } from '../game/types';
 import { useGame } from '../stores/game';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { fitOf } from './useFit';
 
@@ -274,6 +275,7 @@ export default function Build({ round }: { round: BuildRound }) {
       <div className="actions">
         <button type="button" className="primary" aria-disabled={built.length === 0} onClick={say}>
           <T en="Say it" tr="Söyle" />
+          <Key pad="x" />
         </button>
       </div>
 

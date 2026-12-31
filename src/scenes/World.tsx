@@ -72,6 +72,7 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
     motion.addEventListener('change', start);
     window.addEventListener('pointermove', stir);
     window.addEventListener('keydown', stir);
+    window.addEventListener('pad', stir);
     const unsubscribe = useGame.subscribe((s, before) => {
       if (s.utterance !== before.utterance) live.beats = planBeats(s, before, seconds());
       start();
@@ -88,6 +89,7 @@ function Clock({ live, onSlow }: { live: Live; onSlow: () => void }) {
       motion.removeEventListener('change', start);
       window.removeEventListener('pointermove', stir);
       window.removeEventListener('keydown', stir);
+      window.removeEventListener('pad', stir);
       unsubscribe();
       unsubscribeWorld();
       unsubscribeWords();

@@ -5,6 +5,7 @@ import type { AskQuestion, AskRound } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import Icon from './Icon';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 
@@ -82,6 +83,7 @@ function List({ items, onPick, other, onOther }: ListProps) {
         <div className="actions">
           <button type="button" className="primary primary--quiet" onClick={() => isReady() && onOther()}>
             {other}
+            <Key pad="x" />
           </button>
         </div>
       )}

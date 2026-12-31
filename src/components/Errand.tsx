@@ -7,6 +7,7 @@ import { useWords } from '../stores/words';
 import { tableSituation, useWorld } from '../stores/world';
 import Icon from './Icon';
 import Pages from './Pages';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import { useReadOn } from './useReadOn';
@@ -172,7 +173,7 @@ export function JoinToo() {
   return (
     <button type="button" className="primary primary--quiet act act--second" onClick={join}>
       <T en="Join the meeting" tr="Toplantıya katıl" />
-      <kbd aria-hidden="true">J</kbd>
+      <Key name="J" />
     </button>
   );
 }

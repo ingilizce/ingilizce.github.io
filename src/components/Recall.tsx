@@ -2,7 +2,10 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { gapsOf } from '../game/recall';
 import type { Round } from '../game/types';
 import { useGame } from '../stores/game';
+import { isPadUsed } from '../stores/pad';
 import '../styles/recall.css';
+import { Key } from './Pad';
+import { RecallKeys } from './PadKeys';
 import { T } from './text';
 import { useFixedHeight } from './useFixedHeight';
 import { useGuard } from './useGuard';
@@ -25,7 +28,7 @@ export default function Recall({ round }: { round: RecallRound }) {
 
   // On a phone the keyboard would jump up over the words, so there a tap opens it.
   useEffect(() => {
-    if (matchMedia('(pointer: fine)').matches) field.current?.focus({ preventScroll: true });
+    if (matchMedia('(pointer: fine)').matches && !isPadUsed()) field.current?.focus({ preventScroll: true });
   }, []);
 
   const gaps = gapsOf(phrase.text, revealed);
@@ -72,9 +75,11 @@ export default function Recall({ round }: { round: RecallRound }) {
         onChange={(e) => setDraft(e.target.value.replaceAll('\n', ' '))}
         onKeyDown={onKeyDown}
       />
+      <RecallKeys draft={draft} gaps={gaps} onDraft={setDraft} field={field} />
       <div className="recall-actions">
         <button type="button" className="primary" aria-disabled={!draft.trim()} onClick={say}>
           <T en="Say it" tr="Söyle" />
+          <Key pad="x" />
         </button>
         <button
           type="button"
@@ -85,6 +90,7 @@ export default function Recall({ round }: { round: RecallRound }) {
           onClick={() => hint(draft)}
         >
           <T en="Show a word" tr="Bir kelime göster" />
+          <Key pad="y" />
         </button>
         <button type="button" className="plain" onClick={() => isReady() && giveUp()}>
           <T en="I don’t remember" tr="Hatırlamıyorum" />

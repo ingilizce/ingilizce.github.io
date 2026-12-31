@@ -4,6 +4,7 @@ import { byeOf, chosenIn, findStroll, isYours, lineOf, repliesTo, stageOf, wayOf
 import { isMenuOpen } from '../stores/menu';
 import { isWaiting, useStroll, type Strolling } from '../stores/stroll';
 import Pages from './Pages';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import { useReadOn } from './useReadOn';
@@ -47,7 +48,7 @@ function Offer({ now, inMenu }: Required<Props>) {
       <div className="practice-actions">
         <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && accept()}>
           <T en="Walk along" tr="Birlikte yürü" />
-          <kbd aria-hidden="true">E</kbd>
+          <Key name="E" />
         </button>
         <button type="button" className="primary primary--quiet" data-wood={wood('dark')} data-back onClick={() => isReady() && decline()}>
           <T en="Not now" tr="Şimdi olmaz" />
@@ -162,12 +163,12 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
         <div className="practice-actions">
           <button type="button" className="primary" data-wood={wood('teal')} onClick={() => isReady() && !readOn() && (isWaiting(talk) ? goOn() : leave())}>
             {isWaiting(talk) ? <T en="Go on" tr="Devam et" /> : <T en="Bye!" tr="Görüşürüz!" />}
-            <kbd aria-hidden="true">E</kbd>
+            <Key name="E" />
           </button>
           {canExcuse && (
             <button type="button" className="primary primary--quiet" data-wood={wood('dark')} aria-keyshortcuts="g" data-back onClick={() => isReady() && excuse()}>
               <T en="I have to go" tr="Gitmem lazım" />
-              <kbd aria-hidden="true">G</kbd>
+              <Key name="G" />
             </button>
           )}
         </div>

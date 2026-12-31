@@ -13,6 +13,7 @@ import { useWorld } from '../stores/world';
 import Icon from './Icon';
 import Pages from './Pages';
 import { Card, Line } from './Promises';
+import { Key } from './Pad';
 import { Flip, T } from './text';
 import { useGuard } from './useGuard';
 import { useReadOn } from './useReadOn';
@@ -139,7 +140,7 @@ function Delivery({ message, inMenu = false }: Props) {
         {!chosen && (
           <button type="button" className="message-again" data-wood={wood('dark')} data-back={isOpen ? '' : undefined} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
             <T en={`What did ${nameOf(from)} say?`} tr={`${nameOf(from)} ne demişti?`} />
-            {!inMenu && <kbd aria-hidden="true">R</kbd>}
+            {!inMenu && <Key name="R" />}
           </button>
         )}
         {!chosen && isOpen && (
@@ -279,7 +280,7 @@ function Note({ id }: { id: string }) {
           </div>
         )}
         <button type="button" className="message-again" data-back={isOpen ? '' : undefined} aria-expanded={isOpen} aria-keyshortcuts="R" onClick={recall}>
-          {isOpen ? <T en="Fold it up" tr="Katla" /> : <T en="Read it again" tr="Tekrar oku" />} <kbd aria-hidden="true">R</kbd>
+          {isOpen ? <T en="Fold it up" tr="Katla" /> : <T en="Read it again" tr="Tekrar oku" />} <Key name="R" />
         </button>
       </div>
       <button type="button" onClick={drop}>

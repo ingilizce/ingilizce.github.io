@@ -5,7 +5,7 @@
  *
  *   const { audit } = await import('/assets/fit/audit.js'); await audit()
  *
- * `audit({ sizes, languages, only, plays })` narrows it down, and an object given as `found` fills up while it runs. The progress of that browser is not touched.
+ * `audit({ sizes, languages, only, plays })` narrows it down, `pad: true` lays everything out for a gamepad, and an object given as `found` fills up while it runs. The progress of that browser is not touched.
  */
 export const SIZES = {
   tv: [1920, 1080], hd: [1280, 720], laptop: [1440, 789], small: [1024, 640], tablet: [820, 1180], deck: [1280, 800],
@@ -27,6 +27,7 @@ export function check(view) {
   if (root.scrollHeight > h + 1) wrong.push(`page scrolls by ${root.scrollHeight - h}`);
   if (root.scrollWidth > w + 1) wrong.push(`page is ${root.scrollWidth - w} too wide`);
   const scope = page.querySelector('dialog[open]') ?? page.querySelector('.page');
+  const line = page.querySelector('.pad-line')?.getBoundingClientRect();
   const nameOf = (e) => `${e.tagName.toLowerCase()}.${String(e.className?.baseVal ?? e.className).split(' ').join('.')}`;
   for (const e of [scope, ...scope.querySelectorAll('*')]) {
     if (e.closest('.sr-only, .loading, svg, canvas, .tile--flying') || !e.getClientRects().length) continue;
@@ -39,12 +40,13 @@ export function check(view) {
     const box = e.getBoundingClientRect();
     if (box.width < 2) continue;
     if (box.left < -1 || box.top < -1 || box.right > w + 1 || box.bottom > h + 1) wrong.push(`${nameOf(e)} sticks out: ${Math.round(box.left)},${Math.round(box.top)} to ${Math.round(box.right)},${Math.round(box.bottom)}`);
+    if (line?.height && !e.closest('.pad-line, .world') && scope.contains(e) && box.bottom > line.top + 1 && box.top < line.bottom && box.right > line.left && box.left < line.right) wrong.push(`${nameOf(e)} lies under the hints by ${Math.round(box.bottom - line.top)}`);
     if (e.scrollWidth > e.clientWidth + 2 && style.overflowX !== 'visible' && e.clientWidth) wrong.push(`${nameOf(e)} is too narrow for its words`);
   }
   return wrong;
 }
 
-export async function open([width, height], turkish = false) {
+export async function open([width, height], turkish = false, pad = false) {
   const frame = document.createElement('iframe');
   frame.style.cssText = `position:fixed;top:0;left:0;border:0;width:${width}px;height:${height}px`;
   frame.src = '/';
@@ -60,6 +62,10 @@ export async function open([width, height], turkish = false) {
     Object.assign(stores, await load(`/src/stores/${name}.ts`));
   for (let i = 0; i < 100 && !stores.useWorld.getState().isReady; i++) await wait(100);
   await view.document.fonts.ready;
+  if (pad) {
+    const { plugIn } = await import('/assets/fit/fake-pad.js');
+    await plugIn(view).press('up');
+  }
   const tick = view.performance.now.bind(view.performance);
   let ahead = 0;
   view.performance.now = () => tick() + (ahead += 500);
@@ -87,9 +93,9 @@ async function play({ view, stores }, see) {
   }
 }
 
-export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2, found = {} } = {}) {
+export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = MODES, plays = 2, pad = false, found = {} } = {}) {
   const run = async (size, turkish) => {
-      const game = await open(SIZES[size], turkish);
+      const game = await open(SIZES[size], turkish, pad);
       const { useGame } = game.stores;
       const fits = (found[`${size}${turkish ? ' tr' : ''} | smallest words and most pages`] = {});
       for (const mode of only)
