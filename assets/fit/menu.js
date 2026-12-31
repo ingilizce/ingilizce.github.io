@@ -45,6 +45,7 @@ export async function load(view) {
   };
 }
 
+/** What happens when the graphics card gives up. It takes a few seconds. */
 export async function loseForest(view, useWorld) {
   view.document.querySelector('.world canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
   for (let i = 0; i < 50 && !useWorld.getState().hasFailed; i++) await wait(100);
@@ -186,7 +187,10 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
       // As when the graphics card gives up: the forest goes, and pictures take its place.
       if (isPlain) await loseForest(view, useWorld);
       else useWorld.getState().enter();
-      const note = (part) => {
+      const note = async (part) => {
+        // Without the dialog, `check` would look at the page behind it.
+        for (let i = 0; i < 50 && !page.querySelector('.menu[open]'); i++) await wait(20);
+        if (!page.querySelector('.menu[open]')) throw new Error(`The menu is not open: ${part}`);
         seen++;
         const card = page.querySelector('.menu-card');
         const fit = Number(card?.dataset.fit ?? 1);
@@ -197,7 +201,7 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
       const turnAll = async (part) => {
         for (let i = 0; i < 60; i++) {
           await wait(20);
-          note(`${part} ${page.querySelector('.menu-tab[aria-current=true]')?.innerText ?? ''} ${page.querySelector('.page-turner p')?.innerText ?? ''}`);
+          await note(`${part} ${page.querySelector('.menu-tab[aria-current=true]')?.innerText ?? ''} ${page.querySelector('.page-turner p')?.innerText ?? ''}`);
           const on = page.querySelector('.menu [data-turn="on"]:not([aria-disabled=true])');
           if (!on || !isShown(on)) return;
           on.click();
@@ -219,7 +223,7 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
             const buttons = [...page.querySelectorAll('.pages .menu-item')].filter(isShown);
             buttons.at(-1).click();
             await wait(20);
-            note(`${kind} places start from zero`);
+            await note(`${kind} places start from zero`);
           }
           useMenu.getState().close();
           await wait(20);
@@ -239,7 +243,7 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
           if (press) page.querySelector(`.menu-card ${press}`)?.click();
           await wait(12);
           if (!page.querySelector('.menu-card')) (wrong[`${size} | ${part}`] ??= []).push('did not open');
-          note(part);
+          await note(part);
         }
         useMenu.getState().close();
       }
@@ -251,7 +255,7 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
           await wait(40);
           useMenu.getState().open();
           await wait(20);
-          note(`home in the ${screen}`);
+          await note(`home in the ${screen}`);
           useMenu.getState().close();
         }
     }

@@ -193,7 +193,8 @@ export default function Menu(settings: Settings) {
       ref={dialog}
       className={`menu ${page ? `menu--${page}` : ''}`}
       aria-labelledby="menu-title"
-      onClose={close}
+      // The event comes late: by then the menu may be open again.
+      onClose={(e) => e.currentTarget.open || close()}
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       {page && (
