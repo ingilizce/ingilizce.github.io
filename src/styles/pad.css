@@ -156,6 +156,9 @@
     max-width: calc((100vw - 34rem) / 2 - var(--edge));
     flex-wrap: wrap;
   }
+  body:has(.walk):not(:has(.walk :is(.bubble, .practice, .walk-hint))) .pad-line:not([data-over]) {
+    max-width: calc((100vw - 21rem) / 2 - var(--edge));
+  }
   /* The title stands on the left */
   body:has(.opening) .pad-line:not([data-over]) {
     left: auto;

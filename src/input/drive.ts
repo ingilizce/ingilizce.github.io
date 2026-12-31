@@ -82,6 +82,8 @@ function backNow(): { hint: Hint; go: () => void } | null {
   return null;
 }
 
+/** The words for beginners are on the screen and tell how to walk. */
+const isTold = () => !!document.querySelector('.walk-hint');
 const isBusyInForest = () => !!document.querySelector('.walk .practice, .walk .bubble');
 
 function hintsNow(isFullscreenRefused: boolean, knowsWalking: boolean): Hint[] {
@@ -91,7 +93,7 @@ function hintsNow(isFullscreenRefused: boolean, knowsWalking: boolean): Hint[] {
   const back = backNow();
   const hasKeys = usable('.pad-keys button').length > 0;
   if (isAbroad && !picksAnswer()) {
-    if (!knowsWalking) hints.push('walk', 'look');
+    if (!knowsWalking && !isBusyInForest() && !isTold()) hints.push('walk', 'look');
     // On a walk with somebody the stick goes on walking, and the cross chooses.
     if (usable('.walk .practice-options button').length > 0) hints.push('choose');
   } else if (hasKeys) hints.push('type');
