@@ -1182,60 +1182,6 @@ h2:focus-visible,
 .act--second kbd {
   background: rgb(50 43 61 / 0.12);
 }
-.words,
-.words ul {
-  display: grid;
-  gap: 0.625rem;
-}
-.stats {
-  padding: 0.875rem 1.875rem 1.125rem;
-  display: grid;
-  gap: 0.625rem;
-  border-radius: var(--radius);
-  background: #6d4636;
-  color: #fff1d3;
-  font-weight: 650;
-}
-.entry {
-  padding: 0.75rem 0;
-  display: grid;
-  gap: 0.25rem;
-}
-.entry-head strong {
-  margin-right: 0.375rem;
-  font-size: 1.3125rem;
-  font-weight: 750;
-}
-.entry-head span {
-  font-size: 0.9375rem;
-}
-.entry--hidden {
-  grid-template-columns: 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-}
-.page--wooden .menu .entry,
-.page--wooden .menu .bubble {
-  padding: 0.875rem 1.875rem 1.0625rem;
-  font-weight: 540;
-}
-.page--wooden .menu .entry--hidden {
-  color: #3c2a30;
-}
-.page--wooden .menu .entry .plain {
-  padding: 0.5rem 1.25rem;
-  color: #fff1d3;
-}
-.page--wooden .menu .word-choice {
-  padding: 0.5625rem 1.625rem 0.625rem 1.375rem;
-}
-.page--wooden .menu .word-choice.refused,
-.page--wooden .menu .practice-actions .primary--quiet {
-  color: #fff1d3;
-}
-.menu .bubble {
-  animation: none;
-}
 /* No room beside the words: the rack goes below them */
 @media (max-width: 1080px) and (pointer: fine) {
   .walk {
@@ -1314,14 +1260,6 @@ h2:focus-visible,
 .name-note:empty {
   display: none;
 }
-.menu .name-note {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  background: #fffdf6;
-}
-.page--wooden .menu .name-form .primary {
-  color: #fff8e6;
-}
 /* The keyboard of a phone comes from below */
 @media (pointer: coarse) and (max-width: 819px) {
   .naming {
@@ -1338,164 +1276,11 @@ h2:focus-visible,
     margin-block: 0 auto;
     padding-top: 0.5rem;
   }
-  .is-typing .naming > :is(h1, p),
-  .is-typing .menu .help > p {
+  .is-typing .naming > :is(h1, p) {
     display: none;
   }
 }
 
-/* The menu and its pages */
-.menu {
-  width: min(100% - 1.5rem, 38.75rem);
-  max-height: calc(var(--screen) - 1.5rem);
-  padding: 0;
-  border: 0;
-  border-radius: 1.5rem;
-  color: inherit;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.menu--home {
-  width: min(100% - 1.5rem, 26.25rem);
-}
-.menu[open] {
-  animation: speak 200ms var(--settle);
-}
-.menu::backdrop {
-  background: rgb(50 43 61 / 0.45);
-}
-.menu-page {
-  padding: 1.125rem var(--edge) 1.75rem;
-  background: #fff;
-}
-.menu-head {
-  margin-bottom: 0.25rem;
-  display: flex;
-  align-items: center;
-  border-bottom: 3px solid var(--ink);
-}
-.menu-head h2 {
-  flex: 1;
-  font-size: 1.5rem;
-  font-weight: 750;
-  letter-spacing: -0.015em;
-}
-.menu-head .tool:first-child {
-  justify-content: start;
-}
-.menu-head .tool:last-child {
-  justify-content: end;
-}
-.menu-continue {
-  width: 100%;
-  margin: 0.875rem 0 0.375rem;
-}
-.menu-page li + li .menu-item {
-  border-top: 1px solid var(--line);
-}
-.menu-item {
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0.625rem 0;
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-.menu-item > span:nth-child(2) {
-  flex: 1;
-}
-.menu-item small {
-  display: block;
-  color: var(--quiet);
-  font-size: 0.9375rem;
-  font-weight: 450;
-}
-.switch {
-  flex: none;
-  width: 2.875rem;
-  height: 1.75rem;
-  padding: 0.25rem;
-  border-radius: 0.875rem;
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-.switch::before {
-  content: '';
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform 160ms var(--settle);
-}
-[aria-checked='true'] > .switch {
-  background: var(--ink);
-}
-[aria-checked='true'] > .switch::before {
-  background: #fff;
-  transform: translateX(1.125rem);
-}
-.help {
-  display: grid;
-  gap: 0.5rem;
-}
-.help h3 {
-  padding-top: 0.625rem;
-  font-weight: 750;
-}
-.help dl {
-  margin: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-.help dt {
-  font-weight: 650;
-}
-.help dd {
-  margin: 0;
-}
-/* The wooden sign: the page keeps its place, its focus and its clicks, and the forest draws it (Woodwork.tsx) */
-.page--wooden:has(.menu[open]) .world {
-  position: fixed;
-  z-index: 3;
-  inset: 0;
-  height: var(--fixed-height, auto);
-}
-.page--wooden .menu[open] {
-  width: 100%;
-  max-width: none;
-  height: var(--fixed-height, 100%);
-  max-height: none;
-  display: grid;
-  align-items: safe center;
-  justify-items: center;
-  border-radius: 0;
-  background: none;
-  animation: none;
-  scrollbar-width: none;
-}
-.page--wooden .menu::backdrop {
-  background: none;
-}
-/* The keyboard of a phone covers the lower half, so the name hangs in the upper one */
-@media (pointer: coarse) {
-  .menu:has(.name-form) {
-    margin-top: 0.75rem;
-  }
-  .page--wooden .menu[open]:has(.name-form) {
-    margin-top: 0;
-    align-items: start;
-  }
-}
-.page--wooden .menu .menu-page {
-  width: min(100% - 2rem - var(--safe-left) - var(--safe-right), 35rem);
-  padding: calc(1.5rem + var(--safe-top)) 0 calc(2.5rem + var(--safe-bottom));
-  background: none;
-}
-.page--wooden .menu.menu--home .menu-page {
-  width: min(100% - 3rem - var(--safe-left) - var(--safe-right), 25rem);
-}
 /* The colour stays readable for the painter; only the page's own ink is gone */
 [data-carved],
 [data-carved] * {
@@ -1514,94 +1299,6 @@ h2:focus-visible,
 [data-carved]:focus-visible {
   outline-color: #ffe9b8;
 }
-.page--wooden .menu h2:focus-visible {
-  outline: none;
-}
-.page--wooden .menu .menu-head {
-  min-height: 3.875rem;
-  margin-bottom: 0.75rem;
-  padding: 0 1.75rem 0 1.875rem;
-  color: #fff1d3;
-}
-.page--wooden .menu .menu-head .tool {
-  width: 2.875rem;
-  height: 2.875rem;
-  justify-content: center;
-}
-.page--wooden .menu .menu-head .tool:first-child {
-  margin: 0 0.75rem 0 -0.25rem;
-}
-.page--wooden .menu .menu-continue {
-  min-height: 3.75rem;
-  margin: 0;
-  color: #fff8e6;
-  font-size: 1.25rem;
-}
-.page--wooden .menu .menu-item {
-  min-height: 3.75rem;
-  margin-top: 0.625rem;
-  padding: 0.5rem 2rem 0.5rem 1.875rem;
-}
-.page--wooden .menu .menu-item small {
-  color: #57403f;
-  font-weight: 550;
-}
-.page--wooden .menu :is(.track, .help) h3 {
-  width: fit-content;
-  min-width: 46%;
-  margin: 1.125rem 0 0.5rem;
-  padding: 0.5625rem 1.875rem 0.625rem;
-  color: #fff1d3;
-}
-.page--wooden .menu .track li + li {
-  margin-top: 0.4375rem;
-  border: 0;
-}
-.page--wooden .menu .later {
-  min-height: 2.875rem;
-  padding: 0.625rem 1.875rem;
-  color: #3c2a30;
-  font-weight: 550;
-}
-.page--wooden .menu .ready {
-  width: 100%;
-  margin: 0;
-  padding: 1rem 1.875rem 1.125rem;
-}
-.page--wooden .menu .saves {
-  margin-top: 1.125rem;
-  padding: 0;
-  border: 0;
-}
-.page--wooden .menu .saves summary {
-  min-height: 3.125rem;
-  padding: 0 1.875rem;
-  font-size: 1.0625rem;
-}
-.page--wooden .menu .saves-page {
-  margin-top: 0.5rem;
-  padding: 0.875rem 1.875rem 1.125rem;
-  font-weight: 550;
-}
-.page--wooden .menu .saves .row {
-  gap: 0.625rem 0.75rem;
-  padding: 0.625rem 0 0.25rem;
-}
-.page--wooden .menu .saves .plain {
-  padding: 0.5rem 1.5rem;
-  color: #fff1d3;
-}
-.page--wooden .menu .help h3 {
-  margin: 0.625rem 0 0;
-}
-.page--wooden .menu .help :is(p, dl > div) {
-  padding: 0.8125rem 2rem 1rem;
-  font-weight: 540;
-}
-.page--wooden .menu .later .number {
-  color: #57403f;
-}
-
 /* The bar in wood: a plank or a slice of a log for each thing, on ropes from above the picture */
 .page--wooden .bar {
   gap: 0.5rem;
@@ -1708,114 +1405,6 @@ h2:focus-visible,
   }
 }
 
-.track h3 {
-  padding: 1rem 0 0.375rem;
-  font-weight: 750;
-}
-.track li + li {
-  border-top: 1px solid var(--line);
-}
-.later {
-  min-height: 2.625rem;
-  padding: 0.5rem 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  color: var(--quiet);
-}
-.menu .number {
-  min-width: 2ch;
-}
-.when {
-  margin-left: auto;
-  flex: none;
-  font-size: 0.875rem;
-}
-.ready {
-  width: calc(100% + 1.5rem);
-  margin: 0 -0.75rem;
-  padding: 0.875rem 0.75rem;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.375rem 0.75rem;
-  align-items: baseline;
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: #fff;
-}
-.ready .number {
-  color: inherit;
-}
-.ready-title {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.cells,
-.count {
-  grid-column: 2;
-}
-/* One cell for each phrase, filled as far as you know it */
-.cells {
-  height: 1rem;
-  margin-top: 2px;
-  display: flex;
-  gap: 3px;
-}
-.cells span {
-  flex: 1;
-  max-width: 1.625rem;
-  background: linear-gradient(#e0a526, #e0a526) bottom / 100% var(--filled, 0%) no-repeat rgb(255 255 255 / 0.2);
-}
-.cells [data-box='0'] {
-  --filled: 12%;
-}
-.cells [data-box='1'] {
-  --filled: 30%;
-}
-.cells [data-box='2'] {
-  --filled: 48%;
-}
-.cells [data-box='3'] {
-  --filled: 66%;
-}
-.cells [data-box='4'] {
-  --filled: 84%;
-}
-.cells [data-box='5'] {
-  --filled: 100%;
-}
-.count {
-  font-size: 0.9375rem;
-}
-.saves {
-  margin-top: 1.25rem;
-  padding-top: 0.375rem;
-  border-top: 1px solid var(--ink);
-  font-size: 0.9375rem;
-}
-.saves summary {
-  min-height: 2.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  list-style: none;
-  font-weight: 600;
-  cursor: pointer;
-}
-details[open] > summary .icon {
-  transform: rotate(90deg);
-}
-.saves p {
-  max-width: 34em;
-}
-.row {
-  padding: 0.25rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 1.25rem;
-}
 .noscript {
   padding: 0 var(--edge) 1.75rem;
 }
@@ -1999,9 +1588,6 @@ details[open] > summary .icon {
   .opening-actions .plain {
     grid-column: 1 / -1;
     justify-self: start;
-  }
-  .menu-page {
-    padding: 1.25rem 1.75rem;
   }
 }
 

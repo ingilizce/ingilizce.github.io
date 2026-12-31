@@ -6,7 +6,7 @@ import Pages from './Pages';
 export default function Sheet({ className, children, actions }: { className: string; children: ReactNode; actions: ReactNode }) {
   return (
     <div className={`sheet ${className}`}>
-      <Pages>{children}</Pages>
+      <Pages isWhole>{children}</Pages>
       {actions}
     </div>
   );

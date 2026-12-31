@@ -12,18 +12,20 @@ import Message, { MessageInHand } from './Messages';
 import Stroll from './Stroll';
 import { Flip, T } from './text';
 
+/** Ends whatever goes on with a neighbour. */
+export function leaveVisit() {
+  useWorld.setState({ talk: null });
+  useErrands.getState().leave();
+  useMessages.getState().leave();
+  useStroll.getState().leave();
+}
+
 /** True while a neighbour talks to you in the menu, or somebody gets what you carry. */
 export function useVisit() {
   // What was going on in the forest is over, and so is this when the page closes.
   useEffect(() => {
-    const end = () => {
-      useWorld.setState({ talk: null });
-      useErrands.getState().leave();
-      useMessages.getState().leave();
-      useStroll.getState().leave();
-    };
-    end();
-    return end;
+    leaveVisit();
+    return leaveVisit;
   }, []);
   const hasTalk = useWorld((s) => s.talk !== null);
   const hasMessage = useMessages((s) => isTalking(s.message));
@@ -78,10 +80,7 @@ export default function Neighbours() {
   useMessages((s) => s.away);
   const one = errand && findErrand(errand.id);
   return (
-    <section className="track">
-      <h3 data-wood="dark">
-        <T en="Neighbours" tr="Komşular" />
-      </h3>
+    <>
       {one && (
         <div className="in-hand" data-wood="pale">
           <p>
@@ -123,6 +122,6 @@ export default function Neighbours() {
           </li>
         ))}
       </ul>
-    </section>
+    </>
   );
 }

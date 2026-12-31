@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   DirectionalLight, Group, HemisphereLight, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, Vector3,
 } from 'three';
+import { fitOf } from '../components/useFit';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
 import { NARROW, PIXEL, carve, discard, measure, post, rope, scale, type Carving } from './carve';
@@ -72,7 +73,7 @@ function build() {
     fall: { at: 1.3, speed: 0 } as Spring,
     /** The same for the bar, in metres. */
     rise: { at: RISE, speed: 0 } as Spring,
-    ropeSize: '',
+    ropeLength: 0,
     /** Counts the changes in the page. */
     version: 1,
     seen: new Map<HTMLElement, { version: number; look: string }>(),
@@ -81,7 +82,7 @@ function build() {
 }
 
 /** Words, state and size of a piece. A different look needs a new plank. */
-const lookOf = (piece: HTMLElement) => `${piece.offsetWidth} ${piece.offsetHeight} ${document.fonts.status} ${piece.outerHTML.replaceAll(' data-carved=""', '')}`;
+const lookOf = (piece: HTMLElement) => `${piece.offsetWidth} ${piece.offsetHeight} ${fitOf(piece)} ${document.fonts.status} ${piece.outerHTML.replaceAll(' data-carved=""', '')}`;
 const isInside = (piece: HTMLElement) => !!piece.parentElement!.closest('[data-wood]');
 const moves = ({ at, speed }: Spring) => Math.abs(at) + Math.abs(speed) > 0.002;
 
@@ -112,7 +113,7 @@ export function Woodwork({ live }: { live: Live }) {
     const observer = new MutationObserver((changes) => {
       if (changes.some(({ target }) => !canvas.contains(target))) change();
     });
-    observer.observe(page, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-checked', 'aria-pressed', 'aria-expanded', 'class', 'd', 'data-box', 'data-state', 'data-wood', 'open'] });
+    observer.observe(page, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-checked', 'aria-disabled', 'aria-pressed', 'aria-expanded', 'class', 'd', 'data-box', 'data-fit', 'data-state', 'data-wood', 'open'] });
     // Letters painted before the font has arrived are painted again.
     void document.fonts.ready.then(change);
     const events = ['pointerdown', 'pointerup', 'keydown', 'keyup', 'resize'] as const;
@@ -140,7 +141,6 @@ export function Woodwork({ live }: { live: Live }) {
   const clearSign = () => {
     drop(it.signPlanks);
     for (const one of [...it.ropes.children]) discard(one as Group);
-    it.ropeSize = '';
     it.fall = { at: 1.3, speed: 0 };
     (it.veil.material as MeshBasicMaterial).opacity = 0;
   };
@@ -153,10 +153,10 @@ export function Woodwork({ live }: { live: Live }) {
   );
 
   /** The plank of a piece, made again if the piece looks different now. */
-  const plankOf = (planks: Map<HTMLElement, Plank>, parent: Group, piece: HTMLElement, i: number): Plank => {
+  const plankOf = (planks: Map<HTMLElement, Plank>, parent: Group, piece: HTMLElement, i: number, isQuick = false): Plank => {
     const old = planks.get(piece);
     const seen = it.seen.get(piece);
-    if (old && seen?.version === it.version && seen.look.startsWith(`${piece.offsetWidth} ${piece.offsetHeight} `)) return old;
+    if (old && seen?.version === it.version && seen.look.startsWith(`${piece.offsetWidth} ${piece.offsetHeight} ${fitOf(piece)} `)) return old;
     // From now on the page hides its own ink.
     piece.dataset.carved = '';
     const look = lookOf(piece);
@@ -173,7 +173,7 @@ export function Woodwork({ live }: { live: Live }) {
     }
     const plank = {
       ...made, look, hinge: new Group().add(made.group), ropes: new Group(), ropeLength: 0,
-      swing: { at: live.still ? 0 : -1.5, speed: 0 }, from: live.now + i * 0.035, lift: 0,
+      swing: { at: live.still ? 0 : isQuick ? -0.5 : -1.5, speed: 0 }, from: isQuick ? 0 : live.now + i * 0.035, lift: 0,
     };
     plank.hinge.add(plank.ropes);
     parent.add(plank.hinge);
@@ -197,10 +197,12 @@ export function Woodwork({ live }: { live: Live }) {
   const followSign = (menu: HTMLElement, frame: DOMRect) => {
     const pieces = [...menu.querySelectorAll<HTMLElement>('[data-wood]')].filter((piece) => piece.offsetWidth > 0);
     drop(it.signPlanks, (piece) => !pieces.includes(piece));
-    let [low, left, right] = [-Infinity, Infinity, -Infinity];
+    // Once the sign hangs, turning a page must not make anybody wait.
+    const isQuick = it.fall.at < 0.2;
+    const hooks: { x: number; low: number }[] = [];
     pieces.forEach((piece, i) => {
       const box = piece.getBoundingClientRect();
-      const plank = plankOf(it.signPlanks, it.sign, piece, i);
+      const plank = plankOf(it.signPlanks, it.sign, piece, i, isQuick);
       // It hangs from its upper edge.
       plank.hinge.position.set((box.left + box.width / 2 - frame.left - frame.width / 2) * PIXEL, (frame.top + frame.height / 2 - box.top) * PIXEL, isInside(piece) ? 0.05 : 0);
       plank.group.position.y = (-box.height * PIXEL) / 2;
@@ -209,25 +211,26 @@ export function Woodwork({ live }: { live: Live }) {
       plank.hinge.visible = live.still || live.now >= plank.from;
       respond(piece, plank);
       if (isInside(piece)) return;
-      low = Math.max(low, box.bottom);
-      left = Math.min(left, box.left);
-      right = Math.max(right, box.right);
+      const nail = NAIL * scale;
+      for (const x of box.width < NARROW * scale ? [box.left + box.width / 2] : [box.left + nail, box.right - nail]) {
+        const hook = hooks.find((one) => Math.abs(one.x - x) < nail / 2);
+        if (hook) hook.low = Math.max(hook.low, box.bottom);
+        else hooks.push({ x, low: box.bottom });
+      }
     });
-    if (!pieces.length) return;
-    // The ropes come from above the window and end below the last plank.
+    // Planks below each other share their ropes. Each rope comes from above the window and ends below its last plank.
     const above = frame.height * 0.7;
-    const length = (low + above + 16) * PIXEL;
-    const size = `${menu.scrollHeight} ${frame.height}`;
-    if (size !== it.ropeSize) {
-      it.ropeSize = size;
+    const longest = (frame.height + above + 16) * PIXEL;
+    if (longest !== it.ropeLength) {
+      it.ropeLength = longest;
       for (const one of [...it.ropes.children]) discard(one as Group);
-      const longest = length + menu.scrollTop * PIXEL;
-      it.ropes.add(rope(longest), rope(longest));
-      it.ropes.userData.length = longest;
     }
-    [left + NAIL * scale, right - NAIL * scale].forEach((x, i) =>
-      it.ropes.children[i].position.set((x - frame.width / 2) * PIXEL, (frame.height / 2 + above) * PIXEL + it.ropes.userData.length - length, -0.06),
-    );
+    while (it.ropes.children.length > hooks.length) discard(it.ropes.children.at(-1) as Group);
+    while (it.ropes.children.length < hooks.length) it.ropes.add(rope(longest));
+    hooks.forEach(({ x, low }, i) => {
+      const length = (low - frame.top + above + 16) * PIXEL;
+      it.ropes.children[i].position.set((x - frame.left - frame.width / 2) * PIXEL, (frame.height / 2 + above) * PIXEL + longest - length, -0.06);
+    });
   };
 
   /** Each piece hangs from above the picture, or from the piece over it, and sways with it. */

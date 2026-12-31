@@ -7,7 +7,12 @@
 .pages:focus {
   outline: none;
 }
-.pages > [data-off-page] {
+/* What is in a section or a list takes part in the layout of the page by itself */
+.pages:not(.pages--whole) :is(section, section > ol, section > ul),
+.pages:not(.pages--whole) > :is(ol, ul) {
+  display: contents;
+}
+.pages [data-off-page] {
   display: none !important;
 }
 .page-turner {

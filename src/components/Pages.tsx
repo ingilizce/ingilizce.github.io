@@ -1,122 +1,187 @@
 import '../styles/pages.css';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import type { Bilingual } from '../game/schema';
 import Icon from './Icon';
 import { T } from './text';
 import { SMALLEST, STEP, shrink } from './useFit';
 
 const isHeading = (item: Element) => item.matches('h2, h3, [data-heading]');
 
-/** Where each page begins, and the size it was worked out for. */
-function split(box: HTMLElement) {
-  const items = [...box.children] as HTMLElement[];
+/** What is kept in one piece. The parts of a section or a list inside count one by one, unless its children are `isWhole`. */
+const itemsIn = (box: Element, isWhole: boolean): HTMLElement[] =>
+  [...box.children].flatMap((one) => (!isWhole && one.matches('section, ol, ul') ? itemsIn(one, false) : [one as HTMLElement]));
+
+type Layout = { items: HTMLElement[]; starts: number[]; show: (page: number) => void };
+
+/** Where each page begins, for the size the box has now. */
+function split(box: HTMLElement, isWhole: boolean): Layout {
+  const items = itemsIn(box, isWhole);
   const isOver = () => box.scrollHeight > box.clientHeight + 1;
-  const show = (from: number, to: number) => items.forEach((item, i) => item.toggleAttribute('data-off-page', i < from || i >= to));
-  /** Something that needs more than a page for itself is made a little smaller. */
-  const turnTo = (from: number, to: number) => {
+  const only = (from: number, to: number) => items.forEach((item, i) => item.toggleAttribute('data-off-page', i < from || i >= to));
+  items.forEach((item) => shrink(item, 1));
+  const starts = [0];
+  const show = (page: number) => {
+    const [from, to] = [starts[page], starts[page + 1] ?? Infinity];
     items.forEach((item) => shrink(item, 1));
-    show(from, to);
+    only(from, to);
+    // Something that needs more than a page for itself is made a little smaller.
     for (let fit = 1; isOver() && fit > SMALLEST; ) {
       fit = Math.max(SMALLEST, fit - STEP);
       items.slice(from, to).forEach((item) => shrink(item, fit));
     }
   };
-  items.forEach((item) => shrink(item, 1));
-  const starts = [0];
   for (;;) {
     const from = starts.at(-1)!;
     // A heading goes with what it is about, even where that makes both a little smaller.
     let to = from + 1;
     while (to < items.length && isHeading(items[to - 1])) to++;
     const least = to;
-    show(from, to);
-    while (to < items.length) {
-      show(from, to + 1);
+    only(from, to);
+    while (to < items.length && !items[to].matches('[data-new-page]')) {
+      only(from, to + 1);
       if (isOver()) break;
       to++;
     }
     while (to < items.length && to > least && isHeading(items[to - 1])) to--;
-    if (to >= items.length) return { starts, turnTo };
+    if (to >= items.length) return { items, starts, show };
     starts.push(to);
   }
 }
 
+const isVisible = (one: Element) => one.getClientRects().length > 0;
+
+type Props = {
+  children: ReactNode;
+  className?: string;
+  /** Which list this is, where one takes the place of another. A new one begins at the first page. */
+  of?: string;
+  title?: Bilingual;
+  /** What comes before the first page and after the last one, for example the neighbouring section. */
+  past?: { back: boolean; on: boolean; go: (by: number) => void };
+  /** In the menu the turner is a plank. */
+  inMenu?: boolean;
+  /** Sections and lists are cards of their own, and none goes on to another page. */
+  isWhole?: boolean;
+};
+
 /**
- * Turns a long list into pages, because nothing in the game scrolls. Its direct children (as elements in the page, so
- * fragments are fine) are packed into pages of the height that is there: give it one, with `flex: 1; min-height: 0` or a
- * grid row. Any layout inside works, columns too. PageUp and PageDown turn it, and so do the shoulder buttons of a
- * gamepad, which press `[data-turn]`. A new `key` begins at the first page.
+ * Turns a long list into pages, because nothing in the game scrolls. What is in it (also inside its sections and lists,
+ * which must not have boxes of their own, or be `isWhole`) is packed into pages of the height that is there: give it one, with `flex: 1;
+ * min-height: 0` or a grid row. Any layout inside works, columns too. `data-new-page` on a part begins a new page.
+ * PageUp and PageDown turn it, and so do the shoulder buttons of a gamepad, which press `[data-turn]`. Then the focus goes
+ * to the first thing on the new page; after a click it stays on the turner.
  */
-export default function Pages({ children, className = '' }: { children: ReactNode; className?: string }) {
+export default function Pages({ children, className = '', of = '', title, past, inMenu = false, isWhole = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  const [page, setPage] = useState(0);
-  const [count, setCount] = useState(1);
-  const isTurned = useRef(false);
+  const layout = useRef<Layout | null>(null);
+  const now = useRef(0);
+  /** Set while a turn goes on into the next list. */
+  const turn = useRef<{ by: number; isClick: boolean } | null>(null);
+  const [{ page, count }, setSeen] = useState({ page: 0, count: 1 });
+
+  const look = (to: number) => {
+    const { starts, show } = layout.current!;
+    now.current = Math.max(0, Math.min(to, starts.length - 1));
+    show(now.current);
+    setSeen((old) => (old.page === now.current && old.count === starts.length ? old : { page: now.current, count: starts.length }));
+  };
+  const focusFirst = () => {
+    const first = [...box.current!.querySelectorAll<HTMLElement>('button, a, input, summary')].find(isVisible);
+    (first ?? box.current!).focus({ preventScroll: true });
+  };
 
   useLayoutEffect(() => {
     const element = box.current!;
-    const lay = () => {
-      const { starts, turnTo } = split(element);
-      // Whatever has the focus stays in sight, for example after a list has become longer.
-      const now = Math.min(page, starts.length - 1);
-      turnTo(starts[now], starts[now + 1] ?? element.children.length);
-      setCount(starts.length);
-      setPage(now);
+    const lay = (to = now.current) => {
+      // Behind a card of the menu the list has no size.
+      if (!element.clientHeight) return;
+      const held = document.activeElement as HTMLElement | null;
+      layout.current = split(element, isWhole);
+      const { items, starts } = layout.current;
+      // What has the focus stays in sight, for example after the list has become longer.
+      const at = items.findIndex((item) => item.contains(held));
+      look(at < 0 ? to : starts.findLastIndex((start) => start <= at));
+      if (at >= 0 && document.activeElement !== held) held!.focus({ preventScroll: true });
     };
-    lay();
-    const resized = new ResizeObserver(lay);
+    const came = turn.current;
+    turn.current = null;
+    lay(came && came.by < 0 ? Infinity : 0);
+    if (came && !came.isClick) focusFirst();
+    const resized = new ResizeObserver(() => lay());
     resized.observe(element);
-    const changed = new MutationObserver(lay);
+    const changed = new MutationObserver(() => lay());
     changed.observe(element, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
     void document.fonts.ready.then(() => element.isConnected && lay());
-    if (isTurned.current) {
-      isTurned.current = false;
-      const first = [...element.querySelectorAll<HTMLElement>('button, a, input, summary')].find((one) => one.getClientRects().length > 0);
-      (first ?? element).focus({ preventScroll: true });
-    }
     return () => {
       resized.disconnect();
       changed.disconnect();
     };
-  }, [page]);
+  }, [of]);
 
-  const turn = (by: number) => {
-    const to = page + by;
-    if (to < 0 || to >= count) return;
-    isTurned.current = true;
-    setPage(to);
+  const go = (by: number, isClick = false) => {
+    const to = now.current + by;
+    if (to >= 0 && to < count) {
+      look(to);
+      if (!isClick) focusFirst();
+    } else if (by < 0 ? past?.back : past?.on) {
+      turn.current = { by, isClick };
+      past!.go(by);
+    }
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const by = { PageUp: -1, PageDown: 1 }[e.key];
       // The one on top is the last in the page: behind an open menu, nothing turns.
-      if (!by || e.repeat || [...document.querySelectorAll('.pages')].at(-1) !== box.current) return;
+      if (!by || e.repeat || [...document.querySelectorAll('.pages')].filter(isVisible).at(-1) !== box.current) return;
       e.preventDefault();
-      turn(by);
+      go(by);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  const wood = (tone: string) => (inMenu ? tone : undefined);
   return (
     <>
-      <div ref={box} className={`pages ${className}`} tabIndex={-1}>
+      <div ref={box} className={`pages ${isWhole ? 'pages--whole' : ''} ${className}`} tabIndex={-1}>
         {children}
       </div>
-      {count > 1 && (
-        <nav className="page-turner">
-          <button type="button" className="tool" data-wood="slice" data-turn="back" aria-disabled={page === 0} onClick={() => turn(-1)}>
+      {(count > 1 || past) && (
+        <nav className="page-turner" data-wood={wood('dark')}>
+          <button
+            type="button"
+            className="tool"
+            data-wood={wood('slice')}
+            data-turn="back"
+            aria-disabled={page === 0 && !past?.back}
+            onClick={(e) => go(-1, e.detail > 0)}
+          >
             <Icon name="back" />
             <span className="sr-only">
               <T en="Page before" tr="Önceki sayfa" />
             </span>
           </button>
-          <p aria-live="polite" data-wood="dark">
+          <p aria-live="polite">
             <span className="sr-only">
-              <T en="Page" tr="Sayfa" />{' '}
+              {title && (
+                <>
+                  <T {...title} />,{' '}
+                </>
+              )}
+              <T en={`page ${page + 1} of ${count}`} tr={`toplam ${count} sayfadan ${page + 1}. sayfa`} />
             </span>
-            {page + 1} / {count}
+            <span aria-hidden="true">
+              {page + 1} / {count}
+            </span>
           </p>
-          <button type="button" className="tool" data-wood="slice" data-turn="on" aria-disabled={page === count - 1} onClick={() => turn(1)}>
+          <button
+            type="button"
+            className="tool"
+            data-wood={wood('slice')}
+            data-turn="on"
+            aria-disabled={page === count - 1 && !past?.on}
+            onClick={(e) => go(1, e.detail > 0)}
+          >
             <Icon name="go" />
             <span className="sr-only">
               <T en="Next page" tr="Sonraki sayfa" />

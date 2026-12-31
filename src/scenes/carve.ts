@@ -4,6 +4,7 @@ import {
   Mesh, MeshLambertMaterial, PlaneGeometry, SRGBColorSpace, TubeGeometry, Vector2, Vector3, type Material,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { fitOf } from '../components/useFit';
 import { leafGeometry } from './leaf';
 import { paint } from './shaders/paint';
 
@@ -183,13 +184,14 @@ function lettering(element: Element, box: DOMRect, isMine: (node: Node) => boole
   context.scale(scale, scale);
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
+  const fit = fitOf(element);
   let isEmpty = true;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement!;
     // Words for screen readers only are squeezed into one pixel.
     if (!isMine(node) || (parent.closest('.sr-only, .tool-name')?.getBoundingClientRect().width ?? 2) <= 1) continue;
     const style = getComputedStyle(parent);
-    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    context.font = `${style.fontWeight} ${parseFloat(style.fontSize) * fit}px ${style.fontFamily}`;
     if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
     const isDark = new Color(style.color).getHSL({ h: 0, s: 0, l: 0 }).l < 0.5;
     // Word by word, so that the lines break where the page breaks them.
@@ -263,7 +265,8 @@ export function carve(element: HTMLElement, seed: number): Carving {
 
   for (const svg of element.querySelectorAll('svg')) {
     const at = svg.getBoundingClientRect();
-    if (!at.width || !isMine(svg)) continue;
+    // Where there is no page to turn to, the slice stays blank.
+    if (!at.width || !isMine(svg) || (tone === 'slice' && element.ariaDisabled === 'true')) continue;
     const icon = twigs(svg, (at.width / 24) * PIXEL, tone === 'light' || tone === 'slice' || tone === 'pale' ? '#4c3037' : '#fbe7bd');
     if (tone === 'slice') icon.position.z = 0.05;
     place(icon, at);
