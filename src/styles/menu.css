@@ -623,6 +623,19 @@
     grid-area: auto / 1;
   }
 }
+/* Without the wood the frame takes little of a small window */
+@media (max-height: 520px) and (min-width: 640px), (max-width: 639px) and (max-height: 700px) {
+  .page:not(.page--wooden) .menu {
+    width: calc(100% - 0.5rem);
+    border-radius: 1.125rem;
+  }
+  .page:not(.page--wooden) .menu:not(.menu--home, .menu--name) {
+    height: calc(var(--screen) - 0.5rem);
+  }
+  .page:not(.page--wooden) .menu-page {
+    padding: 0.375rem;
+  }
+}
 /* A small phone */
 @media (max-width: 639px) and (max-height: 700px) {
   .menu {
