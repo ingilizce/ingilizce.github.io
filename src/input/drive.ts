@@ -71,10 +71,10 @@ function stepAway(): boolean {
 function backNow(): { hint: Hint; go: () => void } | null {
   const erase = usable('[data-pad-delete]')[0];
   if (erase) return { hint: 'delete', go: () => erase.click() };
-  const back = lastOf('[data-back]');
-  if (back) return { hint: 'back', go: () => back.click() };
   const { page, open, close } = useMenu.getState();
   if (page === 'home') return { hint: 'close', go: close };
+  const back = lastOf('[data-back]');
+  if (back) return { hint: 'back', go: () => back.click() };
   if (page) return { hint: 'back', go: () => stepAway() || open() };
   // Leaving would cost the meeting, so it takes a second step in the menu.
   if (inMeeting()) return { hint: 'menu', go: () => open() };
@@ -204,7 +204,12 @@ export function drive(): () => void {
       if (turner) {
         turner.click();
         // Reading on is not choosing: whatever would have gone on still does.
-        if (now) requestAnimationFrame(() => isUsable(now) && choose(now));
+        if (now)
+          requestAnimationFrame(() => {
+            // Where the pages lead on into the next section of the menu, its name takes over.
+            const still = now.matches('.menu-tab') ? usable('.menu-tab[aria-current="true"]')[0] : now;
+            if (isUsable(still ?? null)) choose(still);
+          });
         return;
       }
       const tiles = usable('.sentence .tile');

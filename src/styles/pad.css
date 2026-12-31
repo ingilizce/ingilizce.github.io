@@ -90,6 +90,10 @@
   border-radius: 50%;
   font-size: 0;
 }
+/* Longer answers have it beside their first line */
+.is-pad .choice:not([data-carved]) .number {
+  align-self: flex-start;
+}
 .is-pad :is(.choice, .word-choice, .piece):not([data-carved]):focus .number {
   border-color: var(--ink);
   color: var(--ink);

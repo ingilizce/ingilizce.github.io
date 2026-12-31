@@ -66,6 +66,7 @@ src/hearing/        Moonshine in a web worker: tells which answer the learner sa
 src/stores/name.ts  what the others call you
 src/stores/menu.ts  which page of the game menu is open
 src/stores/voice.ts what is being heard right now, for the mouths
+src/input/          the gamepad: reading it, moving the focus, letters on the screen (hints and signs are in components/Pad.tsx)
 src/music/          the tune in the background, made with Web Audio
 src/nature/         wind, water, birds and footsteps, also made with Web Audio
 src/pages/          Astro routes
@@ -114,7 +115,10 @@ public/models/      exported .glb files
 
 - **Nothing scrolls.** It is a full-screen game: every screen shows all of its words and buttons at once, from a small phone to a television. Everything is laid out for 1280 x 720, and the size of `html` in `global.css` lets it grow with the screen, so write sizes in `rem` (media queries stay in px) and never count on 16 px in JavaScript.
 - What does not fit gets a better layout first, then pages: `Pages.tsx` packs its children into as many pages as they need, and `Sheet.tsx` is that with the buttons always in view (briefings, explanations, results). Give it many small children, not one tall one. Last, `useFit.ts` makes the words a little smaller, never below 0.7.
-- After changing a layout or adding longer texts, run the audit in `assets/fit/audit.js`: it plays every kind of conversation at ten screen sizes in both languages and lists what is cut off, sticks out or scrolls. It should list nothing.
+- After changing a layout or adding longer texts, run the audits in `assets/fit/` in the browser: `audit.js` plays every kind of conversation at ten screen sizes in both languages, `menu.js` opens every page of the menu, and `forest.js` everything that can stand over the walk. They list what is cut off, sticks out or scrolls, and should list nothing. `audit({ pad: true })` does it with the hints of a gamepad.
+- **The whole game can be played with a gamepad.** `src/input/drive.ts` only does what a person could do with the page: it moves the focus, presses buttons and pushes the stick of the walk. So whatever one can do must be a real button that can have the focus, and then it works by itself.
+- Marks for the gamepad: `data-back` on the way back or out (B), `data-turn="back"` and `"on"` on what turns pages (LB, RB), `data-pad-first` on what gets the focus first in a new step. Write the sign of a key as `<Key name="E" />`; it changes to the button of the gamepad in use, and that button presses it. `<Key pad="x" />` shows only with a gamepad.
+- `is-pad` on the root means that a gamepad is in use; a mouse, a finger or a key ends it. Try it without one through `assets/fit/fake-pad.js`. Browsers may not take its buttons for a gesture, so sound and full screen can need one touch or key first; a hint says so.
 - Scene and interface never talk directly: both read and call the stores in `src/stores/`. Rules belong there or in `src/game/`, with tests.
 - One canvas stays mounted on every screen, so the camera can travel. Do not mount a second one.
 - One menu serves every screen (`Menu.tsx`, opened by its button or Escape). It stops voices and closes the microphone, and the game's own keys rest while it is open: check `isMenuOpen()` in new key handlers. New settings and pages go there.
