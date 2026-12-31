@@ -764,3 +764,11 @@
     display: none;
   }
 }
+
+/* On a phone on its side every bit of height counts for the answers above */
+@media (max-height: 520px) {
+  .menu-card .page-turner[data-wood] {
+    min-height: 2.5rem;
+    margin-top: 0.125rem;
+  }
+}
