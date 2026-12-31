@@ -141,6 +141,7 @@ public/models/      exported .glb files
 - The learner's name never leaves the device: it is kept apart from the progress file, and `device.ts` leaves it out for browser voices that run on a server.
 - Progress is saved in `localStorage` with a `version`. Changing its shape needs a migration (version 2 added `keywords`, version 3 `diary`; older ones are still read). `diary` holds what happened, by event id: how often, how it ended last, and when. A dream writes only there, and a story only there and to its phrases. Call `hydrate()` after mount; the prerendered page has no progress.
 - Search engines and shared links are for Turkish speakers: write the title, description and all other metadata in Turkish. So `<html>` is `lang="tr"`, and `<body>` is `lang="en"` because the game starts in English. `public/share.jpg` is the picture of a shared link. `assets/share/picture.js` sets it up in the running game; after a change, raise its `v` in `index.astro`.
+- `robots.txt`, `sitemap.xml` and `llms.txt` in `public/` are written by hand. A new page goes into the sitemap; a new situation, or a change to what the game offers, into `llms.txt`, which is in Turkish too.
 - Default to `.astro` components; use React only where there is interactivity.
 - WebGL cannot render at build time: load the scene lazily and mount it only in the browser, as `Backdrop.tsx` does.
 - React context does not cross Astro islands. Share state between islands through a Zustand store.

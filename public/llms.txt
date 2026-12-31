@@ -1,0 +1,42 @@
+# Pragmatik İngilizce
+
+> Türkçe konuşan yetişkinler için ücretsiz bir iş İngilizcesi oyunu. Toplantıda kibarca karşı çıkmak, kendini tanıtmak ve ayaküstü sohbet etmek gibi konuşmaların provasını yaparsın. Tarayıcıda açılır, üyelik istemez.
+
+Okulda İngilizce öğrenmiş (yaklaşık orta seviye) ve iş yerinde daha rahat konuşmak isteyenler içindir. Çocuklar veya İngilizceye yeni başlayanlar için değildir.
+
+Oyunda kravatlı bir tavşansın ve ormandaki bir şirkette çalışıyorsun. İş arkadaşların da hayvan. Ne diyeceğini seçersin, onlar da tepki verir: fazla sert olursan kızarlar, fazla yumuşak kalırsan sensiz karar verirler. Puan ve rozet yoktur.
+
+## Oyna
+
+- [Pragmatik İngilizce](https://ingilizce.github.io/): Oyunun kendisi. Site tek sayfadır ve JavaScript ile çalışır.
+
+## Neler çalışılır
+
+Şu an üç durum oynanabilir, her birinde 12 kalıp vardır:
+
+- Toplantıda kibarca karşı çık
+- Selamlaş ve kendini tanıt
+- Ayaküstü sohbet et
+
+Her kalıpla farklı şekillerde karşılaşırsın: karşındakinin aslında ne demek istediğini anlarsın, cümleyi parçalardan kurarsın, uygun cevabı seçersin ve öğrendiğin kalıbı ezberden yazarsın. Bilemediğin kalıplar yeniden karşına çıkar.
+
+Bunların yanında:
+
+- Aynı mesajı dinleyene göre kısa, gerekçeli veya yumuşak söylemek
+- Belirsiz bir isteğe söz vermeden önce soru sormak
+- Kimse sormadan söze girmek
+- Bir “hayır”ın arkasındaki nedeni bulup karşılıklı teklif yapmak
+- Hızlı konuşmada yutulan kelimeleri yakalamak
+- Ormanda bulunan 12 anahtar kelimeyi cümle içinde kullanmak
+
+## Bilmen gerekenler
+
+- Arayüz İngilizce başlar, Türkçeye çevrilebilir.
+- Telefonda, tablette, bilgisayarda ve televizyonda oynanır. Dokunmatik ekran, fare, klavye ve oyun kolu desteklenir.
+- 3D görüntü ve ses olmadan da oynanabilir.
+- İlerleme yalnızca tarayıcıda saklanır, istersen dosyaya kaydedilir.
+- Bazı cevaplar mikrofonla söylenebilir. Ses cihazdan çıkmaz. Oyun telaffuzu değerlendirmez, yalnızca ekrandaki cevaplardan hangisinin söylendiğini anlar.
+
+## Optional
+
+- [Kaynak kod](https://github.com/ingilizce/ingilizce.github.io): Sitenin GitHub deposu. Açıklamaları İngilizcedir.
