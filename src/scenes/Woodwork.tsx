@@ -230,7 +230,7 @@ export function Woodwork({ live }: { live: Live }) {
     while (it.ropes.children.length < hooks.length) it.ropes.add(rope(longest));
     hooks.forEach(({ x, low }, i) => {
       const length = (low - frame.top + above + 16) * PIXEL;
-      it.ropes.children[i].position.set((x - frame.left - frame.width / 2) * PIXEL, (frame.height / 2 + above) * PIXEL + longest - length, -0.06);
+      it.ropes.children[i].position.set((x - frame.left - frame.width / 2) * PIXEL, (frame.height / 2 + above) * PIXEL + longest - length, -0.1);
     });
   };
 
