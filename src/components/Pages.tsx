@@ -59,7 +59,9 @@ export default function Pages({ children, className = '', of = '', title, past, 
   const now = useRef(0);
   /** Set while a turn goes on into the next list. */
   const turn = useRef<{ by: number; isClick: boolean } | null>(null);
+  const layAgain = useRef(() => {});
   const [{ page, count }, setSeen] = useState({ page: 0, count: 1 });
+  const hasTurner = count > 1 || !!past;
 
   const look = (to: number) => {
     const { starts, show } = layout.current!;
@@ -85,6 +87,7 @@ export default function Pages({ children, className = '', of = '', title, past, 
       look(at < 0 ? to : starts.findLastIndex((start) => start <= at));
       if (at >= 0 && document.activeElement !== held) held!.focus({ preventScroll: true });
     };
+    layAgain.current = () => lay();
     const came = turn.current;
     turn.current = null;
     lay(came && came.by < 0 ? Infinity : 0);
@@ -99,6 +102,8 @@ export default function Pages({ children, className = '', of = '', title, past, 
       changed.disconnect();
     };
   }, [of]);
+  // The turner takes some of the height, and it only comes once there is more than one page.
+  useLayoutEffect(() => layAgain.current(), [hasTurner]);
 
   const go = (by: number, isClick = false) => {
     const to = now.current + by;
@@ -128,7 +133,7 @@ export default function Pages({ children, className = '', of = '', title, past, 
       <div ref={box} className={`pages ${className}`} tabIndex={-1}>
         {children}
       </div>
-      {(count > 1 || past) && (
+      {hasTurner && (
         <nav className="page-turner" data-wood={wood('dark')}>
           <button
             type="button"
