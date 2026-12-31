@@ -1197,6 +1197,10 @@ h2:focus-visible,
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+/* Rows as high as their words: a button with a `min-height` would let itself be squeezed to that, and never go to a next page */
+.practice .pages {
+  grid-auto-rows: max-content;
+}
 .word-choice {
   min-height: 3rem;
   padding: 0.5625rem 1.125rem 0.625rem 0.875rem;

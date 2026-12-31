@@ -6,7 +6,8 @@
  *   const { audit } = await import('/assets/fit/forest.js'); await audit({ sizes: ['phone'] })
  *
  * One size in one language takes about half a minute. `only` narrows it down to some of `PARTS`. Sizes in `TOUCH` are
- * played with a finger; `touch` overrides that. The progress of that browser is not touched.
+ * played with a finger; `touch` overrides that. `isPlain` leaves the wood away, as while it is
+ * loading. The progress of that browser is not touched.
  */
 import { SIZES, check, open } from './audit.js';
 
@@ -238,7 +239,13 @@ export const PARTS = {
   },
 };
 
-const BOXES = '.brand, .tools, .places-button, .carried, .rack, .stick, .opening, .walk-hint, .walk .act, .speech > .bubble, .practice > .bubble, .practice > .message-again, .practice-options li, .practice-actions button, .page-turner';
+const BOXES = '.brand, .tools, .places-button, .carried, .rack, .stick, .opening, .walk-hint, .walk .act, .speech > .bubble, .practice > .bubble, .practice button, .page-turner';
+
+/** Words that come out of their bubble or button. */
+const spills = (view) =>
+  [...view.document.querySelectorAll('.opening, .bubble, .practice button, .carried button')]
+    .filter((one) => one.checkVisibility() && view.getComputedStyle(one).display !== 'contents' && one.clientHeight && one.scrollHeight - one.clientHeight > 1)
+    .map((one) => `${one.className || one.tagName} spills ${one.scrollHeight - one.clientHeight}`);
 
 /** Parts that lie on each other. */
 export function overlaps(view) {
@@ -260,7 +267,7 @@ const settled = (view) => new Promise((done) => {
   view.requestAnimationFrame(() => view.requestAnimationFrame(() => (clearTimeout(late), done())));
 });
 
-export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = Object.keys(PARTS), touch, see } = {}) {
+export async function audit({ sizes = Object.keys(SIZES), languages = [false, true], only = Object.keys(PARTS), touch, isPlain = false, see } = {}) {
   const found = {};
   for (const size of sizes)
     for (const turkish of languages) {
@@ -276,6 +283,7 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
         for (const [name, put] of PARTS[part](game)) {
           if (!name.endsWith('and read') && part !== 'title') clear(game);
           await put();
+          if (isPlain) view.document.querySelector('.page--wooden')?.classList.remove('page--wooden');
           await settled(view);
           count++;
           const card = view.document.querySelector('.speech > *, .opening');
@@ -288,7 +296,7 @@ export async function audit({ sizes = Object.keys(SIZES), languages = [false, tr
           const pages = Number(view.document.querySelector('.page-turner p')?.innerText.split('/').at(-1) ?? 1);
           if (pages > 1) sum.paged++;
           sum.pages = Math.max(sum.pages, pages);
-          for (const one of [...check(view), ...overlaps(view)]) {
+          for (const one of [...check(view), ...spills(view), ...overlaps(view)]) {
             const key = `${size}${turkish ? ' tr' : ''} | ${part} | ${one.replace(/-?\d+/g, '#')}`;
             found[key] ??= { times: 0, example: one, state: name };
             found[key].times++;

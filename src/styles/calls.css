@@ -66,6 +66,21 @@ span.call-word {
     font-size: 1.0625rem;
   }
 }
+/* On its side a phone has little height */
+@media (max-height: 520px) and (min-width: 640px) {
+  .walk .call-words {
+    row-gap: 0;
+  }
+  .walk .call-word {
+    min-height: 2.5rem;
+    padding-block: 0.125rem;
+    line-height: 1.15;
+  }
+  /* A long name for the next step still takes one line */
+  .walk .call .practice-actions .primary {
+    flex: auto;
+  }
+}
 /* Wide: what fast speech did stands beside the line */
 @media (min-width: 820px) and (min-height: 521px) and (min-aspect-ratio: 1/1) {
   .walk .call-whole {
