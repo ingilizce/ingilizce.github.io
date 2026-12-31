@@ -137,7 +137,7 @@ function Delivery({ errand, inMenu = false }: Props) {
         </>
       ) : (
         <div className="you">
-          <Pages className="errand-options">
+          <Pages inMenu={inMenu} className="errand-options">
             {options.map((text, i) => (
               <button key={text} type="button" className="word-choice" data-wood={wood('light')} aria-keyshortcuts={`${i + 1}`} onClick={() => isReady() && answer(text)}>
                 <span className="number" aria-hidden="true">

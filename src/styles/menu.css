@@ -445,6 +445,11 @@
 .menu-card .message-again {
   padding: 0.5rem var(--inset);
 }
+.menu-card .page-turner[data-wood] {
+  margin-top: var(--gap);
+  padding: 0 1.75rem;
+  align-self: flex-start;
+}
 .menu-card .practice-actions .primary {
   flex: 1 1 40%;
 }

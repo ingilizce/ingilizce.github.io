@@ -195,6 +195,8 @@ export async function menu({ sizes = Object.keys(SIZES), languages = [false, tru
         const card = page.querySelector('.menu-card');
         const fit = Number(card?.dataset.fit ?? 1);
         if (fit < 1) smallest[`${size}${turkish ? ' tr' : ''} | ${part}`] = fit;
+        // The last touch comes just before the picture is drawn, so only what is still wrong after that counts.
+        if (check(view).length) await new Promise((done) => view.requestAnimationFrame(() => view.requestAnimationFrame(done)));
         for (const one of check(view)) (wrong[`${size}${turkish ? ' tr' : ''} | ${part}`] ??= []).push(one);
       };
       /** From where it is to the end, through all sections. */
