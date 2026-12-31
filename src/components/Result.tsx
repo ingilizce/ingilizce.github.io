@@ -3,6 +3,7 @@ import type { Bilingual } from '../game/schema';
 import type { Ending } from '../game/types';
 import { useGame } from '../stores/game';
 import { NapOffer } from './Dream';
+import { LevelAfter } from './Level';
 import { MessageScene } from './Messages';
 import { PromiseScene } from './Promises';
 import Sheet from './Sheet';
@@ -60,6 +61,7 @@ export default function Result() {
       <div ref={story} tabIndex={-1} className="story">
         <Flip text={situation.endings[ending]} />
       </div>
+      <LevelAfter />
       <PromiseScene />
       <MessageScene />
       {list(

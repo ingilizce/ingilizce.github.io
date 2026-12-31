@@ -1091,6 +1091,12 @@ h2:focus-visible,
 .leaves [data-kind='word'] {
   color: #7fc0ae;
 }
+.leaves [data-kind='idiom'] {
+  color: #c79bd6;
+}
+.leaves [data-kind='concept'] {
+  color: #8fb2e6;
+}
 .leaves [data-box] {
   background: currentColor;
 }
@@ -1107,6 +1113,15 @@ h2:focus-visible,
 }
 .example {
   font-style: italic;
+}
+.grown {
+  font-size: 1rem;
+}
+/* Little room: the word also stands in its sentence */
+@media (max-height: 520px) and (min-width: 640px), (max-width: 599px) and (max-height: 700px) {
+  .found:has(.grown) .found-word {
+    display: none;
+  }
 }
 .puzzle {
   margin-top: 0.25rem;

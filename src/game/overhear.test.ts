@@ -3,7 +3,8 @@ import json from '../content/scenes/overheard.json';
 import forest from '../scenes/forest.json';
 import { bushes, centreOf } from '../scenes/hideouts';
 import { canStep, findPath, heightAt } from '../scenes/walk';
-import { folk, keywords } from './content';
+import { folk } from './content';
+import { places as leafPlaces } from './leaves';
 import { RIGHT, answersTo, diaryKey, gazeOf, pickScene, scenesAt, spotNear } from './overhear';
 import { overheardSchema } from './overhearSchema';
 import { emptyProgress, recordEvent } from './progress';
@@ -35,7 +36,7 @@ describe('hiding places', () => {
     // From Player.tsx: 1.6 m to a neighbour, 3.6 to the frog in his boat, 2.3 to the table. SPOT_REACH is 0.8.
     for (const { animal } of folk) expect(from(forest.folk[animal as keyof typeof forest.folk])).toBeGreaterThan((animal === 'frog' ? 3.6 : 1.6) + 0.8);
     expect(from(forest.clearing)).toBeGreaterThan(2.3 + 0.8);
-    for (const { at } of keywords) expect(from(at)).toBeGreaterThan(3);
+    for (const { at } of leafPlaces) expect(from(at)).toBeGreaterThan(3);
     for (const other of spots) if (other.id !== id) expect(from(other.at)).toBeGreaterThan(3);
     for (const who of places.find((one) => one.id === place)!.people) expect(from(standing[who])).toBeLessThan(4.7);
   });

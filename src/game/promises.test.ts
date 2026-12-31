@@ -4,7 +4,8 @@ import { railBlocks } from '../scenes/rail';
 import forest from '../scenes/forest.json';
 import { findPath, heightAt } from '../scenes/walk';
 import { tableSituation } from '../stores/world';
-import { folk, keywords } from './content';
+import { folk } from './content';
+import { places as leafPlaces } from './leaves';
 import { people } from './errands';
 import { seeded } from './fixture';
 import { MAX_NAME, address } from './name';
@@ -74,7 +75,7 @@ describe('the rope in the forest', () => {
     }
   });
   // One by one, because finding a way takes long on a busy machine.
-  it.each([...keywords, ...overheard.spots].map(({ id, at }) => [id, at] as const))('blocks no way to %s', (_, [x, z]) => {
+  it.each([...leafPlaces.map(({ at, where }) => [where.en, at] as const), ...overheard.spots.map(({ id, at }) => [id, at] as const)])('blocks no way to %s', (_, [x, z]) => {
     const end = findPath(start, { x, z }).at(-1)!;
     expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
   });

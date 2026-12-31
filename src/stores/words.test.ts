@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { findKeyword, folk, keywords } from '../game/content';
+import { LEAVES } from '../game/leaves';
 import { puzzleOf } from '../game/practice';
 import { useGame } from './game';
 import { sceneOf, useWords } from './words';
@@ -61,6 +62,68 @@ test('a leaf let go halfway can be found again, from the start', () => {
 test('every word can be learned', () => {
   keywords.forEach(({ id }) => learn(id));
   expect(Object.keys(saved())).toHaveLength(keywords.length);
+});
+
+test('for every leaf you keep, another one grows', () => {
+  for (let i = 0; i < keywords.length + 5; i++) {
+    const before = w().leaves;
+    const { word, place } = before.find((leaf) => !saved()[leaf.word]) ?? before[0];
+    w().pickUp(word);
+    w().goOn();
+    puzzleOf(findKeyword(word)).parts.forEach(w().place);
+    const { leaves, find } = w();
+    expect(leaves).toHaveLength(LEAVES);
+    expect(new Set(leaves.map((leaf) => leaf.place)).size).toBe(LEAVES);
+    expect(leaves.some((leaf) => leaf.word === word)).toBe(false);
+    const [grown, ...others] = leaves.filter((leaf) => !before.includes(leaf));
+    expect(others).toEqual([]);
+    expect(find!.grown).toBe(grown.place);
+    expect(grown.place).not.toBe(place);
+    w().goOn();
+  }
+  expect(Object.keys(saved())).toHaveLength(keywords.length);
+});
+
+test('a word that comes back is put together from memory, and counts as an answer', () => {
+  keywords.forEach(({ id }) => learn(id));
+  const [first, second] = w().leaves;
+  const play = (id: string, slip: boolean) => {
+    const { parts, decoys } = puzzleOf(findKeyword(id));
+    w().pickUp(id);
+    expect(w().find).toMatchObject({ isAgain: true });
+    expect(w().find!.pieces).not.toBeNull();
+    if (slip) w().place(decoys[0]);
+    parts.forEach(w().place);
+    w().goOn();
+  };
+  play(first.word, false);
+  expect(saved()[first.word]).toMatchObject({ box: 1, seen: 1, missed: 0 });
+  play(second.word, true);
+  expect(saved()[second.word]).toMatchObject({ box: 0, seen: 1, missed: 1 });
+});
+
+test('leaves follow the progress when it is read or reset', () => {
+  const [{ word }] = w().leaves;
+  useGame.getState().collectKeyword(word);
+  expect(w().leaves).toHaveLength(LEAVES);
+  expect(w().leaves.some((leaf) => leaf.word === word)).toBe(false);
+  keywords.forEach(({ id }) => learn(id));
+  useGame.getState().resetProgress();
+  expect(w().leaves).toHaveLength(LEAVES);
+  expect(saved()).toEqual({});
+});
+
+test('the leaf or the answer that completes the rack says so', () => {
+  const ids = keywords.slice(0, 12).map(({ id }) => id);
+  ids.slice(0, 11).forEach(learn);
+  w().practise('pip');
+  const { word, options } = w().practice!;
+  w().answer(options.find((id) => id !== word)!);
+  expect(w().practice!.risen).toBeNull();
+  w().pickUp(ids[11]);
+  w().goOn();
+  puzzleOf(findKeyword(ids[11])).parts.forEach(w().place);
+  expect(w().find!.risen).toBe(2);
 });
 
 test('without words there is nothing to practise', () => {
@@ -125,7 +188,7 @@ test('E takes you from the card to its exercise, then goes on; walking away ends
 
 test('every answer reads as a sentence', () => {
   for (const { id, uses } of keywords) for (const { who } of uses) {
-    const { reply } = sceneOf({ word: id, who, options: [], answer: id });
+    const { reply } = sceneOf({ word: id, who, options: [], answer: id, risen: null });
     expect(reply).toContain(findKeyword(id).text);
     expect(reply).toMatch(/^[A-Z].*[.?]$/);
   }

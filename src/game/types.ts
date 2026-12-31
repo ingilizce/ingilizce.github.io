@@ -243,6 +243,8 @@ export type GameState = {
   /** How many of them you tried. */
   repairs: number;
   ending: Ending | null;
+  /** Your level when this meeting began, to tell whether you have risen since. */
+  levelBefore: number;
   /** Set while a story is played and on its result; null in every other mode. */
   tale: Tale | null;
   /** Set while you play "Take the floor" and on its result; null in every other mode. There are no rounds then. */

@@ -5,6 +5,7 @@ import { findEnding, findStory, onTable, tellEnding } from '../game/story';
 import { findTrade } from '../game/trade';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
+import { LevelAfter } from './Level';
 import Sheet from './Sheet';
 import { Flip, T, Turkish } from './text';
 import { useGuard } from './useGuard';
@@ -186,6 +187,7 @@ export function StoryResult() {
         <Flip text={tellEnding(story, facts, moods)} />
         <Flip text={findEnding(story, ending)!.place} />
       </div>
+      <LevelAfter />
       <Phrases title={{ en: 'Practise again', tr: 'Bir daha çalış' }} ids={missed} />
       <Phrases title={{ en: 'You used these well', tr: 'Bunları yerinde kullandın' }} ids={used} />
     </Sheet>
