@@ -12,7 +12,6 @@
 import { SIZES, check, open } from './audit.js';
 
 const TOUCH = ['phone', 'little', 'side', 'short', 'tablet'];
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** An iframe has the pointer of the computer. This makes the page believe in another one. */
 function setPointer(view, isTouch) {

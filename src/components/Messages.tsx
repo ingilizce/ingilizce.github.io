@@ -184,40 +184,40 @@ function Outcome({ one, chosen, inMenu }: { one: Content; chosen: Version; inMen
     <div className="you">
       <div className="bubble bubble--you" data-wood={inMenu ? 'pale' : undefined}>
         <Pages className="lesson">
-        <p lang="en" className="said">
-          <span className={chosen.isGood ? undefined : 'crossed'}>{chosen.text}</span>
-        </p>
-        <p>
-          <strong>
-            <T {...VERDICT[chosen.id === 'slip' ? slip.kind : chosen.id]} />
-          </strong>
-        </p>
-        <ul className="message-facts">
-          {facts.map((fact, i) => (
-            <li key={fact.en} data-lost={chosen.arrived[i] ? undefined : true}>
-              <Icon name={chosen.arrived[i] ? 'right' : 'wrong'} />
-              <span>
-                <span className="sr-only">{chosen.arrived[i] ? <T en="Arrived:" tr="Ulaştı:" /> : <T en="Lost:" tr="Kayboldu:" />} </span>
-                <T {...fact} />
-              </span>
-            </li>
-          ))}
-        </ul>
-        <Flip text={chosen.why} />
-        {chosen.id !== 'whole' && (
-          <p>
-            <T en="Like this it arrives whole:" tr="Eksiksiz ve kırmadan şöyle iletilir:" /> <strong lang="en">{whole.say}</strong>
+          <p lang="en" className="said">
+            <span className={chosen.isGood ? undefined : 'crossed'}>{chosen.text}</span>
           </p>
-        )}
-        {(!inMenu || seatOf(from)) && (
           <p>
-            {seatOf(from) ? (
-              <T en={`${name} will tell you at the next meeting what came of it.`} tr={`${name} bunun sonucunu bir sonraki toplantıda anlatacak.`} />
-            ) : (
-              <T en={`Go and see ${name} to hear what comes of it.`} tr={`Bunun sonunu merak ediyorsan ${people[from].dative} uğra.`} />
-            )}
+            <strong>
+              <T {...VERDICT[chosen.id === 'slip' ? slip.kind : chosen.id]} />
+            </strong>
           </p>
-        )}
+          <ul className="message-facts">
+            {facts.map((fact, i) => (
+              <li key={fact.en} data-lost={chosen.arrived[i] ? undefined : true}>
+                <Icon name={chosen.arrived[i] ? 'right' : 'wrong'} />
+                <span>
+                  <span className="sr-only">{chosen.arrived[i] ? <T en="Arrived:" tr="Ulaştı:" /> : <T en="Lost:" tr="Kayboldu:" />} </span>
+                  <T {...fact} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Flip text={chosen.why} />
+          {chosen.id !== 'whole' && (
+            <p>
+              <T en="Like this it arrives whole:" tr="Eksiksiz ve kırmadan şöyle iletilir:" /> <strong lang="en">{whole.say}</strong>
+            </p>
+          )}
+          {(!inMenu || seatOf(from)) && (
+            <p>
+              {seatOf(from) ? (
+                <T en={`${name} will tell you at the next meeting what came of it.`} tr={`${name} bunun sonucunu bir sonraki toplantıda anlatacak.`} />
+              ) : (
+                <T en={`Go and see ${name} to hear what comes of it.`} tr={`Bunun sonunu merak ediyorsan ${people[from].dative} uğra.`} />
+              )}
+            </p>
+          )}
         </Pages>
       </div>
     </div>

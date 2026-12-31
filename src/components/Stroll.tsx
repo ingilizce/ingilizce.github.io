@@ -94,38 +94,38 @@ function Step({ now, talk, inMenu }: Required<Props> & { talk: Talk }) {
   return (
     <div ref={card} className={`practice overhear stroll shows-face ${hasYours ? 'practice--sides' : ''} ${isMoving ? 'is-moving' : ''}`}>
       <div className="them">
-      <div className="bubble" data-wood={wood('light')}>
-        <p ref={heading} tabIndex={-1} className="who">
-          <strong>{name}</strong>{' '}
-          <span>
-            · <T {...to} />
-          </span>
-        </p>
-        {way && (
-          <p className="stroll-stage">
-            <T {...way} />
+        <div className="bubble" data-wood={wood('light')}>
+          <p ref={heading} tabIndex={-1} className="who">
+            <strong>{name}</strong>{' '}
+            <span>
+              · <T {...to} />
+            </span>
           </p>
-        )}
-        {talk.step === 'starting' ? (
-          <p className="stroll-stage">
-            <T en="You set out together." tr="Birlikte yola çıkıyorsunuz." />
-          </p>
-        ) : (
-          <Flip text={lineOf(talk)} />
-        )}
-        {bye && <Flip text={bye} />}
-        {stage && !isApart && (
-          // Also in the forest: from behind, one sees the distance but not the face.
-          <p className="stroll-stage">
-            <T {...stage} />
-          </p>
-        )}
-        {isApart && !inMenu && (
-          <p className="stroll-stage">
-            <T en={`${name} is waiting for you.`} tr={`${name} seni bekliyor.`} />
-          </p>
-        )}
-      </div>
+          {way && (
+            <p className="stroll-stage">
+              <T {...way} />
+            </p>
+          )}
+          {talk.step === 'starting' ? (
+            <p className="stroll-stage">
+              <T en="You set out together." tr="Birlikte yola çıkıyorsunuz." />
+            </p>
+          ) : (
+            <Flip text={lineOf(talk)} />
+          )}
+          {bye && <Flip text={bye} />}
+          {stage && !isApart && (
+            // Also in the forest: from behind, one sees the distance but not the face.
+            <p className="stroll-stage">
+              <T {...stage} />
+            </p>
+          )}
+          {isApart && !inMenu && (
+            <p className="stroll-stage">
+              <T en={`${name} is waiting for you.`} tr={`${name} seni bekliyor.`} />
+            </p>
+          )}
+        </div>
       </div>
       {/* Once you walk on, there is something to look at. */}
       {chosen && !isMoving && (
