@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import folkJson from '../content/forest-folk.json';
 import roadmapJson from '../content/roadmap.json';
 import keywordsJson from '../content/keywords.json';
+import leafPlacesJson from '../content/leaf-places.json';
 import forest from '../scenes/forest.json';
 import { canStep, findPath } from '../scenes/walk';
 import { address, callsYou, MAX_NAME } from './name';
 import { puzzleOf } from './practice';
-import { folkSchema, keywordsSchema, roadmapSchema, situationSchema } from './schema';
+import { folkSchema, keywordsSchema, leafPlacesSchema, roadmapSchema, situationSchema } from './schema';
 
 const files = import.meta.glob<unknown>('../content/situations/*.json', {
   eager: true,
@@ -125,7 +126,7 @@ describe('keywords', () => {
   });
 
   describe.each(keywords)('$id', (word) => {
-    const { id, at: [x, z], uses } = word;
+    const { id, uses } = word;
 
     it('can be practised with every neighbour, against other words', () => {
       expect(uses.map((use) => use.who).sort()).toEqual([...folkIds].sort());
@@ -145,14 +146,23 @@ describe('keywords', () => {
     it('fits in a speech bubble', () => {
       for (const { line, reaction } of uses) for (const said of [line, reaction]) for (const text of [said.en, said.tr]) expect(text.length).toBeLessThanOrEqual(90);
     });
+  });
+});
 
-    it('lies where one can walk, away from the people', () => {
-      expect(canStep({ x, z }, x, z)).toBe(true);
-      const end = findPath({ x: forest.spawn[0], z: forest.spawn[1] }, { x, z }).at(-1)!;
-      expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
-      for (const [px, pz] of [forest.clearing, ...Object.values(forest.folk)]) expect(Math.hypot(px - x, pz - z)).toBeGreaterThan(3);
-      for (const other of keywords) if (other.id !== id) expect(Math.hypot(other.at[0] - x, other.at[1] - z)).toBeGreaterThan(3);
-    });
+describe('places for leaves', () => {
+  const places = leafPlacesSchema.parse(leafPlacesJson);
+
+  it('have a hint of their own', () => {
+    for (const language of ['en', 'tr'] as const) expectUnique(places.map(({ where }) => where[language]));
+  });
+
+  it.each(places)('$where.en: one can walk there, away from the people', (place) => {
+    const [x, z] = place.at;
+    expect(canStep({ x, z }, x, z)).toBe(true);
+    const end = findPath({ x: forest.spawn[0], z: forest.spawn[1] }, { x, z }).at(-1)!;
+    expect(Math.hypot(end.x - x, end.z - z)).toBeLessThan(0.5);
+    for (const [px, pz] of [forest.clearing, ...Object.values(forest.folk)]) expect(Math.hypot(px - x, pz - z)).toBeGreaterThan(3);
+    for (const other of places) if (other !== place) expect(Math.hypot(other.at[0] - x, other.at[1] - z)).toBeGreaterThan(3);
   });
 });
 

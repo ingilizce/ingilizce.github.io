@@ -108,8 +108,14 @@ function InForest() {
       </p>
       <p data-wood="light">
         <T
-          en="Glowing leaves carry useful words. Walk into one, put its word back together to keep it, then use your words with Greta, Pip and Otto."
-          tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Yaprağın üstüne yürü, kelimenin parçalarını yerine koy, yaprak senin olsun. Sonra kelimeyi Greta, Pip ve Otto ile konuşurken kullan."
+          en="Glowing leaves carry useful words. Walk into one, put its word back together to keep it, then use your words with Greta, Pip and Otto. For every leaf you keep, a new one grows."
+          tr="Parlayan yapraklarda işe yarar kelimeler yazıyor. Yaprağın üstüne yürü, kelimenin parçalarını yerine koy, yaprak senin olsun. Sonra kelimeyi Greta, Pip ve Otto ile konuşurken kullan. Aldığın her yaprağın yerine yeni bir yaprak çıkar."
+        />
+      </p>
+      <p data-wood="light">
+        <T
+          en="Every leaf you keep is a step, and so is every word or phrase you use well, up to three times each. Twelve steps take you up a level. A mistake never takes you down."
+          tr="Aldığın her yaprak bir adımdır. Yerinde kullandığın her kelime ve kalıp da öyle, her biri en çok üç kez. On iki adımda bir seviye atlarsın. Hata yapınca seviyen düşmez."
         />
       </p>
       <p data-wood="light">

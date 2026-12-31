@@ -3,14 +3,14 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import { MathUtils, Vector2, Vector3 } from 'three';
 import { PHONE, isAtPhone, stand } from '../game/calls';
-import { findKeyword, folk } from '../game/content';
+import { folk } from '../game/content';
 import { findSpot, overheard, peopleAt, spotNear } from '../game/overhear';
 import { hearStep, hearWater } from '../nature/nature';
 import { useCalls } from '../stores/calls';
 import { useGame } from '../stores/game';
 import { isMenuOpen } from '../stores/menu';
 import { isCaught, useOverhear } from '../stores/overhear';
-import { useWords } from '../stores/words';
+import { placeOfFind, useWords } from '../stores/words';
 import { companion, isWaiting, useStroll } from '../stores/stroll';
 import { MEETING, gaze, isWalking, stick, useWorld } from '../stores/world';
 import { LOST, PARTED, STROLL_PACE, THINK_PACE } from './beside';
@@ -20,7 +20,7 @@ import { armAt, bodyAt, footAt, gaitAt, spring, swing } from './gait';
 import { centreOf } from './hideouts';
 import { ease, mouthNow, turnTo, wake, type Live } from './live';
 import { errandPartner } from './ErrandMark';
-import { leavesLeft } from './Leaves';
+import { leavesOut } from './Leaves';
 import { areHome, placeOf } from './Neighbour';
 import { aimHand, reach } from './rig';
 import { can } from './telephone';
@@ -193,11 +193,9 @@ function whoIsNear(x: number, z: number) {
 /** Walking into a leaf picks it up; walking on lets go of it. True when there is a new one in your hand. */
 function lookForLeaves(x: number, z: number) {
   const { find, left, pickUp, letGo } = useWords.getState();
-  if (find) {
-    const [leafX, leafZ] = findKeyword(find.word).at;
-    if (Math.hypot(leafX - x, leafZ - z) > 3) letGo();
-  }
-  const leaf = leavesLeft().find((one) => Math.hypot(one.x - x, one.z - z) < 0.75);
+  const lay = find && placeOfFind(find);
+  if (lay && Math.hypot(lay[0] - x, lay[1] - z) > 3) letGo();
+  const leaf = leavesOut().find((one) => Math.hypot(one.x - x, one.z - z) < 0.75);
   if (left && leaf?.id !== left) useWords.setState({ left: null });
   if (!leaf || leaf.id === find?.word || leaf.id === left) return false;
   pickUp(leaf.id);
@@ -206,7 +204,7 @@ function lookForLeaves(x: number, z: number) {
 
 /** Someone or a leaf under the finger: you then walk to them, not to the ground behind them. */
 function tapped(from: Vector3, direction: Vector3) {
-  const spots = [...leavesLeft().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }, ...overheard.spots.map(({ at }) => ({ x: at[0], z: at[1], r: 0.9 })), { x: stand[0], z: stand[1], r: 0.9 }];
+  const spots = [...leavesOut().map(({ x, z }) => ({ x, z, r: 0.4 })), ...folk.map(({ animal }) => ({ ...placeOf(animal), r: 0.6 })), { x: tableX, z: tableZ, r: 1.3 }, ...overheard.spots.map(({ at }) => ({ x: at[0], z: at[1], r: 0.9 })), { x: stand[0], z: stand[1], r: 0.9 }];
   let nearest: { x: number; z: number } | null = null;
   let nearestDistance = Infinity;
   for (const { x, z, r } of spots) {

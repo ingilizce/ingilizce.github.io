@@ -96,10 +96,10 @@ export const PARTS = {
     for (const word of content.keywords) {
       const { parts, decoys } = practice.puzzleOf(word);
       const pieces = [...parts, ...decoys];
-      const put = (find) => () => useWords.setState({ find: { word: word.id, pieces, placed: 0, refused: [], ...find } });
+      const put = (find) => () => useWords.setState({ find: { word: word.id, pieces, placed: 0, refused: [], place: null, isAgain: false, hasSlipped: false, grown: null, risen: null, ...find } });
       yield [`${word.id} card`, put({ pieces: null })];
       for (let placed = 0; placed < parts.length; placed++) yield [`${word.id} puzzle ${placed}`, put({ placed, refused: decoys })];
-      yield [`${word.id} kept`, put({ placed: parts.length })];
+      yield [`${word.id} kept`, put({ placed: parts.length, grown: 16, risen: 3 })];
     }
   },
   *practice({ stores: { useWorld, useWords }, content: { content } }) {
@@ -109,7 +109,7 @@ export const PARTS = {
         for (const answer of [null, ...options])
           yield [`${word.id} ${who} ${answer}`, () => {
             useWorld.setState({ near: who });
-            useWords.setState({ practice: { word: word.id, who, options, answer } });
+            useWords.setState({ practice: { word: word.id, who, options, answer, risen: answer === word.id ? 3 : null } });
           }];
       }
   },

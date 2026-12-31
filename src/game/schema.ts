@@ -94,7 +94,7 @@ export const keywordsSchema = z.array(
     /** Permanent, like a phrase id. */
     id,
     text,
-    kind: z.enum(['business', 'phrasal', 'link', 'word']),
+    kind: z.enum(['business', 'phrasal', 'link', 'word', 'idiom', 'concept']),
     /** Roughly how advanced it is (CEFR). */
     level: z.enum(['B1', 'B2', 'C1', 'C2']),
     tr: text,
@@ -105,10 +105,6 @@ export const keywordsSchema = z.array(
     build: text.regex(/^[^ ·]+(?:(?: [^ ·]+)+|(?:·[^ ·]+)+)$/),
     /** Pieces that fit nowhere in it. */
     decoys: z.array(text).min(1).max(2),
-    /** A hint for those who look for it. */
-    where: bilingual,
-    /** x and z of the leaf in the forest. */
-    at: z.tuple([z.number(), z.number()]),
     uses: z.array(
       z.strictObject({
         /** Folk id. */
@@ -124,9 +120,20 @@ export const keywordsSchema = z.array(
   }),
 );
 
+/** Where leaves grow. There are more places than leaves, so a new one can grow somewhere else. */
+export const leafPlacesSchema = z.array(
+  z.strictObject({
+    /** x and z in the forest. */
+    at: z.tuple([z.number(), z.number()]),
+    /** A hint for those who look for the leaf. */
+    where: bilingual,
+  }),
+);
+
 export type Animal = z.infer<typeof animal>;
 export type Folk = z.infer<typeof folkSchema>;
 export type Keyword = z.infer<typeof keywordsSchema>[number];
+export type LeafPlace = z.infer<typeof leafPlacesSchema>[number];
 export type CastMember = z.infer<typeof castMemberSchema>;
 export type Phrase = z.infer<typeof phraseSchema>;
 export type Situation = z.infer<typeof situationSchema>;

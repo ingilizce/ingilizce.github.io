@@ -3,6 +3,7 @@ import { findKeyword, folk } from '../game/content';
 import { explain } from '../game/practice';
 import { isMenuOpen } from '../stores/menu';
 import { sceneOf, useWords, type Practice as Current } from '../stores/words';
+import { LevelUp } from './Level';
 import Pages from './Pages';
 import { Blank, Flip, T } from './text';
 import { useGuard } from './useGuard';
@@ -73,6 +74,7 @@ function Exchange({ practice, inMenu = false }: Props) {
                 <T en="You needed" tr="Doğrusu" /> <strong>{word.text}</strong>.
               </p>
             )}
+            {isAnswered && <LevelUp level={practice.risen} />}
             {isAnswered && <Flip text={word.meaning} />}
           </Pages>
         </div>

@@ -7,6 +7,7 @@ import { addExtra, planExtra } from '../game/extra';
 import { beginFloor, findFloor, floorEvent, goOn, heardIn, listenOn, makePoint, MOOD_OF, stepIn, tryOpener } from '../game/floor';
 import type { FloorEnding } from '../game/floorSchema';
 import { matches } from '../game/judge';
+import { levelOf } from '../game/level';
 import { emptyProgress, loadProgress, parseProgress, recordAnswer, recordEvent, recordFind, recordMeeting, saveProgress } from '../game/progress';
 import { isRemembered, judgeRecall, nextHint, NOTHING, silence } from '../game/recall';
 import { MAX_REPAIRS, offerRepair, slipOf } from '../game/repair';
@@ -199,6 +200,7 @@ export const useGame = create<GameState>((set, get) => {
     offered: [],
     repairs: 0,
     ending: null,
+    levelBefore: 1,
     tale: null,
     floor: null,
     trade: null,
@@ -252,6 +254,7 @@ export const useGame = create<GameState>((set, get) => {
         offered: [],
         repairs: 0,
         ending: null,
+        levelBefore: levelOf(progress),
         tale,
         floor,
         trade,

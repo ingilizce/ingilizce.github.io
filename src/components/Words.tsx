@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
-import { folk, keywords } from '../game/content';
+import { findKeyword, folk, keywords } from '../game/content';
+import { places } from '../game/leaves';
+import { levelOf, STEPS, stepsInLevel, titleOf } from '../game/level';
 import { KNOWN } from '../game/practice';
 import type { Bilingual, Keyword } from '../game/schema';
 import { useGame } from '../stores/game';
 import { useMenu } from '../stores/menu';
 import { useWords } from '../stores/words';
 import Found from './Found';
+import { Steps } from './Level';
 import Pages from './Pages';
 import Practice from './Practice';
 import { MenuBody } from './Sections';
@@ -16,6 +19,8 @@ export const KIND: Record<Keyword['kind'], Bilingual> = {
   phrasal: { en: 'Phrasal verb', tr: 'Deyimsel fiil' },
   link: { en: 'Linking words', tr: 'Bağlayıcı' },
   word: { en: 'Strong word', tr: 'Etkili kelime' },
+  idiom: { en: 'Expression', tr: 'Deyim' },
+  concept: { en: 'Concept', tr: 'Kavram' },
 };
 
 const STRENGTH: Bilingual[] = [
@@ -34,37 +39,33 @@ function useCounts() {
   return { found: found.length, known: found.filter((box) => box >= KNOWN).length };
 }
 
-/** One leaf for each keyword: a hollow until it is found, then larger the better it is known. */
-function Leaves() {
-  const saved = useGame((s) => s.progress.keywords);
-  return (
-    <span className="leaves" aria-hidden="true">
-      {keywords.map(({ id, kind }) => (
-        <span key={id} data-kind={kind} data-box={saved[id]?.box} />
-      ))}
-    </span>
-  );
-}
-
-/** Your keywords on a rack in the corner of the forest. */
+/** Your level on a rack in the corner of the forest: when it is full of leaves, you go up. It opens your words. */
 export function Rack() {
-  const { found } = useCounts();
+  const level = useGame((s) => levelOf(s.progress));
+  const steps = useGame((s) => stepsInLevel(s.progress));
   return (
     <button type="button" className="rack" data-wood="dark" data-stands="" aria-haspopup="dialog" onClick={() => useMenu.getState().open('words')}>
       <span className="rack-title">
-        <T en="Your words" tr="Kelimelerin" />{' '}
+        <span>
+          <span className="sr-only">
+            <T en="Your words." tr="Kelimelerin." />{' '}
+          </span>
+          <T en={`Level ${level}`} tr={`${level}. seviye`} />
+        </span>{' '}
         <span className="rack-count">
-          {found}/{keywords.length}
+          {steps}/{STEPS}
         </span>
       </span>
-      <Leaves />
+      <Steps />
     </button>
   );
 }
 
-function Entry({ word }: { word: Keyword }) {
+/** `where` is a hint for a leaf that is still out there. */
+function Entry({ word, where }: { word: Keyword; where?: Bilingual }) {
   const saved = useGame((s) => s.progress.keywords[word.id]);
   const { pickUp } = useWords.getState();
+  if (!saved && !where) return null;
   if (!saved)
     return (
       <li className="entry entry--hidden" data-wood="pale">
@@ -73,12 +74,12 @@ function Entry({ word }: { word: Keyword }) {
             {word.level} · <T {...KIND[word.kind]} />
           </strong>
           <br />
-          <T {...word.where} />
+          <T {...where!} />
         </p>
         {/* For those who would rather not walk, or cannot. */}
         <button type="button" className="plain" data-wood="dark" onClick={() => pickUp(word.id)}>
           <T en="Pick it up" tr="Buradan al" />
-          <span className="sr-only">: {word.where.en}</span>
+          <span className="sr-only">: {where!.en}</span>
         </button>
       </li>
     );
@@ -97,12 +98,16 @@ function Entry({ word }: { word: Keyword }) {
   );
 }
 
-/** Everything you have found, how well you know it, and where the rest is. */
+/** Your level, everything you have found and how well you know it, and where the leaves in the forest are. */
 export default function Words() {
   const practice = useWords((s) => s.practice);
   const find = useWords((s) => s.find);
   const saved = useGame((s) => s.progress.keywords);
   const { found, known } = useCounts();
+  const leaves = useWords((s) => s.leaves);
+  const level = useGame((s) => levelOf(s.progress));
+  const left = useGame((s) => STEPS - stepsInLevel(s.progress));
+  const title = titleOf(level);
   const { practise, stop, letGo } = useWords.getState();
   // What was open in the forest is over, and so is this when the page closes.
   useEffect(() => {
@@ -123,13 +128,19 @@ export default function Words() {
     <MenuBody card={card} onBack={leave}>
       <div className="menu-side">
         <div className="stats" data-wood="dark">
+          <p className="level">
+            <T en={`Level ${level} · ${title.en}`} tr={`${level}. seviye · ${title.tr}`} />
+          </p>
+          <Steps />
+          <p>
+            <T en={`${left} ${left === 1 ? 'step' : 'steps'} to level ${level + 1}`} tr={`${level + 1}. seviyeye ${left} adım`} />
+          </p>
           <p>
             <T
-              en={`${found} of ${keywords.length} found, ${known} known well`}
-              tr={`${keywords.length} kelimeden ${found} tanesini buldun, ${known} tanesini iyi biliyorsun`}
+              en={`${found} of ${keywords.length} words, ${known} known well`}
+              tr={`${found}/${keywords.length} kelime, iyi bildiğin: ${known}`}
             />
           </p>
-          <Leaves />
         </div>
         {found > 0 && (
           <button type="button" className="primary" data-wood="teal" onClick={() => practise(folk[Math.floor(Math.random() * folk.length)].id)}>
@@ -139,9 +150,15 @@ export default function Words() {
       </div>
       <Pages inMenu>
         <ul>
-          {[...keywords.filter(isFound), ...keywords.filter((word) => !isFound(word))].map((word) => (
+          {keywords.filter(isFound).map((word) => (
             <Entry key={word.id} word={word} />
           ))}
+          {leaves
+            .map(({ word, place }) => ({ word: findKeyword(word), place }))
+            .filter(({ word }) => !isFound(word))
+            .map(({ word, place }) => (
+              <Entry key={word.id} word={word} where={places[place].where} />
+            ))}
         </ul>
       </Pages>
     </MenuBody>

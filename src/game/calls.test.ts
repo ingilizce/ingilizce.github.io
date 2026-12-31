@@ -7,7 +7,8 @@ import { canStep, findPath, heightAt } from '../scenes/walk';
 import { tableSituation } from '../stores/world';
 import { PHONE, PHONE_REACH, RIGHT, callKey, holeFor, isAtPhone, pickCall, wordsOf } from './calls';
 import { callsSchema } from './callsSchema';
-import { folk, keywords } from './content';
+import { folk } from './content';
+import { places as leafPlaces } from './leaves';
 import { overheard } from './overhear';
 import { emptyProgress, recordEvent } from './progress';
 
@@ -28,7 +29,7 @@ describe('the telephone', () => {
     // As for the hiding places in overhear.test.ts, with the distances of Player.tsx.
     for (const { animal } of folk) expect(from(forest.folk[animal as keyof typeof forest.folk])).toBeGreaterThan((animal === 'frog' ? 3.6 : 1.6) + PHONE_REACH);
     expect(from(forest.clearing)).toBeGreaterThan(2.3 + PHONE_REACH);
-    for (const { at } of keywords) expect(from(at)).toBeGreaterThan(3);
+    for (const { at } of leafPlaces) expect(from(at)).toBeGreaterThan(3);
     for (const { at } of overheard.spots) expect(from(at)).toBeGreaterThan(3);
     for (const { shrubs } of bushes) for (const shrub of shrubs) expect(from([shrub.x, shrub.z])).toBeGreaterThan(2);
     expect([...folk, ...tableSituation.cast, ...overheard.spots, { id: 'meeting' }].map((one) => one.id)).not.toContain(PHONE);

@@ -7,6 +7,7 @@ import type { Feedback, Floor as State } from '../game/types';
 import { useGame } from '../stores/game';
 import { isMenuOpen, useMenu } from '../stores/menu';
 import Icon from './Icon';
+import { LevelAfter } from './Level';
 import { Next } from './Meeting';
 import Other from './Other';
 import { Phrases } from './Story';
@@ -292,6 +293,7 @@ export function FloorResult() {
       <div ref={words} tabIndex={-1} className="story">
         <Flip text={tellFloor(floor)} />
       </div>
+      <LevelAfter />
       <Moments floor={floor} />
       <Phrases title={{ en: 'Practise again', tr: 'Bir daha çalış' }} ids={missed} />
       <Phrases title={{ en: 'You used these well', tr: 'Bunları yerinde kullandın' }} ids={floor.used.filter((id) => !missed.includes(id))} />
