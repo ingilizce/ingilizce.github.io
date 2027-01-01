@@ -8,7 +8,7 @@ import { LevelUp } from './Level';
 import { Key } from './Pad';
 import { Blank, Flip, T } from './text';
 import { useGuard } from './useGuard';
-import { KIND } from './Words';
+import { Kind } from './Words';
 
 type Props = { find: Find; inMenu?: boolean };
 
@@ -52,7 +52,7 @@ function Step({ find, step, inMenu = false }: Props & { step: 'card' | 'puzzle' 
             <>
               <T en="Written on the leaf" tr="Yaprakta yazan" />{' '}
               <span>
-                · {word.level} · <T {...KIND[word.kind]} />
+                · {word.level} · <Kind kind={word.kind} />
               </span>
             </>
           )}

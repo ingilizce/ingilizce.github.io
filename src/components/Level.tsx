@@ -1,9 +1,10 @@
 import { C2_FROM, isPromotion, levelOf, STEPS, stepsInLevel, titleOf } from '../game/level';
+import { COLOURS } from '../game/leaves';
 import { useGame } from '../stores/game';
 import { T } from './text';
 
-/** Leaves of every colour; here they mean nothing. */
-const COLOURS = ['business', 'phrasal', 'link', 'word', 'idiom', 'concept'];
+/** Leaves of every colour; here they mean nothing, because phrases are steps, too. */
+const MIXED = Object.values(COLOURS);
 
 /** Twelve places on the rack: a leaf for each step towards the next level, and a hollow for each that is missing. */
 export function Steps() {
@@ -11,7 +12,7 @@ export function Steps() {
   return (
     <span className="leaves" aria-hidden="true">
       {Array.from({ length: STEPS }, (_, i) => (
-        <span key={i} data-kind={COLOURS[i % COLOURS.length]} data-box={i < steps ? 3 : undefined} />
+        <span key={i} style={{ color: MIXED[i % MIXED.length] }} data-box={i < steps ? 3 : undefined} />
       ))}
     </span>
   );

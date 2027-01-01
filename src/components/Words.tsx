@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { findKeyword, folk, keywords } from '../game/content';
-import { places } from '../game/leaves';
+import { COLOURS, places } from '../game/leaves';
 import { levelOf, STEPS, stepsInLevel, titleOf } from '../game/level';
 import { KNOWN } from '../game/practice';
 import type { Bilingual, Keyword } from '../game/schema';
@@ -14,7 +14,7 @@ import Practice from './Practice';
 import { MenuBody } from './Sections';
 import { Flip, T } from './text';
 
-export const KIND: Record<Keyword['kind'], Bilingual> = {
+const KIND: Record<Keyword['kind'], Bilingual> = {
   business: { en: 'Business', tr: 'İş dünyası' },
   phrasal: { en: 'Phrasal verb', tr: 'Deyimsel fiil' },
   link: { en: 'Linking words', tr: 'Bağlayıcı' },
@@ -22,6 +22,18 @@ export const KIND: Record<Keyword['kind'], Bilingual> = {
   idiom: { en: 'Expression', tr: 'Deyim' },
   concept: { en: 'Concept', tr: 'Kavram' },
 };
+
+/** The type of a keyword, with a leaf in its colour. */
+export function Kind({ kind }: { kind: Keyword['kind'] }) {
+  return (
+    <>
+      <span className="leaves leaves--kind" aria-hidden="true">
+        <span style={{ color: COLOURS[kind] }} data-box={3} />
+      </span>
+      <T {...KIND[kind]} />
+    </>
+  );
+}
 
 const STRENGTH: Bilingual[] = [
   { en: 'New', tr: 'Yeni' },
@@ -71,7 +83,7 @@ function Entry({ word, where }: { word: Keyword; where?: Bilingual }) {
       <li className="entry entry--hidden" data-wood="pale">
         <p>
           <strong>
-            {word.level} · <T {...KIND[word.kind]} />
+            {word.level} · <Kind kind={word.kind} />
           </strong>
           <br />
           <T {...where!} />
@@ -88,7 +100,7 @@ function Entry({ word, where }: { word: Keyword; where?: Bilingual }) {
       <p className="entry-head">
         <strong>{word.text}</strong>{' '}
         <span>
-          {word.level} · <T {...KIND[word.kind]} /> · <T {...STRENGTH[saved.box]} />
+          {word.level} · <Kind kind={word.kind} /> · <T {...STRENGTH[saved.box]} />
         </span>
       </p>
       <p lang="tr">{word.tr}</p>

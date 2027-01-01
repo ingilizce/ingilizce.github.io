@@ -1079,26 +1079,19 @@ h2:focus-visible,
   border-radius: 0 100%;
   background: rgb(0 0 0 / 0.28);
 }
-.leaves [data-kind='business'] {
-  color: #e6b43c;
-}
-.leaves [data-kind='phrasal'] {
-  color: #b9c23c;
-}
-.leaves [data-kind='link'] {
-  color: #f0a184;
-}
-.leaves [data-kind='word'] {
-  color: #7fc0ae;
-}
-.leaves [data-kind='idiom'] {
-  color: #c79bd6;
-}
-.leaves [data-kind='concept'] {
-  color: #8fb2e6;
-}
 .leaves [data-box] {
   background: currentColor;
+}
+/* One leaf within a line, in the colour of a type of keyword */
+.leaves--kind {
+  display: inline-grid;
+  grid-template-columns: auto;
+  margin-right: 0.25em;
+  vertical-align: -0.125em;
+}
+.leaves--kind span[data-box] {
+  width: 1em;
+  height: 1em;
 }
 .found {
   display: grid;

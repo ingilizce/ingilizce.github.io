@@ -3,13 +3,23 @@ import placesJson from '../content/leaf-places.json';
 import { keywords } from './content';
 import { C2_FROM, levelOf } from './level';
 import { mostNeeded } from './practice';
-import type { LeafPlace } from './schema';
+import type { Keyword, LeafPlace } from './schema';
 import type { Progress } from './types';
 
 export const places = placesJson as unknown as LeafPlace[];
 
 /** A keyword on a leaf, and the index of its place. */
 export type Leaf = { word: string; place: number };
+
+/** Each type of keyword has leaves of its own colour, in the forest and on the cards: six hues that stay apart from each other and from the grass. */
+export const COLOURS: Record<Keyword['kind'], string> = {
+  business: '#f2b91f',
+  phrasal: '#ee6a4a',
+  link: '#f58cb8',
+  word: '#3fc7a4',
+  idiom: '#b774e8',
+  concept: '#5c9cf5',
+};
 
 /** So many lie in the forest at any time. */
 export const LEAVES = 16;
