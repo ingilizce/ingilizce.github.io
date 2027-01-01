@@ -1,8 +1,9 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import { MeshBasicMaterial, Vector3, type Group } from 'three';
+import { Color, MeshBasicMaterial, Vector3, type Group } from 'three';
 import { keywords } from '../game/content';
-import { places } from '../game/leaves';
+import { COLOURS, places } from '../game/leaves';
+import type { Keyword } from '../game/schema';
 import { useGame } from '../stores/game';
 import { useWords } from '../stores/words';
 import { useWorld } from '../stores/world';
@@ -20,24 +21,26 @@ export const leavesOut = () => useWords.getState().leaves.map(({ word, place }) 
 
 const goal = new Vector3();
 
+/** The colour of a type, as bright as it gets without losing its hue: these leaves glow. */
+function glowing(kind: Keyword['kind']) {
+  const color = new Color(COLOURS[kind]);
+  return new MeshBasicMaterial({ vertexColors: true, color: color.multiplyScalar(1.1 / Math.max(color.r, color.g, color.b)) });
+}
+
 /**
  * A keyword floats on each glowing leaf until you walk into it. You hold the leaf up while you learn it; then it flies
  * to you, or back. There is one mesh for every keyword, so a leaf can still fly to you while the next one grows.
  */
 export function Leaves({ live }: { live: Live }) {
   const group = useRef<Group>(null);
-  const geometry = useMemo(() => leafGeometry(0.42, '#ffd873'), []);
-  const material = useMemo(() => {
-    const result = new MeshBasicMaterial({ vertexColors: true });
-    result.color.multiplyScalar(1.25);
-    return result;
-  }, []);
+  const geometry = useMemo(() => leafGeometry(0.42, '#fff'), []);
+  const materials = useMemo(() => new Map((Object.keys(COLOURS) as Keyword['kind'][]).map((kind) => [kind, glowing(kind)])), []);
   useEffect(
     () => () => {
       geometry.dispose();
-      material.dispose();
+      materials.forEach((material) => material.dispose());
     },
-    [geometry, material],
+    [geometry, materials],
   );
   useFrame(() => {
     const { find, leaves } = useWords.getState();
@@ -65,8 +68,8 @@ export function Leaves({ live }: { live: Live }) {
   });
   return (
     <group ref={group}>
-      {keywords.map(({ id }) => (
-        <mesh key={id} geometry={geometry} material={material} visible={false} scale={0.001} />
+      {keywords.map(({ id, kind }) => (
+        <mesh key={id} geometry={geometry} material={materials.get(kind)} visible={false} scale={0.001} />
       ))}
     </group>
   );
