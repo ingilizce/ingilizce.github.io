@@ -172,6 +172,9 @@ importers:
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^6.0.0
         version: 6.0.0
+      '@fontsource/sigmar':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0))(@types/react@19.3.4)(@types/three@0.188.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0)
@@ -500,6 +503,9 @@ packages:
 
   '@fontsource-variable/bricolage-grotesque@6.0.0':
     resolution: {integrity: sha512-9A6haun74vEn924iMR46VtYZMO1wtHG3RLl6UK4g1Wd+1PP2ZIYzDz8do2VvQ75+12tywg4o8qHcCMIh9G4NIg==}
+
+  '@fontsource/sigmar@6.0.2':
+    resolution: {integrity: sha512-JJpNCtgGls1zUb0JAPo4pzn9Nc3vL3hNqeaBtm+WKqC82uOiJu7zSRQEpXIK30HBpIkMjEcF7WICGTakJcY5IA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2756,6 +2762,8 @@ snapshots:
       tslib: 2.9.1
 
   '@fontsource-variable/bricolage-grotesque@6.0.0': {}
+
+  '@fontsource/sigmar@6.0.2': {}
 
   '@img/colour@1.1.0':
     optional: true

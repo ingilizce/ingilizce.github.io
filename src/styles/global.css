@@ -4,6 +4,8 @@
   --quiet: #5e5568;
   --line: rgb(50 43 61 / 0.2);
   --edge: 1rem;
+  --words: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --title: 'Sigmar', var(--words);
   /* What the notch, the clock and the home bar cover */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
@@ -59,7 +61,7 @@ body {
   margin: 0;
   background: var(--stage);
   color: var(--ink);
-  font: 450 1.0625rem/1.35 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font: 450 1.0625rem/1.35 var(--words);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -83,6 +85,18 @@ ul {
 p,
 h1 {
   text-wrap: pretty;
+}
+/* Titles are fat and short. The font has one weight: a bolder one would be smeared, above all by the painter of the wood. */
+.brand,
+.loading-name,
+.opening h1,
+.subtitles--title,
+.verdict,
+.found-word,
+.menu-head h2,
+.menu .pages h3 {
+  font-family: var(--title);
+  font-weight: 400;
 }
 
 button {
@@ -212,9 +226,7 @@ h2:focus-visible,
   gap: 0.75rem;
 }
 .brand {
-  font-size: 1.125rem;
-  font-weight: 750;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
 }
 .tools {
   display: flex;
@@ -697,10 +709,8 @@ h2:focus-visible,
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.5rem;
-  font-weight: 750;
+  font-size: 1.3125rem;
   line-height: 1.2;
-  letter-spacing: -0.015em;
 }
 .verdict .icon {
   stroke-width: 3;
@@ -723,10 +733,8 @@ h2:focus-visible,
 
 /* Briefing and result */
 .subtitles--title {
-  font-size: 1.5625rem;
-  font-weight: 700;
+  font-size: 1.375rem;
   line-height: 1.35;
-  letter-spacing: -0.01em;
 }
 .goal {
   padding-top: 0.75rem;
@@ -772,10 +780,8 @@ h2:focus-visible,
   transition: opacity 400ms 300ms, visibility 0s 700ms;
 }
 .loading-name {
-  font-size: 2.125rem;
-  font-weight: 750;
+  font-size: 2rem;
   line-height: 1.1;
-  letter-spacing: -0.02em;
 }
 .loading-slow {
   min-height: 2.75rem;
@@ -880,10 +886,8 @@ h2:focus-visible,
   box-shadow: var(--lift);
 }
 .opening h1 {
-  font-size: 1.6875rem;
-  font-weight: 750;
+  font-size: 1.5rem;
   line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 .opening h1 span {
   display: block;
@@ -891,9 +895,9 @@ h2:focus-visible,
 .opening .in-turkish {
   margin-top: 0.375rem;
   color: var(--quiet);
+  font-family: var(--words);
   font-size: 1.0625rem;
   font-weight: 550;
-  letter-spacing: 0;
 }
 .opening-actions {
   display: grid;
@@ -1099,10 +1103,8 @@ h2:focus-visible,
   font-size: 1.0625rem;
 }
 .found-word {
-  font-size: 1.75rem;
-  font-weight: 750;
+  font-size: 1.5625rem;
   line-height: 1.1;
-  letter-spacing: -0.015em;
 }
 .example {
   font-style: italic;
@@ -1386,7 +1388,7 @@ h2:focus-visible,
   min-height: 3.25rem;
   padding: 0 1.875rem;
   color: #fff1d3;
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
 }
 .page--wooden .places-button {
   top: 0.875rem;
@@ -1431,8 +1433,8 @@ h2:focus-visible,
   .page--forest.page--wooden .brand {
     width: 8.875rem;
     min-height: 3.875rem;
-    padding: 0 1.5rem;
-    font-size: 1.0625rem;
+    padding: 0 1.25rem;
+    font-size: 0.9375rem;
     line-height: 1.15;
   }
   .page--wooden .bar .tool[data-wood='light'],
@@ -1512,7 +1514,7 @@ h2:focus-visible,
     font-size: 1.5625rem;
   }
   .subtitles--title {
-    font-size: 2.5rem;
+    font-size: 2.1875rem;
   }
   .replay {
     top: 1rem;
@@ -1567,7 +1569,7 @@ h2:focus-visible,
     min-height: 3.5rem;
   }
   .verdict {
-    font-size: 1.875rem;
+    font-size: 1.625rem;
   }
   .phrase,
   .goal {
@@ -1620,7 +1622,7 @@ h2:focus-visible,
     border-radius: 1.5rem;
   }
   .opening h1 {
-    font-size: 2.5rem;
+    font-size: 2.1875rem;
   }
   .opening .in-turkish {
     font-size: 1.25rem;
@@ -1677,7 +1679,7 @@ h2:focus-visible,
     font-size: 1.0625rem;
   }
   .subtitles--title {
-    font-size: 1.625rem;
+    font-size: 1.4375rem;
   }
 }
 
@@ -1815,7 +1817,7 @@ h2:focus-visible,
     border-radius: 1.5rem;
   }
   .opening h1 {
-    font-size: 1.375rem;
+    font-size: 1.1875rem;
   }
   .opening .in-turkish {
     margin-top: 0.25rem;

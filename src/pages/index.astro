@@ -2,6 +2,9 @@
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import latin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import latinExt from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2?url';
+import '@fontsource/sigmar/400.css';
+import titleLatin from '@fontsource/sigmar/files/sigmar-latin-400-normal.woff2?url';
+import titleLatinExt from '@fontsource/sigmar/files/sigmar-latin-ext-400-normal.woff2?url';
 import '../styles/global.css';
 import Game from '../components/Game';
 
@@ -68,6 +71,8 @@ const about = JSON.stringify({
     <link rel="icon" type="image/svg+xml" href={icon} />
     <link rel="preload" as="font" type="font/woff2" href={latin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={latinExt} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={titleLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={titleLatinExt} crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content={name} />
