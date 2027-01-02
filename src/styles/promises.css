@@ -28,7 +28,7 @@
   margin-top: 0.25rem;
 }
 .promise .verdict {
-  font-size: 1.3125rem;
+  font-size: 1.1875rem;
 }
 .promise .verdict .icon {
   flex: none;
@@ -77,7 +77,7 @@
     font-size: 1.3125rem;
   }
   .promise .verdict {
-    font-size: 1.5rem;
+    font-size: 1.3125rem;
   }
   .promise .why {
     max-width: 46em;
